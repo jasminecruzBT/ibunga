@@ -18,8 +18,8 @@ FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSewxoy7o94ZNm-SHx7
 # "Tanya ibu-ibu" forum: your Supabase project (Project Settings > API). The anon public key is meant
 # to be public - the database only allows reads and the checked write functions in supabase/forum.sql.
 # Leave both empty to hide the forum (no menu entry, no page).
-FORUM_SUPABASE_URL = ""
-FORUM_SUPABASE_KEY = ""
+FORUM_SUPABASE_URL = "https://qdkmkclossadonnykdyq.supabase.co"
+FORUM_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFka21rY2xvc3NhZG9ubnlrZHlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTY5NjUsImV4cCI6MjExMTU3Mjk2NX0._s_djYTwIcEEedwZI53KHfrfU_bYTey0I6r0SVobsMA"
 
 # Google AdSense publisher id, e.g. "ca-pub-1234567890123456". Empty = no ads at all.
 ADSENSE_CLIENT = ""

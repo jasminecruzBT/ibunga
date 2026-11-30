@@ -71,7 +71,7 @@ grant select (id, question_id, created_at, body, nickname, up, down, score, hidd
 create or replace function public.tm_clean_text(p text) returns text
 language plpgsql immutable set search_path = public as $$
 begin
-  if p ~* '(https?://|www\.|\.com\b|\.my\b|wa\.me|t\.me)' then raise exception 'no_links'; end if;
+  if p ~* '(https?://|www\.|\.com\y|\.my\y|wa\.me|t\.me)' then raise exception 'no_links'; end if;
   if p ~ '(\+?6?0\s?1\d[\s-]?\d{3,4}[\s-]?\d{4})' then raise exception 'no_phone'; end if;
   if p ~ '\d{6}-?\d{2}-?\d{4}' then raise exception 'no_ic'; end if;
   return btrim(regexp_replace(p, '\s+', ' ', 'g'));
