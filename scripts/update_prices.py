@@ -87,7 +87,7 @@ NAMES = {
     **MUM_MILK,
 }
 
-MIN_SHOPS_NATIONAL = 20  # skip items that too few shops reported this month
+MIN_SHOPS_NATIONAL = 3  # skip items fewer shops reported this month; the page marks thin ones 'few shops'
 
 
 def slug(s):

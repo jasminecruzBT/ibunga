@@ -872,8 +872,9 @@
             // Photos only - formula still gets no shop links, ads or commission.
             var pic = pics[c] ?
               '<img class="thumb" src="https://down-my.img.susercontent.com/file/' + encodeURIComponent(pics[c]) + '_tn" alt="" loading="lazy" width="48" height="48">' : "";
-            html += '<tr data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row">' + pic + "<div>" + esc(nameOf(it)) + "<small>" + esc(pack) +
-              (a[2] < 3 ? " · " + esc(S.fewShops) : "") + '</small><span class="row-btns"><button type="button" class="where-btn">' + esc(S.where) +
+            html += '<tr data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row">' + pic + "<div>" + esc(nameOf(it)) + "<small>" + esc(pack) + "</small>" +
+              (a[2] < 5 || ((data.areas.MY || {})[c] || [0, 0, 0])[2] < 20
+                ? '<span class="few-badge" title="' + esc(S.fewShops) + '">⚠ ' + esc(S.fewBadge) + '<span class="sr-only"> - ' + esc(S.fewShops) + "</span></span>" : "") + '<span class="row-btns"><button type="button" class="where-btn">' + esc(S.where) +
               '</button><button type="button" class="cmp-btn">' + esc(S.cmpBtn) + '</button></span></div></div></td><td class="num">' + rm(a[0]) + '</td><td class="num hide-sm">' + rm(a[1]) + '</td><td class="num">' + unit +
               '</td><td class="num hide-sm">' + a[2] + "</td></tr>";
           });

@@ -1144,3 +1144,4 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .chain-far { color: var(--muted); font-size: .8rem; }
 .shop-count { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--muted); }
 .shop-more { margin: 2px 0 10px; font-weight: 600; color: var(--brand); }
+.few-badge { display: inline-block; margin: 3px 0 0; font-size: .72rem; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border-radius: 999px; padding: 1px 8px; }
