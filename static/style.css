@@ -1155,3 +1155,8 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .shopres h3 { font-size: .9rem; margin: 16px 0 4px; color: var(--muted); }
 .shopres-list .sr-row { display: flex; justify-content: space-between; gap: 12px; }
 .shopres-list .sr-row strong { white-space: nowrap; }
+
+/* menu hierarchy: section tiles bold, the pages inside them regular and indented */
+.menu-panel > ul > li > a.mi, .menu-grp > summary.menu-group { font-weight: 700; font-size: 1rem; }
+.menu-grp > ul a.mi { font-weight: 400; font-size: .93rem; padding-left: 22px; }
+.menu-grp > ul a.mi[aria-current="page"] { font-weight: 600; }
