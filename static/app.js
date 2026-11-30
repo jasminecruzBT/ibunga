@@ -918,13 +918,14 @@
         checkShopHint();
       });
       $("#pr-search").addEventListener("submit", function (e) { e.preventDefault(); applyFilter(); tables.scrollIntoView({ behavior: "smooth", block: "start" }); });
-      grpSel.addEventListener("change", function () { applyFilter(); if (shopMode) renderShopMode(); });
+      ["change", "input"].forEach(function (ev) { grpSel.addEventListener(ev, function () { applyFilter(); if (shopMode) renderShopMode(); }); });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) { applyFilter(); if (shopMode) renderShopMode(); } });
       tables.addEventListener("click", function (e) {
         if (e.target.id === "pr-clear") { qIn.value = ""; grpSel.value = ""; applyFilter(); }
       });
       window.addEventListener("hashchange", function () {
         var h = (location.hash.match(/^#grp-(\w+)$/) || [])[1];
-        if (h) { grpSel.value = h; applyFilter(); }
+        if (h) { grpSel.value = h; applyFilter(); if (shopMode) renderShopMode(); }
       });
 
       // ---------- shops: search by shop name + the "Kedai" filter (chains surveyed in the chosen state)
@@ -996,7 +997,8 @@
             if (!best[c] || x[1] < best[c][1]) best[c] = x;
           });
           var area = cur.district ? cur.district + ", " + cur.state : cur.state;
-          var html = '<div class="shopres-head"><h2>' + esc(fill(S.shopTitle, { s: mode.label, a: area })) + '</h2><button type="button" class="link-btn" id="pr-shopclear">' + esc(S.shopClear) + "</button></div>";
+          var gName = g ? (S.grp[g] || "") : "";
+          var html = '<div class="shopres-head"><h2>' + esc(fill(S.shopTitle, { s: mode.label, a: area }) + (gName ? " · " + gName : "")) + '</h2><button type="button" class="link-btn" id="pr-shopclear">' + esc(S.shopClear) + "</button></div>";
           var groups = (TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"]).filter(function (gg) { return !g || gg === g; });
           var body = groups.map(function (gg) {
             var codes = Object.keys(best).filter(function (c) { return data.items[c].g === gg; }).sort(function (a, b) { return best[a][1] - best[b][1]; });
@@ -1008,7 +1010,7 @@
             }).join("") + "</ul>";
           }).join("");
           html += body ? '<p class="shop-count">' + esc(fill(S.shopBranches, { n: Object.keys(outlets).length })) + "</p>" + body
-                       : '<p class="muted">' + esc(fill(S.shopNone, { s: mode.label, a: area })) + "</p>";
+                       : '<p class="muted">' + esc(gName ? fill(S.shopNoneG, { g: gName, s: mode.label, a: area }) : fill(S.shopNone, { s: mode.label, a: area })) + "</p>";
           shopRes.innerHTML = html; shopRes.hidden = false; tables.hidden = true;
         });
       }

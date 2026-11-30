@@ -396,7 +396,7 @@ JS_STR["en"].update({
     "calReg": "Last day to register baby's birth (JPN)",
     "shopCount": "{n} shops in {a}, cheapest first", "shopMore": "Show all ({n} more)",
     "shopAll": "Shop: all shops", "shopPickState": "Shop: choose a state first", "shopTitle": "Prices at {s} · {a}",
-    "shopBranches": "{n} branches surveyed - the cheapest price for each product, lowest first", "shopNone": "No prices from {s} in {a} this month.",
+    "shopBranches": "{n} branches surveyed - the cheapest price for each product, lowest first", "shopNone": "No prices from {s} in {a} this month.", "shopNoneG": "No {g} prices from {s} in {a} this month.",
     "shopClear": "Show all products", "shopHint": "Search shops named “{q}” ({n})", "shopNeedState": "To search by shop name, choose your state first.",
 })
 JS_STR["ms"].update({
@@ -407,7 +407,7 @@ JS_STR["ms"].update({
     "calReg": "Hari terakhir daftar kelahiran bayi (JPN)",
     "shopCount": "{n} kedai di {a}, paling murah dahulu", "shopMore": "Tunjuk semua ({n} lagi)",
     "shopAll": "Kedai: semua kedai", "shopPickState": "Kedai: pilih negeri dahulu", "shopTitle": "Harga di {s} · {a}",
-    "shopBranches": "{n} cawangan ditinjau - harga paling murah bagi setiap barang, termurah dahulu", "shopNone": "Tiada harga dari {s} di {a} bulan ini.",
+    "shopBranches": "{n} cawangan ditinjau - harga paling murah bagi setiap barang, termurah dahulu", "shopNone": "Tiada harga dari {s} di {a} bulan ini.", "shopNoneG": "Tiada harga {g} dari {s} di {a} bulan ini.",
     "shopClear": "Tunjuk semua barang", "shopHint": "Cari kedai bernama “{q}” ({n})", "shopNeedState": "Untuk cari ikut nama kedai, pilih negeri dahulu.",
 })
 
@@ -2068,22 +2068,22 @@ def p_prices(lang):
                                                                          "Harga kedai daripada tinjauan harga kerajaan: PriceCatcher oleh KPDN, diterbitkan di data.gov.my. Biasa = harga pertengahan di semua kedai. Dari = 1 daripada 10 kedai mengenakan harga ini atau lebih rendah. Harga sering berubah - semak di kedai."), x))}
 <section class="filters">
   <form class="search-row" id="pr-search" role="search">
-    <input type="search" id="pr-q" placeholder="{x("Search a product or shop, e.g. Drypers or Mydin", "Cari barang atau kedai, cth. Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
+    <input type="search" id="pr-q" autocomplete="off" placeholder="{x("Search a product or shop, e.g. Drypers or Mydin", "Cari barang atau kedai, cth. Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
     <button type="submit" class="btn">{x("Search", "Cari")}</button>
   </form>
   <p class="shop-hint" id="pr-shophint" hidden></p>
   <div class="filter-row">
-    <select id="pr-group" aria-label="{x("Product type", "Jenis produk")}">
+    <select id="pr-group" autocomplete="off" aria-label="{x("Product type", "Jenis produk")}">
       <option value="">{x("All products", "Semua produk")}</option>
       {"".join(f'<option value="{g}">{GROUPS[g][0]} {esc(x(GROUPS[g][1], GROUPS[g][2]))}</option>' for g in PRICE_GROUPS)}
     </select>
-    <select id="pr-state" aria-label="{x("State", "Negeri")}"></select>
-    <select id="pr-district" aria-label="{x("District", "Daerah")}" disabled></select>
-    <select id="pr-shop" aria-label="{x("Shop", "Kedai")}" disabled><option value="">{x("Shop: choose a state first", "Kedai: pilih negeri dahulu")}</option></select>
+    <select id="pr-state" autocomplete="off" aria-label="{x("State", "Negeri")}"></select>
+    <select id="pr-district" autocomplete="off" aria-label="{x("District", "Daerah")}" disabled></select>
+    <select id="pr-shop" autocomplete="off" aria-label="{x("Shop", "Kedai")}" disabled><option value="">{x("Shop: choose a state first", "Kedai: pilih negeri dahulu")}</option></select>
   </div>
   <div class="chip-scroll" id="pr-chips" role="group" aria-label="{x("Your state", "Negeri anda")}"></div>
   <label class="sort-row"><span>⇅ {x("Sort by", "Susun ikut")}</span>
-    <select id="pr-sort">
+    <select id="pr-sort" autocomplete="off">
       <option value="unit">{x("Cheapest per unit", "Seunit paling murah")}</option>
       <option value="typical">{x("Cheapest typical price", "Harga biasa paling murah")}</option>
       <option value="from">{x("Cheapest 'from' price", "Harga 'dari' paling murah")}</option>
