@@ -882,6 +882,7 @@
         });
         tables.innerHTML = html + '<p class="no-match" id="pr-none" hidden></p>';
         applyFilter();
+        shopsForArea();
       }
 
       // search box + product-type filter (also fed by the "Prices" drop-down: ?q=... and #grp-...)
@@ -910,15 +911,131 @@
       if (params.get("q")) qIn.value = params.get("q").slice(0, 60);
       var hashG = (location.hash.match(/^#grp-(\w+)$/) || [])[1];
       if (hashG) grpSel.value = hashG;
-      qIn.addEventListener("input", applyFilter);
+      qIn.addEventListener("input", function () {
+        if (shopMode && shopMode.q) exitShopMode();
+        applyFilter();
+        if (shopMode) renderShopMode();
+        checkShopHint();
+      });
       $("#pr-search").addEventListener("submit", function (e) { e.preventDefault(); applyFilter(); tables.scrollIntoView({ behavior: "smooth", block: "start" }); });
-      grpSel.addEventListener("change", applyFilter);
+      grpSel.addEventListener("change", function () { applyFilter(); if (shopMode) renderShopMode(); });
       tables.addEventListener("click", function (e) {
         if (e.target.id === "pr-clear") { qIn.value = ""; grpSel.value = ""; applyFilter(); }
       });
       window.addEventListener("hashchange", function () {
         var h = (location.hash.match(/^#grp-(\w+)$/) || [])[1];
         if (h) { grpSel.value = h; applyFilter(); }
+      });
+
+      // ---------- shops: search by shop name + the "Kedai" filter (chains surveyed in the chosen state)
+      var CHAINS = [["99", "99 Speedmart", /99\s*SPEED/i], ["aeon", "AEON", /\bAEON\b/i], ["bataras", "Bataras", /BATARAS/i],
+        ["billion", "Billion", /\bBILLION\b/i], ["cck", "CCK", /\bCCK\b/i], ["econsave", "Econsave", /ECONSAVE/i], ["everwin", "Everwin", /EVERWIN/i],
+        ["giant", "Giant", /\bGIANT\b/i], ["hero", "Hero", /\bHERO\b/i], ["jaya", "Jaya Grocer", /JAYA GROCER/i], ["lotus", "Lotus's", /\bLOTUS|\bTESCO\b/i],
+        ["maslee", "Maslee", /MASLEE/i], ["mydin", "Mydin", /\bMYDIN\b/i], ["nsk", "NSK", /\bNSK\b/i], ["segi", "SEGI", /\bSEGI\b/i],
+        ["servay", "Servay", /SERVAY/i], ["tf", "TF Value-Mart", /\bTF\b/i], ["store", "The Store", /THE STORE/i], ["tunas", "Tunas Manja", /TUNAS MANJA/i],
+        ["village", "Village Grocer", /VILLAGE GROCER/i]];
+      var shopSel = $("#pr-shop"), shopRes = $("#pr-shopres"), shopHint = $("#pr-shophint"), shopMode = null;
+      function stateShops() {
+        var st = cur.state; if (!st) return Promise.resolve(null);
+        var p = shopCache[st] || fetch(TM.root + "data/shops/" + slug(st) + ".json?v=" + TM.ver).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+        shopCache[st] = p;
+        return p.catch(function () { delete shopCache[st]; return null; });
+      }
+      function forArea(sd, fn) {  // every [premise, price, date] row in the chosen area, with its item code
+        Object.keys(sd.d).forEach(function (d) {
+          if (cur.district && d !== cur.district) return;
+          Object.keys(sd.d[d]).forEach(function (c) { sd.d[d][c].forEach(function (x) { fn(x, c); }); });
+        });
+      }
+      function nameHas(words) { return function (nm) { nm = String(nm).toLowerCase(); return words.every(function (w) { return nm.indexOf(w) >= 0; }); }; }
+      function exitShopMode() { shopMode = null; if (shopRes) { shopRes.hidden = true; shopRes.innerHTML = ""; } tables.hidden = false; }
+      function shopsForArea() {
+        if (!shopSel) return;
+        var keep = shopSel.value;
+        if (!cur.state) { shopSel.innerHTML = '<option value="">' + esc(S.shopPickState) + "</option>"; shopSel.disabled = true; exitShopMode(); checkShopHint(); return; }
+        stateShops().then(function (sd) {
+          if (!sd) return;
+          var seen = {}, count = {};
+          forArea(sd, function (x) {
+            if (seen[x[0]]) return; seen[x[0]] = 1;
+            var nm = (sd.p[x[0]] || [""])[0];
+            CHAINS.forEach(function (c) { if (c[2].test(nm)) count[c[0]] = (count[c[0]] || 0) + 1; });
+          });
+          shopSel.innerHTML = '<option value="">' + esc(S.shopAll) + "</option>" + CHAINS.filter(function (c) { return count[c[0]]; })
+            .map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + " (" + count[c[0]] + ")</option>"; }).join("");
+          shopSel.disabled = false;
+          shopSel.value = count[keep] ? keep : "";
+          if (shopMode && !shopMode.q && !shopSel.value) exitShopMode();
+          if (shopMode) renderShopMode(); else if (shopSel.value) setChain(shopSel.value);
+          checkShopHint();
+        });
+      }
+      function setChain(k) {
+        var c = CHAINS.filter(function (x) { return x[0] === k; })[0];
+        if (!c) { exitShopMode(); return; }
+        shopMode = { label: c[1], test: function (nm) { return c[2].test(nm); } };
+        renderShopMode();
+      }
+      function setQueryShop(q) {
+        shopMode = { label: "“" + q + "”", q: true, test: nameHas(q.toLowerCase().split(/\s+/).filter(Boolean)) };
+        if (shopSel) shopSel.value = "";
+        if (shopHint) shopHint.hidden = true;
+        renderShopMode();
+      }
+      function renderShopMode() {
+        if (!shopMode || !cur.state) { exitShopMode(); return; }
+        var mode = shopMode;
+        stateShops().then(function (sd) {
+          if (!sd || shopMode !== mode) return;
+          var g = grpSel.value, best = {}, outlets = {};
+          var q = mode.q ? "" : (qIn.value || "").toLowerCase().trim(), qw = q ? q.split(/\s+/) : [];
+          forArea(sd, function (x, c) {
+            var s = sd.p[x[0]], it = data.items[c]; if (!s || !it || !mode.test(s[0])) return;
+            outlets[x[0]] = 1;
+            if (qw.length && !qw.every(function (w) { return (it.n + " " + (it.nm || "")).toLowerCase().indexOf(w) >= 0; })) return;
+            if (!best[c] || x[1] < best[c][1]) best[c] = x;
+          });
+          var area = cur.district ? cur.district + ", " + cur.state : cur.state;
+          var html = '<div class="shopres-head"><h2>' + esc(fill(S.shopTitle, { s: mode.label, a: area })) + '</h2><button type="button" class="link-btn" id="pr-shopclear">' + esc(S.shopClear) + "</button></div>";
+          var groups = (TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"]).filter(function (gg) { return !g || gg === g; });
+          var body = groups.map(function (gg) {
+            var codes = Object.keys(best).filter(function (c) { return data.items[c].g === gg; }).sort(function (a, b) { return best[a][1] - best[b][1]; });
+            if (!codes.length) return "";
+            return "<h3>" + esc(S.grp[gg]) + '</h3><ul class="shop-list shopres-list">' + codes.map(function (c) {
+              var it = data.items[c], x = best[c], s = sd.p[x[0]];
+              return '<li><span class="sr-row"><span>' + esc(nameOf(it)) + ' <small class="muted">' + esc(it.u) + "</small></span><strong>" + rm(x[1]) + "</strong></span>" +
+                '<span class="addr">' + esc(s[0]) + " · " + esc(fmt(parseDate(x[2]))) + "</span></li>";
+            }).join("") + "</ul>";
+          }).join("");
+          html += body ? '<p class="shop-count">' + esc(fill(S.shopBranches, { n: Object.keys(outlets).length })) + "</p>" + body
+                       : '<p class="muted">' + esc(fill(S.shopNone, { s: mode.label, a: area })) + "</p>";
+          shopRes.innerHTML = html; shopRes.hidden = false; tables.hidden = true;
+        });
+      }
+      function checkShopHint() {
+        if (!shopHint) return;
+        var q = (qIn.value || "").trim();
+        shopHint.hidden = true;
+        if (q.length < 2 || shopMode) return;
+        var productsShown = $$("tr[data-code]", tables).some(function (tr) { return !tr.hidden; });
+        if (!cur.state) {
+          if (!productsShown) { shopHint.textContent = S.shopNeedState; shopHint.hidden = false; }
+          return;
+        }
+        stateShops().then(function (sd) {
+          if (!sd || (qIn.value || "").trim() !== q || shopMode) return;
+          var test = nameHas(q.toLowerCase().split(/\s+/)), seen = {}, n = 0;
+          forArea(sd, function (x) { if (!seen[x[0]]) { seen[x[0]] = 1; if (test((sd.p[x[0]] || [""])[0])) n++; } });
+          if (!n) return;
+          if (!productsShown) { setQueryShop(q); return; }
+          shopHint.innerHTML = '<button type="button" class="link-btn" id="pr-shopq">🏪 ' + esc(fill(S.shopHint, { q: q, n: n })) + "</button>";
+          shopHint.hidden = false;
+        });
+      }
+      if (shopSel) shopSel.addEventListener("change", function () { if (shopSel.value) setChain(shopSel.value); else exitShopMode(); });
+      document.addEventListener("click", function (e) {
+        if (e.target.id === "pr-shopclear") { if (shopMode && shopMode.q) qIn.value = ""; if (shopSel) shopSel.value = ""; exitShopMode(); applyFilter(); checkShopHint(); }
+        if (e.target.closest && e.target.closest("#pr-shopq")) setQueryShop((qIn.value || "").trim());
       });
 
       tables.addEventListener("click", function (e) {

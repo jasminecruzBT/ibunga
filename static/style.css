@@ -1145,3 +1145,13 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .shop-count { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--muted); }
 .shop-more { margin: 2px 0 10px; font-weight: 600; color: var(--brand); }
 .few-badge { display: inline-block; margin: 3px 0 0; font-size: .72rem; font-weight: 600; color: var(--warn-ink); background: var(--warn-bg); border-radius: 999px; padding: 1px 8px; }
+
+/* prices: shop search + shop filter */
+.shop-hint { margin: 6px 0 0; font-size: .88rem; color: var(--muted); }
+.shop-hint .link-btn { font-weight: 600; color: var(--brand); }
+.shopres { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 16px; }
+.shopres-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.shopres-head h2 { margin: 0; font-size: 1.1rem; }
+.shopres h3 { font-size: .9rem; margin: 16px 0 4px; color: var(--muted); }
+.shopres-list .sr-row { display: flex; justify-content: space-between; gap: 12px; }
+.shopres-list .sr-row strong { white-space: nowrap; }

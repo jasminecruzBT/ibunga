@@ -395,6 +395,9 @@ JS_STR["en"].update({
     "calVax": "Baby's vaccine: {x}", "calAnte": "Antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Baby: {x}",
     "calReg": "Last day to register baby's birth (JPN)",
     "shopCount": "{n} shops in {a}, cheapest first", "shopMore": "Show all ({n} more)",
+    "shopAll": "Shop: all shops", "shopPickState": "Shop: choose a state first", "shopTitle": "Prices at {s} · {a}",
+    "shopBranches": "{n} branches surveyed - the cheapest price for each product, lowest first", "shopNone": "No prices from {s} in {a} this month.",
+    "shopClear": "Show all products", "shopHint": "Search shops named “{q}” ({n})", "shopNeedState": "To search by shop name, choose your state first.",
 })
 JS_STR["ms"].update({
     "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
@@ -403,6 +406,9 @@ JS_STR["ms"].update({
     "calVax": "Vaksin bayi: {x}", "calAnte": "Pemeriksaan antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Bayi: {x}",
     "calReg": "Hari terakhir daftar kelahiran bayi (JPN)",
     "shopCount": "{n} kedai di {a}, paling murah dahulu", "shopMore": "Tunjuk semua ({n} lagi)",
+    "shopAll": "Kedai: semua kedai", "shopPickState": "Kedai: pilih negeri dahulu", "shopTitle": "Harga di {s} · {a}",
+    "shopBranches": "{n} cawangan ditinjau - harga paling murah bagi setiap barang, termurah dahulu", "shopNone": "Tiada harga dari {s} di {a} bulan ini.",
+    "shopClear": "Tunjuk semua barang", "shopHint": "Cari kedai bernama “{q}” ({n})", "shopNeedState": "Untuk cari ikut nama kedai, pilih negeri dahulu.",
 })
 
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)
@@ -2062,9 +2068,10 @@ def p_prices(lang):
                                                                          "Harga kedai daripada tinjauan harga kerajaan: PriceCatcher oleh KPDN, diterbitkan di data.gov.my. Biasa = harga pertengahan di semua kedai. Dari = 1 daripada 10 kedai mengenakan harga ini atau lebih rendah. Harga sering berubah - semak di kedai."), x))}
 <section class="filters">
   <form class="search-row" id="pr-search" role="search">
-    <input type="search" id="pr-q" placeholder="{x("Search, e.g. Drypers or Dutch Lady", "Cari, cth. Drypers atau Dutch Lady")}" aria-label="{x("Search products", "Cari produk")}">
+    <input type="search" id="pr-q" placeholder="{x("Search a product or shop, e.g. Drypers or Mydin", "Cari barang atau kedai, cth. Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
     <button type="submit" class="btn">{x("Search", "Cari")}</button>
   </form>
+  <p class="shop-hint" id="pr-shophint" hidden></p>
   <div class="filter-row">
     <select id="pr-group" aria-label="{x("Product type", "Jenis produk")}">
       <option value="">{x("All products", "Semua produk")}</option>
@@ -2072,6 +2079,7 @@ def p_prices(lang):
     </select>
     <select id="pr-state" aria-label="{x("State", "Negeri")}"></select>
     <select id="pr-district" aria-label="{x("District", "Daerah")}" disabled></select>
+    <select id="pr-shop" aria-label="{x("Shop", "Kedai")}" disabled><option value="">{x("Shop: choose a state first", "Kedai: pilih negeri dahulu")}</option></select>
   </div>
   <div class="chip-scroll" id="pr-chips" role="group" aria-label="{x("Your state", "Negeri anda")}"></div>
   <label class="sort-row"><span>⇅ {x("Sort by", "Susun ikut")}</span>
@@ -2083,6 +2091,7 @@ def p_prices(lang):
       <option value="shops">{x("Most shops", "Paling banyak kedai")}</option>
     </select></label>
 </section>
+<div id="pr-shopres" class="shopres" aria-live="polite" hidden></div>
 <div id="pr-tables" aria-live="polite"><p class="muted">{x("Loading prices...", "Memuatkan harga...")}</p></div>
 {ad("bottom", x)}
 """
