@@ -388,6 +388,25 @@ JS_STR["ms"].update({
     "fmErr_not_found": "Soalan ini tidak lagi tersedia.",
 })
 
+JS_STR["en"].update({
+    "calAdd": "Add {n} dates to my calendar", "calGoogle": "Using Google Calendar? Add them one at a time",
+    "calHint": "Saves a calendar file with a reminder at 9am the day before. Opens in iPhone, Samsung, Outlook and Mac calendars.",
+    "calFoot": "From Teman Mama - general information, follow your klinik.",
+    "calVax": "Baby's vaccine: {x}", "calAnte": "Antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Baby: {x}",
+    "calReg": "Last day to register baby's birth (JPN)",
+    "chainH": "At 99 Speedmart, Hero & Giant", "chainFar": "· elsewhere in your state",
+    "chainNone": "No 99 Speedmart, Hero or Giant price for this item in {s} this month.",
+})
+JS_STR["ms"].update({
+    "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
+    "calHint": "Menyimpan fail kalendar dengan peringatan pukul 9 pagi sehari sebelum. Boleh dibuka dalam kalendar iPhone, Samsung, Outlook dan Mac.",
+    "calFoot": "Daripada Teman Mama - maklumat umum, ikut nasihat klinik.",
+    "calVax": "Vaksin bayi: {x}", "calAnte": "Pemeriksaan antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Bayi: {x}",
+    "calReg": "Hari terakhir daftar kelahiran bayi (JPN)",
+    "chainH": "Di 99 Speedmart, Hero & Giant", "chainFar": "· di tempat lain dalam negeri anda",
+    "chainNone": "Tiada harga 99 Speedmart, Hero atau Giant untuk barang ini di {s} bulan ini.",
+})
+
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)
 # Keywords work in both languages. A keyword starting with "=" must match a whole word
 # (so "hi" doesn't match "which"); others match the start of a word or a phrase.

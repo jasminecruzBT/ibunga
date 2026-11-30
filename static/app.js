@@ -33,6 +33,47 @@
 
   try { localStorage.setItem("tm_lang", JSON.stringify(LANG).replace(/"/g, "")); } catch (e) { /* ignore */ }
 
+
+  // ---------- "Add to calendar": a .ics file (reminder 9am the day before) + one Google Calendar link per date.
+  // Made in the browser - nothing is sent anywhere. Only dates from tomorrow on are added.
+  var CAL = {};
+  function ymd(d) { return iso(d).replace(/-/g, ""); }
+  function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function icsFold(line) { var out = [], s = line; while (s.length > 72) { out.push(s.slice(0, 72)); s = " " + s.slice(72); } out.push(s); return out.join("\r\n"); }
+  function pageUrl() { return location.href.split("#")[0].split("?")[0]; }
+  function calBar(key, events) {
+    var tmr = addDays(today(), 1);
+    events = events.filter(function (e) { return (e.e || e.s) >= tmr; }).map(function (e) { return { t: e.t, d: e.d, s: e.s < tmr ? tmr : e.s, e: e.e }; });
+    CAL[key] = events;
+    if (!events.length) return "";
+    var links = events.map(function (e) {
+      var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.t) + "&dates=" + ymd(e.s) + "/" + ymd(addDays(e.e || e.s, 1)) +
+        "&details=" + encodeURIComponent((e.d ? e.d + "\n\n" : "") + S.calFoot + " " + pageUrl());
+      return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(e.t) + ' <span class="muted">· ' + esc(fmt(e.s)) + "</span> ↗</a></li>";
+    }).join("");
+    return '<div class="cal-bar"><button type="button" class="btn ghost cal-ics" data-cal="' + key + '">📅 ' + esc(fill(S.calAdd, { n: events.length })) + "</button>" +
+      '<p class="hint">' + esc(S.calHint) + "</p>" +
+      '<details class="cal-g"><summary>' + esc(S.calGoogle) + "</summary><ul>" + links + "</ul></details></div>";
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".cal-ics"); if (!b) return;
+    var key = b.getAttribute("data-cal"), evs = CAL[key] || []; if (!evs.length) return;
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Teman Mama//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    evs.forEach(function (e, i) {
+      L.push("BEGIN:VEVENT", "UID:tm-" + key + "-" + ymd(e.s) + "-" + i + "@temanmama", "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + ymd(e.s), "DTEND;VALUE=DATE:" + ymd(addDays(e.e || e.s, 1)),
+        icsFold("SUMMARY:" + icsEsc(e.t)), icsFold("DESCRIPTION:" + icsEsc((e.d ? e.d + "\n\n" : "") + S.calFoot + " " + pageUrl())),
+        "BEGIN:VALARM", "ACTION:DISPLAY", icsFold("DESCRIPTION:" + icsEsc(e.t)), "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([L.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    a.download = "teman-mama-" + key + ".ics";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  });
+
   // ---------- due date (home)
   function dueTool() {
     var box = $("#due-tool"); if (!box) return;
@@ -396,16 +437,17 @@
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
       st.birth = input.value; set("tm_vax", st);
-      var t = today(), nextDone = false, html = '<ol class="vax-list">';
+      var t = today(), nextDone = false, html = '<ol class="vax-list">', cal = [];
       (TM.vax || []).forEach(function (v, i) {
         var due = addMonths(b, v[0]), done = !!st.done[i], cls = done ? "done" : (due < t ? "late" : "");
+        if (!done) cal.push({ t: fill(S.calVax, { x: v[1] }), s: due, d: v[2] || "" });
         if (!done && !nextDone && due >= addDays(t, -60)) { cls += " next"; nextDone = true; }
         html += '<li class="' + cls + '"><label class="vax-check"><input type="checkbox" data-i="' + i + '"' + (done ? " checked" : "") + "></label>" +
           '<div class="vax-main"><span class="vax-age">' + esc(v[0] === 0 ? S.vaxBirth : fill(S.vaxMonths, { m: v[0] })) + "</span>" +
           "<strong>" + esc(v[1]) + "</strong>" + (v[2] ? '<span class="muted small"> · ' + esc(v[2]) + "</span>" : "") + "</div>" +
           '<span class="vax-date">' + esc(fmt(due)) + "</span></li>";
       });
-      out.innerHTML = html + "</ol>";
+      out.innerHTML = html + "</ol>" + calBar("vaksin", cal);
     }
     input.addEventListener("change", render);
     out.addEventListener("change", function (e) {
@@ -441,6 +483,7 @@
         '<div class="stat t1' + (left < 0 ? " late" : "") + '"><p class="stat-label">' + esc(S.dRegBy) + '</p><p class="stat-big">' + esc(fmt(last)) + '</p><p class="stat-small">' + esc(regSmall) + "</p></div>" +
         '<div class="stat t2"><p class="stat-label">' + esc(S.dMyKad) + '</p><p class="stat-big">' + esc(fmt(addYears(b, 12))) + '</p><p class="stat-small">' + esc(S.dMyKadSmall) + "</p></div>" +
         '<div class="stat"><p class="stat-label">' + esc(S.dEpf) + '</p><p class="stat-big">' + esc(fmt(epf)) + '</p><p class="stat-small">' + esc(S.dEpfSmall) + "</p></div></div>";
+      out.innerHTML += calBar("daftar-kelahiran", [{ t: S.calReg, s: last, d: S.dRegBy }]);
       if (epfLine) { epfLine.textContent = fill(S.dEpfFrom, { d: fmt(epf) }); epfLine.hidden = false; }
     }
     pills.forEach(function (p) { p.addEventListener("click", function () { setRegion(p.getAttribute("data-r")); set("tm_docs_info", st); render(); }); });
@@ -904,11 +947,25 @@
           list.sort(function (a, b) { return a[1] - b[1]; });
           list = list.slice(0, 5);
           if (!list.length) { cell.innerHTML = esc(S.noShops) + "<br>" + online; return; }
-          cell.innerHTML = '<ul class="shop-list">' + list.map(function (x) {
+          var shopLi = function (x, extra) {
             var s = sd.p[x[0]] || ["?", "", ""];
-            return "<li><strong>" + rm(x[1]) + "</strong> · " + esc(s[0]) + ' <span class="muted">(' + esc(s[1]) + ")</span>" +
+            return "<li><strong>" + rm(x[1]) + "</strong> · " + esc(s[0]) + ' <span class="muted">(' + esc(s[1]) + ")</span>" + (extra || "") +
               '<span class="addr">' + esc(s[2]) + " · " + esc(fmt(parseDate(x[2]))) + "</span></li>";
-          }).join("") + "</ul>" + online;
+          };
+          // Popular chains: the cheapest 99 Speedmart / Hero / Giant in the chosen area, else elsewhere in the state
+          var best = {}, far = {}, CH = ["99", "hero", "giant"];
+          Object.keys(sd.c || {}).forEach(function (d) {
+            if (di && d !== di) return;
+            ((sd.c[d] || {})[code] || []).forEach(function (x) { if (!best[x[3]] || x[1] < best[x[3]][1]) best[x[3]] = x; });
+          });
+          ((sd.cs || {})[code] || []).forEach(function (x) { if (!best[x[3]]) { best[x[3]] = x; far[x[3]] = true; } });
+          var chains = CH.filter(function (k) { return best[k]; });
+          var chainHtml = !sd.c ? "" : '<p class="chain-h">' + esc(S.chainH) + "</p>" + (chains.length
+            ? '<ul class="shop-list chain-list">' + chains.map(function (k) {
+                return shopLi(best[k], far[k] && di ? ' <span class="chain-far">' + esc(S.chainFar) + "</span>" : "");
+              }).join("") + "</ul>"
+            : '<p class="muted small">' + esc(fill(S.chainNone, { s: st })) + "</p>");
+          cell.innerHTML = '<ul class="shop-list">' + list.map(function (x) { return shopLi(x); }).join("") + "</ul>" + chainHtml + online;
         }).catch(function () { delete shopCache[st]; cell.textContent = S.loadFail; });
       });
 
@@ -1144,7 +1201,7 @@
       if (ga < -30 || ga > 50 * 7) { out.innerHTML = '<p class="err">' + esc(S.badDate) + "</p>"; return; }
       st.due = input.value; set("tm_ante", st); set("tm_due", input.value);
       var html = ga >= 0 && ga <= 42 * 7 ? '<p class="ante-now">' + esc(fill(S.weeksDays, { w: Math.floor(ga / 7), d: ga % 7 })) + "</p>" : "";
-      var nextDone = false;
+      var nextDone = false, cal = [];
       html += '<ol class="vax-list ante-list">';
       (TM.ante || []).forEach(function (it) {
         var k = it[0], a = it[1], b = it[2], start = addDays(lmp, a * 7), end = addDays(lmp, b * 7 + (b > a ? -1 : 0));
@@ -1152,6 +1209,8 @@
         if (k === "booking") when = fill(S.anteBefore, { d: fmt(addDays(lmp, 12 * 7)) });
         else if (a === b) when = fmt(start);
         else when = fmt(start) + " – " + fmt(end);
+        if (!done && k !== "kicks") cal.push(k === "booking" ? { t: fill(S.calAnte, { x: it[4] }), s: addDays(lmp, 10 * 7), e: addDays(lmp, 12 * 7 - 1), d: when }
+                                                            : { t: fill(S.calAnte, { x: it[4] }), s: start, e: end > start ? end : null, d: when });
         var label = k === "post" ? S.antePost : a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
         if (!done) {
           if (t >= start && t <= end && k !== "kicks") cls = "now";
@@ -1165,7 +1224,7 @@
           (cls.indexOf("late") >= 0 && k !== "post" && k !== "due" ? '<span class="ante-miss">' + esc(S.anteMissed) + "</span>" : "") +
           '</div><span class="vax-date">' + esc(when) + "</span></li>";
       });
-      out.innerHTML = html + "</ol>";
+      out.innerHTML = html + "</ol>" + calBar("antenatal", cal);
     }
     input.addEventListener("change", render);
     out.addEventListener("change", function (e) {
@@ -1243,14 +1302,15 @@
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
       set("tm_baby_birth", input.value);
-      var t = today(), html = '<div class="stats">';
+      var t = today(), html = '<div class="stats">', cal = [];
       [[7, S.aq7], [14, S.aq14], [21, S.aq21]].forEach(function (d, i) {
         var day = addDays(b, d[0] - 1), left = diffDays(t, day);
+        cal.push({ t: fill(S.calAq, { x: d[1] }), s: day });
         var small = left > 0 ? fill(S.aqLeft, { n: left }) : left === 0 ? S.aqToday : S.aqPassed;
         html += '<div class="stat' + (i < 2 ? " t" + (i + 1) : "") + (left < 0 ? " past" : "") + '"><p class="stat-label">' + esc(d[1]) + '</p><p class="stat-big">' +
           esc(fmt(day)) + '</p><p class="stat-small">' + esc(small) + "</p></div>";
       });
-      out.innerHTML = html + "</div>";
+      out.innerHTML = html + "</div>" + calBar("aqiqah", cal);
     }
     input.addEventListener("change", render);
     render();
@@ -1268,7 +1328,8 @@
       var t = today(), six = addMonthsU(b, 6), one = addMonthsU(b, 12), l6 = diffDays(t, six), l12 = diffDays(t, one);
       out.innerHTML = '<div class="stats"><div class="stat t1' + (l6 < 0 ? " past" : "") + '"><p class="stat-label">' + esc(S.solSix) + '</p><p class="stat-big">' + esc(fmt(six)) +
         '</p><p class="stat-small">' + esc(l6 > 0 ? fill(S.aqLeft, { n: l6 }) : S.solStarted) + '</p></div><div class="stat t2' + (l12 < 0 ? " past" : "") + '"><p class="stat-label">' + esc(S.solOne) +
-        '</p><p class="stat-big">' + esc(fmt(one)) + '</p><p class="stat-small">' + esc(S.solOneSmall) + "</p></div></div>";
+        '</p><p class="stat-big">' + esc(fmt(one)) + '</p><p class="stat-small">' + esc(S.solOneSmall) + "</p></div></div>" +
+        calBar("makanan-pejal", [{ t: fill(S.calSol, { x: S.solSix }), s: six }, { t: fill(S.calSol, { x: S.solOne }), s: one, d: S.solOneSmall }]);
     }
     input.addEventListener("change", render);
     render();

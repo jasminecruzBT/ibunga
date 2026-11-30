@@ -1130,3 +1130,15 @@ input[type="date"][data-optional].is-empty { border: 1px solid var(--field-line)
 label.field:has(> input[type="date"][data-optional].is-empty)::after { color: var(--muted); background: var(--faint); }
 html[lang="ms"] label.field:has(> input[type="date"][data-optional].is-empty)::after { content: "Pilihan"; }
 html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::after { content: "Optional"; }
+
+/* ---------- schedule dates bolder; add-to-calendar bar; chain shops on the prices page */
+.vax-date { font-weight: 700; color: var(--ink); font-size: .9rem; }
+.vax-list li.done .vax-date { color: var(--muted); font-weight: 500; }
+.cal-bar { margin: 16px 0 4px; }
+.cal-bar .hint { margin-top: 6px; }
+.cal-g { margin-top: 6px; font-size: .88rem; }
+.cal-g > summary { cursor: pointer; color: var(--brand); }
+.cal-g ul { padding-left: 1.1em; margin: 8px 0 0; }
+.cal-g li { margin-bottom: 6px; }
+.chain-h { margin: 14px 0 6px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.chain-far { color: var(--muted); font-size: .8rem; }
