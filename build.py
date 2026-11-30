@@ -394,8 +394,7 @@ JS_STR["en"].update({
     "calFoot": "From Teman Mama - general information, follow your klinik.",
     "calVax": "Baby's vaccine: {x}", "calAnte": "Antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Baby: {x}",
     "calReg": "Last day to register baby's birth (JPN)",
-    "chainH": "At 99 Speedmart, Hero & Giant", "chainFar": "· elsewhere in your state",
-    "chainNone": "No 99 Speedmart, Hero or Giant price for this item in {s} this month.",
+    "shopCount": "{n} shops in {a}, cheapest first", "shopMore": "Show all ({n} more)",
 })
 JS_STR["ms"].update({
     "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
@@ -403,8 +402,7 @@ JS_STR["ms"].update({
     "calFoot": "Daripada Teman Mama - maklumat umum, ikut nasihat klinik.",
     "calVax": "Vaksin bayi: {x}", "calAnte": "Pemeriksaan antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Bayi: {x}",
     "calReg": "Hari terakhir daftar kelahiran bayi (JPN)",
-    "chainH": "Di 99 Speedmart, Hero & Giant", "chainFar": "· di tempat lain dalam negeri anda",
-    "chainNone": "Tiada harga 99 Speedmart, Hero atau Giant untuk barang ini di {s} bulan ini.",
+    "shopCount": "{n} kedai di {a}, paling murah dahulu", "shopMore": "Tunjuk semua ({n} lagi)",
 })
 
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)

@@ -9,9 +9,7 @@ pricecatcher_YYYY-MM.parquet files, all from https://storage.data.gov.my/priceca
 
 Writes:
     site-data/prices-summary.json        typical prices per item for Malaysia / each state / each district
-    site-data/shops/<state-slug>.json    the cheapest shops per item in each district ("d"), plus the cheapest
-                                         99 Speedmart / Hero / Giant per item in each district ("c") and in the
-                                         whole state ("cs") - rows are [premise, price, date, chain]
+    site-data/shops/<state-slug>.json    every surveyed shop per item in each district, cheapest first
     site-data/districts.json             every state and district (used by the taska/tadika finder)
 build.py copies site-data/ into the site.
 """
@@ -128,18 +126,6 @@ def group_of(row):
     return "growing"
 
 
-# Popular chains shown on every item, even when they aren't among the 5 cheapest shops.
-CHAINS = [("99", re.compile(r"99\s*SPEED\s*MART", re.I)), ("hero", re.compile(r"\bHERO\b", re.I)),
-          ("giant", re.compile(r"\bGIANT\b", re.I))]
-
-
-def chain_of(name):
-    for key, rx in CHAINS:
-        if rx.search(str(name)):
-            return key
-    return None
-
-
 def main(raw):
     items = pd.read_parquet(os.path.join(raw, "lookup_item.parquet"))
     prem = pd.read_parquet(os.path.join(raw, "lookup_premise.parquet"))
@@ -214,37 +200,21 @@ def main(raw):
     with open(os.path.join(OUT, "prices-summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, separators=(",", ":"))
 
-    # Cheapest 5 shops per item per district, one file per state.
+    # Every shop per item per district (cheapest first), one file per state.
     for f in glob.glob(os.path.join(OUT, "shops", "*.json")):
         os.remove(f)
     for st, g in p.groupby("state"):
         shops, dist = {}, {}
         for (di, code), h in g.groupby(["district", "item_code"]):
-            top = h.nsmallest(5, "price")
+            top = h.sort_values(["price", "date"], ascending=[True, False])
             rows = []
             for _, r in top.iterrows():
                 pc = str(int(r["premise_code"]))
                 shops[pc] = [str(r["premise"]).strip(), str(r["premise_type"]).strip(), str(r["address"]).strip()]
                 rows.append([pc, round(float(r["price"]), 2), r["date"].strftime("%Y-%m-%d")])
             dist.setdefault(di, {})[str(int(code))] = rows
-        gc = g.assign(chain=g["premise"].map(chain_of))
-        gc = gc[gc["chain"].notna()]
-
-        def chain_rows(h):
-            rows = []
-            for ch, hh in h.groupby("chain"):
-                r = hh.nsmallest(1, "price").iloc[0]
-                pc = str(int(r["premise_code"]))
-                shops[pc] = [str(r["premise"]).strip(), str(r["premise_type"]).strip(), str(r["address"]).strip()]
-                rows.append([pc, round(float(r["price"]), 2), r["date"].strftime("%Y-%m-%d"), ch])
-            return rows
-        cdist, cstate = {}, {}
-        for (di, code), h in gc.groupby(["district", "item_code"]):
-            cdist.setdefault(di, {})[str(int(code))] = chain_rows(h)
-        for code, h in gc.groupby("item_code"):
-            cstate[str(int(code))] = chain_rows(h)
         with open(os.path.join(OUT, "shops", slug(st) + ".json"), "w", encoding="utf-8") as f:
-            json.dump({"p": shops, "d": dist, "c": cdist, "cs": cstate}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"p": shops, "d": dist}, f, ensure_ascii=False, separators=(",", ":"))
 
     allp = prem[prem["state"].notna() & prem["district"].notna()]
     districts = {st: sorted(g["district"].unique().tolist()) for st, g in allp.groupby("state")}

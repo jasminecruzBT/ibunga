@@ -1142,3 +1142,5 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .cal-g li { margin-bottom: 6px; }
 .chain-h { margin: 14px 0 6px; font-size: .82rem; font-weight: 700; color: var(--muted); }
 .chain-far { color: var(--muted); font-size: .8rem; }
+.shop-count { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.shop-more { margin: 2px 0 10px; font-weight: 600; color: var(--brand); }

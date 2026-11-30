@@ -944,29 +944,23 @@
             if (di && d !== di) return;
             (sd.d[d][code] || []).forEach(function (x) { list.push(x); });
           });
-          list.sort(function (a, b) { return a[1] - b[1]; });
-          list = list.slice(0, 5);
+          list.sort(function (a, b) { return a[1] - b[1] || (a[2] < b[2] ? 1 : -1); });
           if (!list.length) { cell.innerHTML = esc(S.noShops) + "<br>" + online; return; }
-          var shopLi = function (x, extra) {
-            var s = sd.p[x[0]] || ["?", "", ""];
-            return "<li><strong>" + rm(x[1]) + "</strong> · " + esc(s[0]) + ' <span class="muted">(' + esc(s[1]) + ")</span>" + (extra || "") +
-              '<span class="addr">' + esc(s[2]) + " · " + esc(fmt(parseDate(x[2]))) + "</span></li>";
-          };
-          // Popular chains: the cheapest 99 Speedmart / Hero / Giant in the chosen area, else elsewhere in the state
-          var best = {}, far = {}, CH = ["99", "hero", "giant"];
-          Object.keys(sd.c || {}).forEach(function (d) {
-            if (di && d !== di) return;
-            ((sd.c[d] || {})[code] || []).forEach(function (x) { if (!best[x[3]] || x[1] < best[x[3]][1]) best[x[3]] = x; });
-          });
-          ((sd.cs || {})[code] || []).forEach(function (x) { if (!best[x[3]]) { best[x[3]] = x; far[x[3]] = true; } });
-          var chains = CH.filter(function (k) { return best[k]; });
-          var chainHtml = !sd.c ? "" : '<p class="chain-h">' + esc(S.chainH) + "</p>" + (chains.length
-            ? '<ul class="shop-list chain-list">' + chains.map(function (k) {
-                return shopLi(best[k], far[k] && di ? ' <span class="chain-far">' + esc(S.chainFar) + "</span>" : "");
-              }).join("") + "</ul>"
-            : '<p class="muted small">' + esc(fill(S.chainNone, { s: st })) + "</p>");
-          cell.innerHTML = '<ul class="shop-list">' + list.map(function (x) { return shopLi(x); }).join("") + "</ul>" + chainHtml + online;
+          var FIRST = 10;
+          cell.innerHTML = '<p class="shop-count">' + esc(fill(S.shopCount, { n: list.length, a: di || st })) + "</p>" +
+            '<ul class="shop-list">' + list.map(function (x, i) {
+              var s = sd.p[x[0]] || ["?", "", ""];
+              return "<li" + (i >= FIRST ? " hidden" : "") + "><strong>" + rm(x[1]) + "</strong> · " + esc(s[0]) + ' <span class="muted">(' + esc(s[1]) + ")</span>" +
+                '<span class="addr">' + esc(s[2]) + " · " + esc(fmt(parseDate(x[2]))) + "</span></li>";
+            }).join("") + "</ul>" +
+            (list.length > FIRST ? '<button type="button" class="link-btn shop-more">' + esc(fill(S.shopMore, { n: list.length - FIRST })) + "</button>" : "") + online;
         }).catch(function () { delete shopCache[st]; cell.textContent = S.loadFail; });
+      });
+
+      tables.addEventListener("click", function (e) {
+        var more = e.target.closest(".shop-more"); if (!more) return;
+        $$("li[hidden]", more.parentNode).forEach(function (li) { li.hidden = false; });
+        more.remove();
       });
 
       // "Compare states": the item's usual price in every state, cheapest first
