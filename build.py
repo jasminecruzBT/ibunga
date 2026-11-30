@@ -1540,6 +1540,10 @@ def p_home(lang):
                                 f'<span><strong>{esc(x(en, ms))}</strong><span class="muted">{esc(x(de, dm))}</span></span></a>')
     stage_tabs = "".join(f'<button type="button" class="stage-tab" role="tab" data-stage="{k}" aria-selected="false"><span aria-hidden="true">{ic}</span> {esc(lbl)}</button>'
                          for k, ic, lbl, _ in stages)
+    forum_card = (f'''<a class="tool-card t-forum home-forum" href="forum.html"><span class="tool-ico" aria-hidden="true">💬</span>
+<span><strong>{x("Ask other mums", "Tanya ibu-ibu")}</strong><span class="muted">{x("Questions about pregnancy, pantang or your baby? Ask other mums and vote for the most helpful answers.",
+                                                                                     "Ada soalan tentang kehamilan, pantang atau bayi? Tanya ibu-ibu lain dan undi jawapan yang paling membantu.")}</span></span></a>'''
+                  if config.FORUM_SUPABASE_URL and config.FORUM_SUPABASE_KEY else "")
     stage_panels = "".join(f'<div class="stage-panel tools" role="tabpanel" data-stage="{k}">{"".join(cs)}</div>' for k, ic, lbl, cs in stages)
     body = f"""
 <section class="hero2">
@@ -1571,6 +1575,7 @@ def p_home(lang):
   <div class="stage-tabs" role="tablist" aria-label="{x("Your stage", "Peringkat anda")}">{stage_tabs}</div>
   {stage_panels}
 </section>
+{forum_card}
 <ul class="trust">
   <li><span aria-hidden="true">📊</span>{x("Official shop prices from the government's KPDN survey", "Harga kedai rasmi daripada tinjauan KPDN kerajaan")}</li>
   <li><span aria-hidden="true">🔒</span>{x("What you type stays on your phone", "Apa yang anda taip kekal dalam telefon anda")}</li>

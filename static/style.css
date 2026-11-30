@@ -931,3 +931,7 @@ input:not([type]), textarea {
 }
 textarea { resize: vertical; min-height: 96px; }
 input:not([type]):focus, textarea:focus { outline: none; border-color: var(--brand); background: var(--surface); }
+.home-forum { flex-direction: row; align-items: center; gap: 14px; margin: 18px 0 0; padding-right: 40px; }
+.home-forum::after { top: 50%; }
+.home-forum strong { font-size: 1.02rem; }
+.home-forum .tool-ico { flex: none; }
