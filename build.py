@@ -480,8 +480,8 @@ BOT_KW = {
 BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text, Malay link text)
     "danger": ("", "If you have bleeding, leaking fluid, a bad headache or blurred vision, sudden swelling, severe tummy pain, fever, fits, or your baby is moving less than usual - go to the nearest clinic or hospital now, or call 999. I can't give medical advice.",
                "Jika anda mengalami pendarahan, air keluar dari faraj, sakit kepala teruk atau pandangan kabur, bengkak mengejut, sakit perut teruk, demam, sawan, atau bayi kurang bergerak - pergi segera ke klinik atau hospital terdekat, atau hubungi 999. Saya tidak boleh memberi nasihat perubatan.", "", ""),
-    "week": ("index.html", "Enter your due date (or the first day of your last period) on the home page and I'll show your week.",
-             "Masukkan tarikh jangkaan bersalin (atau hari pertama haid terakhir) di halaman utama untuk melihat minggu anda.",
+    "week": ("index.html", "Enter your due date (or the first day of your last period - the first day of red bleeding, not spotting) on the home page and I'll show your week.",
+             "Masukkan tarikh jangkaan bersalin (atau hari pertama haid terakhir - hari pertama darah merah mengalir, bukan tompok) di halaman utama untuk melihat minggu anda.",
              "Open the week calculator", "Buka kalkulator minggu"),
     "pantang": ("pantang.html", "The pantang planner gives you a dated timeline for Malay (44 days), Chinese (30) or Indian (40) traditions, plus safety tips.",
                 "Perancang pantang memberi jadual bertarikh untuk tradisi Melayu (44 hari), Cina (30) atau India (40), serta tip keselamatan.",
@@ -944,22 +944,10 @@ def p_fertility(lang):
     <label class="field">{x("First day of your last period", "Hari pertama haid terakhir")}<input type="date" id="fert-lmp"></label>
     <label class="field">{x("Cycle length (days)", "Panjang kitaran (hari)")}<input type="number" id="fert-cycle" min="21" max="40" value="28" inputmode="numeric"></label>
   </div>
-  <p class="hint">{x("Day 1 = the first day of red period bleeding, not the spotting before it.", "Hari pertama = hari pertama darah haid merah mengalir, bukan tompok darah sebelumnya.")} <a href="#day1">{x("How to tell", "Cara mengenal pasti")} ↓</a></p>
+  {lmp_hint(x)}
   <div id="fert-result" aria-live="polite"></div>
 </section>
-<section class="card" id="day1">
-  <h2>{x("What does “first day of your last period” mean?", "Apa maksud “hari pertama haid terakhir”?")}</h2>
-  <p>{x("Every month, the lining of your womb thickens to get ready for a baby. If no egg is fertilised, your hormone levels (oestrogen and progesterone) drop, and the lining comes away and leaves your body with some blood. That is your period - and the day it starts is <strong>day 1</strong> of your cycle.",
-        "Setiap bulan, lapisan dinding rahim menebal sebagai persediaan untuk kehamilan. Jika tiada telur yang disenyawakan, paras hormon (estrogen dan progesteron) menurun, lalu lapisan itu tertanggal dan keluar bersama sedikit darah. Itulah haid - dan hari ia bermula ialah <strong>hari pertama</strong> kitaran anda.")}</p>
-  <h3>{x("How to tell which day is day 1", "Cara mengenal pasti hari pertama")}</h3>
-  <ul class="flow-guide">
-    <li><span class="fg-dot fg-red" aria-hidden="true"></span><span><strong>{x("Red blood that flows - you need a pad", "Darah merah yang mengalir - perlu pakai tuala wanita")}</strong><br>{x("This is day 1. Fertility clinics count day 1 as the first full day of red bleeding.", "Inilah hari pertama. Klinik kesuburan mengira hari pertama sebagai hari pertama darah merah benar-benar mengalir.")}</span></li>
-    <li><span class="fg-dot fg-brown" aria-hidden="true"></span><span><strong>{x("A few brown or pink spots before the flow starts", "Beberapa tompok perang atau merah jambu sebelum darah mengalir")}</strong><br>{x("Not day 1 yet - wait for the red flow and count from that day.", "Belum hari pertama - tunggu darah merah mengalir dan kira dari hari itu.")}</span></li>
-    <li><span class="fg-dot fg-pink" aria-hidden="true"></span><span><strong>{x("Pink or brown at the end of your period", "Merah jambu atau perang di hujung haid")}</strong><br>{x("Normal - blood is red on the heaviest days and turns pink or brown on lighter days.", "Normal - darah berwarna merah pada hari paling banyak, dan menjadi merah jambu atau perang pada hari yang lebih sedikit.")}</span></li>
-  </ul>
-  <p class="small muted">{x("A period usually lasts 2 to 7 days (about 5 on average) and is heaviest in the first 2 days. Most women lose about 20 to 90 ml of blood - roughly 1 to 5 tablespoons.",
-                          "Haid biasanya berlangsung 2 hingga 7 hari (purata lebih kurang 5 hari) dan paling banyak pada 2 hari pertama. Kebanyakan wanita kehilangan lebih kurang 20 hingga 90 ml darah - kira-kira 1 hingga 5 sudu besar.")}</p>
-</section>
+{lmp_explainer(x)}
 <details class="acc"><summary>{x("Your cycle in 4 phases", "Kitaran haid anda dalam 4 fasa")}</summary>
   <div class="cyc-bar" aria-hidden="true"><span class="cb-mens" style="flex:5"></span><span class="cb-foll" style="flex:6"></span><span class="cb-ovu" style="flex:5"></span><span class="cb-lut" style="flex:12"></span></div>
   <p class="small muted">{x("Example: a 28-day cycle. Count from day 1 of one period to the day before the next. 21 to 35 days is normal.", "Contoh: kitaran 28 hari. Kira dari hari pertama satu haid hingga sehari sebelum haid berikutnya. 21 hingga 35 hari adalah normal.")}</p>
@@ -1600,6 +1588,7 @@ def p_home(lang):
         <input type="date" id="due-input" aria-labelledby="due-label">
         <button type="button" class="btn" id="due-go">{x("Show my week", "Tunjuk minggu saya")}</button>
       </div>
+      <div id="due-lmp-hint" hidden>{lmp_hint(x, "fertility.html#day1")}</div>
     </div>
   </div>
   <div class="hero-visual">{HERO_SVG}</div>
@@ -2279,6 +2268,33 @@ def p_nursery(lang):
                body, {"nu": NU})
 
 
+def lmp_hint(x, href="#day1"):
+    """One line under a 'first day of your last period' date box, linking to the full explanation."""
+    return (f'''<p class="hint lmp-hint">{x("Day 1 = the first day of red period bleeding, not the spotting before it.", "Hari pertama = hari pertama darah haid merah mengalir, bukan tompok darah sebelumnya.")} '''
+            f'''<a href="{href}">{x("How to tell", "Cara mengenal pasti")} {"↓" if href.startswith("#") else "→"}</a></p>''')
+
+
+def lmp_explainer(x, fold=False):
+    """What 'first day of your last period' means: what a period is, day 1 vs spotting, blood colours.
+    NHS periods pages + UHCW NHS fertility booklet ('first full day of red bleeding'), checked 30 Nov 2026.
+    fold=True gives a fold-out (opens when someone follows a #day1 link)."""
+    title = x("What does “first day of your last period” mean?", "Apa maksud “hari pertama haid terakhir”?")
+    body = f'''  <p>{x("Every month, the lining of your womb thickens to get ready for a baby. If no egg is fertilised, your hormone levels (oestrogen and progesterone) drop, and the lining comes away and leaves your body with some blood. That is your period - and the day it starts is <strong>day 1</strong> of your cycle.",
+        "Setiap bulan, lapisan dinding rahim menebal sebagai persediaan untuk kehamilan. Jika tiada telur yang disenyawakan, paras hormon (estrogen dan progesteron) menurun, lalu lapisan itu tertanggal dan keluar bersama sedikit darah. Itulah haid - dan hari ia bermula ialah <strong>hari pertama</strong> kitaran anda.")}</p>
+  <h3>{x("How to tell which day is day 1", "Cara mengenal pasti hari pertama")}</h3>
+  <ul class="flow-guide">
+    <li><span class="fg-dot fg-red" aria-hidden="true"></span><span><strong>{x("Red blood that flows - you need a pad", "Darah merah yang mengalir - perlu pakai tuala wanita")}</strong><br>{x("This is day 1. Fertility clinics count day 1 as the first full day of red bleeding.", "Inilah hari pertama. Klinik kesuburan mengira hari pertama sebagai hari pertama darah merah benar-benar mengalir.")}</span></li>
+    <li><span class="fg-dot fg-brown" aria-hidden="true"></span><span><strong>{x("A few brown or pink spots before the flow starts", "Beberapa tompok perang atau merah jambu sebelum darah mengalir")}</strong><br>{x("Not day 1 yet - wait for the red flow and count from that day.", "Belum hari pertama - tunggu darah merah mengalir dan kira dari hari itu.")}</span></li>
+    <li><span class="fg-dot fg-pink" aria-hidden="true"></span><span><strong>{x("Pink or brown at the end of your period", "Merah jambu atau perang di hujung haid")}</strong><br>{x("Normal - blood is red on the heaviest days and turns pink or brown on lighter days.", "Normal - darah berwarna merah pada hari paling banyak, dan menjadi merah jambu atau perang pada hari yang lebih sedikit.")}</span></li>
+  </ul>
+  <p class="small muted">{x("A period usually lasts 2 to 7 days (about 5 on average) and is heaviest in the first 2 days. Most women lose about 20 to 90 ml of blood - roughly 1 to 5 tablespoons.",
+                          "Haid biasanya berlangsung 2 hingga 7 hari (purata lebih kurang 5 hari) dan paling banyak pada 2 hari pertama. Kebanyakan wanita kehilangan lebih kurang 20 hingga 90 ml darah - kira-kira 1 hingga 5 sudu besar.")}</p>
+'''
+    if fold:
+        return f'<details class="acc" id="day1"><summary>{title}</summary>{body}</details>'
+    return f'<section class="card" id="day1">\n  <h2>{title}</h2>\n{body}</section>'
+
+
 def src_line(x, items):
     """'Sources:' line with links. items: [(label, url)]"""
     return (f'<p class="small muted src-line">{x("Sources", "Sumber")}: '
@@ -2853,10 +2869,12 @@ def p_early(lang):
     <label class="field">{x("First day of your last period", "Hari pertama haid terakhir")}<input type="date" id="es-lmp"></label>
     <label class="field">{x("Usual cycle length (days)", "Kitaran haid biasa (hari)")}<input type="number" id="es-cyc" min="21" max="45" value="28" inputmode="numeric"></label>
   </div>
+  {lmp_hint(x)}
   <div id="es-result" aria-live="polite"></div>
   <p class="hint">{x("Saved only on this phone. Not sure of your dates? Test at least 21 days after you last had sex without contraception.",
                      "Disimpan dalam telefon ini sahaja. Tidak pasti tarikh? Buat ujian sekurang-kurangnya 21 hari selepas kali terakhir bersama tanpa perancang.")}</p>
 </section>
+{lmp_explainer(x, fold=True)}
 <aside class="box danger"><h2>{x("Might be pregnant? Go to hospital now, or call 999, if you have:", "Mungkin hamil? Pergi ke hospital sekarang, atau hubungi 999, jika anda mengalami:")}</h2>
 <ul><li>{x("Sudden, sharp and severe pain in your tummy", "Sakit perut yang mengejut, tajam dan teruk")}</li>
 <li>{x("Feeling very dizzy or fainting", "Rasa sangat pening atau pengsan")}</li></ul>

@@ -44,6 +44,7 @@
         mode = b.getAttribute("data-mode");
         btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
         label.textContent = label.getAttribute("data-" + mode);
+        var lh = $("#due-lmp-hint"); if (lh) lh.hidden = mode !== "lmp";
         input.value = "";
         out.innerHTML = "";
       });
@@ -1603,8 +1604,18 @@
     route();
   }
 
+  // ---------- a #link to a fold-out (<details id=...>) opens it
+  function openTarget() {
+    function go() {
+      var id = location.hash.slice(1); if (!id || !/^[\w-]+$/.test(id)) return;
+      var d = document.getElementById(id);
+      if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ block: "start" }); }
+    }
+    window.addEventListener("hashchange", go); go();
+  }
+
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum();
+  earlySigns(); strCalc(); forum(); openTarget();
 })();
