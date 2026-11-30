@@ -828,6 +828,7 @@ def write_page(lang, path, title, desc, body, data=None):
 <meta property="og:type" content="website">
 <link rel="icon" href="{ICON}">
 <script>try{{var t=JSON.parse(localStorage.getItem("tm_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css?v={VER}">
 {seo}{ads}
 </head>
@@ -1595,6 +1596,7 @@ def p_home(lang):
 </section>
 <div id="due-result" aria-live="polite"></div>
 <section class="stages">
+  <h2 class="sec-q">{x("Where are you on your journey?", "Anda di peringkat mana sekarang?")}</h2>
   <div class="stage-tabs" role="tablist" aria-label="{x("Your stage", "Peringkat anda")}">{stage_tabs}</div>
   {stage_panels}
 </section>
@@ -3301,8 +3303,8 @@ def p_privacy(lang):
        "Cadangan yang dihantar melalui borang kami dikumpul oleh Google Forms. Tinggalkan e-mel hanya jika mahu balasan, dan jangan kongsi butiran perubatan di sana.")}</p>
 {forum_privacy}
 <h2>{x("Other sites", "Laman lain")}</h2>
-<p>{x("Product pictures on the prices page load from Shopee's image servers. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
-       "Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
+<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
+       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
 <h2>{x("Contact", "Hubungi")}</h2>
 <p>{x("Questions about privacy? Write to", "Soalan tentang privasi? Tulis kepada")} {email}.</p>
 """
