@@ -935,3 +935,14 @@ input:not([type]):focus, textarea:focus { outline: none; border-color: var(--bra
 .home-forum::after { top: 50%; }
 .home-forum strong { font-size: 1.02rem; }
 .home-forum .tool-ico { flex: none; }
+
+/* ---------- fertile days: period colour guide + cycle phases */
+.flow-guide, .cyc-phases { list-style: none; padding: 0; margin: 10px 0 12px; display: grid; gap: 10px; }
+.flow-guide li, .cyc-phases li { display: flex; gap: 12px; align-items: flex-start; margin: 0; }
+.fg-dot { flex: none; width: 16px; height: 16px; border-radius: 50%; margin-top: 3px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
+.fg-red { background: #c62839; } .fg-brown { background: #8a5a3c; } .fg-pink { background: #f1a3b5; }
+.fg-foll { background: #f4c06a; } .fg-ovu { background: #39a37a; } .fg-lut { background: #8b7bd8; }
+.cyc-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 6px 0 8px; }
+.cyc-bar span { display: block; }
+.cb-mens { background: #c62839; } .cb-foll { background: #f4c06a; } .cb-ovu { background: #39a37a; } .cb-lut { background: #8b7bd8; }
+#day1 h3 { margin: 16px 0 4px; font-size: 1rem; }

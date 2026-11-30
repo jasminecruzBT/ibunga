@@ -944,14 +944,48 @@ def p_fertility(lang):
     <label class="field">{x("First day of your last period", "Hari pertama haid terakhir")}<input type="date" id="fert-lmp"></label>
     <label class="field">{x("Cycle length (days)", "Panjang kitaran (hari)")}<input type="number" id="fert-cycle" min="21" max="40" value="28" inputmode="numeric"></label>
   </div>
+  <p class="hint">{x("Day 1 = the first day of red period bleeding, not the spotting before it.", "Hari pertama = hari pertama darah haid merah mengalir, bukan tompok darah sebelumnya.")} <a href="#day1">{x("How to tell", "Cara mengenal pasti")} ↓</a></p>
   <div id="fert-result" aria-live="polite"></div>
 </section>
+<section class="card" id="day1">
+  <h2>{x("What does “first day of your last period” mean?", "Apa maksud “hari pertama haid terakhir”?")}</h2>
+  <p>{x("Every month, the lining of your womb thickens to get ready for a baby. If no egg is fertilised, your hormone levels (oestrogen and progesterone) drop, and the lining comes away and leaves your body with some blood. That is your period - and the day it starts is <strong>day 1</strong> of your cycle.",
+        "Setiap bulan, lapisan dinding rahim menebal sebagai persediaan untuk kehamilan. Jika tiada telur yang disenyawakan, paras hormon (estrogen dan progesteron) menurun, lalu lapisan itu tertanggal dan keluar bersama sedikit darah. Itulah haid - dan hari ia bermula ialah <strong>hari pertama</strong> kitaran anda.")}</p>
+  <h3>{x("How to tell which day is day 1", "Cara mengenal pasti hari pertama")}</h3>
+  <ul class="flow-guide">
+    <li><span class="fg-dot fg-red" aria-hidden="true"></span><span><strong>{x("Red blood that flows - you need a pad", "Darah merah yang mengalir - perlu pakai tuala wanita")}</strong><br>{x("This is day 1. Fertility clinics count day 1 as the first full day of red bleeding.", "Inilah hari pertama. Klinik kesuburan mengira hari pertama sebagai hari pertama darah merah benar-benar mengalir.")}</span></li>
+    <li><span class="fg-dot fg-brown" aria-hidden="true"></span><span><strong>{x("A few brown or pink spots before the flow starts", "Beberapa tompok perang atau merah jambu sebelum darah mengalir")}</strong><br>{x("Not day 1 yet - wait for the red flow and count from that day.", "Belum hari pertama - tunggu darah merah mengalir dan kira dari hari itu.")}</span></li>
+    <li><span class="fg-dot fg-pink" aria-hidden="true"></span><span><strong>{x("Pink or brown at the end of your period", "Merah jambu atau perang di hujung haid")}</strong><br>{x("Normal - blood is red on the heaviest days and turns pink or brown on lighter days.", "Normal - darah berwarna merah pada hari paling banyak, dan menjadi merah jambu atau perang pada hari yang lebih sedikit.")}</span></li>
+  </ul>
+  <p class="small muted">{x("A period usually lasts 2 to 7 days (about 5 on average) and is heaviest in the first 2 days. Most women lose about 20 to 90 ml of blood - roughly 1 to 5 tablespoons.",
+                          "Haid biasanya berlangsung 2 hingga 7 hari (purata lebih kurang 5 hari) dan paling banyak pada 2 hari pertama. Kebanyakan wanita kehilangan lebih kurang 20 hingga 90 ml darah - kira-kira 1 hingga 5 sudu besar.")}</p>
+</section>
+<details class="acc"><summary>{x("Your cycle in 4 phases", "Kitaran haid anda dalam 4 fasa")}</summary>
+  <div class="cyc-bar" aria-hidden="true"><span class="cb-mens" style="flex:5"></span><span class="cb-foll" style="flex:6"></span><span class="cb-ovu" style="flex:5"></span><span class="cb-lut" style="flex:12"></span></div>
+  <p class="small muted">{x("Example: a 28-day cycle. Count from day 1 of one period to the day before the next. 21 to 35 days is normal.", "Contoh: kitaran 28 hari. Kira dari hari pertama satu haid hingga sehari sebelum haid berikutnya. 21 hingga 35 hari adalah normal.")}</p>
+  <ol class="cyc-phases">
+    <li><span class="fg-dot fg-red" aria-hidden="true"></span><span><strong>{x("Period (day 1 to about 5)", "Haid (hari 1 hingga lebih kurang 5)")}</strong><br>{x("The womb lining comes away as your period.", "Lapisan dinding rahim tertanggal dan keluar sebagai haid.")}</span></li>
+    <li><span class="fg-dot fg-foll" aria-hidden="true"></span><span><strong>{x("Follicular phase (day 1 to about 12)", "Fasa folikel (hari 1 hingga lebih kurang 12)")}</strong><br>{x("An egg grows inside the ovary, and rising oestrogen thickens the womb lining again.", "Sebiji telur membesar di dalam ovari, dan paras estrogen yang meningkat menebalkan semula lapisan dinding rahim.")}</span></li>
+    <li><span class="fg-dot fg-ovu" aria-hidden="true"></span><span><strong>{x("Ovulation (about day 12 to 16)", "Ovulasi (lebih kurang hari 12 hingga 16)")}</strong><br>{x("The ovary releases the egg. Discharge becomes thin, clear and stretchy, like raw egg white. Sperm can live up to 7 days inside you, so the days just before ovulation are the most fertile.",
+                                                                                                                                                                          "Ovari melepaskan telur. Keputihan menjadi cair, jernih dan likat seperti putih telur mentah. Sperma boleh hidup sehingga 7 hari dalam badan, jadi hari-hari sebelum ovulasi ialah waktu paling subur.")}</span></li>
+    <li><span class="fg-dot fg-lut" aria-hidden="true"></span><span><strong>{x("Luteal phase (about day 16 to 28)", "Fasa luteal (lebih kurang hari 16 hingga 28)")}</strong><br>{x("Progesterone gets the womb ready for a pregnancy. If no egg is fertilised, hormone levels fall and your next period starts - about 10 to 16 days after ovulation.",
+                                                                                                                                                                      "Progesteron menyediakan rahim untuk kehamilan. Jika tiada telur disenyawakan, paras hormon menurun dan haid seterusnya bermula - lebih kurang 10 hingga 16 hari selepas ovulasi.")}</span></li>
+  </ol>
+</details>
+<details class="acc"><summary>{x("When to see a doctor about your periods", "Bila perlu jumpa doktor tentang haid")}</summary><ul>
+<li>{x("You need to change your pad every 1 to 2 hours, or pass clots bigger than about 2.5 cm", "Perlu tukar tuala wanita setiap 1 hingga 2 jam, atau keluar ketulan darah lebih besar daripada lebih kurang 2.5 cm")}</li>
+<li>{x("Your period lasts more than 7 days", "Haid berlarutan lebih 7 hari")}</li>
+<li>{x("You bleed between periods or after sex", "Berdarah di antara waktu haid atau selepas bersama")}</li>
+<li>{x("You have severe period pain", "Sakit haid yang teruk")}</li>
+<li>{x("You often feel tired or short of breath during your periods", "Kerap rasa letih atau sesak nafas semasa haid")}</li></ul></details>
 {ad("in_content", x)}
 <details class="acc"><summary>{x("Tips when trying to conceive", "Tip ketika merancang kehamilan")}</summary><ul>
 <li>{x("Start folic acid before you conceive - ask your pharmacist or klinik kesihatan.", "Mulakan asid folik sebelum hamil - tanya ahli farmasi atau klinik kesihatan.")}</li>
 <li>{x("Track a few cycles: if yours vary a lot, the dates here will too.", "Catat beberapa kitaran: jika kitaran anda banyak berubah, tarikh di sini juga berubah.")}</li>
 <li>{x("See a doctor if you haven't conceived after a year of trying (or 6 months if you're 35 or older).", "Jumpa doktor jika belum hamil selepas setahun mencuba (atau 6 bulan jika berumur 35 tahun ke atas).")}</li>
 </ul></details>
+{src_line(x, [("NHS: periods", "https://www.nhs.uk/conditions/periods/"), ("NHS: fertility in the menstrual cycle", "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"),
+              ("NHS: heavy periods", "https://www.nhs.uk/conditions/heavy-periods/"), ("UHCW NHS fertility booklet", "https://www.uhcw.nhs.uk/clientfiles/files/IVF/patient%20info%20booklet%20(GEN-PI-000014V6).pdf")])}
 """
     write_page(lang, "fertility.html", x("Fertile days & ovulation calculator", "Kalkulator hari subur & ovulasi"),
                x("Free fertile days and ovulation calculator: find your most fertile days, likely ovulation and next period.",
