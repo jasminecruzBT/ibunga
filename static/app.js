@@ -1604,6 +1604,17 @@
     route();
   }
 
+  // ---------- date fields: mark empty ones so the page can say "fill this in" (tools fill some from saved data)
+  function emptyMarks() {
+    function mark(el) { el.classList.toggle("is-empty", !el.value); }
+    function all() { $$('input[type="date"]').forEach(mark); }
+    ["input", "change"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { if (e.target && e.target.matches && e.target.matches('input[type="date"]')) mark(e.target); });
+    });
+    document.addEventListener("click", function () { setTimeout(all, 0); });
+    all(); setTimeout(all, 0); setTimeout(all, 800);
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -1617,5 +1628,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks();
 })();

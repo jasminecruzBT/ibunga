@@ -2015,8 +2015,8 @@ def p_leave(lang):
              x("When your 98 days (and dad's 7 days) start and end.", "Bila 98 hari anda (dan 7 hari bapa) bermula dan berakhir."))}
 <section class="card" id="leave-tool">
   <label class="field">{x("Baby's birth date (or due date)", "Tarikh lahir bayi (atau tarikh jangkaan)")}<input type="date" id="lv-birth"></label>
-  <label class="field">{x("Maternity leave starts on (leave empty = birth date)", "Cuti bersalin bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-mstart"></label>
-  <label class="field">{x("Paternity leave starts on (leave empty = birth date)", "Cuti paterniti bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-pstart"></label>
+  <label class="field">{x("Maternity leave starts on (leave empty = birth date)", "Cuti bersalin bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-mstart" data-optional></label>
+  <label class="field">{x("Paternity leave starts on (leave empty = birth date)", "Cuti paterniti bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-pstart" data-optional></label>
   <button type="button" class="btn" id="lv-go">{x("Calculate", "Kira")}</button>
   <div id="lv-result" aria-live="polite"></div>
 </section>
