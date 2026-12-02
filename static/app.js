@@ -1790,6 +1790,21 @@
     all(); setTimeout(all, 0); setTimeout(all, 800);
   }
 
+  // ---------- today's date under every date box, so a mum can count from it while the calendar shows another month
+  function todayNotes() {
+    var d = new Date().toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+    $$('input[type="date"]').forEach(function (inp) {
+      var box = inp.closest(".card, .due-box, form, section") || document.body;  // once per box, under its first date
+      if ($(".today-note", box)) return;
+      var p = document.createElement("small");
+      p.className = "today-note"; p.textContent = fill(S.todayIs, { d: d });
+      var row = inp.closest(".due-row");
+      if (row) row.insertAdjacentElement("afterend", p);
+      else if (inp.parentElement.matches("label.field")) inp.parentElement.appendChild(p);
+      else inp.insertAdjacentElement("afterend", p);
+    });
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -1803,5 +1818,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes();
 })();

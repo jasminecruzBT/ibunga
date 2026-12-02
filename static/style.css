@@ -1175,3 +1175,7 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .chat-fab { background: var(--brand) !important; color: var(--surface) !important; border: 0 !important; font-weight: 700;
   box-shadow: 0 4px 14px rgba(166, 61, 99, .28) !important; }
 .chat-fab:hover { filter: brightness(1.06); }
+
+/* today's date under each date box */
+.today-note { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: 6px; }
+label.field > .today-note { order: 3; flex: 1 0 100%; margin-top: 4px; }
