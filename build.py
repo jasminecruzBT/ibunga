@@ -146,7 +146,10 @@ JS_STR = {
         "qNone": "Fill in a price for at least one quote to compare.",
         "bagProgress": "{n} of {t} packed", "bagDone": "All packed - well done!",
         "lvNeed": "Please enter the birth date.",
-        "lvMat": "Maternity leave (98 days)", "lvPat": "Paternity leave (7 days)", "lvMatEnds": "Maternity leave ends", "lvPatEnds": "Paternity leave ends", "lvStarts": "Starts {a} · {n} days", "lvBackLbl": "Back at work", "lvBackNote": "or your next working day",
+        "lvMat": "Maternity leave (98 days)", "lvPat": "Paternity leave (7 days)", "lvMatEnds": "Maternity leave ends", "lvPatEnds": "Paternity leave ends", "lvStarts": "Starts {a} · {n} days", "lvBackLbl": "Back at work", "lvBackNote": "the day after leave ends - or your next working day", "lvStartLbl": "Maternity leave starts", "lvTodayLbl": "Today",
+        "lvAway": "{n} days away", "lvTomorrow": "tomorrow", "lvDayBar": "Day {d} of {n} of maternity leave",
+        "lvLast": "Last day of {n} days' maternity leave", "lvDone": "Already over - last day of {n} days' maternity leave",
+        "lvPatSmall": "{n} days for dad, starting {a}",
         "lvRange": "{a} to {b}", "lvBack": "Back at work on {d} (or your next working day).",
         "lvEarly": "Note: under the Employment Act, maternity leave can't start more than 30 days before the birth.",
         "grp": {"mum": "Milk for mums (pregnancy & breastfeeding)", "infant": "Infant formula (Step 1)",
@@ -239,7 +242,10 @@ JS_STR = {
         "qNone": "Isi harga untuk sekurang-kurangnya satu sebut harga untuk dibandingkan.",
         "bagProgress": "{n} daripada {t} siap", "bagDone": "Semua siap - syabas!",
         "lvNeed": "Sila masukkan tarikh lahir.",
-        "lvMat": "Cuti bersalin (98 hari)", "lvPat": "Cuti paterniti (7 hari)", "lvMatEnds": "Cuti bersalin tamat", "lvPatEnds": "Cuti paterniti tamat", "lvStarts": "Bermula {a} · {n} hari", "lvBackLbl": "Kembali bekerja", "lvBackNote": "atau hari bekerja berikutnya",
+        "lvMat": "Cuti bersalin (98 hari)", "lvPat": "Cuti paterniti (7 hari)", "lvMatEnds": "Cuti bersalin tamat", "lvPatEnds": "Cuti paterniti tamat", "lvStarts": "Bermula {a} · {n} hari", "lvBackLbl": "Kembali bekerja", "lvBackNote": "hari selepas cuti tamat - atau hari bekerja berikutnya", "lvStartLbl": "Cuti bersalin bermula", "lvTodayLbl": "Hari ini",
+        "lvAway": "{n} hari lagi", "lvTomorrow": "esok", "lvDayBar": "Hari ke-{d} daripada {n} hari cuti bersalin",
+        "lvLast": "Hari terakhir cuti bersalin {n} hari", "lvDone": "Sudah tamat - hari terakhir cuti bersalin {n} hari",
+        "lvPatSmall": "{n} hari untuk bapa, bermula {a}",
         "lvRange": "{a} hingga {b}", "lvBack": "Kembali bekerja pada {d} (atau hari bekerja berikutnya).",
         "lvEarly": "Nota: di bawah Akta Kerja, cuti bersalin tidak boleh bermula lebih awal daripada 30 hari sebelum bersalin.",
         "grp": {"mum": "Susu untuk ibu (hamil & menyusu)", "infant": "Rumusan bayi (Langkah 1)",
@@ -2085,9 +2091,9 @@ def p_leave(lang):
 {page_head(x, "🗓️", "t-leave", x("Work", "Kerja"), x("Maternity leave", "Cuti bersalin"),
              x("When your 98 days (and dad's 7 days) start and end.", "Bila 98 hari anda (dan 7 hari bapa) bermula dan berakhir."))}
 <section class="card" id="leave-tool">
-  <label class="field">{x("Baby's birth date (or due date)", "Tarikh lahir bayi (atau tarikh jangkaan)")}<input type="date" id="lv-birth"></label>
-  <label class="field">{x("Maternity leave starts on (leave empty = birth date)", "Cuti bersalin bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-mstart" data-optional></label>
-  <label class="field">{x("Paternity leave starts on (leave empty = birth date)", "Cuti paterniti bermula pada (biar kosong = tarikh lahir)")}<input type="date" id="lv-pstart" data-optional></label>
+  <label class="field">{x("When was your baby born, or when are they due?", "Bila bayi lahir, atau bila tarikh jangkaan?")}<small class="field-hint">{x("If your baby isn't born yet, use the due date from your clinic or doctor.", "Jika bayi belum lahir, guna tarikh jangkaan yang diberi oleh klinik atau doktor.")}</small><input type="date" id="lv-birth"></label>
+  <label class="field">{x("When does maternity leave start?", "Bila cuti bersalin bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born. It can start up to 30 days before the birth.", "Biar kosong jika cuti bermula pada hari bayi lahir. Cuti boleh bermula paling awal 30 hari sebelum bersalin.")}</small><input type="date" id="lv-mstart" data-optional></label>
+  <label class="field">{x("When does dad's paternity leave start?", "Bila cuti paterniti bapa bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born.", "Biar kosong jika cuti bermula pada hari bayi lahir.")}</small><input type="date" id="lv-pstart" data-optional></label>
   <button type="button" class="btn" id="lv-go">{x("Calculate", "Kira")}</button>
   <div id="lv-result" aria-live="polite"></div>
 </section>

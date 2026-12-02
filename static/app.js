@@ -125,6 +125,8 @@
       var due = mode === "lmp" ? addDays(d, 280) : d;
       set("tm_due", iso(due));
       show(due);
+      var lft = diffDays(today(), due);
+      if (TM.setStage && 280 - lft >= 0 && 280 - lft <= 44 * 7) TM.setStage(lft < 0 ? "new" : "preg");
     });
     var saved = parseDate(get("tm_due", ""));
     if (saved) { input.value = iso(saved); show(saved); }
@@ -441,6 +443,7 @@
     }
     tabs.forEach(function (t) { t.addEventListener("click", function () { var v = t.getAttribute("data-stage"); set("tm_stage", v); show(v); }); });
     show(stage);
+    TM.setStage = function (v) { set("tm_stage", v); show(v); };
   }
 
   // ---------- vaccination dates from the baby's birth date (ticks saved on this phone)
@@ -819,10 +822,19 @@
         return '<div class="stat ' + (cls || "") + '"><p class="stat-label">' + esc(label) + '</p><p class="stat-big">' + esc(big) + "</p>" +
           (small ? '<p class="stat-small">' + esc(small) + "</p>" : "") + "</div>";
       }
-      var h = '<div class="stats">' +
-        tile(S.lvMatEnds, fmt(addDays(m, 97)), fill(S.lvStarts, { a: fmt(m), n: 98 }), "t1") +
-        tile(S.lvBackLbl, fmt(addDays(m, 98)), S.lvBackNote, "t2") +
-        tile(S.lvPatEnds, fmt(addDays(p, 6)), fill(S.lvStarts, { a: fmt(p), n: 7 }), "t3") + "</div>";
+      // first tile: when leave starts, or how far into it you are today
+      var t = today(), dayNo = diffDays(m, t) + 1, first;
+      if (dayNo >= 1 && dayNo <= 98) {
+        first = '<div class="stat t1"><p class="stat-label">' + esc(S.lvTodayLbl) + '</p><p class="stat-big">' + esc(fill(S.pDayOf, { d: dayNo, n: 98 })) + "</p>" +
+          '<div class="progress" role="progressbar" aria-label="' + esc(fill(S.lvDayBar, { d: dayNo, n: 98 })) + '" aria-valuemin="0" aria-valuemax="98" aria-valuenow="' + dayNo + '"><span style="width:' + Math.round(dayNo / 98 * 100) + '%"></span></div>' +
+          '<p class="stat-small">' + esc(fill(S.pLeft, { n: 98 - dayNo, date: fmt(m) })) + "</p></div>";
+      } else {
+        first = tile(S.lvStartLbl, fmt(m), dayNo < 1 ? (dayNo === 0 ? S.lvTomorrow : fill(S.lvAway, { n: 1 - dayNo })) : "", "t1");
+      }
+      var h = '<div class="stats lv-stats">' + first +
+        tile(S.lvMatEnds, fmt(addDays(m, 97)), fill(dayNo > 98 ? S.lvDone : S.lvLast, { n: 98 }), "t2") +
+        tile(S.lvBackLbl, fmt(addDays(m, 98)), S.lvBackNote, "t3") +
+        tile(S.lvPatEnds, fmt(addDays(p, 6)), fill(S.lvPatSmall, { a: fmt(p), n: 7 }), "") + "</div>";
       if (diffDays(m, b) > 30) h += '<p class="err">' + esc(S.lvEarly) + "</p>";
       out.innerHTML = h;
     }
