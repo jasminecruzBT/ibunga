@@ -302,7 +302,10 @@ JS_STR = {
 
 
 JS_STR["en"].update({
-    "anteWeeks": "Weeks {a}-{b}", "anteWeek": "Week {a}", "anteBeforeWk": "Before week {b}", "anteBefore": "before {d}",
+    "anteWeeks": "{a}–{b} weeks pregnant", "anteWeek": "{a} weeks pregnant", "anteBeforeWk": "Before {b} weeks pregnant", "anteNowLbl": "Your pregnancy today", "anteGA": "{w} weeks {d} days", "anteGA0": "{w} weeks",
+        "anteNextLbl": "Coming up next", "anteNowBig": "Now", "anteSoon": "in {n} days", "anteTmr": "tomorrow", "anteNoneAhead": "Nothing left ahead in this list",
+        "anteNowRow": "Now · until {d}", "anteNextRow": "Next · {w}", "anteDone": "Done",
+        "anteLate": "This window has passed - tick it if it's done, or tell your klinik at your next visit.", "anteBefore": "before {d}",
     "antePost": "About 6 weeks after birth", "anteOpen": "Open", "anteMissed": "Missed it? Tell your klinik at your next visit.",
     "budDeliv": "Giving birth", "budConf": "Confinement", "budDiaper": "Diapers ({n} a day for a year)", "budMilk": "Formula milk (12 months)",
     "budItems": "Baby items", "budCare": "Childcare ({m} months)", "budVax": "Vaccines at klinik kesihatan", "budFree": "Free",
@@ -323,7 +326,10 @@ JS_STR["en"].update({
     "grNeed": "Enter the birth date, the date measured and the weight or length.", "grOld": "This WHO chart covers birth to 2 years. For older children, use the chart in your child's health book.",
 })
 JS_STR["ms"].update({
-    "anteWeeks": "Minggu {a}-{b}", "anteWeek": "Minggu {a}", "anteBeforeWk": "Sebelum minggu {b}", "anteBefore": "sebelum {d}",
+    "anteWeeks": "{a}–{b} minggu kehamilan", "anteWeek": "{a} minggu kehamilan", "anteBeforeWk": "Sebelum {b} minggu kehamilan", "anteNowLbl": "Kehamilan anda hari ini", "anteGA": "{w} minggu {d} hari", "anteGA0": "{w} minggu",
+        "anteNextLbl": "Seterusnya", "anteNowBig": "Sekarang", "anteSoon": "{n} hari lagi", "anteTmr": "esok", "anteNoneAhead": "Tiada lagi yang akan datang dalam senarai ini",
+        "anteNowRow": "Sekarang · sehingga {d}", "anteNextRow": "Seterusnya · {w}", "anteDone": "Sudah dibuat",
+        "anteLate": "Tempoh sudah lepas - tandakan jika sudah dibuat, atau beritahu klinik pada lawatan seterusnya.", "anteBefore": "sebelum {d}",
     "antePost": "Lebih kurang 6 minggu selepas bersalin", "anteOpen": "Buka", "anteMissed": "Terlepas? Beritahu klinik pada lawatan seterusnya.",
     "budDeliv": "Bersalin", "budConf": "Berpantang", "budDiaper": "Lampin ({n} sehari selama setahun)", "budMilk": "Susu formula (12 bulan)",
     "budItems": "Barang bayi", "budCare": "Taska ({m} bulan)", "budVax": "Vaksin di klinik kesihatan", "budFree": "Percuma",
@@ -2379,7 +2385,7 @@ def p_antenatal(lang):
 {page_head(x, "🩺", "t-ante", x("Pregnant", "Sedang hamil"), x("Antenatal check-ups", "Pemeriksaan antenatal"),
            x("Your klinik visits, tests and vaccines - with dates.", "Lawatan klinik, ujian dan vaksin anda - beserta tarikh."))}
 <section class="card" id="ante-tool">
-  <div class="due-row"><label class="field grow">{x("Your due date", "Tarikh jangkaan bersalin")}<input type="date" id="ante-due"></label></div>
+  <div class="due-row"><label class="field grow">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}<small class="field-hint">{x("The date your baby is expected, as given by your clinic or doctor. Each check-up is counted from this date.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor. Setiap pemeriksaan dikira dari tarikh ini.")}</small><input type="date" id="ante-due"></label></div>
   <div id="ante-result" aria-live="polite"></div>
   <p class="hint">{x("How often: once a month until 28 weeks, every 2 weeks from 28 to 35 weeks, then every week from 36 weeks. Tick each one when it's done - saved on this phone.",
                      "Kekerapan: sebulan sekali sehingga 28 minggu, setiap 2 minggu dari 28 hingga 35 minggu, kemudian setiap minggu dari 36 minggu. Tandakan setiap satu apabila selesai - disimpan dalam telefon ini.")}</p>

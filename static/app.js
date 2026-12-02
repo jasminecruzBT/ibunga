@@ -1345,9 +1345,8 @@
       var lmp = addDays(due, -280), t = today(), ga = diffDays(lmp, t);
       if (ga < -30 || ga > 50 * 7) { out.innerHTML = '<p class="err">' + esc(S.badDate) + "</p>"; return; }
       st.due = input.value; set("tm_ante", st); set("tm_due", input.value);
-      var html = ga >= 0 && ga <= 42 * 7 ? '<p class="ante-now">' + esc(fill(S.weeksDays, { w: Math.floor(ga / 7), d: ga % 7 })) + "</p>" : "";
-      var nextDone = false, cal = [];
-      html += '<ol class="vax-list ante-list">';
+      var nextDone = false, nextIt = null, cal = [], html = '<ol class="vax-list ante-list">';
+      function soon(n) { return n === 1 ? S.anteTmr : fill(S.anteSoon, { n: n }); }
       (TM.ante || []).forEach(function (it) {
         var k = it[0], a = it[1], b = it[2], start = addDays(lmp, a * 7), end = addDays(lmp, b * 7 + (b > a ? -1 : 0));
         var done = !!st.done[k], when, cls = done ? "done" : "";
@@ -1360,16 +1359,34 @@
         if (!done) {
           if (t >= start && t <= end && k !== "kicks") cls = "now";
           else if (t > end) cls = "late";
-          if (!nextDone && t <= end && k !== "kicks") { cls += " next"; nextDone = true; }
+          if (!nextDone && t <= end && k !== "kicks") { cls += " next"; nextDone = true; nextIt = { name: it[4], when: when, start: start, end: end, now: t >= start }; }
+        }
+        var status = "";
+        if (done) status = S.anteDone;
+        else if (k !== "kicks") {
+          if (/\bnow\b/.test(cls)) status = fill(S.anteNowRow, { d: fmt(end) });
+          else if (/\bnext\b/.test(cls)) status = fill(S.anteNextRow, { w: soon(diffDays(t, start)) });
+          else if (/\blate\b/.test(cls) && k !== "post" && k !== "due") status = S.anteLate;
         }
         html += '<li class="' + cls + '"><label class="vax-check"><input type="checkbox" data-k="' + esc(k) + '"' + (done ? " checked" : "") + ' aria-label="' + esc(it[4]) + '"></label>' +
           '<div class="vax-main"><span class="vax-age">' + esc(label) + "</span><strong>" + esc(it[3] + " " + it[4]) + "</strong>" +
           (it[5] ? '<span class="ante-tip">' + esc(it[5]) + "</span>" : "") +
           (it[6] ? ' <a class="ante-link" href="' + esc(it[6]) + '">' + esc(S.anteOpen) + " →</a>" : "") +
-          (cls.indexOf("late") >= 0 && k !== "post" && k !== "due" ? '<span class="ante-miss">' + esc(S.anteMissed) + "</span>" : "") +
+          (status ? '<span class="vax-status">' + esc(status) + "</span>" : "") +
           '</div><span class="vax-date">' + esc(when) + "</span></li>";
       });
-      out.innerHTML = html + "</ol>" + calBar("antenatal", cal);
+      // at a glance: how far along today, and what's next
+      var tiles = '<div class="stats vax-stats">';
+      if (ga >= 0 && ga <= 42 * 7) {
+        var w = Math.floor(ga / 7), dd = ga % 7;
+        tiles += '<div class="stat t1"><p class="stat-label">' + esc(S.anteNowLbl) + '</p><p class="stat-big">' + esc(fill(dd ? S.anteGA : S.anteGA0, { w: w, d: dd })) +
+          '</p><p class="stat-small">' + esc(S["tri" + (w <= 13 ? 1 : w <= 27 ? 2 : 3)]) + "</p></div>";
+      }
+      var big = nextIt ? (nextIt.now ? S.anteNowBig : soon(diffDays(t, nextIt.start))) : "";
+      tiles += '<div class="stat t2"><p class="stat-label">' + esc(S.anteNextLbl) + "</p>" +
+        (nextIt ? '<p class="stat-big">' + esc(big.charAt(0).toUpperCase() + big.slice(1)) + '</p><p class="stat-small">' + esc(nextIt.name) + " · " + esc(nextIt.when) + "</p>"
+                : '<p class="stat-small">' + esc(S.anteNoneAhead) + "</p>") + "</div></div>";
+      out.innerHTML = tiles + html + "</ol>" + calBar("antenatal", cal);
     }
     input.addEventListener("change", render);
     out.addEventListener("change", function (e) {
