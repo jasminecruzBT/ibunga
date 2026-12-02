@@ -1413,7 +1413,8 @@
       v = b || due; born = !!b;
       var d = parseDate(v); if (!d) { p.hidden = true; return; }
       var est = !born && kind !== "due" && input.value === v && d > today();
-      p.innerHTML = '<span aria-hidden="true">📌</span> ' + esc(fill(born ? S.refBirth : S.refDue, { d: fmt(d) })) + (est ? " " + esc(S.refEstimate) : "") +
+      var txt = esc(fill(born ? S.refBirth : S.refDue, { d: "@@D@@" })).replace("@@D@@", '<strong class="ref-date">' + esc(fmt(d)) + "</strong>");
+      p.innerHTML = '<span aria-hidden="true">📌</span> <span>' + txt + (est ? ' <span class="ref-est">' + esc(S.refEstimate) + "</span>" : "") + "</span>" +
         (input.value !== v ? ' <button type="button" class="link-btn ref-use">' + esc(S.refUse) + "</button>" : "");
       p.hidden = false;
     }
