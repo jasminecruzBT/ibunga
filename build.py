@@ -791,6 +791,7 @@ def write_page(lang, path, title, desc, body, data=None):
     # the section holding the current page starts open.
     current = x("Menu", "Menu")
     top, sections = [], []
+    forum_link = ""
 
     def add(html, act):
         if sections:
@@ -807,6 +808,10 @@ def write_page(lang, path, title, desc, body, data=None):
         if active and href != "index.html":
             current = label
         cur = ' aria-current="page"' if active else ""
+        if href == "forum.html":  # shown in the menu footer, above "Suggest an improvement"
+            forum_link = (f'<a class="foot-link foot-forum" href="{lroot}forum.html"{cur}><span aria-hidden="true">💬</span>'
+                          f'<span>{esc(label)}<small>{x("Questions answered by other mums", "Soalan dijawab oleh ibu-ibu lain")}</small></span></a>')
+            continue
         if href == "prices.html":  # "Prices" opens its own list of product groups + a search box
             subs = "".join(
                 f'<li><a href="{lroot}prices.html#grp-{g}"><span class="mi-ico" aria-hidden="true">{GROUPS[g][0]}</span>'
@@ -825,8 +830,11 @@ def write_page(lang, path, title, desc, body, data=None):
         f'<li class="menu-sec"><details class="menu-grp" name="menu-grp"{" open" if act else ""}>'
         f'<summary class="menu-group"><span aria-hidden="true">{gico}</span> {esc(title)}<span class="chev" aria-hidden="true"></span></summary>'
         f'<ul>{"".join(its)}</ul></details></li>' for gico, title, its, act in sections]
-    extra = (f'<li class="menu-foot"><a href="{lroot}feedback.html">💬 {x("Suggest an improvement", "Hantar cadangan")}</a></li>'
-             if config.FEEDBACK_FORM_URL else "")
+    fb_cur = ' aria-current="page"' if path == "feedback.html" else ""
+    fb_link = (f'<a class="foot-link foot-fb" href="{lroot}feedback.html"{fb_cur}><span aria-hidden="true">✍️</span>'
+               f'<span>{x("Suggest an improvement", "Hantar cadangan")}<small>{x("Tell us what to add or fix", "Beritahu kami apa perlu ditambah atau dibaiki")}</small></span></a>'
+               if config.FEEDBACK_FORM_URL else "")
+    extra = f'<li class="menu-foot">{forum_link}{fb_link}</li>' if (forum_link or fb_link) else ""
     menu = f"""<details class="menu">
       <summary class="menu-btn" aria-label="{x("Open menu", "Buka menu")}"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">{esc(current)}</span></summary>
       <nav class="menu-panel" aria-label="{x("Main", "Utama")}"><ul>{"".join(items)}{extra}</ul></nav>
