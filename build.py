@@ -427,7 +427,7 @@ JS_STR["ms"].update({
 JS_STR["en"].update({
     "todayIs": "Today: {d}", "refDue": "Your due date (from the home page): {d}", "refBirth": "Your baby's birth date (saved): {d}",
     "refEstimate": "- used for now; change it to the real birth date once your baby is born.", "refUse": "Use this date", "homeBorn": "Your baby was born on {d} - today is day {n}. Congratulations!",
-    "homeBornHint": "To change the birth date, edit it on any baby page, e.g. Vaccination dates.", "calAdd": "Add {n} dates to my calendar", "calGoogle": "Using Google Calendar? Add them one at a time",
+    "homeBornHint": "Still pregnant? Enter your due date above and tap Show my week.", "calAdd": "Add {n} dates to my calendar", "calGoogle": "Using Google Calendar? Add them one at a time",
     "calHint": "Saves a calendar file with a reminder at 9am the day before. Opens in iPhone, Samsung, Outlook and Mac calendars.",
     "calFoot": "From Teman Mama - general information, follow your klinik.",
     "calVax": "Baby's vaccine: {x}", "calAnte": "Antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Baby: {x}",
@@ -440,7 +440,7 @@ JS_STR["en"].update({
 JS_STR["ms"].update({
     "todayIs": "Hari ini: {d}", "refDue": "Tarikh jangkaan anda (dari halaman Utama): {d}", "refBirth": "Tarikh lahir bayi yang disimpan: {d}",
     "refEstimate": "- digunakan buat masa ini; tukar kepada tarikh lahir sebenar selepas bayi lahir.", "refUse": "Guna tarikh ini", "homeBorn": "Bayi anda lahir pada {d} - hari ini hari ke-{n}. Tahniah!",
-    "homeBornHint": "Untuk menukar tarikh lahir, ubah di mana-mana halaman bayi, cth. Jadual imunisasi.", "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
+    "homeBornHint": "Masih hamil? Masukkan tarikh jangkaan di atas dan tekan Tunjuk minggu saya.", "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
     "calHint": "Menyimpan fail kalendar dengan peringatan pukul 9 pagi sehari sebelum. Boleh dibuka dalam kalendar iPhone, Samsung, Outlook dan Mac.",
     "calFoot": "Daripada Teman Mama - maklumat umum, ikut nasihat klinik.",
     "calVax": "Vaksin bayi: {x}", "calAnte": "Pemeriksaan antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Bayi: {x}",

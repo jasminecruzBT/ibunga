@@ -130,6 +130,7 @@
       if (!d) { out.innerHTML = '<p class="err">' + esc(S.pickDate) + "</p>"; return; }
       var due = mode === "lmp" ? addDays(d, 280) : d;
       set("tm_due", iso(due));
+      forgetBirthDuring(due);
       show(due);
       var lft = diffDays(today(), due);
       if (TM.setStage && (bornNow() || (280 - lft >= 0 && 280 - lft <= 44 * 7))) TM.setStage(bornNow() || lft < 0 ? "new" : "preg");
@@ -1383,6 +1384,19 @@
     var b = parseDate(get("tm_baby_birth", "")), due = parseDate(get("tm_due", ""));
     if (!b || b > today()) return null;
     return !due || b >= addDays(due, -280) ? b : null;
+  }
+  // The mum says she is still pregnant (a due date still ahead): forget any saved birth date that falls inside
+  // this pregnancy - it can't be right (usually a date typed while trying the baby pages).
+  function forgetBirthDuring(due) {
+    var t = today(), lmp = addDays(due, -280);
+    if (due < t) return;
+    function bad(v) { var b = parseDate(v || ""); return !!b && b >= lmp && b <= t; }
+    if (bad(get("tm_baby_birth", ""))) { try { localStorage.removeItem("tm_baby_birth"); } catch (e) { /* private mode */ } }
+    ["tm_vax", "tm_docs_info", "tm_leave", "tm_growth"].forEach(function (k) {
+      var o = get(k, null); if (o && bad(o.birth)) { o.birth = ""; set(k, o); }
+    });
+    var pt = get("tm_pantang", null);
+    if (pt && pt.kind === "birth" && bad(pt.date)) { pt.kind = "due"; pt.date = iso(due); set("tm_pantang", pt); }
   }
   function saveShared(kind, val) {
     var d = parseDate(val); if (!d) return;
