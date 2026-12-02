@@ -15,7 +15,10 @@
     try { var v = localStorage.getItem(key); return v === null ? dflt : JSON.parse(v); } catch (e) { return dflt; }
   }
   function set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
-  function fill(str, map) { return String(str).replace(/\{(\w+)\}/g, function (_, k) { return map[k] !== undefined ? map[k] : ""; }); }
+  function fill(str, map) {
+    var s = String(str).replace(/\{(\w+)\}/g, function (_, k) { return map[k] !== undefined ? map[k] : ""; });
+    return LANG === "en" ? s.replace(/\b1 (week|day|month)s\b/g, "1 $1") : s;  // "1 weeks" -> "1 week"
+  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
@@ -100,19 +103,21 @@
         return;
       }
       var w = Math.floor(ga / 7), d = ga % 7;
-      if (w < 4) { out.innerHTML = '<div class="week-card"><p class="wc-week">' + esc(fill(S.weeksDays, { w: w, d: d })) + "</p><p>" + esc(S.early) + "</p></div>"; return; }
-      // Progress card: week, trimester, baby size, a progress bar to the due date, link to that week
-      var pw = Math.min(w, 40), info = (TM.weeks || {})[pw] || ["👶", ""];
-      var tri = w <= 13 ? 1 : (w <= 27 ? 2 : 3), pct = Math.min(100, Math.round(ga / 280 * 100));
+      // Progress card: week, trimester, baby size (or, before week 4, how the early weeks are counted),
+      // a progress bar to the due date and the days left, and a link to that week (or to early signs)
+      var early = w < 4, pw = Math.min(Math.max(w, 4), 40), info = early ? ["🌱", ""] : ((TM.weeks || {})[pw] || ["👶", ""]);
+      var subTxt = early ? S.early + (w < 3 ? " " + S.earlyLmp : "") : fill(S.sizeOf, { size: info[1] });
+      var link = early ? ["early-signs.html", S.earlyBtn] : ["weeks/" + pw + ".html", fill(S.readWeek, { w: pw })];
+      var tri = w <= 13 ? 1 : (w <= 27 ? 2 : 3), pct = Math.min(100, Math.max(1, Math.round(ga / 280 * 100)));
       out.innerHTML = '<div class="week-card">' +
         '<div class="wc-top"><span class="wc-emoji" aria-hidden="true">' + info[0] + "</span><div>" +
         '<p class="wc-week">' + esc(fill(d ? S.wcWeek : S.wcWeek0, { w: w, d: d })) + "</p>" +
         '<p class="wc-tri">' + esc(S["tri" + tri]) + "</p>" +
-        '<p class="wc-sub">' + esc(fill(S.sizeOf, { size: info[1] })) + "</p></div></div>" +
+        '<p class="wc-sub">' + esc(subTxt) + "</p></div></div>" +
         '<p class="wc-bar">' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + "</p>" +
         '<div class="progress" role="progressbar" aria-label="' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
         '<div class="wc-foot"><span>' + esc(fill(left ? S.daysToGo : S.dueToday, { n: left, date: fmt(due) })) + "</span>" +
-        '<a class="btn small-btn" href="weeks/' + pw + '.html">' + esc(fill(S.readWeek, { w: pw })) + " →</a></div></div>";
+        '<a class="btn small-btn" href="' + link[0] + '">' + esc(link[1]) + " →</a></div></div>";
     }
     $("#due-go").addEventListener("click", function () {
       var d = parseDate(input.value);
