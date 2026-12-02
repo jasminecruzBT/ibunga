@@ -42,9 +42,10 @@ NAV = [
     # (page, English, Malay, icon, colour class); entries starting with "#" are group headings
     ("index.html", "Home", "Utama", "🏠", "t-home"),
     ("#before", "Before pregnancy", "Sebelum hamil", "🌱", ""),
+    # ordered by need: "am I pregnant?" is the most urgent question, then trying to conceive, then planning ahead
+    ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
     ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
     ("planning.html", "Planning a pregnancy", "Persediaan hamil", "📝", "t-plan"),
-    ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
     ("#preg", "Pregnant", "Sedang hamil", "🤰", ""),
     # ordered by what a pregnant mum is most likely to need: her week and check-ups, "is this normal?",
     # staying healthy, then getting ready for the birth, names, and the money pages
