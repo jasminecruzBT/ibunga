@@ -106,7 +106,8 @@
       out.innerHTML = '<div class="week-card">' +
         '<div class="wc-top"><span class="wc-emoji" aria-hidden="true">' + info[0] + "</span><div>" +
         '<p class="wc-week">' + esc(fill(d ? S.wcWeek : S.wcWeek0, { w: w, d: d })) + "</p>" +
-        '<p class="wc-sub">' + esc(fill(S.tri, { t: tri })) + " · " + esc(fill(S.sizeOf, { size: info[1] })) + "</p></div></div>" +
+        '<p class="wc-tri">' + esc(S["tri" + tri]) + "</p>" +
+        '<p class="wc-sub">' + esc(fill(S.sizeOf, { size: info[1] })) + "</p></div></div>" +
         '<p class="wc-bar">' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + "</p>" +
         '<div class="progress" role="progressbar" aria-label="' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
         '<div class="wc-foot"><span>' + esc(fill(left ? S.daysToGo : S.dueToday, { n: left, date: fmt(due) })) + "</span>" +
