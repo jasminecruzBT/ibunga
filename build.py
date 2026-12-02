@@ -183,7 +183,8 @@ JS_STR = {
         "uMonth": "month", "uMonths": "months", "uDay": "day", "uDays": "days",
         "milkUseBy": "Use by", "milkLabel": "Write on the bag: expressed {a}",
         "nmFav": "Save to favourites", "nmNone": "No names match.", "nmUni": "Boy or girl", "nmCount": "{n} names",
-        "fWindow": "Most fertile days", "fWindowSmall": "best chance of pregnancy", "fOv": "Likely ovulation", "fNext": "Next period",
+        "fWindow": "Most fertile days", "fWindowSmall": "best chance of pregnancy", "fOv": "Likely ovulation", "fNext": "Next period", "fTodayLbl": "Today", "fDayN": "Day {n} of your cycle", "fDay1": "Day 1 is the first day of your period",
+        "fLate": "Your period was due {d} - if it hasn't come, do a pregnancy test.", "fNow": "now", "fBad": "Please choose a date that has already passed.",
         "fDue": "If you conceive this cycle, due around {d}",
         "kickIdle": "Tap each time you feel a movement.", "kickRunning": "{m} min since your first tap", "kickDone": "10 movements in {m} min",
         "conStart": "Start contraction", "conStop": "Stop", "conLasts": "lasts", "conApart": "apart",
@@ -199,7 +200,7 @@ JS_STR = {
         "preCentreNote": "Published price for {d} days: {price}. Checked {date}. Prices change - confirm with the centre.",
         "preSource": "Centre's website", "preTypicalNote": "Typical price - change it to match your quote.",
         "preCentreNoteNoDays": "Published price: {price} (stay length not stated). Checked {date}. Prices change - confirm with the centre.", "qAdded": "Added ✓",
-        "dRegBy": "Register the birth by", "dLeft": "{n} days left · free", "dLastDay": "Today is the last day · free",
+        "dRegBy": "Register the birth by", "dDayOf": "Day {d} of {n}", "dDayBar": "Day {d} of the {n} days to register", "dLeft": "{n} days left · free", "dLastDay": "Today is the last day · free",
         "dLatePen": "Now a late registration - go to your nearest JPN office soon (RM50 fee in Peninsular Malaysia).",
         "dLateSS": "Past 14 days - go to JPN as soon as you can. After 42 days it becomes a late registration with extra steps.",
         "dMyKad": "Apply for MyKad", "dMyKadSmall": "compulsory at age 12",
@@ -279,7 +280,8 @@ JS_STR = {
         "uMonth": "bulan", "uMonths": "bulan", "uDay": "hari", "uDays": "hari",
         "milkUseBy": "Guna sebelum", "milkLabel": "Tulis pada beg: diperah {a}",
         "nmFav": "Simpan sebagai kegemaran", "nmNone": "Tiada nama sepadan.", "nmUni": "Lelaki atau perempuan", "nmCount": "{n} nama",
-        "fWindow": "Hari paling subur", "fWindowSmall": "peluang hamil paling tinggi", "fOv": "Ovulasi dijangka", "fNext": "Haid seterusnya",
+        "fWindow": "Hari paling subur", "fWindowSmall": "peluang hamil paling tinggi", "fOv": "Ovulasi dijangka", "fNext": "Haid seterusnya", "fTodayLbl": "Hari ini", "fDayN": "Hari ke-{n} kitaran anda", "fDay1": "Hari ke-1 ialah hari pertama haid",
+        "fLate": "Haid dijangka pada {d} - jika belum datang, buat ujian kehamilan.", "fNow": "sekarang", "fBad": "Sila pilih tarikh yang sudah lepas.",
         "fDue": "Jika hamil kitaran ini, jangkaan lahir sekitar {d}",
         "kickIdle": "Tekan setiap kali anda rasa bayi bergerak.", "kickRunning": "{m} minit sejak tekanan pertama", "kickDone": "10 gerakan dalam {m} minit",
         "conStart": "Mula kontraksi", "conStop": "Berhenti", "conLasts": "tempoh", "conApart": "jarak",
@@ -295,7 +297,7 @@ JS_STR = {
         "preCentreNote": "Harga yang diterbitkan untuk {d} hari: {price}. Disemak {date}. Harga boleh berubah - sahkan dengan pusat.",
         "preSource": "Laman web pusat", "preTypicalNote": "Harga biasa - ubah supaya sama dengan sebut harga anda.",
         "preCentreNoteNoDays": "Harga yang diterbitkan: {price} (tempoh tidak dinyatakan). Disemak {date}. Harga boleh berubah - sahkan dengan pusat.", "qAdded": "Ditambah ✓",
-        "dRegBy": "Daftar kelahiran sebelum", "dLeft": "{n} hari lagi · percuma", "dLastDay": "Hari ini hari terakhir · percuma",
+        "dRegBy": "Daftar kelahiran sebelum", "dDayOf": "Hari ke-{d} daripada {n}", "dDayBar": "Hari ke-{d} daripada {n} hari untuk mendaftar", "dLeft": "{n} hari lagi · percuma", "dLastDay": "Hari ini hari terakhir · percuma",
         "dLatePen": "Kini pendaftaran lewat - pergi ke pejabat JPN terdekat segera (bayaran RM50 di Semenanjung).",
         "dLateSS": "Sudah lebih 14 hari - pergi ke JPN secepat mungkin. Selepas 42 hari ia menjadi pendaftaran lewat dengan langkah tambahan.",
         "dMyKad": "Mohon MyKad", "dMyKadSmall": "wajib pada umur 12 tahun",
@@ -328,7 +330,7 @@ JS_STR["en"].update({
     "solOneSmall": "until then: no salt, sugar, juice or honey",
     "grPctW": "Heavier than about {p} in 100 babies of the same age and sex.", "grPctL": "Longer than about {p} in 100 babies of the same age and sex.",
     "grOk": "Within the usual range.", "grLow": "Below the usual range - ask your klinik to check.", "grHigh": "Above the usual range - ask your klinik to check.",
-    "grMed": "Middle (median) for this age: {w} kg · {l} cm", "grAge": "{m} months old", "grHist": "Saved measurements", "grDel": "Delete",
+    "grMed": "Middle (median) for this age: {w} kg · {l} cm", "grAge": "{m} months old", "grAgeAt": "Age when weighed: {a} ({date})", "grHist": "Saved measurements", "grDel": "Delete",
     "grWhen": "Date", "grW": "Weight", "grL": "Length",
     "grNeed": "Enter the birth date, the date measured and the weight or length.", "grOld": "This WHO chart covers birth to 2 years. For older children, use the chart in your child's health book.",
 })
@@ -353,7 +355,7 @@ JS_STR["ms"].update({
     "solOneSmall": "sebelum itu: tiada garam, gula, jus atau madu",
     "grPctW": "Lebih berat daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.", "grPctL": "Lebih panjang daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.",
     "grOk": "Dalam julat biasa.", "grLow": "Di bawah julat biasa - minta klinik menyemak.", "grHigh": "Di atas julat biasa - minta klinik menyemak.",
-    "grMed": "Nilai tengah (median) untuk umur ini: {w} kg · {l} cm", "grAge": "Umur {m} bulan", "grHist": "Ukuran yang disimpan", "grDel": "Padam",
+    "grMed": "Nilai tengah (median) untuk umur ini: {w} kg · {l} cm", "grAge": "Umur {m} bulan", "grAgeAt": "Umur semasa ditimbang: {a} ({date})", "grHist": "Ukuran yang disimpan", "grDel": "Padam",
     "grWhen": "Tarikh", "grW": "Berat", "grL": "Panjang",
     "grNeed": "Masukkan tarikh lahir, tarikh diukur dan berat atau panjang.", "grOld": "Carta WHO ini untuk lahir hingga 2 tahun. Untuk kanak-kanak lebih besar, guna carta dalam buku kesihatan anak.",
 })
@@ -375,19 +377,20 @@ JS_STR["ms"].update({
 JS_STR["en"].update({
     "wgBmi": "Your BMI before pregnancy", "wgCat_under": "underweight", "wgCat_normal": "normal", "wgCat_over": "overweight", "wgCat_obese": "obese",
     "wgTotal": "Healthy total gain", "wgWholePreg": "over the whole pregnancy", "wgWeekly": "From week 13", "wgPerWeek": "per week",
-    "wgSoFar": "So far: {g} kg at week {w}.", "wgExpect": "The usual range by now is about {lo} - {hi} kg.",
+    "wgSoFar": "So far: {g} kg at {w} weeks pregnant.", "wgExpect": "The usual range by now is about {lo} - {hi} kg.",
     "wgOk": "That's within the usual range.", "wgBelow": "That's a little below - mention it at your next klinik visit.", "wgAbove": "That's a little above - mention it at your next klinik visit.",
 })
 JS_STR["ms"].update({
     "wgBmi": "BMI anda sebelum hamil", "wgCat_under": "kurang berat badan", "wgCat_normal": "normal", "wgCat_over": "lebih berat badan", "wgCat_obese": "obes",
     "wgTotal": "Jumlah kenaikan sihat", "wgWholePreg": "sepanjang kehamilan", "wgWeekly": "Dari minggu 13", "wgPerWeek": "seminggu",
-    "wgSoFar": "Setakat ini: {g} kg pada minggu {w}.", "wgExpect": "Julat biasa pada tahap ini lebih kurang {lo} - {hi} kg.",
+    "wgSoFar": "Setakat ini: {g} kg semasa hamil {w} minggu.", "wgExpect": "Julat biasa pada tahap ini lebih kurang {lo} - {hi} kg.",
     "wgOk": "Itu dalam julat biasa.", "wgBelow": "Itu sedikit rendah - beritahu klinik pada lawatan seterusnya.", "wgAbove": "Itu sedikit tinggi - beritahu klinik pada lawatan seterusnya.",
 })
 
 JS_STR["en"].update({
     "esTest": "Earliest reliable test", "esTestNow": "You can test now", "esBook": "See a klinik before", "esBookSmall": "12 weeks of pregnancy",
-    "esDue": "Due date if you're pregnant", "esWeeks": "about {w} weeks {d} days today", "esSave": "Save as my due date", "esSaved": "Saved - your week now shows on the home page.",
+    "esDue": "Due date if you're pregnant", "esDaysSince": "Day {n} since your last period started", "esIfPreg": "If you're pregnant: about {w} weeks {d} days",
+        "esFrom": "since {d}", "esBookLate": "Already passed - see a klinik as soon as you can", "esWeeks": "about {w} weeks {d} days today", "esSave": "Save as my due date", "esSaved": "Saved - your week now shows on the home page.",
     "esBad": "Enter a date within the last 10 months.",
     "strYear": "STR 2026", "strYearSmall": "a year", "strSara": "SARA credit", "strSaraSmall": "RM100 a month, cashless (RM200 if listed in eKasih)",
     "strNo": "Households earning more than RM5,000 a month aren't eligible for STR 2026.",
@@ -403,7 +406,8 @@ JS_STR["en"].update({
 })
 JS_STR["ms"].update({
     "esTest": "Ujian paling tepat mulai", "esTestNow": "Anda boleh buat ujian sekarang", "esBook": "Jumpa klinik sebelum", "esBookSmall": "12 minggu kehamilan",
-    "esDue": "Tarikh jangkaan jika hamil", "esWeeks": "hari ini lebih kurang {w} minggu {d} hari", "esSave": "Simpan sebagai tarikh jangkaan saya", "esSaved": "Disimpan - minggu anda kini dipaparkan di halaman utama.",
+    "esDue": "Tarikh jangkaan jika hamil", "esDaysSince": "Hari ke-{n} sejak haid terakhir bermula", "esIfPreg": "Jika hamil: lebih kurang {w} minggu {d} hari",
+        "esFrom": "sejak {d}", "esBookLate": "Sudah lepas - jumpa klinik secepat mungkin", "esWeeks": "hari ini lebih kurang {w} minggu {d} hari", "esSave": "Simpan sebagai tarikh jangkaan saya", "esSaved": "Disimpan - minggu anda kini dipaparkan di halaman utama.",
     "esBad": "Masukkan tarikh dalam tempoh 10 bulan yang lalu.",
     "strYear": "STR 2026", "strYearSmall": "setahun", "strSara": "Kredit SARA", "strSaraSmall": "RM100 sebulan, tanpa tunai (RM200 jika tersenarai dalam eKasih)",
     "strNo": "Isi rumah berpendapatan lebih RM5,000 sebulan tidak layak untuk STR 2026.",
@@ -1003,9 +1007,10 @@ def p_fertility(lang):
                                                                                                                   "Ovulasi biasanya berlaku lebih kurang 14 hari sebelum haid seterusnya. Tempoh subur ialah 5 hari sebelum ovulasi dan sehari selepasnya. Kitaran berbeza - ini anggaran, bukan kaedah perancang keluarga."), x))}
 <section class="card" id="fert-tool">
   <div class="q-fields fert-fields">
-    <label class="field">{x("First day of your last period", "Hari pertama haid terakhir")}<input type="date" id="fert-lmp"></label>
-    <label class="field">{x("Cycle length (days)", "Panjang kitaran (hari)")}<input type="number" id="fert-cycle" min="21" max="40" value="28" inputmode="numeric"></label>
+    <label class="field">{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}<input type="date" id="fert-lmp"></label>
+    <label class="field">{x("How long is your cycle? (days)", "Berapa hari kitaran haid anda?")}<input type="number" id="fert-cycle" min="21" max="40" value="28" inputmode="numeric"></label>
   </div>
+  <p class="hint cyc-hint">{x("Cycle length = the number of days from the first day of one period to the first day of the next (28 days on average).", "Panjang kitaran = bilangan hari dari hari pertama satu haid hingga hari pertama haid berikutnya (purata 28 hari).")}</p>
   {lmp_hint(x)}
   <div id="fert-result" aria-live="polite"></div>
 </section>
@@ -1286,7 +1291,7 @@ def p_afterbirth(lang):
     <button type="button" class="pill-opt" data-r="sbh" aria-pressed="false">Sabah <small>14 {x("days", "hari")}</small></button>
     <button type="button" class="pill-opt" data-r="swk" aria-pressed="false">Sarawak <small>14 {x("days", "hari")}</small></button>
   </div>
-  <div class="due-row"><label class="field grow">{x("Baby's birth date", "Tarikh lahir bayi")}<input type="date" id="docs-birth"></label></div>
+  <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("The JPN registration deadline is counted from your baby's birth date.", "Tarikh akhir pendaftaran JPN dikira dari tarikh lahir bayi.")}</small><input type="date" id="docs-birth"></label></div>
   <div id="docs-result" aria-live="polite"></div>
   <p class="hint">{x("Registering within the time limit is free. Some hospitals have a JPN counter - ask before you go home.",
                      "Pendaftaran dalam tempoh yang ditetapkan adalah percuma. Sesetengah hospital ada kaunter JPN - tanya sebelum pulang.")}</p>
@@ -2634,11 +2639,12 @@ def p_growth(lang):
   <p class="field-label">{x("Baby is a", "Bayi ialah")}</p>
   <div class="pill-group"><button type="button" class="pill-opt" data-sex="b" aria-pressed="true">👦 {x("Boy", "Lelaki")}</button><button type="button" class="pill-opt" data-sex="g" aria-pressed="false">👧 {x("Girl", "Perempuan")}</button></div>
   <div class="q-fields gr-fields">
-    <label class="field">{x("Birth date", "Tarikh lahir")}<input type="date" id="gr-birth"></label>
-    <label class="field">{x("Measured on", "Diukur pada")}<input type="date" id="gr-date"></label>
+    <label class="field">{x("When was your baby born?", "Bila bayi anda lahir?")}<input type="date" id="gr-birth"></label>
+    <label class="field">{x("When was your baby weighed?", "Bila bayi ditimbang?")}<input type="date" id="gr-date"></label>
     <label class="field">{x("Weight (kg)", "Berat (kg)")}<input type="number" id="gr-w" min="1" max="25" step="0.01" inputmode="decimal" placeholder="7.5"></label>
     <label class="field">{x("Length (cm)", "Panjang (cm)")}<input type="number" id="gr-l" min="40" max="100" step="0.1" inputmode="decimal" placeholder="68"></label>
   </div>
+  <p class="hint gr-when">{x("The weighing date is usually today, or the date in your baby's health record book.", "Tarikh timbang biasanya hari ini, atau tarikh dalam buku rekod kesihatan bayi.")}</p>
   <button type="button" class="btn" id="gr-add">{x("Check and save", "Semak dan simpan")}</button>
   <div id="gr-result" aria-live="polite"></div>
   <p class="hint">{x("Compares with the WHO Child Growth Standards (birth to 2 years) - the same charts as your child's health book. Saved only on this phone.",
@@ -2668,7 +2674,7 @@ def p_solids(lang):
 {page_head(x, "🥣", "t-solids", x("Mum & kids", "Ibu & anak"), x("Baby's first foods", "Pengenalan makanan pejal"),
            x("Starting solids at 6 months - how much, what texture, and what to avoid.", "Mula makanan pejal pada 6 bulan - berapa banyak, tekstur dan apa yang perlu dielak."))}
 <section class="card" id="sol-tool">
-  <div class="due-row"><label class="field grow">{x("Baby's birth date", "Tarikh lahir bayi")}<input type="date" id="sol-birth"></label></div>
+  <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("Your baby's age for first foods is counted from the birth date.", "Umur bayi untuk makanan pertama dikira dari tarikh lahir.")}</small><input type="date" id="sol-birth"></label></div>
   <div id="sol-result" aria-live="polite"></div>
 </section>
 <section class="card"><h2>📋 {x("The basics (KKM)", "Asas (KKM)")}</h2><ul>{rules}</ul></section>
@@ -2741,7 +2747,7 @@ def p_body(lang):
   <div class="q-fields gr-fields">
     <label class="field">{x("Height (cm)", "Tinggi (cm)")}<input type="number" id="wg-h" min="120" max="220" inputmode="decimal" placeholder="158"></label>
     <label class="field">{x("Weight before pregnancy (kg)", "Berat sebelum hamil (kg)")}<input type="number" id="wg-w0" min="30" max="200" step="0.1" inputmode="decimal" placeholder="55"></label>
-    <label class="field">{x("Week now", "Minggu sekarang")}<input type="number" id="wg-wk" min="4" max="42" inputmode="numeric"></label>
+    <label class="field">{x("How many weeks pregnant are you?", "Berapa minggu anda hamil sekarang?")}<input type="number" id="wg-wk" min="4" max="42" inputmode="numeric"></label>
     <label class="field">{x("Weight now (kg)", "Berat sekarang (kg)")}<input type="number" id="wg-w1" min="30" max="220" step="0.1" inputmode="decimal"></label>
   </div>
   <div id="wg-result" aria-live="polite"></div>
@@ -2950,9 +2956,10 @@ def p_early(lang):
 <section class="card" id="es-tool">
   <h2>{x("When can I test?", "Bila boleh buat ujian?")}</h2>
   <div class="q-fields gr-fields">
-    <label class="field">{x("First day of your last period", "Hari pertama haid terakhir")}<input type="date" id="es-lmp"></label>
-    <label class="field">{x("Usual cycle length (days)", "Kitaran haid biasa (hari)")}<input type="number" id="es-cyc" min="21" max="45" value="28" inputmode="numeric"></label>
+    <label class="field">{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}<input type="date" id="es-lmp"></label>
+    <label class="field">{x("How long is your usual cycle? (days)", "Berapa hari kitaran haid biasa anda?")}<input type="number" id="es-cyc" min="21" max="45" value="28" inputmode="numeric"></label>
   </div>
+  <p class="hint cyc-hint">{x("Cycle length = the number of days from the first day of one period to the first day of the next (28 days on average).", "Panjang kitaran = bilangan hari dari hari pertama satu haid hingga hari pertama haid berikutnya (purata 28 hari).")}</p>
   {lmp_hint(x)}
   <div id="es-result" aria-live="polite"></div>
   <p class="hint">{x("Saved only on this phone. Not sure of your dates? Test at least 21 days after you last had sex without contraception.",

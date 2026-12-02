@@ -515,11 +515,13 @@
       var b = parseDate(input.value), epfLine = $("#sv-epf-date");
       if (!b) { out.innerHTML = ""; if (epfLine) epfLine.hidden = true; return; }
       st.birth = input.value; set("tm_docs_info", st);
-      var limit = st.region === "pen" ? 60 : 14, last = addDays(b, limit - 1), left = diffDays(today(), last);
+      var limit = st.region === "pen" ? 60 : 14, last = addDays(b, limit - 1), left = diffDays(today(), last), dayN = diffDays(b, today()) + 1;
       var regSmall = left > 0 ? fill(S.dLeft, { n: left }) : left === 0 ? S.dLastDay : (st.region === "pen" ? S.dLatePen : S.dLateSS);
       var epf = addYears(b, 14);
       out.innerHTML = '<div class="stats">' +
-        '<div class="stat t1' + (left < 0 ? " late" : "") + '"><p class="stat-label">' + esc(S.dRegBy) + '</p><p class="stat-big">' + esc(fmt(last)) + '</p><p class="stat-small">' + esc(regSmall) + "</p></div>" +
+        '<div class="stat t1' + (left < 0 ? " late" : "") + '"><p class="stat-label">' + esc(S.dRegBy) + '</p><p class="stat-big">' + esc(fmt(last)) + "</p>" +
+        (dayN >= 1 && dayN <= limit ? '<div class="progress" role="progressbar" aria-label="' + esc(fill(S.dDayBar, { d: dayN, n: limit })) + '" aria-valuemin="0" aria-valuemax="' + limit + '" aria-valuenow="' + dayN + '"><span style="width:' + Math.round(dayN / limit * 100) + '%"></span></div>' : "") +
+        '<p class="stat-small">' + esc((dayN >= 1 && dayN <= limit ? fill(S.dDayOf, { d: dayN, n: limit }) + " · " : "") + regSmall) + "</p></div>" +
         '<div class="stat t2"><p class="stat-label">' + esc(S.dMyKad) + '</p><p class="stat-big">' + esc(fmt(addYears(b, 12))) + '</p><p class="stat-small">' + esc(S.dMyKadSmall) + "</p></div>" +
         '<div class="stat"><p class="stat-label">' + esc(S.dEpf) + '</p><p class="stat-big">' + esc(fmt(epf)) + '</p><p class="stat-small">' + esc(S.dEpfSmall) + "</p></div></div>";
       out.innerHTML += calBar("daftar-kelahiran", [{ t: S.calReg, s: last, d: S.dRegBy }]);
@@ -729,10 +731,17 @@
       if (!d) { out.innerHTML = ""; return; }
       set("tm_fert", { lmp: lmp.value, cycle: c });
       var ov = addDays(d, c - 14), from = addDays(ov, -5), to = addDays(ov, 1), next = addDays(d, c), due = addDays(d, 280);
-      out.innerHTML = '<div class="stats">' +
-        '<div class="stat t1"><p class="stat-label">' + esc(S.fWindow) + '</p><p class="stat-big">' + esc(fmt(from).replace(/ \d{4}$/, "")) + " – " + esc(fmt(to)) + '</p><p class="stat-small">' + esc(S.fWindowSmall) + "</p></div>" +
-        '<div class="stat t2"><p class="stat-label">' + esc(S.fOv) + '</p><p class="stat-big">' + esc(fmt(ov)) + "</p></div>" +
-        '<div class="stat t3"><p class="stat-label">' + esc(S.fNext) + '</p><p class="stat-big">' + esc(fmt(next)) + '</p><p class="stat-small">' + esc(fill(S.fDue, { d: fmt(due) })) + "</p></div></div>";
+      var t = today(), dayN = diffDays(d, t) + 1, inWin = t >= from && t <= to, nextDone = false;
+      if (dayN < 1) { out.innerHTML = '<p class="err">' + esc(S.fBad) + "</p>"; return; }
+      function cls(end) { if (t > end) return " past"; if (nextDone) return ""; nextDone = true; return " next"; }
+      out.innerHTML = '<div class="stats lv-stats">' +
+        '<div class="stat t1"><p class="stat-label">' + esc(S.fTodayLbl) + '</p><p class="stat-big">' + esc(fill(S.fDayN, { n: dayN })) + '</p><p class="stat-small">' +
+          esc(dayN > c ? fill(S.fLate, { d: fmt(next) }) : S.fDay1) + "</p></div>" +
+        '<div class="stat' + cls(to) + '"><p class="stat-label">' + esc(S.fWindow) + '</p><p class="stat-big">' + esc(fmt(from).replace(/ \d{4}$/, "")) + " – " + esc(fmt(to)) + '</p><p class="stat-small">' +
+          esc(cap(inWin ? S.fNow : relDay(t, from)) + " · " + S.fWindowSmall) + "</p></div>" +
+        '<div class="stat' + cls(ov) + '"><p class="stat-label">' + esc(S.fOv) + '</p><p class="stat-big">' + esc(fmt(ov)) + '</p><p class="stat-small">' + esc(cap(relDay(t, ov))) + "</p></div>" +
+        '<div class="stat' + cls(next) + '"><p class="stat-label">' + esc(S.fNext) + '</p><p class="stat-big">' + esc(fmt(next)) + '</p><p class="stat-small">' +
+          esc(cap(relDay(t, next)) + " · " + fill(S.fDue, { d: fmt(due) })) + "</p></div></div>";
     }
     lmp.addEventListener("change", render); cyc.addEventListener("input", render); render();
   }
@@ -1350,6 +1359,15 @@
     return vx.birth || dc.birth || (pt.kind === "birth" ? pt.date : "") || "";
   }
   function addMonthsU(d, m) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + m); return x; }
+  function ageMD(b, t) {  // "3 bulan 1 hari" / "3 months 1 day"
+    var m = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + t.getUTCMonth() - b.getUTCMonth();
+    if (addMonthsU(b, m) > t) m--;
+    var d = diffDays(addMonthsU(b, m), t), days = d + " " + (d === 1 ? S.uDay : S.uDays);
+    if (m <= 0) return days;
+    return m + " " + (m === 1 ? S.uMonth : S.uMonths) + (d ? " " + days : "");
+  }
+  function relDay(t, day) { var n = diffDays(t, day); return n > 0 ? fill(S.aqLeft, { n: n }) : n === 0 ? S.aqToday : S.aqPassed; }
+  function cap(x) { x = String(x); return x.charAt(0).toUpperCase() + x.slice(1); }
 
   // ---------- antenatal check-ups: dated list from the due date (LMP = due - 280 days), ticks saved
   function antenatal() {
@@ -1512,10 +1530,12 @@
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
       set("tm_baby_birth", input.value);
-      var t = today(), six = addMonthsU(b, 6), one = addMonthsU(b, 12), l6 = diffDays(t, six), l12 = diffDays(t, one);
-      out.innerHTML = '<div class="stats"><div class="stat t1' + (l6 < 0 ? " past" : "") + '"><p class="stat-label">' + esc(S.solSix) + '</p><p class="stat-big">' + esc(fmt(six)) +
-        '</p><p class="stat-small">' + esc(l6 > 0 ? fill(S.aqLeft, { n: l6 }) : S.solStarted) + '</p></div><div class="stat t2' + (l12 < 0 ? " past" : "") + '"><p class="stat-label">' + esc(S.solOne) +
-        '</p><p class="stat-big">' + esc(fmt(one)) + '</p><p class="stat-small">' + esc(S.solOneSmall) + "</p></div></div>" +
+      var t = today(), six = addMonthsU(b, 6), one = addMonthsU(b, 12), l6 = diffDays(t, six), l12 = diffDays(t, one), born = diffDays(b, t) >= 0;
+      out.innerHTML = '<div class="stats"><div class="stat t1"><p class="stat-label">' + esc(S.vaxAgeLbl) + '</p><p class="stat-big">' + esc(born ? ageMD(b, t) : S.vaxNotYet) +
+        '</p><p class="stat-small">' + esc(fill(born ? S.vaxBorn : S.vaxBornDue, { date: fmt(b) })) + "</p></div>" +
+        '<div class="stat' + (l6 > 0 ? " next" : "") + '"><p class="stat-label">' + esc(S.solSix) + '</p><p class="stat-big">' + esc(fmt(six)) +
+        '</p><p class="stat-small">' + esc(l6 > 0 ? cap(fill(S.aqLeft, { n: l6 })) : cap(S.solStarted)) + '</p></div><div class="stat' + (l12 < 0 ? " past" : (l6 <= 0 ? " next" : "")) + '"><p class="stat-label">' + esc(S.solOne) +
+        '</p><p class="stat-big">' + esc(fmt(one)) + '</p><p class="stat-small">' + esc(l12 >= 0 ? cap(relDay(t, one)) + " · " + S.solOneSmall : cap(S.aqPassed)) + "</p></div></div>" +
         calBar("makanan-pejal", [{ t: fill(S.calSol, { x: S.solSix }), s: six }, { t: fill(S.calSol, { x: S.solOne }), s: one, d: S.solOneSmall }]);
     }
     input.addEventListener("change", render);
@@ -1569,7 +1589,7 @@
         var mo = ageOf(b, d);
         if (mo >= 0 && mo <= 24) {
           var rw = judge(last.w, "w", mo, st.sex), rl = judge(last.l, "l", mo, st.sex), p = lms(TM.who.w[st.sex], mo), q = lms(TM.who.l[st.sex], mo);
-          html += '<div class="result gr-res"><p class="gr-age">' + esc(fill(S.grAge, { m: Math.floor(mo) })) + " · " + esc(fmt(d)) + "</p>" + line(rw) + line(rl) +
+          html += '<div class="result gr-res"><p class="gr-age">' + esc(fill(S.grAgeAt, { a: ageMD(b, d), date: fmt(d) })) + "</p>" + line(rw) + line(rl) +
             '<p class="small muted">' + esc(fill(S.grMed, { w: p[1].toFixed(1), l: q[1].toFixed(1) })) + "</p></div>";
         }
       }
@@ -1697,11 +1717,15 @@
       if (ago < 0 || ago > 300) { out.innerHTML = '<p class="err">' + esc(S.esBad) + "</p>"; return; }
       var test = addDays(d, c), book = addDays(d, 84 + (c - 28)), due = addDays(d, 280 + (c - 28));
       var ga = ago - (c - 28), canTest = diffDays(test, today()) >= 0;
-      var html = '<div class="stats">' +
-        '<div class="stat t1"><p class="stat-label">' + esc(S.esTest) + '</p><p class="stat-big">' + esc(canTest ? S.esTestNow : fmt(test)) + "</p></div>" +
-        '<div class="stat t2"><p class="stat-label">' + esc(S.esBook) + '</p><p class="stat-big">' + esc(fmt(book)) + '</p><p class="stat-small">' + esc(S.esBookSmall) + "</p></div>" +
-        '<div class="stat"><p class="stat-label">' + esc(S.esDue) + '</p><p class="stat-big">' + esc(fmt(due)) + "</p>" +
-        (ga >= 14 ? '<p class="stat-small">' + esc(fill(S.esWeeks, { w: Math.floor(ga / 7), d: ga % 7 })) + "</p>" : "") + "</div></div>";
+      var t = today(), bookLeft = diffDays(t, book);
+      var html = '<div class="stats lv-stats">' +
+        '<div class="stat t1"><p class="stat-label">' + esc(S.fTodayLbl) + '</p><p class="stat-big">' + esc(fill(S.esDaysSince, { n: ago + 1 })) + '</p><p class="stat-small">' +
+          esc(ga >= 14 ? fill(S.esIfPreg, { w: Math.floor(ga / 7), d: ga % 7 }) : S.fDay1) + "</p></div>" +
+        '<div class="stat next"><p class="stat-label">' + esc(S.esTest) + '</p><p class="stat-big">' + esc(canTest ? S.esTestNow : fmt(test)) + '</p><p class="stat-small">' +
+          esc(canTest ? cap(fill(S.esFrom, { d: fmt(test) })) : cap(relDay(t, test))) + "</p></div>" +
+        '<div class="stat' + (bookLeft < 0 ? " late" : "") + '"><p class="stat-label">' + esc(S.esBook) + '</p><p class="stat-big">' + esc(fmt(book)) + '</p><p class="stat-small">' +
+          esc(bookLeft < 0 ? S.esBookLate : cap(relDay(t, book)) + " · " + S.esBookSmall) + "</p></div>" +
+        '<div class="stat"><p class="stat-label">' + esc(S.esDue) + '</p><p class="stat-big">' + esc(fmt(due)) + '</p><p class="stat-small">' + esc(cap(relDay(t, due))) + "</p></div></div>";
       if (canTest) html += '<p class="tool-links"><button type="button" class="btn ghost" id="es-save" data-due="' + iso(due) + '">' + esc(S.esSave) + '</button></p><p class="hint" id="es-saved" aria-live="polite"></p>';
       out.innerHTML = html;
     }
@@ -1871,7 +1895,7 @@
       if ($(".today-note", box)) return;
       var p = document.createElement("small");
       p.className = "today-note"; p.textContent = fill(S.todayIs, { d: d });
-      var row = inp.closest(".due-row");
+      var row = inp.closest(".due-row") || inp.closest(".q-fields");  // side-by-side fields: note goes under the whole row
       if (row) row.insertAdjacentElement("afterend", p);
       else if (inp.parentElement.matches("label.field")) inp.parentElement.appendChild(p);
       else inp.insertAdjacentElement("afterend", p);

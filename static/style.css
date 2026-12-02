@@ -1220,3 +1220,7 @@ label.field > .field-hint { order: 2; flex: 1 0 100%; display: block; font-weigh
 .lv-stats .stat .progress { margin: 8px 0 6px; }
 /* the next date coming up gets a rose outline */
 .stat.next { box-shadow: inset 0 0 0 2px var(--brand) !important; }
+
+/* cycle-length and weighing-date notes under their field grids */
+.cyc-hint, .gr-when { margin: 6px 0 0; }
+.q-fields { align-items: end; }
