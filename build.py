@@ -322,7 +322,8 @@ JS_STR["en"].update({
     "epdsHigh": "Your score suggests you may have depression. Please see your klinik kesihatan or doctor soon and tell them your score. It's common and it can be treated - you're not alone.",
     "epdsUrgent": "You said you've had thoughts of harming yourself. Please get help today: go to the nearest hospital emergency department, call 999, or call Talian HEAL 15555.",
     "epdsPrivate": "This score is not saved anywhere. You can take a screenshot to show your nurse or doctor.",
-    "aq7": "7th day", "aq14": "14th day", "aq21": "21st day", "aqLeft": "in {n} days", "aqToday": "today", "aqPassed": "passed",
+    "aq7": "7th day", "aq14": "14th day", "aq21": "21st day", "aqLeft": "in {n} days", "aqToday": "today", "aqPassed": "already passed", "aqTodayLbl": "Today", "aqDayN": "Baby's day {n}", "aqBornOn": "Born {date} - the day of birth is day 1",
+        "aqNotYet": "Not born yet", "aqDueOn": "Expected {date}", "aqFirst": "first choice", "aqIfMiss": "if you miss day {n}",
     "solSix": "6 months old - first foods", "solStarted": "time to start (if your klinik agrees)", "solOne": "1 year old",
     "solOneSmall": "until then: no salt, sugar, juice or honey",
     "grPctW": "Heavier than about {p} in 100 babies of the same age and sex.", "grPctL": "Longer than about {p} in 100 babies of the same age and sex.",
@@ -346,7 +347,8 @@ JS_STR["ms"].update({
     "epdsHigh": "Skor anda menunjukkan anda mungkin mengalami kemurungan. Sila jumpa klinik kesihatan atau doktor secepat mungkin dan beritahu skor anda. Ia biasa berlaku dan boleh dirawat - anda tidak keseorangan.",
     "epdsUrgent": "Anda menyatakan pernah terfikir untuk mencederakan diri. Sila dapatkan bantuan hari ini: pergi ke jabatan kecemasan hospital terdekat, hubungi 999, atau Talian HEAL 15555.",
     "epdsPrivate": "Skor ini tidak disimpan di mana-mana. Anda boleh mengambil tangkapan skrin untuk ditunjukkan kepada jururawat atau doktor.",
-    "aq7": "Hari ke-7", "aq14": "Hari ke-14", "aq21": "Hari ke-21", "aqLeft": "lagi {n} hari", "aqToday": "hari ini", "aqPassed": "sudah lepas",
+    "aq7": "Hari ke-7", "aq14": "Hari ke-14", "aq21": "Hari ke-21", "aqLeft": "{n} hari lagi", "aqToday": "hari ini", "aqPassed": "sudah lepas", "aqTodayLbl": "Hari ini", "aqDayN": "Hari ke-{n} bayi", "aqBornOn": "Lahir {date} - hari lahir ialah hari pertama",
+        "aqNotYet": "Belum lahir", "aqDueOn": "Dijangka lahir {date}", "aqFirst": "pilihan pertama", "aqIfMiss": "jika terlepas hari ke-{n}",
     "solSix": "Umur 6 bulan - makanan pertama", "solStarted": "masa untuk mula (jika klinik bersetuju)", "solOne": "Umur 1 tahun",
     "solOneSmall": "sebelum itu: tiada garam, gula, jus atau madu",
     "grPctW": "Lebih berat daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.", "grPctL": "Lebih panjang daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.",
@@ -2560,7 +2562,7 @@ def p_aqiqah(lang):
 {page_head(x, "🐐", "t-aqiqah", x("New mum", "Ibu baharu"), x("Aqiqah & cukur jambul", "Aqiqah & cukur jambul"),
            x("The dates, and what to prepare - for Muslim families.", "Tarikh dan persediaan - untuk keluarga Muslim."))}
 <section class="card" id="aq-tool">
-  <div class="due-row"><label class="field grow">{x("Baby's birth date", "Tarikh lahir bayi")}<input type="date" id="aq-birth"></label></div>
+  <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("The aqiqah days are counted from your baby's birth date - the day of birth is day 1.", "Hari aqiqah dikira dari tarikh lahir bayi - hari lahir ialah hari pertama.")}</small><input type="date" id="aq-birth"></label></div>
   <div id="aq-result" aria-live="polite"></div>
   <p class="hint">{x("The 7th day counts the day of birth as day 1. If you can't do it on the 7th day, the 14th or 21st day is fine.",
                      "Hari ketujuh dikira dengan hari lahir sebagai hari pertama. Jika tidak mampu pada hari ketujuh, boleh pada hari ke-14 atau ke-21.")}

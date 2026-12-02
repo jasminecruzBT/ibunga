@@ -1481,12 +1481,20 @@
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
       set("tm_baby_birth", input.value);
-      var t = today(), html = '<div class="stats">', cal = [];
+      // first tile: which day of the baby's life today is (day of birth = day 1); then day 7, 14 and 21
+      var t = today(), dayN = diffDays(b, t) + 1, cal = [], nextDone = false;
+      function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+      var html = '<div class="stats lv-stats"><div class="stat t1"><p class="stat-label">' + esc(S.aqTodayLbl) + '</p><p class="stat-big">' +
+        esc(dayN >= 1 ? fill(S.aqDayN, { n: dayN }) : S.aqNotYet) + '</p><p class="stat-small">' +
+        esc(fill(dayN >= 1 ? S.aqBornOn : S.aqDueOn, { date: fmt(b) })) + "</p></div>";
       [[7, S.aq7], [14, S.aq14], [21, S.aq21]].forEach(function (d, i) {
         var day = addDays(b, d[0] - 1), left = diffDays(t, day);
         cal.push({ t: fill(S.calAq, { x: d[1] }), s: day });
-        var small = left > 0 ? fill(S.aqLeft, { n: left }) : left === 0 ? S.aqToday : S.aqPassed;
-        html += '<div class="stat' + (i < 2 ? " t" + (i + 1) : "") + (left < 0 ? " past" : "") + '"><p class="stat-label">' + esc(d[1]) + '</p><p class="stat-big">' +
+        var small = cap((left > 0 ? fill(S.aqLeft, { n: left }) : left === 0 ? S.aqToday : S.aqPassed) + " · " +
+          (i === 0 ? S.aqFirst : fill(S.aqIfMiss, { n: i === 1 ? 7 : 14 })));
+        var cls = left < 0 ? " past" : (!nextDone ? " next" : "");
+        if (left >= 0) nextDone = true;
+        html += '<div class="stat' + cls + '"><p class="stat-label">' + esc(d[1]) + '</p><p class="stat-big">' +
           esc(fmt(day)) + '</p><p class="stat-small">' + esc(small) + "</p></div>";
       });
       out.innerHTML = html + "</div>" + calBar("aqiqah", cal);
