@@ -153,7 +153,12 @@
     }
     pills.forEach(function (b) { b.addEventListener("click", function () { trad.value = b.getAttribute("data-v"); sync(); if (date.value) run(); }); });
     trad.addEventListener("change", sync); sync();
-    $$('input[name="p-kind"]').forEach(function (r) { r.addEventListener("change", function () { if (date.value) run(); }); });
+    function ask() {
+      var k = ($('input[name="p-kind"]:checked') || {}).value || "due";
+      $$("#p-ask [data-k]").forEach(function (el) { el.hidden = el.getAttribute("data-k") !== k; });
+    }
+    ask();
+    $$('input[name="p-kind"]').forEach(function (r) { r.addEventListener("change", function () { ask(); if (date.value) run(); }); });
 
     function run() {
       var d = parseDate(date.value);
@@ -163,14 +168,17 @@
       set("tm_pantang", { trad: trad.value, days: days.value, kind: kind, date: date.value });
       var t = today(), end = addDays(d, n - 1), dayNo = diffDays(d, t) + 1;
       // summary tiles
-      var tiles = '<div class="stats p-stats">' +
-        '<div class="stat t1"><p class="stat-label">' + esc(S.pEndsLbl) + '</p><p class="stat-big">' + esc(fmt(end)) + '</p><p class="stat-small">' + esc(fill(S.pDaysN, { n: n })) + "</p></div>";
+      var tiles = '<div class="stats p-stats">';
       if (dayNo >= 1 && dayNo <= n) {
-        tiles += '<div class="stat t2"><p class="stat-label">' + esc(S.pTodayLbl) + '</p><p class="stat-big">' + esc(fill(S.pDayOf, { d: dayNo, n: n })) + "</p>" +
-          '<div class="progress"><span style="width:' + Math.round(dayNo / n * 100) + '%"></span></div></div>';
-      } else if (dayNo < 1) {
-        tiles += '<div class="stat t2"><p class="stat-label">' + esc(S.pStartsLbl) + '</p><p class="stat-big">' + esc(fill(S.pInDays, { n: 1 - dayNo })) + '</p><p class="stat-small">' + esc(fmt(d)) + "</p></div>";
+        tiles += '<div class="stat t1"><p class="stat-label">' + esc(S.pTodayLbl) + '</p><p class="stat-big">' + esc(fill(S.pDayOf, { d: dayNo, n: n })) + "</p>" +
+          '<div class="progress" role="progressbar" aria-label="' + esc(fill(S.pDayBar, { d: dayNo, n: n })) + '" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + dayNo + '"><span style="width:' + Math.round(dayNo / n * 100) + '%"></span></div>' +
+          '<p class="stat-small">' + esc(fill(S.pLeft, { n: n - dayNo, date: fmt(d) })) + "</p></div>";
+      } else {
+        tiles += '<div class="stat t1"><p class="stat-label">' + esc(S.pStartsLbl) + '</p><p class="stat-big">' + esc(fmt(d)) + '</p><p class="stat-small">' +
+          esc((dayNo < 1 ? fill(S.pInDays, { n: 1 - dayNo }) + " · " : "") + (kind === "birth" ? S.pOnBirth : S.pOnDue)) + "</p></div>";
       }
+      tiles += '<div class="stat t2"><p class="stat-label">' + esc(S.pEndsLbl) + '</p><p class="stat-big">' + esc(fmt(end)) + '</p><p class="stat-small">' +
+        esc(fill(dayNo > n ? S.pDone : S.pDaysN, { n: n })) + "</p></div>";
       tiles += '<div class="stat t3"><p class="stat-label">' + esc(S.pCheckLbl) + '</p><p class="stat-big">' + esc(fmt(addDays(d, 41))) + '</p><p class="stat-small">' + esc(S.pCheckSmall) + "</p></div></div>";
       var before = [[-168, "📋", S.pShortlist], [-140, "💳", S.pBook], [-42, "🛒", S.pBuy], [-28, "👜", S.pBag]];
       var after = [

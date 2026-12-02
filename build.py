@@ -169,8 +169,10 @@ JS_STR = {
         "nuArea": "your area",
         "qDays": "days", "qPerDay": "/day", "qOneMore": "Add one more quote to compare.",
         "wcWeek": "You're {w} weeks {d} days pregnant", "wcWeek0": "You're {w} weeks pregnant", "wcBar": "{w} of 40 weeks",
-        "pEndsLbl": "Pantang ends", "pDaysN": "{n}-day pantang", "pTodayLbl": "Today", "pDayOf": "Day {d} of {n}",
-        "pStartsLbl": "Pantang starts", "pInDays": "in {n} days", "pCheckLbl": "Postnatal check-up", "pCheckSmall": "around 6 weeks after birth", "pNext": "Next",
+        "pEndsLbl": "Pantang ends", "pDaysN": "Last day of a {n}-day pantang", "pTodayLbl": "Today", "pDayOf": "Day {d} of {n}",
+        "pDayBar": "Day {d} of {n} of pantang", "pLeft": "{n} days to go · started {date}", "pDone": "Already over - last day of a {n}-day pantang",
+        "pOnDue": "on your due date", "pOnBirth": "the day your baby was born",
+        "pStartsLbl": "Pantang starts", "pInDays": "{n} days away", "pCheckLbl": "Postnatal check-up", "pCheckSmall": "around 6 weeks after birth", "pNext": "Next",
         "vaxBirth": "At birth", "vaxMonths": "{m} months",
         "milkUseBy": "Use by", "milkLabel": "Write on the bag: expressed {a}",
         "nmFav": "Save to favourites", "nmNone": "No names match.", "nmUni": "Boy or girl", "nmCount": "{n} names",
@@ -256,7 +258,9 @@ JS_STR = {
         "nuArea": "kawasan anda",
         "qDays": "hari", "qPerDay": "/hari", "qOneMore": "Tambah satu lagi sebut harga untuk dibandingkan.",
         "wcWeek": "Anda hamil {w} minggu {d} hari", "wcWeek0": "Anda hamil {w} minggu", "wcBar": "{w} daripada 40 minggu",
-        "pEndsLbl": "Pantang tamat", "pDaysN": "Pantang {n} hari", "pTodayLbl": "Hari ini", "pDayOf": "Hari {d} / {n}",
+        "pEndsLbl": "Pantang tamat", "pDaysN": "Hari terakhir pantang {n} hari", "pTodayLbl": "Hari ini", "pDayOf": "Hari ke-{d} daripada {n}",
+        "pDayBar": "Hari ke-{d} daripada {n} hari pantang", "pLeft": "{n} hari lagi sebelum tamat · bermula {date}", "pDone": "Sudah tamat - hari terakhir pantang {n} hari",
+        "pOnDue": "pada tarikh jangkaan", "pOnBirth": "hari bayi lahir",
         "pStartsLbl": "Pantang bermula", "pInDays": "{n} hari lagi", "pCheckLbl": "Pemeriksaan postnatal", "pCheckSmall": "lebih kurang 6 minggu selepas bersalin", "pNext": "Seterusnya",
         "vaxBirth": "Semasa lahir", "vaxMonths": "{m} bulan",
         "milkUseBy": "Guna sebelum", "milkLabel": "Tulis pada beg: diperah {a}",
@@ -1771,8 +1775,13 @@ def p_pantang(lang):
     <label><input type="radio" name="p-kind" value="due" checked><span>{x("Due date", "Tarikh jangkaan")}</span></label>
     <label><input type="radio" name="p-kind" value="birth"><span>{x("Baby is born", "Bayi sudah lahir")}</span></label>
   </div>
+  <p class="due-ask" id="p-ask">
+    <span data-k="due">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</span><span data-k="birth" hidden>{x("When was your baby born?", "Bila bayi anda lahir?")}</span>
+    <small data-k="due">{x("The date your baby is expected, as given by your clinic or doctor - not today's date. Pantang is counted from this date.",
+                          "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor - bukan tarikh hari ini. Pantang dikira bermula pada tarikh ini.")}</small>
+    <small data-k="birth" hidden>{x("Pantang is counted from the day your baby was born.", "Pantang dikira bermula pada hari bayi lahir.")}</small></p>
   <div class="due-row">
-    <input type="date" id="p-date" aria-label="{x("Date", "Tarikh")}">
+    <input type="date" id="p-date" aria-labelledby="p-ask">
     <button type="button" class="btn" id="p-go">{x("Make my timeline", "Buat jadual saya")}</button>
   </div>
   <div id="p-result" aria-live="polite"></div>

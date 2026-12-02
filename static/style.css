@@ -1194,3 +1194,7 @@ label.field > .today-note { order: 3; flex: 1 0 100%; margin-top: 4px; }
 .week-hero .wc-tri { margin: 4px 0 8px; font-size: .95rem; font-weight: 600; color: var(--brand); }
 .wk-bar { margin: 18px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .wk-bar + .wk-progress { margin-top: 6px; }
+
+/* pantang planner: the date question, and today's progress tile */
+#p-ask [hidden] { display: none; }
+.p-stats .stat .progress { margin: 8px 0 6px; }
