@@ -173,7 +173,11 @@ JS_STR = {
         "pDayBar": "Day {d} of {n} of pantang", "pLeft": "{n} days to go · started {date}", "pDone": "Already over - last day of a {n}-day pantang",
         "pOnDue": "on your due date", "pOnBirth": "the day your baby was born",
         "pStartsLbl": "Pantang starts", "pInDays": "{n} days away", "pCheckLbl": "Postnatal check-up", "pCheckSmall": "around 6 weeks after birth", "pNext": "Next",
-        "vaxBirth": "At birth", "vaxMonths": "{m} months",
+        "vaxBirth": "At birth", "vaxMonths": "At {m} months",
+        "vaxAgeLbl": "Baby's age today", "vaxBorn": "Born {date}", "vaxNotYet": "Not born yet", "vaxBornDue": "Expected {date}", "vaxNextLbl": "Next vaccine",
+        "vaxNoneAhead": "No more vaccines ahead in this list", "vaxLate": "Date has passed - tick it if it's done", "vaxDone": "Done",
+        "vaxNextRow": "Next · {w}", "vaxToday": "today", "vaxTomorrow": "tomorrow", "vaxInDays": "in {n} days",
+        "uMonth": "month", "uMonths": "months", "uDay": "day", "uDays": "days",
         "milkUseBy": "Use by", "milkLabel": "Write on the bag: expressed {a}",
         "nmFav": "Save to favourites", "nmNone": "No names match.", "nmUni": "Boy or girl", "nmCount": "{n} names",
         "fWindow": "Most fertile days", "fWindowSmall": "best chance of pregnancy", "fOv": "Likely ovulation", "fNext": "Next period",
@@ -262,7 +266,11 @@ JS_STR = {
         "pDayBar": "Hari ke-{d} daripada {n} hari pantang", "pLeft": "{n} hari lagi sebelum tamat · bermula {date}", "pDone": "Sudah tamat - hari terakhir pantang {n} hari",
         "pOnDue": "pada tarikh jangkaan", "pOnBirth": "hari bayi lahir",
         "pStartsLbl": "Pantang bermula", "pInDays": "{n} hari lagi", "pCheckLbl": "Pemeriksaan postnatal", "pCheckSmall": "lebih kurang 6 minggu selepas bersalin", "pNext": "Seterusnya",
-        "vaxBirth": "Semasa lahir", "vaxMonths": "{m} bulan",
+        "vaxBirth": "Semasa lahir", "vaxMonths": "Umur {m} bulan",
+        "vaxAgeLbl": "Umur bayi hari ini", "vaxBorn": "Lahir {date}", "vaxNotYet": "Belum lahir", "vaxBornDue": "Dijangka lahir {date}", "vaxNextLbl": "Vaksin seterusnya",
+        "vaxNoneAhead": "Tiada lagi vaksin akan datang dalam senarai ini", "vaxLate": "Tarikh sudah lepas - tandakan jika sudah diambil", "vaxDone": "Sudah diambil",
+        "vaxNextRow": "Seterusnya · {w}", "vaxToday": "hari ini", "vaxTomorrow": "esok", "vaxInDays": "{n} hari lagi",
+        "uMonth": "bulan", "uMonths": "bulan", "uDay": "hari", "uDays": "hari",
         "milkUseBy": "Guna sebelum", "milkLabel": "Tulis pada beg: diperah {a}",
         "nmFav": "Simpan sebagai kegemaran", "nmNone": "Tiada nama sepadan.", "nmUni": "Lelaki atau perempuan", "nmCount": "{n} nama",
         "fWindow": "Hari paling subur", "fWindowSmall": "peluang hamil paling tinggi", "fOv": "Ovulasi dijangka", "fNext": "Haid seterusnya",
@@ -1107,7 +1115,7 @@ def p_vaccines(lang):
            x("Your baby's free KKM vaccines, with dates.", "Vaksin percuma KKM untuk bayi anda, beserta tarikh."), extra=tip(x("Based on KKM's National Immunisation Programme. Ages can differ by state and clinic, so always follow your baby's health record book and your klinik kesihatan. Vaccines in the programme are free at government clinics.",
                                                                                                                                   "Berdasarkan Program Imunisasi Kebangsaan KKM. Umur boleh berbeza mengikut negeri dan klinik, jadi sentiasa ikut buku rekod kesihatan bayi dan klinik kesihatan anda. Vaksin dalam program ini percuma di klinik kerajaan."), x))}
 <section class="card" id="vax-tool">
-  <div class="due-row"><label class="field grow">{x("Baby's birth date", "Tarikh lahir bayi")}<input type="date" id="vax-birth"></label></div>
+  <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("Each vaccine date is counted from your baby's birth date.", "Tarikh setiap vaksin dikira dari tarikh lahir bayi.")}</small><input type="date" id="vax-birth"></label></div>
   <div id="vax-result" aria-live="polite"></div>
   <p class="hint">{x("Tick each vaccine when it's done - saved on this phone.", "Tandakan setiap vaksin yang sudah diambil - disimpan dalam telefon ini.")}</p>
 </section>
@@ -1624,7 +1632,7 @@ def p_home(lang):
         <button type="button" data-mode="lmp" aria-pressed="false">{x("Last period", "Haid terakhir")}</button>
       </div>
       <p class="due-ask"><span id="due-label" data-due="{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}" data-lmp="{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</span>
-        <small id="due-hint">{x("The date your baby is expected, as given by your clinic or doctor - not today's date.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor - bukan tarikh hari ini.")}</small></p>
+        <small id="due-hint">{x("The date your baby is expected, as given by your clinic or doctor.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor.")}</small></p>
       <div class="due-row">
         <input type="date" id="due-input" aria-labelledby="due-label">
         <button type="button" class="btn" id="due-go">{x("Show my week", "Tunjuk minggu saya")}</button>
@@ -1777,8 +1785,8 @@ def p_pantang(lang):
   </div>
   <p class="due-ask" id="p-ask">
     <span data-k="due">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</span><span data-k="birth" hidden>{x("When was your baby born?", "Bila bayi anda lahir?")}</span>
-    <small data-k="due">{x("The date your baby is expected, as given by your clinic or doctor - not today's date. Pantang is counted from this date.",
-                          "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor - bukan tarikh hari ini. Pantang dikira bermula pada tarikh ini.")}</small>
+    <small data-k="due">{x("The date your baby is expected, as given by your clinic or doctor. Pantang is counted from this date.",
+                          "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor. Pantang dikira bermula pada tarikh ini.")}</small>
     <small data-k="birth" hidden>{x("Pantang is counted from the day your baby was born.", "Pantang dikira bermula pada hari bayi lahir.")}</small></p>
   <div class="due-row">
     <input type="date" id="p-date" aria-labelledby="p-ask">

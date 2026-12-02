@@ -1198,3 +1198,11 @@ label.field > .today-note { order: 3; flex: 1 0 100%; margin-top: 4px; }
 /* pantang planner: the date question, and today's progress tile */
 #p-ask [hidden] { display: none; }
 .p-stats .stat .progress { margin: 8px 0 6px; }
+
+/* vaccine page: question + hint in the date box, age / next tiles, a status line per vaccine */
+label.field > .field-hint { order: 2; flex: 1 0 100%; display: block; font-weight: 400; font-size: .8rem; color: var(--muted); margin: 0 0 6px; }
+.vax-stats { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.vax-main .muted.small { display: block; font-size: .8rem; }
+.vax-status { display: block; font-size: .8rem; margin-top: 2px; color: var(--muted); }
+.vax-list li.next .vax-status { color: var(--brand); font-weight: 700; }
+.vax-list li.late .vax-status { color: var(--warn-ink); font-weight: 600; }

@@ -444,21 +444,41 @@
     var input = $("#vax-birth"), out = $("#vax-result"), st = get("tm_vax", { birth: "", done: {} });
     input.value = st.birth || "";
     function addMonths(d, m) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + m); return x; }
+    function ageText(b, t) {  // "3 bulan 1 hari"
+      var m = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + t.getUTCMonth() - b.getUTCMonth();
+      if (addMonths(b, m) > t) m--;
+      var d = diffDays(addMonths(b, m), t), days = d + " " + (d === 1 ? S.uDay : S.uDays);
+      if (m <= 0) return days;
+      return m + " " + (m === 1 ? S.uMonth : S.uMonths) + (d ? " " + days : "");
+    }
+    function when(n) { return n === 0 ? S.vaxToday : n === 1 ? S.vaxTomorrow : fill(S.vaxInDays, { n: n }); }
     function render() {
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
       st.birth = input.value; set("tm_vax", st);
-      var t = today(), nextDone = false, html = '<ol class="vax-list">', cal = [];
+      var t = today(), next = null, html = '<ol class="vax-list">', cal = [];
       (TM.vax || []).forEach(function (v, i) {
-        var due = addMonths(b, v[0]), done = !!st.done[i], cls = done ? "done" : (due < t ? "late" : "");
-        if (!done) cal.push({ t: fill(S.calVax, { x: v[1] }), s: due, d: v[2] || "" });
-        if (!done && !nextDone && due >= addDays(t, -60)) { cls += " next"; nextDone = true; }
+        var due = addMonths(b, v[0]), done = !!st.done[i], cls = "", status = "";
+        if (done) { cls = "done"; status = S.vaxDone; }
+        else {
+          cal.push({ t: fill(S.calVax, { x: v[1] }), s: due, d: v[2] || "" });
+          if (due < t) { cls = "late"; status = S.vaxLate; }
+          else if (!next) { cls = "next"; next = { name: v[1], due: due }; status = fill(S.vaxNextRow, { w: when(diffDays(t, due)) }); }
+        }
         html += '<li class="' + cls + '"><label class="vax-check"><input type="checkbox" data-i="' + i + '"' + (done ? " checked" : "") + "></label>" +
           '<div class="vax-main"><span class="vax-age">' + esc(v[0] === 0 ? S.vaxBirth : fill(S.vaxMonths, { m: v[0] })) + "</span>" +
-          "<strong>" + esc(v[1]) + "</strong>" + (v[2] ? '<span class="muted small"> · ' + esc(v[2]) + "</span>" : "") + "</div>" +
+          "<strong>" + esc(v[1]) + "</strong>" + (v[2] ? '<span class="muted small">' + esc(v[2]) + "</span>" : "") +
+          (status ? '<span class="vax-status">' + esc(status) + "</span>" : "") + "</div>" +
           '<span class="vax-date">' + esc(fmt(due)) + "</span></li>";
       });
-      out.innerHTML = html + "</ol>" + calBar("vaksin", cal);
+      // at a glance: baby's age today, and the next vaccine
+      var born = diffDays(b, t) >= 0;
+      var tiles = '<div class="stats vax-stats"><div class="stat t1"><p class="stat-label">' + esc(S.vaxAgeLbl) + '</p><p class="stat-big">' +
+        esc(born ? ageText(b, t) : S.vaxNotYet) + '</p><p class="stat-small">' + esc(fill(born ? S.vaxBorn : S.vaxBornDue, { date: fmt(b) })) + "</p></div>" +
+        '<div class="stat t2"><p class="stat-label">' + esc(S.vaxNextLbl) + "</p>" +
+        (next ? '<p class="stat-big">' + esc(fmt(next.due)) + '</p><p class="stat-small">' + esc(next.name) + " · " + esc(when(diffDays(t, next.due))) + "</p>"
+              : '<p class="stat-small">' + esc(S.vaxNoneAhead) + "</p>") + "</div></div>";
+      out.innerHTML = tiles + html + "</ol>" + calBar("vaksin", cal);
     }
     input.addEventListener("change", render);
     out.addEventListener("change", function (e) {
