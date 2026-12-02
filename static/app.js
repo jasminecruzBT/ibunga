@@ -95,6 +95,12 @@
       });
     });
     function show(due) {
+      var bn = bornNow();
+      if (bn) {
+        out.innerHTML = '<div class="result"><p><strong>' + esc(fill(S.homeBorn, { d: fmt(bn), n: diffDays(bn, today()) + 1 })) + '</strong></p><p class="hint">' +
+          esc(S.homeBornHint) + '</p><a class="btn" href="pantang.html">' + esc(S.openPantang) + "</a></div>";
+        return;
+      }
       var left = diffDays(today(), due);
       var ga = 280 - left;
       if (ga < 0 || ga > 44 * 7) { out.innerHTML = '<p class="err">' + esc(S.badDate) + "</p>"; return; }
@@ -126,7 +132,7 @@
       set("tm_due", iso(due));
       show(due);
       var lft = diffDays(today(), due);
-      if (TM.setStage && 280 - lft >= 0 && 280 - lft <= 44 * 7) TM.setStage(lft < 0 ? "new" : "preg");
+      if (TM.setStage && (bornNow() || (280 - lft >= 0 && 280 - lft <= 44 * 7))) TM.setStage(bornNow() || lft < 0 ? "new" : "preg");
     });
     var saved = parseDate(get("tm_due", ""));
     if (saved) { input.value = iso(saved); show(saved); }
@@ -135,7 +141,7 @@
   // ---------- current week markers
   function weekMarkers() {
     var due = parseDate(get("tm_due", ""));
-    if (!due) return;
+    if (!due || bornNow()) return;
     var ga = 280 - diffDays(today(), due), w = Math.floor(ga / 7), dd = ga % 7;
     if (TM.week && TM.week === w) { var p = $("#you-here"); if (p) { p.hidden = false; p.textContent = fill(dd ? S.hereWD : S.hereW, { w: w, d: dd }); } }
     var tri = $('.dtabs[data-group="tri"]');  // weeks index: open the trimester you're in
@@ -150,6 +156,8 @@
     var trad = $("#p-trad"), daysWrap = $("#p-days-wrap"), days = $("#p-days"), date = $("#p-date"), out = $("#p-result");
     var pills = $$(".pill-opt", box);
     var st = get("tm_pantang", {});
+    var shB = get("tm_baby_birth", ""), shD = get("tm_due", "");
+    if (shB || shD) { st.kind = shB ? "birth" : "due"; st.date = shB || shD; }
     if (st.trad) trad.value = st.trad;
     if (st.days) days.value = st.days;
     if (st.kind) $$('input[name="p-kind"]').forEach(function (r) { r.checked = r.value === st.kind; });
@@ -173,6 +181,7 @@
       var kind = ($('input[name="p-kind"]:checked') || {}).value || "due";
       var n = trad.value === "custom" ? Math.max(7, Math.min(120, parseInt(days.value, 10) || 40)) : parseInt(trad.value, 10);
       set("tm_pantang", { trad: trad.value, days: days.value, kind: kind, date: date.value });
+      saveShared(kind === "due" ? "due" : "birth", date.value);
       var t = today(), end = addDays(d, n - 1), dayNo = diffDays(d, t) + 1;
       // summary tiles
       var tiles = '<div class="stats p-stats">';
@@ -209,7 +218,11 @@
       out.innerHTML = html;
     }
     $("#p-go").addEventListener("click", run);
-    if (st.date) run();
+    refNote(date, "either", function (isBorn) {
+      $$('input[name="p-kind"]').forEach(function (r) { r.checked = r.value === (isBorn ? "birth" : "due"); });
+      ask(); run();
+    });
+    if (date.value) run();
   }
 
   // ---------- confinement quotes: compact cards (pick a centre -> summary line; details folded away)
@@ -437,6 +450,7 @@
     var tabs = $$(".stage-tab"); if (!tabs.length) return;
     var due = parseDate(get("tm_due", "")), stage = get("tm_stage", "");
     if (!stage) stage = due ? (diffDays(today(), due) < 0 ? "new" : "preg") : (get("tm_fert", {}).lmp ? "before" : "preg");
+    if (stage === "preg" && bornNow()) stage = "new";  // baby has arrived since the tab was last chosen
     function show(sv) {
       tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-stage") === sv ? "true" : "false"); });
       $$(".stage-panel").forEach(function (p) { p.hidden = p.getAttribute("data-stage") !== sv; });
@@ -450,7 +464,7 @@
   function vaccines() {
     var box = $("#vax-tool"); if (!box) return;
     var input = $("#vax-birth"), out = $("#vax-result"), st = get("tm_vax", { birth: "", done: {} });
-    input.value = st.birth || "";
+    input.value = sharedDate("birth") || st.birth || "";
     function addMonths(d, m) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + m); return x; }
     function ageText(b, t) {  // "3 bulan 1 hari"
       var m = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + t.getUTCMonth() - b.getUTCMonth();
@@ -463,7 +477,7 @@
     function render() {
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
-      st.birth = input.value; set("tm_vax", st);
+      st.birth = input.value; set("tm_vax", st); saveShared("birth", input.value);
       var t = today(), next = null, html = '<ol class="vax-list">', cal = [];
       (TM.vax || []).forEach(function (v, i) {
         var due = addMonths(b, v[0]), done = !!st.done[i], cls = "", status = "";
@@ -493,6 +507,7 @@
       var cb = e.target.closest("input[data-i]"); if (!cb) return;
       st.done[cb.getAttribute("data-i")] = cb.checked; set("tm_vax", st); render();
     });
+    refNote(input, "birth", render);
     render();
   }
 
@@ -505,7 +520,7 @@
       var vx = get("tm_vax", {}), pt = get("tm_pantang", {});
       st = { birth: vx.birth || (pt.kind === "birth" ? pt.date : "") || "", region: "pen" };
     }
-    input.value = st.birth || "";
+    input.value = sharedDate("birth") || st.birth || "";
     function addYears(d, y) { var x = new Date(d.getTime()); x.setUTCFullYear(x.getUTCFullYear() + y); return x; }
     function setRegion(r) {
       st.region = r;
@@ -514,7 +529,7 @@
     function render() {
       var b = parseDate(input.value), epfLine = $("#sv-epf-date");
       if (!b) { out.innerHTML = ""; if (epfLine) epfLine.hidden = true; return; }
-      st.birth = input.value; set("tm_docs_info", st);
+      st.birth = input.value; set("tm_docs_info", st); saveShared("birth", input.value);
       var limit = st.region === "pen" ? 60 : 14, last = addDays(b, limit - 1), left = diffDays(today(), last), dayN = diffDays(b, today()) + 1;
       var regSmall = left > 0 ? fill(S.dLeft, { n: left }) : left === 0 ? S.dLastDay : (st.region === "pen" ? S.dLatePen : S.dLateSS);
       var epf = addYears(b, 14);
@@ -530,6 +545,7 @@
     pills.forEach(function (p) { p.addEventListener("click", function () { setRegion(p.getAttribute("data-r")); set("tm_docs_info", st); render(); }); });
     input.addEventListener("change", render);
     setRegion(st.region || "pen");
+    refNote(input, "birth", render);
     render();
   }
 
@@ -819,12 +835,13 @@
     var box = $("#leave-tool"); if (!box) return;
     var birth = $("#lv-birth"), ms = $("#lv-mstart"), ps = $("#lv-pstart"), out = $("#lv-result");
     var st = get("tm_leave", {});
-    birth.value = st.birth || get("tm_due", "") || "";
+    birth.value = sharedDate("birth") || st.birth || "";
     ms.value = st.ms || ""; ps.value = st.ps || "";
     function run() {
       var b = parseDate(birth.value);
       if (!b) { out.innerHTML = '<p class="err">' + esc(S.lvNeed) + "</p>"; return; }
       set("tm_leave", { birth: birth.value, ms: ms.value, ps: ps.value });
+      saveShared("birth", birth.value);
       var m = parseDate(ms.value) || b, p = parseDate(ps.value) || b;
       // three stat tiles: mum's leave, back to work, dad's leave
       function tile(label, big, small, cls) {
@@ -848,6 +865,7 @@
       out.innerHTML = h;
     }
     $("#lv-go").addEventListener("click", run);
+    refNote(birth, "birth", run);
     if (birth.value) run();
   }
 
@@ -1358,6 +1376,38 @@
     var vx = get("tm_vax", {}), dc = get("tm_docs_info", {}), pt = get("tm_pantang", {});
     return vx.birth || dc.birth || (pt.kind === "birth" ? pt.date : "") || "";
   }
+  // One due date (tm_due) and one birth date (tm_baby_birth) shared by every page: typing either on any
+  // page updates it everywhere. Birth-date pages fall back to the due date as an estimate.
+  function sharedDate(kind) { var due = get("tm_due", ""); return kind === "due" ? due : (babyBirth() || due); }
+  function bornNow() {
+    var b = parseDate(get("tm_baby_birth", "")), due = parseDate(get("tm_due", ""));
+    if (!b || b > today()) return null;
+    return !due || b >= addDays(due, -280) ? b : null;
+  }
+  function saveShared(kind, val) {
+    var d = parseDate(val); if (!d) return;
+    if (kind === "due" || d > today()) set("tm_due", val); else { set("tm_baby_birth", val); if (bornNow()) set("tm_stage", "new"); }
+    document.dispatchEvent(new Event("tm-shared"));
+  }
+  // "📌 Your due date (from the home page): 18 Feb 2027" under a date box, with "Use this date" when the box differs
+  function refNote(input, kind, apply) {
+    var p = document.createElement("p"); p.className = "ref-note"; p.hidden = true;
+    (input.closest(".due-row") || input.closest(".q-fields") || input.parentElement).insertAdjacentElement("afterend", p);
+    var v = "", born = false;
+    function draw() {
+      var due = get("tm_due", ""), b = kind === "due" ? "" : get("tm_baby_birth", "");
+      v = b || due; born = !!b;
+      var d = parseDate(v); if (!d) { p.hidden = true; return; }
+      var est = !born && kind !== "due" && input.value === v && d > today();
+      p.innerHTML = '<span aria-hidden="true">📌</span> ' + esc(fill(born ? S.refBirth : S.refDue, { d: fmt(d) })) + (est ? " " + esc(S.refEstimate) : "") +
+        (input.value !== v ? ' <button type="button" class="link-btn ref-use">' + esc(S.refUse) + "</button>" : "");
+      p.hidden = false;
+    }
+    p.addEventListener("click", function (e) { if (!e.target.closest(".ref-use")) return; input.value = v; apply(born); draw(); });
+    ["input", "change"].forEach(function (ev) { input.addEventListener(ev, draw); });
+    document.addEventListener("tm-shared", draw);
+    draw();
+  }
   function addMonthsU(d, m) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + m); return x; }
   function ageMD(b, t) {  // "3 bulan 1 hari" / "3 months 1 day"
     var m = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + t.getUTCMonth() - b.getUTCMonth();
@@ -1373,7 +1423,7 @@
   function antenatal() {
     var box = $("#ante-tool"); if (!box) return;
     var input = $("#ante-due"), out = $("#ante-result"), st = get("tm_ante", { due: "", done: {} });
-    input.value = st.due || get("tm_due", "") || "";
+    input.value = get("tm_due", "") || st.due || "";
     function render() {
       var due = parseDate(input.value);
       if (!due) { out.innerHTML = ""; return; }
@@ -1428,6 +1478,7 @@
       var cb = e.target.closest("input[data-k]"); if (!cb) return;
       st.done[cb.getAttribute("data-k")] = cb.checked; set("tm_ante", st); render();
     });
+    refNote(input, "due", render);
     render();
   }
 
@@ -1494,11 +1545,11 @@
   function aqiqah() {
     var box = $("#aq-tool"); if (!box) return;
     var input = $("#aq-birth"), out = $("#aq-result");
-    input.value = babyBirth();
+    input.value = sharedDate("birth");
     function render() {
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
-      set("tm_baby_birth", input.value);
+      saveShared("birth", input.value);
       // first tile: which day of the baby's life today is (day of birth = day 1); then day 7, 14 and 21
       var t = today(), dayN = diffDays(b, t) + 1, cal = [], nextDone = false;
       function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
@@ -1518,6 +1569,7 @@
       out.innerHTML = html + "</div>" + calBar("aqiqah", cal);
     }
     input.addEventListener("change", render);
+    refNote(input, "birth", render);
     render();
   }
 
@@ -1525,11 +1577,11 @@
   function solids() {
     var box = $("#sol-tool"); if (!box) return;
     var input = $("#sol-birth"), out = $("#sol-result");
-    input.value = babyBirth();
+    input.value = sharedDate("birth");
     function render() {
       var b = parseDate(input.value);
       if (!b) { out.innerHTML = ""; return; }
-      set("tm_baby_birth", input.value);
+      saveShared("birth", input.value);
       var t = today(), six = addMonthsU(b, 6), one = addMonthsU(b, 12), l6 = diffDays(t, six), l12 = diffDays(t, one), born = diffDays(b, t) >= 0;
       out.innerHTML = '<div class="stats"><div class="stat t1"><p class="stat-label">' + esc(S.vaxAgeLbl) + '</p><p class="stat-big">' + esc(born ? ageMD(b, t) : S.vaxNotYet) +
         '</p><p class="stat-small">' + esc(fill(born ? S.vaxBorn : S.vaxBornDue, { date: fmt(b) })) + "</p></div>" +
@@ -1539,6 +1591,7 @@
         calBar("makanan-pejal", [{ t: fill(S.calSol, { x: S.solSix }), s: six }, { t: fill(S.calSol, { x: S.solOne }), s: one, d: S.solOneSmall }]);
     }
     input.addEventListener("change", render);
+    refNote(input, "birth", render);
     render();
   }
 
@@ -1546,7 +1599,7 @@
   function growth() {
     var box = $("#gr-tool"); if (!box || !TM.who) return;
     var st = get("tm_growth", { sex: "b", birth: "", list: [] });
-    if (!st.birth) st.birth = babyBirth();
+    st.birth = get("tm_baby_birth", "") || st.birth || babyBirth();
     var birth = $("#gr-birth"), date = $("#gr-date"), w = $("#gr-w"), l = $("#gr-l"), out = $("#gr-result");
     var sexBtns = $$(".pill-opt[data-sex]", box);
     birth.value = st.birth || ""; date.value = iso(today());

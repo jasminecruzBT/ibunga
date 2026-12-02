@@ -1224,3 +1224,8 @@ label.field > .field-hint { order: 2; flex: 1 0 100%; display: block; font-weigh
 /* cycle-length and weighing-date notes under their field grids */
 .cyc-hint, .gr-when { margin: 6px 0 0; }
 .q-fields { align-items: end; }
+
+/* reference to the date saved on the home page, under each date box */
+.ref-note { margin: 4px 0 0; font-size: .82rem; color: var(--muted); }
+.ref-note[hidden] { display: none; }
+.ref-note .ref-use { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--brand); text-decoration: underline; cursor: pointer; }
