@@ -125,7 +125,7 @@ JS_STR = {
         "readWeek": "What happens in week {w}",
         "passed": "Your due date has passed. If your baby has arrived - congratulations! Plan your recovery with the pantang planner.",
         "openPantang": "Open pantang planner",
-        "youAreHere": "You are here",
+        "youAreHere": "You are here", "hereWD": "You are here: {w} weeks {d} days pregnant", "hereW": "You are here: {w} weeks pregnant",
         "pBefore": "Before the birth", "pAfter": "After the birth", "pToday": "Today",
         "pShortlist": "Start shortlisting confinement centres or nannies",
         "pBook": "Book your confinement centre or nanny and pay the deposit",
@@ -212,7 +212,7 @@ JS_STR = {
         "readWeek": "Perkembangan minggu {w}",
         "passed": "Tarikh jangkaan bersalin sudah berlalu. Jika bayi sudah lahir - tahniah! Rancang tempoh berpantang dengan perancang pantang.",
         "openPantang": "Buka perancang pantang",
-        "youAreHere": "Anda di sini",
+        "youAreHere": "Anda di sini", "hereWD": "Anda di sini: hamil {w} minggu {d} hari", "hereW": "Anda di sini: hamil {w} minggu",
         "pBefore": "Sebelum bersalin", "pAfter": "Selepas bersalin", "pToday": "Hari ini",
         "pShortlist": "Mula senarai pendek pusat berpantang atau pengasuh",
         "pBook": "Tempah pusat berpantang atau pengasuh dan bayar deposit",
@@ -1619,7 +1619,8 @@ def p_home(lang):
         <button type="button" data-mode="due" aria-pressed="true">{x("Due date", "Tarikh jangkaan")}</button>
         <button type="button" data-mode="lmp" aria-pressed="false">{x("Last period", "Haid terakhir")}</button>
       </div>
-      <span id="due-label" class="sr-only" data-due="{x("My due date", "Tarikh jangkaan bersalin saya")}" data-lmp="{x("First day of my last period", "Hari pertama haid terakhir saya")}">{x("My due date", "Tarikh jangkaan bersalin saya")}</span>
+      <p class="due-ask"><span id="due-label" data-due="{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}" data-lmp="{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</span>
+        <small id="due-hint">{x("The date your baby is expected, as given by your clinic or doctor - not today's date.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor - bukan tarikh hari ini.")}</small></p>
       <div class="due-row">
         <input type="date" id="due-input" aria-labelledby="due-label">
         <button type="button" class="btn" id="due-go">{x("Show my week", "Tunjuk minggu saya")}</button>
@@ -1649,6 +1650,16 @@ def p_home(lang):
                body, {"weeks": weeks_js})
 
 
+TRI_TXT = {1: ("First trimester", "Trimester pertama", "1–13", "early pregnancy", "awal kehamilan"),
+           2: ("Second trimester", "Trimester kedua", "14–27", "mid-pregnancy", "pertengahan kehamilan"),
+           3: ("Third trimester", "Trimester ketiga", "28–40", "the final stretch", "akhir kehamilan")}
+
+
+def tri_line(x, t):
+    en, ms, rng, den, dms = TRI_TXT[t]
+    return x(f"{en} (weeks {rng}) - {den}", f"{ms} (minggu {rng}) - {dms}")
+
+
 def p_weeks_index(lang):
     x = tr(lang)
     parts = []
@@ -1658,9 +1669,9 @@ def p_weeks_index(lang):
             f'<span class="wk-s"><span aria-hidden="true">{wk.W[n][0]}</span> {esc(wk.get(n, lang)["size"])}</span></a></li>'
             for n in range(a, b + 1))
         parts.append(tabpanel("tri", f"t{t}", f'<ul class="week-list">{lis}</ul>'))
-    tri_tabs = tabbar(x, "tri", [("t1", "🌱", "Trimester 1", "Trimester 1", x("Weeks 4–13", "Minggu 4–13"), "", "", False),
-                                 ("t2", "🌷", "Trimester 2", "Trimester 2", x("Weeks 14–27", "Minggu 14–27"), "", "", False),
-                                 ("t3", "🌻", "Trimester 3", "Trimester 3", x("Weeks 28–40", "Minggu 28–40"), "", "", False)])
+    tri_tabs = tabbar(x, "tri", [("t1", "🌱", "First trimester", "Trimester pertama", x("Weeks 4–13", "Minggu 4–13"), "Early pregnancy", "Awal kehamilan", False),
+                                 ("t2", "🌷", "Second trimester", "Trimester kedua", x("Weeks 14–27", "Minggu 14–27"), "Mid-pregnancy", "Pertengahan kehamilan", False),
+                                 ("t3", "🌻", "Third trimester", "Trimester ketiga", x("Weeks 28–40", "Minggu 28–40"), "The final stretch", "Akhir kehamilan", False)])
     body = f"""
 {page_head(x, "📅", "t-weeks", x("Week by week", "Minggu demi minggu"), x("Pregnancy week by week", "Kehamilan minggu demi minggu"),
              x("Your baby's size, growth and one useful thing to do - weeks 4 to 40.", "Saiz bayi, perkembangan dan satu perkara berguna - minggu 4 hingga 40."))}
@@ -1685,19 +1696,21 @@ def p_week(lang, n):
         sub = f'<small>{wk.W[m][0]} {esc(wk.get(m, lang)["size"])}</small>'
         return (f'<a class="pg {"pg-prev" if arrow_left else "pg-next"}" href="{m}.html"><span>{"← " if arrow_left else ""}{lbl}{"" if arrow_left else " →"}</span>{sub}</a>')
     prev_l, next_l = pg(n - 1, True), pg(n + 1, False)
-    chips = "".join(f'<span class="chip-static">{esc(c)}</span>' for c in
-                    [x(f"Trimester {d['tri']}", f"Trimester {d['tri']}"), d["length"], d["weight"]] if c)
+    chips = "".join(f'<span class="chip-static">{esc(lbl)}: {esc(c)}</span>' for lbl, c in
+                    [(x("Length", "Panjang"), d["length"]), (x("Weight", "Berat"), d["weight"])] if c)
+    bar = x(f"{n} of 40 weeks", f"{n} daripada 40 minggu")
     body = f"""
-<p class="crumbs"><a href="index.html">{x("Week by week", "Minggu demi minggu")}</a> › {x("Trimester", "Trimester")} {d["tri"]}</p>
+<p class="crumbs"><a href="index.html">{x("Week by week", "Minggu demi minggu")}</a> › {esc(x(*TRI_TXT[d["tri"]][:2]))}</p>
 <header class="week-hero">
   <div class="wh-emoji" aria-hidden="true">{d["emoji"]}</div>
   <div>
-    <p class="ph-eyebrow">{x(f"Week {n} of 40", f"Minggu {n} daripada 40")} <span id="you-here" class="pill" hidden>{x("You are here", "Anda di sini")}</span></p>
-    <h1>{x(f"Week {n}: baby is the size of {d['size']}", f"Minggu {n}: bayi sebesar {d['size']}")}</h1>
+    <h1>{x(f"{n} weeks pregnant: baby is the size of {d['size']}", f"Hamil {n} minggu: bayi sebesar {d['size']}")}</h1>
+    <p class="wc-tri">{esc(tri_line(x, d["tri"]))}</p>
     <div class="chips-static">{chips}</div>
   </div>
 </header>
-<div class="progress wk-progress" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="{n}"><span style="width:{round(n / 40 * 100)}%"></span></div>
+<p class="wk-bar">{bar} <span id="you-here" class="pill" hidden>{x("You are here", "Anda di sini")}</span></p>
+<div class="progress wk-progress" role="progressbar" aria-label="{bar}" aria-valuemin="0" aria-valuemax="40" aria-valuenow="{n}"><span style="width:{round(n / 40 * 100)}%"></span></div>
 {tabbar(x, "wk", [("baby", "👶", "Your baby", "Bayi anda", "", "", "", False), ("mum", "🤰", "Your body", "Badan anda", "", "", "", False),
                     ("todo", "✅", "To do", "Perlu buat", "", "", "", False)])}
 {tabpanel("wk", "baby", f'<section class="card"><h2><span aria-hidden="true">👶</span> {x("Your baby this week", "Bayi anda minggu ini")}</h2><p>{esc(d["baby"])}</p></section>')}

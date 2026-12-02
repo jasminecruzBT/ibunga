@@ -1185,3 +1185,12 @@ label.field > .today-note { order: 3; flex: 1 0 100%; margin-top: 4px; }
 .week-card .wc-bar { margin: 14px 0 0; font-size: .82rem; font-weight: 600; color: var(--muted); }
 .week-card .wc-bar + .progress { margin-top: 6px; }
 .week-card .wc-tri { margin: 4px 0 0; font-size: .9rem; font-weight: 600; color: var(--brand); }
+
+/* home date box: the question it asks, in words */
+.due-ask { margin: 12px 0 8px; font-weight: 700; font-size: .95rem; }
+.due-ask small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.due-ask small[hidden] { display: none; }
+/* week pages: trimester line + caption over the bar, like the home week card */
+.week-hero .wc-tri { margin: 4px 0 8px; font-size: .95rem; font-weight: 600; color: var(--brand); }
+.wk-bar { margin: 18px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wk-bar + .wk-progress { margin-top: 6px; }

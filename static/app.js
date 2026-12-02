@@ -86,6 +86,7 @@
         btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
         label.textContent = label.getAttribute("data-" + mode);
         var lh = $("#due-lmp-hint"); if (lh) lh.hidden = mode !== "lmp";
+        var dh = $("#due-hint"); if (dh) dh.hidden = mode !== "due";
         input.value = "";
         out.innerHTML = "";
       });
@@ -128,8 +129,8 @@
   function weekMarkers() {
     var due = parseDate(get("tm_due", ""));
     if (!due) return;
-    var w = Math.floor((280 - diffDays(today(), due)) / 7);
-    if (TM.week && TM.week === w) { var p = $("#you-here"); if (p) p.hidden = false; }
+    var ga = 280 - diffDays(today(), due), w = Math.floor(ga / 7), dd = ga % 7;
+    if (TM.week && TM.week === w) { var p = $("#you-here"); if (p) { p.hidden = false; p.textContent = fill(dd ? S.hereWD : S.hereW, { w: w, d: dd }); } }
     var tri = $('.dtabs[data-group="tri"]');  // weeks index: open the trimester you're in
     if (tri && w >= 4 && w <= 40) tri.setAttribute("data-default", w <= 13 ? "t1" : w <= 27 ? "t2" : "t3");
     var li = $('.week-list li[data-week="' + w + '"]');
