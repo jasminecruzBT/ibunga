@@ -69,3 +69,47 @@ JAUNDICE_NHS = "https://www.nhs.uk/conditions/jaundice-in-babies/"
 # - NHS sunscreen and sun safety (reviewed 24 Mar 2026): babies under 6 months kept out of direct strong sunlight.
 NICE_JAUNDICE = "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations"
 NHS_SUN = "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/"
+# Child health record book (klinik.html, 3 Dec 2026): MyGovernment "Child Health Record Book" (updated 16 Mar 2026,
+# reference: Ministry of Health Malaysia) - every baby born in Malaysia gets one; MOH's official record of growth,
+# development and immunisation from birth to 6 years; bring it to every klinik/hospital visit (government or private);
+# contents list; check-up schedule table (0-6 m monthly, 6-12 m every 2 months, 1-<2 y every 3 months, 2-4 y every
+# 6 months, 5-6 y once a year, with activities). The page's own 6-12 m row repeats "medical officer check-up at 1 month"
+# - left out here as a slip. Download link on that page = the girls' edition PDF (29.5 MB, last modified 31 May 2023);
+# a boys' file at the same address (-lelaki) returned 404.
+RECORD_BOOK = "https://www.malaysia.gov.my/en/personas/parents-to-babies-and-children-0-6-years-old/membesarkan-anak/child-health-record-book"
+RECORD_BOOK_PDF = ("https://hq.moh.gov.my/bpkk/images/3.Penerbitan/2.Orang_Awam/8.Kesihatan_Kanak_Kanak/2.PDF/"
+                   "12_rekod_kesihatan_bayi_dan_kanak-kanak_0-6_tahun_-perempuan.pdf")
+# (age EN, age MS, how often EN, how often MS, [(activity EN, activity MS)])
+CHECKUPS = [
+    ("0-6 months", "0-6 bulan", "Every month", "Setiap bulan", [
+        ("Doctor's check at 1 month", "Pemeriksaan doktor pada umur 1 bulan"),
+        ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
+        ("Vaccines", "Imunisasi"),
+        ("Breastfeeding advice", "Nasihat penyusuan susu ibu"),
+        ("Early guidance for parents", "Bimbingan awal untuk ibu bapa")]),
+    ("6-12 months", "6-12 bulan", "Every 2 months", "Setiap 2 bulan", [
+        ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
+        ("Vaccines", "Imunisasi"),
+        ("Breastfeeding advice", "Nasihat penyusuan susu ibu"),
+        ("Early guidance and counselling", "Bimbingan awal dan kaunseling")]),
+    ("1 to under 2 years", "1 hingga bawah 2 tahun", "Every 3 months", "Setiap 3 bulan", [
+        ("Doctor's check at 18 months", "Pemeriksaan doktor pada umur 18 bulan"),
+        ("Dental check at 18 months", "Pemeriksaan gigi pada umur 18 bulan"),
+        ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
+        ("Behaviour development screening (M-CHAT, early signs of autism) at 18 months",
+         "Saringan perkembangan tingkah laku (M-CHAT, tanda awal autisme) pada umur 18 bulan"),
+        ("More vaccines", "Imunisasi tambahan"),
+        ("Food and breastfeeding advice", "Nasihat pemakanan dan penyusuan"),
+        ("Early guidance and counselling", "Bimbingan awal dan kaunseling")]),
+    ("2-4 years", "2-4 tahun", "Every 6 months", "Setiap 6 bulan", [
+        ("Doctor's check at 4 years", "Pemeriksaan doktor pada umur 4 tahun"),
+        ("Eye check", "Pemeriksaan penglihatan"),
+        ("Dental check at 3 and 4 years", "Pemeriksaan gigi pada umur 3 dan 4 tahun"),
+        ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
+        ("Behaviour development screening (M-CHAT) at 2 and 3 years", "Saringan perkembangan tingkah laku (M-CHAT) pada umur 2 dan 3 tahun"),
+        ("Food advice", "Nasihat pemakanan"),
+        ("Early guidance and counselling", "Bimbingan awal dan kaunseling")]),
+    ("5-6 years", "5-6 tahun", "Once a year", "Setahun sekali", [
+        ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
+        ("Food advice", "Nasihat pemakanan")]),
+]

@@ -2687,6 +2687,33 @@ def myklinik(x, head=True):
 </section>"""
 
 
+def record_book(x):
+    """Child health record book card + check-up schedule (klinik.html; sources in content/topics4.py, 3 Dec 2026)."""
+    inside = [("Birth details", "Maklumat kelahiran"), ("Vaccine schedule and record", "Jadual dan rekod imunisasi"),
+              ("Growth chart", "Carta tumbesaran"), ("Record of every check-up", "Rekod setiap pemeriksaan kesihatan"),
+              ("Baby and child feeding guide (pages 18-20)", "Panduan pemakanan bayi dan kanak-kanak (muka surat 18-20)"),
+              ("Looking after teeth", "Penjagaan kesihatan gigi"), ("Parenting and mum's health tips", "Panduan keibubapaan dan kesihatan ibu")]
+    lis = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in inside)
+    rows = "".join(
+        f'<li><div class="ck-age"><strong>{esc(x(ae, am))}</strong><span>{esc(x(fe, fm))}</span></div>'
+        f'<ul>{"".join(f"<li>{esc(x(e, m))}</li>" for e, m in acts)}</ul></li>'
+        for ae, am, fe, fm, acts in t4.CHECKUPS)
+    return f"""<section class="card" id="record-book"><h2>📘 {x("Your child's health record book", "Buku rekod kesihatan bayi & kanak-kanak")}</h2>
+<p>{x("Every baby born in Malaysia gets one. It's the Ministry of Health's official record of your child's growth, development and vaccines, from birth to 6 years old.",
+      "Setiap bayi yang lahir di Malaysia akan menerimanya. Ia rekod rasmi Kementerian Kesihatan tentang tumbesaran, perkembangan dan imunisasi anak anda, dari lahir hingga umur 6 tahun.")}</p>
+<ul class="rb-do">
+<li><strong>{x("Bring it to every klinik or hospital visit", "Bawa setiap kali ke klinik atau hospital")}</strong> - {x("government or private.", "kerajaan atau swasta.")}</li>
+<li>{x("Keep it safe - it holds your child's health history.", "Simpan dengan baik - ia menyimpan sejarah kesihatan anak anda.")}</li>
+<li>{x("Read it, and ask the nurse or doctor about anything you're not sure of.", "Baca isinya, dan tanya jururawat atau doktor tentang apa-apa yang anda kurang pasti.")}</li></ul>
+<details class="acc"><summary>{x("What's inside", "Apa isi kandungannya")}</summary><ul>{lis}</ul>
+<p class="small"><a href="{esc(t4.RECORD_BOOK_PDF)}" target="_blank" rel="noopener">{x("Download the book (KKM, PDF)", "Muat turun buku ini (KKM, PDF)")} ↗</a> - {x("a big file (about 29 MB), so use Wi-Fi. The copy MyGovernment links is the girls' edition.", "fail besar (lebih kurang 29 MB), jadi gunakan Wi-Fi. Salinan yang dipautkan oleh MyGovernment ialah edisi perempuan.")}</p></details>
+<h3>{x("Check-up schedule, birth to 6 years", "Jadual pemeriksaan kesihatan, lahir hingga 6 tahun")}</h3>
+<ul class="ck-sched">{rows}</ul>
+<p class="hint">{x("Your klinik writes each visit in the book and gives the next date. Ages for vaccines can differ a little by state and klinik - follow your book.",
+                   "Klinik akan mencatat setiap lawatan dalam buku dan memberi tarikh seterusnya. Umur imunisasi mungkin berbeza sedikit mengikut negeri dan klinik - ikut buku anda.")}
+<a href="vaccines.html">{x("Vaccination dates", "Jadual imunisasi")} →</a></p></section>"""
+
+
 def p_klinik(lang):
     """klinik.html - 'My klinik's number' on its own page, top of the menu (3 Dec 2026): the myklinik() card, how the
     card scan works, and links to the pages that say when to call or go."""
@@ -2702,16 +2729,19 @@ def p_klinik(lang):
 <li>{x("Check the name and number it finds. If there's more than one number, tap the right one - then tap Save.", "Semak nama dan nombor yang dijumpai. Jika ada lebih daripada satu nombor, pilih yang betul - kemudian tekan Simpan.")}</li></ol>
 <p class="small muted">{x("The photo is read on your phone and is never uploaded or kept. The first time, a free reading tool (about 7 MB) downloads - use Wi-Fi if you can. Handwritten numbers may not read well; you can always type or correct the number.",
                          "Gambar dibaca dalam telefon anda dan tidak dimuat naik atau disimpan. Kali pertama, alat pembaca percuma (lebih kurang 7 MB) dimuat turun - gunakan Wi-Fi jika boleh. Nombor tulisan tangan mungkin sukar dibaca; anda boleh menaip atau membetulkan nombornya.")}</p></section>
+{record_book(x)}
 <section class="card"><h2>🩺 {x("When to call or go", "Bila perlu menelefon atau pergi")}</h2>
 <p class="tool-links"><a class="btn ghost" href="baby-health.html">👶 {x("Baby: when to see the klinik", "Bayi: bila ke klinik")} →</a>
 <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a>
 <a class="btn ghost" href="antenatal.html">🤰 {x("Pregnant: warning signs", "Hamil: tanda bahaya")} →</a>
 <a class="btn ghost" href="birth.html">👣 {x("Signs of labour", "Tanda bersalin")} →</a></p>
 <p><strong>{x("Emergency: call", "Kecemasan: hubungi")} <a href="tel:999">999</a>.</strong></p></section>
+{src_line(x, [("MyGovernment: " + x("child health record book", "buku rekod kesihatan kanak-kanak"), t4.RECORD_BOOK),
+              (x("KKM: the record book (PDF)", "KKM: buku rekod (PDF)"), t4.RECORD_BOOK_PDF)])}
 """
-    write_page(lang, "klinik.html", x("My klinik's number: save it and call in one tap", "Nombor klinik saya: simpan dan hubungi dengan satu sentuhan"),
-               x("Save your klinik or hospital phone number on your phone and call it in one tap - or take a photo of the klinik card and the number is filled in for you. Nothing is uploaded.",
-                 "Simpan nombor telefon klinik atau hospital dalam telefon anda dan hubungi dengan satu sentuhan - atau ambil gambar kad klinik dan nombornya diisi untuk anda. Tiada apa yang dimuat naik."),
+    write_page(lang, "klinik.html", x("My klinik's number, the child health record book & check-up schedule", "Nombor klinik saya, buku rekod kesihatan kanak-kanak & jadual pemeriksaan"),
+               x("Save your klinik's phone number and call it in one tap (or scan the klinik card). Plus your child's health record book - what's in it, why to bring it to every visit - and KKM's check-up schedule from birth to 6 years.",
+                 "Simpan nombor telefon klinik dan hubungi dengan satu sentuhan (atau imbas kad klinik). Juga buku rekod kesihatan anak - isinya, kenapa perlu dibawa setiap lawatan - dan jadual pemeriksaan KKM dari lahir hingga 6 tahun."),
                body)
 
 
