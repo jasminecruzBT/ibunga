@@ -1179,6 +1179,8 @@ def p_vaccines(lang):
   <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("Each vaccine date is counted from your baby's birth date.", "Tarikh setiap vaksin dikira dari tarikh lahir bayi.")}</small><input type="date" id="vax-birth"></label></div>
   <div id="vax-result" aria-live="polite"></div>
   <p class="hint">{x("Tick each vaccine when it's done - saved on this phone.", "Tandakan setiap vaksin yang sudah diambil - disimpan dalam telefon ini.")}</p>
+  <p class="hint">📘 {x("Ages can differ a little by state and klinik - always follow the dates in your baby's health record book.", "Umur boleh berbeza sedikit mengikut negeri dan klinik - sentiasa ikut tarikh dalam buku rekod kesihatan bayi.")}
+  <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
 {ad("in_content", x)}
 <details class="acc"><summary>{x("After a vaccine", "Selepas vaksin")}</summary><ul>
@@ -2845,7 +2847,7 @@ def p_growth(lang):
     <label class="field">{x("Weight (kg)", "Berat (kg)")}<input type="number" id="gr-w" min="1" max="25" step="0.01" inputmode="decimal" placeholder="7.5"></label>
     <label class="field">{x("Length (cm)", "Panjang (cm)")}<input type="number" id="gr-l" min="40" max="100" step="0.1" inputmode="decimal" placeholder="68"></label>
   </div>
-  <p class="hint gr-when">{x("The weighing date is usually today, or the date in your baby's health record book.", "Tarikh timbang biasanya hari ini, atau tarikh dalam buku rekod kesihatan bayi.")}</p>
+  <p class="hint gr-when">{x("The weighing date is usually today, or the date in your baby's", "Tarikh timbang biasanya hari ini, atau tarikh dalam")} <a href="klinik.html#record-book">{x("health record book", "buku rekod kesihatan bayi")}</a>.</p>
   <button type="button" class="btn" id="gr-add">{x("Check and save", "Semak dan simpan")}</button>
   <div id="gr-result" aria-live="polite"></div>
   <p class="hint">{x("Compares with the WHO Child Growth Standards (birth to 2 years) - the same charts as your child's health book. Saved only on this phone.",
