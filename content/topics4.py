@@ -391,6 +391,34 @@ HD_VAX = "https://www.healthdirect.gov.au/immunisation-and-vaccinations-for-your
 MUFTI_VAX_EN = "https://muftiwp.gov.my/en/artikel/irsyad-fatwa/irsyad-fatwa-umum-cat/2069-30"
 MUFTI_VAX_MS = "https://www.muftiwp.gov.my/ms/artikel/irsyad-hukum/umum/2069-30"
 # NOT used: missed doses mean starting again (no official page read today says so); breastfed babies don't need vaccines.
+
+# --- Birth 'Myths & facts' tab on birth.html (3 Dec 2026, owner: "do all"). All NHS, read 3 Dec 2026:
+# - 'Inducing labour' (reviewed 1 Nov 2023): "There are no proven ways of starting your labour yourself at home" - hot baths,
+#   certain food or drinks, sex, herbal supplements: no evidence; no safety information on herbal supplements, could be
+#   harmful; induction offered if no labour by 41 weeks (higher risk of stillbirth or problems for the baby); membrane
+#   sweep usually offered after 39 weeks.
+NHS_INDUCE = "https://www.nhs.uk/pregnancy/labour-and-birth/inducing-labour/"
+# - 'Pain relief in labour' (reviewed 13 Mar 2023): epidural numbs the nerves, should not make you sick or drowsy; can
+#   prolong the second stage - forceps/ventouse more likely; waiting longer before pushing reduces that; "Your back might be
+#   a bit sore for a day or two, but epidurals do not cause long-term backache"; gas and air won't remove all the pain,
+#   you control it; pethidine/diamorphine too close to delivery may affect the baby's breathing - a reversing medicine is
+#   given.
+NHS_PAIN_RELIEF = "https://www.nhs.uk/pregnancy/labour-and-birth/pain-relief-in-labour/"
+# - 'Side effects of an epidural' (reviewed 1 Feb 2023): usually safe; low blood pressure, bladder, itch, headache, rare
+#   nerve damage; discuss with the anaesthetist first.
+NHS_EPIDURAL_SE = "https://www.nhs.uk/tests-and-treatments/epidural/side-effects/"
+# - 'Caesarean section' (reviewed 4 Jan 2023): one caesarean "does not necessarily mean" future babies must be born that way;
+#   most women can safely have a vaginal delivery next time (VBAC) with extra monitoring; some advised another caesarean.
+NHS_CS = "https://www.nhs.uk/tests-and-treatments/caesarean-section/"
+# - 'Signs that labour has begun' (reviewed 9 Nov 2023): waters likely to break during labour but can break before; the
+#   show comes away just before labour or in early labour.
+NHS_LABOUR_SIGNS = "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/"
+# - 'The stages of labour and birth' (reviewed 2 May 2023): latent stage - eat and drink for energy; stay upright and gently
+#   active (helps the baby move down and the cervix dilate); breathing exercises, massage, warm bath or shower may ease
+#   pain; established labour - walk around or any comfortable position.
+NHS_LABOUR_STAGES = "https://www.nhs.uk/pregnancy/labour-and-birth/what-happens/the-stages-of-labour-and-birth/"
+# NOT used: air selusuh / minyak selusuh (a religious and cultural practice; no official health page addresses it - the
+#   card names only foods, jamu and herbs, which NHS covers); 'a small woman can't give birth normally'; squatting rules.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

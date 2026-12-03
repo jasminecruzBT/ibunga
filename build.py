@@ -3379,6 +3379,58 @@ def vaccine_myths(x):
 <p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever, cough syrup & more", "Demam, ubat batuk & lain-lain")} →</a></p></section>"""
 
 
+def birth_myths(x):
+    """Signs of labour & birth > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    Sources + quotes in content/topics4.py above NHS_INDUCE."""
+    S = {
+        "induce": (x("NHS: inducing labour", "NHS: induksi bersalin"), t4.NHS_INDUCE),
+        "pain": (x("NHS: pain relief in labour", "NHS: melegakan sakit bersalin"), t4.NHS_PAIN_RELIEF),
+        "epi": (x("NHS: epidural side effects", "NHS: kesan sampingan epidural"), t4.NHS_EPIDURAL_SE),
+        "cs": (x("NHS: caesarean section", "NHS: pembedahan caesarean"), t4.NHS_CS),
+        "signs": (x("NHS: signs that labour has begun", "NHS: tanda bersalin sudah bermula"), t4.NHS_LABOUR_SIGNS),
+        "stages": (x("NHS: the stages of labour", "NHS: peringkat bersalin"), t4.NHS_LABOUR_STAGES),
+    }
+    rows = [
+        ("🍍", "no", x("'Pineapple, spicy food or jamu will bring labour on'", "'Makan nanas, makanan pedas atau minum jamu boleh cepatkan bersalin'"),
+         x("There's no proven way to start labour yourself at home. Certain foods and drinks, hot baths, sex and herbal remedies are all said to work, but there's no evidence that they do. Nobody knows whether herbal remedies are safe, so they could harm you or your baby.",
+           "Tiada cara yang terbukti untuk memulakan proses bersalin sendiri di rumah. Ada yang kata makanan atau minuman tertentu, mandi air panas, hubungan kelamin dan ubat herba boleh membantu, tetapi tiada bukti ia berkesan. Keselamatan ubat herba juga tidak diketahui, jadi ia boleh membahayakan anda atau bayi."),
+         ["induce"]),
+        ("📅", "care", x("'Baby will come when it's ready - there's no need to be induced'", "'Bayi akan keluar bila sampai masanya - tak perlu dipercepatkan'"),
+         x("Going well past your due date carries risks. In the UK, induction is offered if labour hasn't started by 41 weeks, because the risk of stillbirth or problems for the baby goes up - and a membrane sweep may be offered from 39 weeks to help labour start. Ask your doctor what your hospital advises, and go in straight away if your baby is moving less.",
+           "Kandungan yang terlalu lewat daripada tarikh jangkaan ada risikonya. Di UK, induksi ditawarkan jika proses bersalin belum bermula pada 41 minggu, kerana risiko bayi meninggal dalam kandungan atau mengalami masalah meningkat - dan 'sapuan membran' mungkin ditawarkan mulai 39 minggu untuk membantu bersalin bermula. Tanya doktor apa nasihat hospital anda, dan pergi segera jika bayi kurang bergerak."),
+         ["induce"]),
+        ("💧", "info", x("'You're not in labour until your waters break'", "'Belum bersalin selagi air ketuban belum pecah'"),
+         x("Your waters are likely to break during labour, but they can also break before it starts - and labour can begin with contractions or a show instead. Whenever your waters break, use a pad (not a tampon) and call your hospital.",
+           "Air ketuban biasanya pecah semasa proses bersalin, tetapi ia juga boleh pecah sebelum bersalin bermula - dan bersalin boleh bermula dengan kontraksi atau keluar lendir (show) dahulu. Bila-bila masa air ketuban pecah, pakai tuala wanita (bukan tampon) dan hubungi hospital."),
+         ["signs"]),
+        ("🛏️", "no", x("'Lie still in bed, and don't eat, once labour starts'", "'Bila mula sakit bersalin, kena baring diam-diam dan jangan makan'"),
+         x("In early labour, it's a good idea to eat and drink something - you'll need the energy later. Staying upright and gently active helps your baby move down into your pelvis and helps your cervix open. Later on, you can walk around or labour in whatever position feels comfortable. Once you're on the labour ward, ask what you can eat and drink.",
+           "Pada peringkat awal bersalin, elok makan dan minum sesuatu - anda perlukan tenaga nanti. Kekal tegak dan bergerak perlahan-lahan membantu bayi turun ke dalam pelvis dan membantu pintu rahim terbuka. Kemudian, anda boleh berjalan atau mengambil apa-apa posisi yang selesa. Apabila sudah berada di wad bersalin, tanya apa yang boleh dimakan dan diminum."),
+         ["stages"]),
+        ("💉", "no", x("'An epidural gives you back pain for life'", "'Epidural menyebabkan sakit belakang seumur hidup'"),
+         x("Your back may be a bit sore for a day or two, but epidurals don't cause long-term backache. An epidural can make the pushing stage longer, so forceps or a vacuum (ventouse) are more likely to be needed - waiting a little longer before you start pushing lowers that chance. Talk through the side effects with the anaesthetist before you decide.",
+           "Belakang mungkin sedikit sakit selama sehari dua, tetapi epidural tidak menyebabkan sakit belakang jangka panjang. Epidural boleh memanjangkan peringkat meneran, jadi forseps atau vakum (ventouse) lebih mungkin diperlukan - menunggu sedikit lebih lama sebelum mula meneran mengurangkan kemungkinan itu. Bincang kesan sampingannya dengan doktor bius sebelum membuat keputusan."),
+         ["pain", "epi"]),
+        ("👶", "info", x("'Any pain relief in labour will harm the baby'", "'Apa-apa ubat tahan sakit semasa bersalin akan membahayakan bayi'"),
+         x("Each option is different. An epidural numbs the nerves that carry the pain and shouldn't make you sleepy. Gas and air takes the edge off the pain and you control it yourself. Pethidine given too close to the birth can affect the baby's breathing - if that happens, a medicine is given to reverse it. Ask at your antenatal visits which options your hospital offers.",
+           "Setiap pilihan berbeza. Epidural mengebaskan saraf yang membawa rasa sakit dan tidak sepatutnya membuat anda mengantuk. Gas (Entonox) mengurangkan rasa sakit dan anda sendiri yang mengawalnya. Pethidine yang diberi terlalu hampir dengan waktu bersalin boleh menjejaskan pernafasan bayi - jika ini berlaku, ubat akan diberi untuk membalikkan kesannya. Tanya semasa lawatan antenatal pilihan apa yang ada di hospital anda."),
+         ["pain"]),
+        ("✂️", "no", x("'Once a caesarean, always a caesarean'", "'Sekali bersalin secara caesarean, selamanya kena caesarean'"),
+         x("Having one caesarean doesn't mean your next baby has to be born the same way. Most women who've had a caesarean can safely have a vaginal birth next time (called VBAC), with some extra monitoring in labour. Some are advised to have another caesarean - your doctor will talk the options through with you.",
+           "Pernah bersalin secara caesarean tidak bermakna anak seterusnya mesti dilahirkan dengan cara yang sama. Kebanyakan wanita yang pernah menjalani caesarean boleh bersalin secara normal dengan selamat pada kali berikutnya (dipanggil VBAC), dengan pemantauan tambahan semasa bersalin. Sesetengahnya dinasihatkan menjalani caesarean sekali lagi - doktor akan menerangkan pilihan yang ada."),
+         ["cs"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("In early labour, breathing exercises, massage and a warm bath or shower may ease the pain. Keep gently active, eat and drink a little, and call your hospital when contractions are regular - or any time you're worried.",
+           "Pada peringkat awal bersalin, senaman pernafasan, urutan dan mandi air suam boleh membantu melegakan sakit. Teruskan bergerak perlahan-lahan, makan dan minum sedikit, dan hubungi hospital apabila kontraksi sudah tetap - atau bila-bila masa anda bimbang."),
+         ["stages", "signs"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Birth beliefs: what doctors say", "Kepercayaan tentang bersalin: apa kata doktor")}</h2>
+<p>{x("Everyone has a story about giving birth. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada cerita tentang bersalin. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure? Ask at your antenatal visits - before labour starts is the best time to talk about your options.", "Tidak pasti? Tanya semasa lawatan antenatal - sebelum bersalin ialah masa terbaik untuk berbincang tentang pilihan anda.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="healthy-pregnancy.html#myths">🤰 {x("Pregnancy beliefs", "Kepercayaan semasa hamil")} →</a> <a class="btn ghost" href="pantang.html#myths">🌿 {x("Pantang beliefs", "Kepercayaan semasa pantang")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -4230,6 +4282,7 @@ def p_birth(lang):
         ("stages", "🪜", "The 3 stages", "3 peringkat", x("8-24 hours first time", "8-24 jam anak sulung"), "", "", False),
         ("pain", "💆", "Pain relief", "Melegakan sakit", x("Epidural, gas & more", "Epidural, gas & lain-lain"), "", "", False),
         ("cs", "✂️", "Caesarean", "Caesarean", x("Planned or emergency", "Dirancang atau kecemasan"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
     body = f"""
 {page_head(x, "👣", "t-birth", x("Pregnant", "Sedang hamil"), x("Signs of labour & giving birth", "Tanda bersalin & proses bersalin"),
@@ -4278,10 +4331,12 @@ def p_birth(lang):
 <li>{x("Labour isn't progressing, or there's heavy bleeding", "Proses bersalin tidak maju, atau pendarahan banyak")}</li></ul>
 <p>{x("If you're anxious about giving birth, talk to your doctor - they'll explain the benefits and risks of each option.", "Jika anda bimbang tentang bersalin, berbincang dengan doktor - mereka akan menerangkan kebaikan dan risiko setiap pilihan.")}</p>
 <p class="tool-links"><a class="btn ghost" href="recovery.html#body">🌷 {x("Wound care after a caesarean", "Penjagaan luka caesarean")} →</a> <a class="btn ghost" href="delivery-cost.html">🏥 {x("Delivery cost", "Kos bersalin")} →</a></p></section>''')}
+{tabpanel("bi", "myths", birth_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t3.PCM), (x("HoSHAS Temerloh: pain relief in labour", "HoSHAS Temerloh: melegakan sakit bersalin"), t3.PAHANG_EPIDURAL),
               ("NHS: signs of labour", "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/"),
-              ("NHS: caesarean", "https://www.nhs.uk/tests-and-treatments/caesarean-section/")])}
+              ("NHS: caesarean", "https://www.nhs.uk/tests-and-treatments/caesarean-section/"),
+              (x("NHS: pain relief in labour", "NHS: melegakan sakit bersalin"), t4.NHS_PAIN_RELIEF), (x("NHS: inducing labour", "NHS: induksi bersalin"), t4.NHS_INDUCE)])}
 """
     write_page(lang, "birth.html", x("Signs of labour, stages of birth & pain relief options", "Tanda bersalin, peringkat bersalin & pilihan melegakan sakit"),
                x("How to tell labour has started (show, waters, contractions), when to go to hospital, the 3 stages of labour, epidural and other pain relief in Malaysian hospitals, and why a caesarean may be needed.",
