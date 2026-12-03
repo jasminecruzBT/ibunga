@@ -438,6 +438,22 @@ NHS_POST_BODY = "https://www.nhs.uk/baby/support-and-services/your-post-pregnanc
 NHS_CS_RECOVERY = "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/"
 # NOT used: 'bleeding must last exactly 40/44 days' (nifas is a religious ruling - left to the Pantang page's own wording);
 #   hair loss after birth (not on the pages read today).
+
+# --- Feelings 'Myths & facts' card on feelings.html (3 Dec 2026, owner: "do all"). No tabs on the page: section id="myths".
+# Read 3 Dec 2026:
+# - NHS 'Postnatal depression' (reviewed 18 Mar 2026): common, usually gets better with treatment; symptoms incl. feeling
+#   guilty or worthless or a bad parent; can begin in pregnancy, soon after birth or up to a year after; baby blues usually
+#   go within 2 weeks - get help if it continues, gets worse or you're struggling; fathers and partners can also have
+#   depression; fear the baby will be taken away "is very rare"; causes not known - stress, lack of sleep, hormonal changes
+#   may be involved; talking therapies, antidepressants - "Many antidepressants are safe to use while breastfeeding"; usually
+#   better in 3-6 months; Do: talk, ask for practical help, short daily walk, sleep and rest, things you enjoy.
+NHS_PND = "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/"
+# - NHS 'Postpartum psychosis' (reviewed 18 Oct 2023): about 1 in 1,000 mothers; serious illness, medical emergency; usually
+#   starts suddenly in the first 2 weeks; hallucinations, delusions, manic/low or rapidly changing mood, very confused;
+#   most make a full recovery with the right treatment.
+NHS_PSYCHOSIS = "https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/"
+# NOT used: meroyan as spirit disturbance (gangguan) - no official health page addresses that belief; the card describes
+#   the symptoms medically instead, without naming or judging the belief.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

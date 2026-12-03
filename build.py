@@ -2645,6 +2645,7 @@ def p_feelings(lang):
 <li>{x("Thoughts of harming yourself or your baby: go to the nearest hospital emergency department or call 999.", "Terfikir untuk mencederakan diri atau bayi: pergi ke jabatan kecemasan hospital terdekat atau hubungi 999.")}</li>
 <li>{x("Talk to someone: Talian HEAL 15555 (Ministry of Health).", "Bercakap dengan seseorang: Talian HEAL 15555 (Kementerian Kesihatan).")}</li>
 <li>{x("Or see your klinik kesihatan or doctor - say how you've been feeling.", "Atau jumpa klinik kesihatan atau doktor - ceritakan perasaan anda.")}</li></ul></aside>
+{feelings_myths(x)}
 <p class="small muted">EPDS: Cox JL, Holden JM, Sagovsky R. Detection of postnatal depression: development of the 10-item Edinburgh Postnatal Depression Scale. British Journal of Psychiatry 1987;150:782-786.
 {x("Score guide per KKM's depression guideline (2019).", "Panduan skor mengikut garis panduan kemurungan KKM (2019).")} <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/CPG_Management_of_MDD_Second_Edition_04092020.pdf" target="_blank" rel="noopener">KKM CPG ↗</a>.
 {x("This check is not a diagnosis.", "Semakan ini bukan diagnosis.")}</p>
@@ -3477,6 +3478,49 @@ def recovery_myths(x):
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("Something doesn't feel right? Ask your klinik - don't wait for your next check-up.", "Ada yang tidak kena? Tanya klinik - jangan tunggu pemeriksaan seterusnya.")}</strong></p>
 <p class="tool-links"><a class="btn ghost" href="pantang.html#myths">🌿 {x("Pantang beliefs: water, food, bathing", "Kepercayaan pantang: air, makanan, mandi")} →</a> <a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a></p></section>"""
+
+
+def feelings_myths(x):
+    """Feelings (EPDS page) > 'Myths & facts' card (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    The page has no tabs, so the card is a section with id="myths". Sources + quotes in content/topics4.py above NHS_PND."""
+    S = {
+        "pnd": (x("NHS: postnatal depression", "NHS: kemurungan selepas bersalin"), t4.NHS_PND),
+        "psy": (x("NHS: postpartum psychosis", "NHS: psikosis selepas bersalin"), t4.NHS_PSYCHOSIS),
+    }
+    rows = [
+        ("🌧️", "no", x("'It's just the baby blues - it'll pass on its own'", "'Itu cuma baby blues - nanti hilanglah sendiri'"),
+         x("Feeling down, anxious or irritable for a few days after the birth is very common, and the baby blues usually go within 2 weeks. If the feelings carry on, get worse, or you're struggling to cope, get help - postnatal depression can start any time in pregnancy or up to a year after the birth, and it's more likely to get better with treatment.",
+           "Rasa sedih, cemas atau mudah marah selama beberapa hari selepas bersalin memang sangat biasa, dan baby blues biasanya hilang dalam masa 2 minggu. Jika perasaan itu berterusan, bertambah teruk, atau anda rasa tidak mampu menghadapinya, dapatkan bantuan - kemurungan selepas bersalin boleh bermula bila-bila masa semasa hamil hingga setahun selepas bersalin, dan lebih mudah pulih dengan rawatan."),
+         ["pnd"]),
+        ("💔", "no", x("'Postnatal depression means you're weak, or a bad mother'", "'Kemurungan selepas bersalin tanda ibu itu lemah, atau ibu yang tidak baik'"),
+         x("Postnatal depression is a common health condition, and it usually gets better with treatment. Stress, lack of sleep and the changes in your hormones may all play a part. Feeling guilty, worthless or like a bad parent is one of its symptoms - not the truth about you.",
+           "Kemurungan selepas bersalin ialah masalah kesihatan yang biasa, dan biasanya pulih dengan rawatan. Tekanan, kurang tidur dan perubahan hormon mungkin semuanya menyumbang. Rasa bersalah, tidak berguna atau rasa diri ibu yang tidak baik ialah salah satu simptomnya - bukan diri anda yang sebenar."),
+         ["pnd"]),
+        ("👶", "no", x("'If I tell the klinik how I feel, they'll take my baby away'", "'Kalau saya beritahu klinik perasaan saya, anak saya akan diambil'"),
+         x("Many mums worry about this, but the NHS says it's very rare. The people looking after you are there to support you in caring for your baby. Getting help early is the best thing you can do for both of you.",
+           "Ramai ibu bimbang tentang perkara ini, tetapi NHS menyatakan ia sangat jarang berlaku. Petugas kesihatan yang menjaga anda ada untuk menyokong anda menjaga bayi. Mendapatkan bantuan awal ialah perkara terbaik untuk anda berdua."),
+         ["pnd"]),
+        ("💊", "no", x("'You can't take medicine for depression while breastfeeding'", "'Tak boleh makan ubat kemurungan semasa menyusu'"),
+         x("Many antidepressants are safe to use while breastfeeding. Tell your doctor you're breastfeeding and they'll prescribe one that suits you. Talking therapies are another option.",
+           "Banyak ubat antidepresan selamat digunakan semasa menyusu. Beritahu doktor bahawa anda menyusu dan doktor akan memberi ubat yang sesuai. Terapi bercakap (kaunseling) juga satu pilihan."),
+         ["pnd"]),
+        ("👨", "no", x("'Only mums get depressed after a baby'", "'Hanya ibu yang boleh murung selepas dapat anak'"),
+         x("Fathers and partners can get depression after having a baby too - if your husband is struggling, he can get help from a doctor as well.",
+           "Bapa dan pasangan juga boleh mengalami kemurungan selepas mendapat anak - jika suami sedang bergelut, dia juga boleh mendapatkan bantuan doktor."),
+         ["pnd"]),
+        ("🚨", "care", x("'Strange behaviour after the birth will settle with rest'", "'Kelakuan pelik selepas bersalin akan pulih sendiri dengan berehat'"),
+         x("Hearing or seeing things that aren't there, strange fears or beliefs, feeling very confused, or a mood that's suddenly very high or swinging fast - usually in the first 2 weeks - can be postpartum psychosis. It's a serious illness and a medical emergency: go to hospital or call 999. With the right treatment, most mothers make a full recovery.",
+           "Mendengar atau melihat sesuatu yang tiada, rasa takut atau kepercayaan yang pelik, sangat keliru, atau emosi yang tiba-tiba terlalu gembira atau berubah-ubah dengan cepat - biasanya dalam 2 minggu pertama - mungkin tanda psikosis selepas bersalin. Ia penyakit serius dan satu kecemasan perubatan: pergi ke hospital atau hubungi 999. Dengan rawatan yang betul, kebanyakan ibu pulih sepenuhnya."),
+         ["psy"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Talk about your feelings to someone you trust or a health worker. Ask for help with practical things like cooking, chores and looking after the baby so you can rest and sleep. A short walk each day and small things you enjoy can help too.",
+           "Ceritakan perasaan anda kepada orang yang anda percayai atau petugas kesihatan. Minta bantuan untuk perkara harian seperti memasak, kerja rumah dan menjaga bayi supaya anda dapat berehat dan tidur. Berjalan sebentar setiap hari dan melakukan perkara kecil yang anda suka juga membantu."),
+         ["pnd"]),
+    ]
+    return f"""<section class="card" id="myths"><h2>🧐 {x("Beliefs about feelings after birth: what doctors say", "Kepercayaan tentang emosi selepas bersalin: apa kata doktor")}</h2>
+<p>{x("Some beliefs stop mums getting help when they need it. Here's what doctors say, and why. Tap a source to read it yourself.", "Sesetengah kepercayaan menghalang ibu mendapatkan bantuan apabila perlu. Ini kata doktor, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("You don't have to cope alone. Talian HEAL 15555, your klinik kesihatan, or 999 in an emergency.", "Anda tidak perlu menghadapinya seorang diri. Talian HEAL 15555, klinik kesihatan, atau 999 jika kecemasan.")}</strong></p></section>"""
 
 
 def jaundice_remedies(x):
