@@ -47,10 +47,10 @@ NAV = [
     # top level so it's one tap away from any page (owner asked for it in the menu, 3 Dec 2026)
     ("klinik.html", "My klinik's number", "Nombor klinik saya", "📞", "t-klinik"),
     ("#before", "Before pregnancy", "Sebelum hamil", "🌱", ""),
-    # journey order (owner's pick, 3 Dec 2026): get ready (folic acid ~3 months before), try, then test
-    ("planning.html", "Planning a pregnancy", "Persediaan hamil", "📝", "t-plan"),
+    # owner's order (3 Dec 2026, changed from journey order the same day): fertile days, early signs, then planning
     ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
     ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
+    ("planning.html", "Planning a pregnancy", "Persediaan hamil", "📝", "t-plan"),
     ("#preg", "Pregnant", "Sedang hamil", "🤰", ""),
     # ordered by what a pregnant mum is most likely to need: her week and check-ups, "is this normal?",
     # staying healthy, then getting ready for the birth, names, and the money pages
@@ -2125,11 +2125,15 @@ BAG = [
 def p_bag(lang):
     x = tr(lang)
     secs = []
+    # under the Documents list (3 Dec 2026): the baby's record book isn't packed - it's given after the birth
+    rb_note = (f'<p class="hint">📘 {x("After the birth, your baby gets their own health record book. Keep it with your pink book and bring it to every klinik visit.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri. Simpan bersama buku pink anda dan bawa setiap kali ke klinik.")} '
+               f'<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>')
     for te, tm, items in BAG:
         lis = "".join(
             f'<li><label class="check"><input type="checkbox" data-key="{k}"> {esc(x(en, ms))}</label>'
             f'{shop(k, q, x) if q else ""}</li>' for k, en, ms, q in items)
-        secs.append(f'<section class="card"><h2>{esc(x(te, tm))}</h2><ul class="checklist">{lis}</ul></section>')
+        note = rb_note if te == "Documents" else ""
+        secs.append(f'<section class="card"><h2>{esc(x(te, tm))}</h2><ul class="checklist">{lis}</ul>{note}</section>')
     icons = ["📄", "🤰", "👶", "👨"]
     bag_tabs = tabbar(x, "bag", [(f"s{i}", icons[i], te, tm, f"0 / {len(items)}", "", "", True) for i, (te, tm, items) in enumerate(BAG)],
                       prompt=x("Pack one part at a time:", "Kemas satu bahagian pada satu masa:"))
