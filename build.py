@@ -1225,6 +1225,8 @@ def p_breastmilk(lang):
 <li>{x("Several soft yellow poos a day in the early weeks.", "Beberapa kali najis kuning yang lembut sehari pada minggu-minggu awal.")}</li>
 <li>{x("Baby is alert, shows hunger at times and seems satisfied after feeds.", "Bayi cergas, menunjukkan lapar sekali-sekala dan nampak puas selepas menyusu.")}</li>
 <li>{x("Losing a little weight in the first 3-4 days is normal. KKM: if baby has lost 5-10% of birth weight by day 5-6, see the klinik doctor; more than 10%, go to hospital.", "Turun sedikit berat badan dalam 3-4 hari pertama adalah normal. KKM: jika bayi turun 5-10% berat lahir pada hari ke-5 hingga 6, jumpa doktor klinik; lebih 10%, pergi ke hospital.")}</li></ul>
+<p class="hint">📘 {x("Your klinik weighs your baby at each check-up and writes it in the baby's health record book.", "Klinik menimbang bayi setiap kali pemeriksaan dan mencatatnya dalam buku rekod kesihatan bayi.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 <a class="btn ghost" href="baby-log.html">📝 {x("Count feeds & nappies", "Kira susuan & lampin")} →</a></section>''')}
 {tabpanel("bf", "problems", f'''<section class="card"><h2>{x("Sore or cracked nipples", "Puting sakit atau merekah")}</h2>
 <p>{x("Usually caused by the baby not being positioned or attached well. If every feed hurts, or your nipples crack or bleed, get help from your klinik nurse soon.", "Biasanya kerana kedudukan atau pelekapan bayi kurang betul. Jika setiap kali menyusu terasa sakit, atau puting merekah atau berdarah, dapatkan bantuan jururawat klinik segera.")}</p></section>
@@ -1869,6 +1871,8 @@ def p_pantang(lang):
     <button type="button" class="btn" id="p-go">{x("Make my timeline", "Buat jadual saya")}</button>
   </div>
   <div id="p-result" aria-live="polite"></div>
+  <p class="hint">📘 {x("Your baby's jabs and klinik check-ups are written in their health record book - bring it to every visit.", "Suntikan dan pemeriksaan klinik bayi dicatat dalam buku rekod kesihatannya - bawa setiap kali ke klinik.")}
+  <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
 </div>
 <div class="dpanel" role="tabpanel" id="tp-pt-trad" aria-labelledby="tb-pt-trad" data-group="pt" data-tab="trad">
@@ -2933,6 +2937,8 @@ def p_babylog(lang):
   <div class="stats log-stats" id="log-sum"></div>
   <ul class="log-list" id="log-list"></ul>
   <p class="hint">{x("Tap ✕ to remove a mistake. Records older than 60 days are cleared automatically.", "Tekan ✕ untuk membuang kesilapan. Rekod lebih 60 hari dipadam secara automatik.")}</p>
+  <p class="hint">📘 {x("This log stays on your phone. Your baby's weight, jabs and check-ups are kept in their health record book - the klinik fills it in.", "Log ini kekal dalam telefon anda. Berat, suntikan dan pemeriksaan bayi disimpan dalam buku rekod kesihatannya - klinik yang mengisinya.")}
+  <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
 <p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a>
 <a class="btn ghost" href="baby-health.html">🩺 {x("When to see the klinik", "Bila perlu ke klinik")} →</a></p>
@@ -3630,7 +3636,9 @@ def p_birth(lang):
 {tabpanel("bi", "stages", f'''<ol class="steps">
 <li><strong>{x("Stage 1: the cervix opens", "Peringkat 1: pintu rahim terbuka")}</strong><br>{x("From the start of labour until the cervix is fully open (10 cm). Usually 8 to 24 hours for a first baby, 3 to 12 hours after that. The early (latent) phase is up to 4 cm; active labour is from 4 cm. Moving around or changing position can help.", "Dari permulaan bersalin sehingga pintu rahim terbuka penuh (10 cm). Biasanya 8 hingga 24 jam untuk anak sulung, 3 hingga 12 jam untuk anak seterusnya. Fasa awal (laten) sehingga 4 cm; fasa aktif bermula dari 4 cm. Bergerak atau menukar posisi boleh membantu.")}</li>
 <li><strong>{x("Stage 2: your baby is born", "Peringkat 2: bayi dilahirkan")}</strong><br>{x("From fully open until your baby is born - usually within 1 hour. Push when you feel the urge.", "Dari pintu rahim terbuka penuh sehingga bayi lahir - biasanya dalam masa 1 jam. Teran apabila anda rasa hendak meneran.")}</li>
-<li><strong>{x("Stage 3: the placenta comes out", "Peringkat 3: uri dikeluarkan")}</strong><br>{x("Usually 15 to 30 minutes. Staff give you an injection straight after the birth to help the placenta come out and reduce bleeding.", "Biasanya 15 hingga 30 minit. Petugas akan memberi suntikan sejurus selepas bayi lahir untuk membantu uri keluar dan mengurangkan pendarahan.")}</li></ol>''')}
+<li><strong>{x("Stage 3: the placenta comes out", "Peringkat 3: uri dikeluarkan")}</strong><br>{x("Usually 15 to 30 minutes. Staff give you an injection straight after the birth to help the placenta come out and reduce bleeding.", "Biasanya 15 hingga 30 minit. Petugas akan memberi suntikan sejurus selepas bayi lahir untuk membantu uri keluar dan mengurangkan pendarahan.")}</li></ol>
+<p class="hint">📘 {x("After the birth, your baby gets their own health record book - their birth details and first jabs (BCG and hepatitis B) are written in it.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri - maklumat kelahiran dan suntikan pertama (BCG dan hepatitis B) dicatat di dalamnya.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>''')}
 {tabpanel("bi", "pain", f'''<p class="dp-intro">{x("Not every hospital offers every method - ask at your antenatal visits what yours has.", "Tidak semua hospital menawarkan semua kaedah - tanya semasa lawatan antenatal apa yang ada di hospital pilihan anda.")}</p>
 <ul class="price-list">
 <li><span><strong>{x("Epidural", "Epidural")}</strong> - {x("medicine through a thin tube in your lower back. Only given by an anaesthetist, so only in hospitals with one. Takes about 30-40 minutes to set up and work.", "ubat melalui tiub halus di bahagian bawah belakang. Hanya diberi oleh doktor bius, jadi hanya di hospital yang mempunyai doktor bius. Mengambil masa lebih kurang 30-40 minit untuk disediakan dan berkesan.")}</span><strong>{x("Most effective", "Paling berkesan")}</strong></li>
