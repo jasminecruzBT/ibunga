@@ -474,6 +474,26 @@ NHS_INFERTILITY = "https://www.nhs.uk/conditions/infertility/"
 NHS_INF_CAUSES = "https://www.nhs.uk/conditions/infertility/causes/"
 # NOT used: lying with legs raised after sex; 'you can't get pregnant during your period' (not stated on the pages read);
 #   makjun / traditional fertility tonics by name.
+
+# --- Growth 'Myths & facts' tab on growth.html (3 Dec 2026, owner: "do all"). Read 3 Dec 2026:
+# - NHS 'Baby height and weight' (reviewed 20 Sep 2023): normal to lose some weight in the first few days; weighed in the
+#   first 2 weeks; most at or above birthweight by 3 weeks; midwife/health visitor supports if a large loss or not regained
+#   by 3 weeks; may go up or down 1 centile line, less common to cross 2 - talk to a health visitor; "All babies are
+#   different" - chart won't look like another baby's, even a sibling's; growth recorded in the red book.
+NHS_BABY_WEIGHT = "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/"
+# - NHS 'Help your baby learn to talk' (reviewed 26 Apr 2023): dummy only at sleep time - hard to learn to talk with a
+#   dummy in; stop by 12 months; limit daily TV - playing and stories more helpful; more than one language can be an
+#   advantage - talk in whatever language feels comfortable, one parent one language, children adapt very well; worried
+#   about speech - GP/health visitor, referral to speech and language therapy.
+NHS_TALK = "https://www.nhs.uk/baby/babys-development/play-and-learning/help-your-baby-learn-to-talk/"
+# - WHO news release 24 Apr 2019, 'To grow up healthy, children need to sit less and play more' (under-5 guidelines):
+#   infants under 1 - active several times a day, floor play, at least 30 minutes tummy time for those not yet mobile; not
+#   restrained more than 1 hour at a time (prams, high chairs, carriers); screen time not recommended; reading and
+#   storytelling with a caregiver encouraged. 1-2 years - for 1-year-olds sedentary screen time not recommended; age 2 no
+#   more than 1 hour, less is better.
+WHO_UNDER5 = "https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more"
+# NOT used: 'a chubby baby is a healthy baby' (no page read today addresses it for under-2s); bow legs / standing early
+#   (NHS bow-legs page 404); 'boys talk later' (CDC page refused the fetch today).
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

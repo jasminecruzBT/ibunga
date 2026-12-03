@@ -3566,6 +3566,51 @@ def fertility_myths(x):
 <p class="petua-go"><strong>{x("Worried? See a doctor together - fertility checks are for both of you.", "Bimbang? Jumpa doktor bersama-sama - pemeriksaan kesuburan untuk suami dan isteri.")}</strong></p></section>"""
 
 
+def growth_myths(x):
+    """Baby's growth > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    Sources + quotes in content/topics4.py above NHS_BABY_WEIGHT. Baby walkers are on baby-health.html#myths."""
+    S = {
+        "wt": (x("NHS: baby height and weight", "NHS: tinggi dan berat bayi"), t4.NHS_BABY_WEIGHT),
+        "talk": (x("NHS: help your baby learn to talk", "NHS: bantu bayi belajar bercakap"), t4.NHS_TALK),
+        "who": (x("WHO: activity, screens and sleep for under-5s", "WHO: aktiviti, skrin dan tidur kanak-kanak bawah 5 tahun"), t4.WHO_UNDER5),
+    }
+    rows = [
+        ("⚖️", "no", x("'Baby lost weight after birth - there must be something wrong with the milk'", "'Berat bayi turun selepas lahir - mesti susu tak cukup'"),
+         x("It's normal for babies to lose some weight in the first few days after birth. Your baby will be weighed in the first 2 weeks to check they're getting it back, and most babies are at or above their birth weight by 3 weeks. Your nurse will help you if your baby loses a lot of weight or hasn't got back to their birth weight by then.",
+           "Memang normal berat bayi turun sedikit dalam beberapa hari pertama selepas lahir. Bayi akan ditimbang dalam 2 minggu pertama untuk memastikan beratnya naik semula, dan kebanyakan bayi kembali ke berat lahir atau lebih dalam masa 3 minggu. Jururawat akan membantu jika berat bayi turun dengan banyak atau belum kembali ke berat lahir pada masa itu."),
+         ["wt"]),
+        ("📊", "no", x("'Baby should be as big as other babies the same age'", "'Bayi kena sama besar dengan bayi lain yang sebaya'"),
+         x("All babies are different - your baby's growth chart won't look the same as another baby's, not even a brother's or sister's. What matters is steady growth: going up or down by 1 line on the chart is common, but if your baby crosses 2 lines, talk to your klinik.",
+           "Setiap bayi berbeza - carta tumbesaran bayi anda tidak akan sama dengan bayi lain, walaupun abang atau kakaknya sendiri. Yang penting ialah tumbesaran yang tetap: naik atau turun 1 garisan pada carta adalah biasa, tetapi jika bayi melintasi 2 garisan, berbincang dengan klinik."),
+         ["wt"]),
+        ("📺", "no", x("'Cartoons and videos help baby learn to talk'", "'Kartun dan video bantu bayi cepat bercakap'"),
+         x("WHO says screen time isn't recommended for babies under 1, or for 1-year-olds, and no more than 1 hour a day at age 2 - less is better. Playing, talking, singing and reading stories together help much more with learning to talk.",
+           "WHO menyatakan masa skrin tidak disyorkan untuk bayi bawah 1 tahun, atau kanak-kanak berumur 1 tahun, dan tidak lebih daripada 1 jam sehari pada umur 2 tahun - lebih kurang lebih baik. Bermain, bercakap, menyanyi dan membaca cerita bersama lebih membantu anak belajar bercakap."),
+         ["who", "talk"]),
+        ("🗣️", "no", x("'Two languages at home will confuse baby and make them talk late'", "'Dua bahasa di rumah akan mengelirukan bayi dan buat dia lambat bercakap'"),
+         x("Growing up with more than one language can be an advantage for children's learning. Talk to your baby in whatever language feels comfortable to you - if one parent uses one language and the other uses another, children adapt very well.",
+           "Membesar dengan lebih daripada satu bahasa boleh menjadi kelebihan dalam pembelajaran anak. Bercakaplah dengan bayi dalam bahasa yang paling selesa bagi anda - jika ibu menggunakan satu bahasa dan ayah bahasa yang lain, kanak-kanak boleh menyesuaikan diri dengan sangat baik."),
+         ["talk"]),
+        ("🍭", "no", x("'Let baby keep the dummy (puting) in all day'", "'Biarkan bayi hisap puting sepanjang hari'"),
+         x("It's hard to learn to talk with a dummy in your mouth. Only offer it when it's time for sleep, and aim to stop using it completely by 12 months.",
+           "Susah untuk belajar bercakap jika ada puting dalam mulut. Beri puting hanya pada waktu tidur, dan cuba hentikan sepenuhnya menjelang umur 12 bulan."),
+         ["talk"]),
+        ("🛒", "care", x("'Baby is fine sitting in the bouncer, stroller or carrier all day'", "'Tak apa bayi duduk dalam bouncer, stroller atau kerusi sepanjang hari'"),
+         x("WHO says babies shouldn't be strapped in a pram, stroller, high chair or carrier for more than 1 hour at a time. Babies need active play on the floor several times a day - and babies who can't crawl yet need at least 30 minutes of tummy time, spread through the day, while they're awake.",
+           "WHO menyatakan bayi tidak sepatutnya diikat dalam kereta sorong, stroller, kerusi makan atau dukungan lebih daripada 1 jam pada satu masa. Bayi perlu bermain secara aktif di atas lantai beberapa kali sehari - dan bayi yang belum boleh merangkak perlukan sekurang-kurangnya 30 minit masa meniarap, dibahagikan sepanjang hari, ketika berjaga."),
+         ["who"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Play on the floor, tummy time, and lots of talking, singing and reading together. Take your baby's health record book to every weighing so the klinik can follow their growth. Worried about their speech or development? Talk to your klinik - they can refer your child to a speech and language therapist if needed.",
+           "Bermain di atas lantai, masa meniarap, dan banyak bercakap, menyanyi dan membaca bersama. Bawa buku rekod kesihatan bayi setiap kali menimbang supaya klinik dapat memantau tumbesarannya. Bimbang tentang pertuturan atau perkembangannya? Berbincang dengan klinik - mereka boleh merujuk anak kepada ahli terapi pertuturan dan bahasa jika perlu."),
+         ["who", "talk", "wt"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Growth beliefs: what doctors say", "Kepercayaan tentang tumbesaran: apa kata doktor")}</h2>
+<p>{x("Everyone compares babies. Here's what doctors say about the common beliefs on growing and learning, and why. Tap a source to read it yourself.", "Semua orang suka membandingkan bayi. Ini kata doktor tentang kepercayaan yang biasa didengar tentang tumbesaran dan pembelajaran, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("If something worries you, ask your klinik early.", "Jika ada yang membimbangkan, tanya klinik lebih awal.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🚶 {x("Baby walkers, teething & more", "Baby walker, tumbuh gigi & lain-lain")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("Solid food beliefs", "Kepercayaan tentang makanan pejal")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3676,6 +3721,7 @@ def p_growth(lang):
         ("measure", "📏", "Weight & length", "Berat & panjang", x("WHO chart", "Carta WHO"), "0-2 years", "0-2 tahun", False),
         ("milestones", "🧩", "Milestones", "Perkembangan", x("2-24 months", "2-24 bulan"), "", "", False),
         ("sleep", "😴", "Sleep", "Tidur", x("Hours & safe sleep", "Jam & tidur selamat"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to check?", "Apa yang anda mahu semak?"))
     body = f"""
 {page_head(x, "📈", "t-growth", x("Mum & kids", "Ibu & anak"), x("Baby's growth", "Tumbesaran bayi"),
@@ -3705,6 +3751,7 @@ def p_growth(lang):
 <section class="card"><h2>🛏️ {x("Safe sleep", "Tidur selamat")}</h2><ul>{safe}</ul></section>
 {src_line(x, [("AASM 2016", "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"), ("National Sleep Foundation", "https://www.thensf.org/how-many-hours-of-sleep-do-you-really-need/"),
               (x("MyHEALTH: baby sleep", "MyHEALTH: gaya tidur bayi"), "http://www.myhealth.gov.my/gaya-tidur-bayi/")])}''')}
+{tabpanel("gr", "myths", growth_myths(x))}
 {ad("in_content", x)}
 """
     write_page(lang, "growth.html", x("Baby growth chart (WHO), milestones & sleep", "Carta tumbesaran bayi (WHO), perkembangan & tidur"),
