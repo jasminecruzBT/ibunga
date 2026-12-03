@@ -4205,25 +4205,41 @@ def p_newborn_care(lang):
 <aside class="box danger"><h2>{x("Take your baby to hospital if they:", "Bawa bayi ke hospital jika bayi:")}</h2><ul>{hosp}</ul>
 <p><a href="baby-health.html">{x("More danger signs", "Tanda bahaya lain")} →</a> · {x("Emergency: call 999.", "Kecemasan: hubungi 999.")}</p></aside>
 {tabs}
-{tabpanel("nc", "cord", f'''<section class="card"><ul>
-<li>{x("The cord stump usually drops off in 1 to 2 weeks. Until then, keep it clean and dry.", "Tunggul tali pusat biasanya tanggal dalam 1 hingga 2 minggu. Sehingga itu, pastikan ia bersih dan kering.")}</li>
-<li>{x("Leave it open to the air - no dressing, bandage or binding over it. It dries and shrivels on its own.", "Biarkan terdedah kepada udara - jangan tutup dengan kain balut atau ikat. Ia akan kering dan mengecut dengan sendirinya.")}</li>
-<li>{x("Gently clean where the cord meets the tummy at least once a day, or whenever it's damp.", "Bersihkan perlahan-lahan pangkal tali pusat (di tempat ia bertemu perut) sekurang-kurangnya sekali sehari, atau setiap kali ia lembap.")}</li>
-<li>{x("Keep wee and poo away from it. If it gets dirty, wash it with clean water and dry it with clean cotton or gauze.", "Jauhkan dari air kencing dan najis. Jika kotor, basuh dengan air bersih dan keringkan dengan kapas atau kain kasa yang bersih.")}</li>
-<li>{x("Damp or smelly? Clean it with the alcohol swabs the hospital gave you when you went home.", "Lembap atau berbau? Bersihkan dengan kapas alkohol yang diberi oleh hospital semasa anda pulang.")}</li>
-<li>{x("A spot of blood on the nappy when it falls off is normal.", "Setitik darah pada lampin ketika ia tanggal adalah normal.")}</li>
-<li><strong>{x("See a doctor if you see pus or redness, your baby cries when you touch it, or bleeding is more than spots or lasts more than a few days.", "Jumpa doktor jika ada nanah atau kemerahan, bayi menangis apabila disentuh, atau pendarahan lebih daripada beberapa titik atau berlarutan beberapa hari.")}</strong></li>
-<li><strong>{x("Never put ash or 'celak mata' on the stump.", "Jangan letak abu atau celak mata pada tunggul tali pusat.")}</strong></li></ul>
+{tabpanel("nc", "cord", f'''<section class="card"><h2>{x("What you'll see", "Apa yang akan anda lihat")}</h2>
+<ol class="timeline tl2">
+<li><span class="tl-ico" aria-hidden="true">🍂</span><div><span class="when">{x("First days", "Hari-hari awal")}</span>{x("It dries and shrivels on its own", "Ia kering dan mengecut sendiri")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">📅</span><div><span class="when">{x("1 to 2 weeks", "1 hingga 2 minggu")}</span>{x("It drops off", "Ia tanggal")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">🩸</span><div><span class="when">{x("When it falls off", "Semasa tanggal")}</span>{x("A spot of blood on the nappy - normal", "Setitik darah pada lampin - normal")}</div></li>
+</ol>
+<h2>{x("Every day", "Setiap hari")}</h2>
+<ul class="care-list">
+<li><span class="tl-ico" aria-hidden="true">🌬️</span>{x("Leave it open to the air - no bandage or binding", "Biarkan terdedah - jangan balut atau ikat")}</li>
+<li><span class="tl-ico" aria-hidden="true">🧼</span>{x("Gently clean the base once a day, or when it's damp", "Bersihkan pangkalnya perlahan-lahan sekali sehari, atau bila lembap")}</li>
+<li><span class="tl-ico" aria-hidden="true">💧</span>{x("Wee or poo on it? Wash with clean water, then dry with clean cotton or gauze", "Terkena kencing atau najis? Basuh dengan air bersih, kemudian keringkan dengan kapas atau kain kasa bersih")}</li>
+<li><span class="tl-ico" aria-hidden="true">🧴</span>{x("Damp or smelly? Use the alcohol swabs from the hospital", "Lembap atau berbau? Guna kapas alkohol dari hospital")}</li></ul>
+<h2>{x("See a doctor if", "Jumpa doktor jika")}</h2>
+<ul class="care-list">
+<li><span class="tl-ico" aria-hidden="true">🟡</span>{x("Pus or redness", "Ada nanah atau kemerahan")}</li>
+<li><span class="tl-ico" aria-hidden="true">😣</span>{x("Your baby cries when you touch it", "Bayi menangis apabila disentuh")}</li>
+<li><span class="tl-ico" aria-hidden="true">🩸</span>{x("More than a few spots of blood, or bleeding for days", "Darah lebih daripada beberapa titik, atau berlarutan beberapa hari")}</li></ul>
+<p><strong>🚫 {x("Never put ash or 'celak mata' on the stump.", "Jangan letak abu atau celak mata pada tunggul tali pusat.")}</strong></p>
 {photo_fold(x, "cord")}</section>''')}
-{tabpanel("nc", "bath", f'''<section class="card"><ul>
-<li>{x("KKM: don't bath your baby in the first 6 hours after birth - keep them warm with skin-to-skin contact.", "KKM: jangan mandikan bayi dalam 6 jam pertama selepas lahir - pastikan bayi kekal hangat melalui sentuhan kulit ke kulit.")}</li>
-<li>{x("You don't need to bath your baby every day. On other days, wash the face, neck, hands and bottom (top and tail).", "Bayi tidak perlu dimandikan setiap hari. Pada hari lain, cukup lap muka, leher, tangan dan punggung.")}</li>
-<li>{x("Make the room warm and get everything ready first: warm water, 2 towels, cotton wool, a clean nappy and clothes.", "Pastikan bilik hangat dan sediakan semua barang dahulu: air suam, 2 tuala, kapas, lampin dan pakaian bersih.")}</li>
-<li>{x("Run the cold water first, then add hot. Check it with your wrist or elbow and mix well so there are no hot patches.", "Masukkan air sejuk dahulu, kemudian air panas. Uji dengan pergelangan tangan atau siku dan kacau sebati supaya tiada bahagian yang panas.")}</li>
-<li>{x("Eyes: wipe from the nose outwards with cotton wool dipped in warm water - a fresh piece for each eye. Never put cotton buds inside the ears.", "Mata: lap dari arah hidung ke luar dengan kapas yang dicelup air suam - guna kapas baharu untuk setiap mata. Jangan masukkan putik kapas ke dalam telinga.")}</li>
-<li>{x("Not straight after a feed, or when your baby is hungry or tired.", "Elakkan sejurus selepas menyusu, atau ketika bayi lapar atau letih.")}</li>
-<li><strong>{x("Never leave your baby alone in the bath, even for a second.", "Jangan tinggalkan bayi seorang diri semasa mandi, walaupun sesaat.")}</strong></li>
-<li>{x("Jaundiced (kuning) baby: don't bath them in herbal water - see the Jaundice & G6PD tab.", "Bayi kuning: jangan mandikan dengan air herba - lihat bahagian Kuning & G6PD.")} <a href="#jaundice">→</a></li></ul></section>''')}
+{tabpanel("nc", "bath", f'''<section class="card"><h2>{x("When", "Bila")}</h2>
+<ul class="care-list">
+<li><span class="tl-ico" aria-hidden="true">🕕</span>{x("Not in the first 6 hours after birth (KKM) - keep baby warm skin-to-skin", "Bukan dalam 6 jam pertama selepas lahir (KKM) - hangatkan bayi dengan sentuhan kulit ke kulit")}</li>
+<li><span class="tl-ico" aria-hidden="true">📅</span>{x("Not every day - on other days, just wipe the face, neck, hands and bottom", "Tak perlu setiap hari - hari lain, cukup lap muka, leher, tangan dan punggung")}</li>
+<li><span class="tl-ico" aria-hidden="true">🍼</span>{x("Not straight after a feed, or when baby is hungry or tired", "Bukan sejurus selepas menyusu, atau bila bayi lapar atau letih")}</li></ul>
+<h2>{x("Get ready first", "Sediakan dahulu")}</h2>
+<div class="chips-static"><span class="chip-static">🌡️ {x("Warm room", "Bilik hangat")}</span><span class="chip-static">🫗 {x("Warm water", "Air suam")}</span><span class="chip-static">🧺 {x("2 towels", "2 tuala")}</span><span class="chip-static">☁️ {x("Cotton wool", "Kapas")}</span><span class="chip-static">🧷 {x("Clean nappy", "Lampin bersih")}</span><span class="chip-static">👕 {x("Clothes", "Pakaian")}</span></div>
+<h2>{x("Step by step", "Langkah demi langkah")}</h2>
+<ol class="timeline tl2">
+<li><span class="tl-ico" aria-hidden="true">🚿</span><div><span class="when">{x("Water", "Air")}</span>{x("Cold first, then add hot", "Air sejuk dahulu, kemudian air panas")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">💪</span><div><span class="when">{x("Test", "Uji")}</span>{x("With your wrist or elbow - mix well, no hot patches", "Dengan pergelangan tangan atau siku - kacau sebati, tiada bahagian panas")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">👁️</span><div><span class="when">{x("Eyes", "Mata")}</span>{x("Cotton wool in warm water, nose outwards - a fresh piece for each eye", "Kapas dicelup air suam, dari hidung ke luar - kapas baharu untuk setiap mata")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">👂</span><div><span class="when">{x("Ears", "Telinga")}</span>{x("No cotton buds inside", "Jangan masukkan putik kapas")}</div></li>
+</ol>
+<p><strong>🚫 {x("Never leave your baby alone in the bath, even for a second.", "Jangan tinggalkan bayi seorang diri semasa mandi, walaupun sesaat.")}</strong></p>
+<p class="small muted">🟡 {x("Jaundiced (kuning) baby? No herbal baths.", "Bayi kuning? Jangan mandikan dengan air herba.")} <a href="#jaundice">{x("Jaundice & G6PD", "Kuning & G6PD")} →</a></p></section>''')}
 {tabpanel("nc", "bcg", f'''<section class="card"><h2>{x("What you'll see", "Apa yang akan anda lihat")}</h2>
 <ol class="timeline tl2">
 <li><span class="tl-ico" aria-hidden="true">💉</span><div><span class="when">{x("Before going home", "Sebelum pulang")}</span>{x("BCG jab (against TB), plus the first hepatitis B jab", "Suntikan BCG (cegah tibi) dan suntikan pertama hepatitis B")}</div></li>

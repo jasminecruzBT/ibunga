@@ -504,6 +504,8 @@ html.pinned .chat-panel { right: 24px; }
 .tl2 .badge { margin-left: 4px; }
 .care-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
 .care-list li { display: flex; gap: 12px; align-items: center; margin: 0; }
+.card > .chips-static { margin: 8px 0 12px; }
+.card > h2 + .timeline { margin-top: 6px; }
 .trad-grid { display: grid; gap: 10px; }
 .trad-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .trad-card h3 { margin: 8px 0 6px; font-size: .98rem; }
