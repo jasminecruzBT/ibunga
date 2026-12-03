@@ -348,7 +348,7 @@ JS_STR["en"].update({
     "solOneSmall": "until then: no salt, sugar, juice or honey",
     "grPctW": "Heavier than about {p} in 100 babies of the same age and sex.", "grPctL": "Longer than about {p} in 100 babies of the same age and sex.",
     "grOk": "Within the usual range.", "grLow": "Below the usual range - ask your klinik to check.", "grHigh": "Above the usual range - ask your klinik to check.",
-    "grMed": "Middle (median) for this age: {w} kg · {l} cm", "grAge": "{m} months old", "grAgeAt": "Age when weighed: {a} ({date})", "grHist": "Saved measurements", "grDel": "Delete",
+    "grMed": "Middle (median) for this age: {w} kg · {l} cm", "grAge": "{m} months old", "grAgeAt": "Age when weighed: {a} ({date})", "grHist": "Saved measurements", "grDel": "Delete", "grDelQ": "Delete this measurement?", "sureYes": "Yes", "sureNo": "Cancel",
     "grWhen": "Date", "grW": "Weight", "grL": "Length",
     "grNeed": "Enter the birth date, the date measured and the weight or length.", "grOld": "This WHO chart covers birth to 2 years. For older children, use the chart in your child's health book.",
 })
@@ -373,7 +373,7 @@ JS_STR["ms"].update({
     "solOneSmall": "sebelum itu: tiada garam, gula, jus atau madu",
     "grPctW": "Lebih berat daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.", "grPctL": "Lebih panjang daripada lebih kurang {p} daripada 100 bayi sebaya dan sama jantina.",
     "grOk": "Dalam julat biasa.", "grLow": "Di bawah julat biasa - minta klinik menyemak.", "grHigh": "Di atas julat biasa - minta klinik menyemak.",
-    "grMed": "Nilai tengah (median) untuk umur ini: {w} kg · {l} cm", "grAge": "Umur {m} bulan", "grAgeAt": "Umur semasa ditimbang: {a} ({date})", "grHist": "Ukuran yang disimpan", "grDel": "Padam",
+    "grMed": "Nilai tengah (median) untuk umur ini: {w} kg · {l} cm", "grAge": "Umur {m} bulan", "grAgeAt": "Umur semasa ditimbang: {a} ({date})", "grHist": "Ukuran yang disimpan", "grDel": "Padam", "grDelQ": "Padam ukuran ini?", "sureYes": "Ya", "sureNo": "Batal",
     "grWhen": "Tarikh", "grW": "Berat", "grL": "Panjang",
     "grNeed": "Masukkan tarikh lahir, tarikh diukur dan berat atau panjang.", "grOld": "Carta WHO ini untuk lahir hingga 2 tahun. Untuk kanak-kanak lebih besar, guna carta dalam buku kesihatan anak.",
 })
@@ -382,13 +382,13 @@ JS_STR["ms"].update({
 JS_STR["en"].update({
     "log_fl": "Breastfeed - left", "log_fr": "Breastfeed - right", "log_fb": "Bottle feed", "log_wet": "Wet nappy", "log_dirty": "Dirty nappy",
     "log_sleep": "Fell asleep", "log_wake": "Woke up", "logToday": "Today", "logYesterday": "Yesterday", "logFeeds": "Feeds", "logWet": "Wet nappies",
-    "logDirty": "Dirty nappies", "logSleep": "Sleep", "logH": "h", "logDel": "Remove", "logEmpty": "Nothing recorded on this day yet.",
+    "logDirty": "Dirty nappies", "logSleep": "Sleep", "logH": "h", "logDel": "Remove", "logDelQ": "Remove this entry?", "logEmpty": "Nothing recorded on this day yet.",
     "logSince": "Last feed {t} ago", "logJustNow": "Last feed just now", "logAsleep": "asleep since {t}",
 })
 JS_STR["ms"].update({
     "log_fl": "Menyusu - kiri", "log_fr": "Menyusu - kanan", "log_fb": "Susu botol", "log_wet": "Lampin basah", "log_dirty": "Lampin kotor",
     "log_sleep": "Mula tidur", "log_wake": "Bangun", "logToday": "Hari ini", "logYesterday": "Semalam", "logFeeds": "Susuan", "logWet": "Lampin basah",
-    "logDirty": "Lampin kotor", "logSleep": "Tidur", "logH": "j", "logDel": "Buang", "logEmpty": "Belum ada rekod pada hari ini.",
+    "logDirty": "Lampin kotor", "logSleep": "Tidur", "logH": "j", "logDel": "Buang", "logDelQ": "Buang rekod ini?", "logEmpty": "Belum ada rekod pada hari ini.",
     "logSince": "Susuan terakhir {t} yang lalu", "logJustNow": "Susuan terakhir baru sahaja", "logAsleep": "tidur sejak {t}",
 })
 
@@ -1146,7 +1146,7 @@ def p_labour(lang):
                                                                                      "Dari lebih kurang 28 minggu, kenali corak biasa bayi. Pilih waktu bayi biasanya aktif dan kira gerakan. Jika gerakan berkurang atau berubah, pergi ke klinik atau hospital pada hari yang sama - jangan tunggu."), x)}</h2>
   <button type="button" class="kick-btn" id="kick-btn"><span id="kick-count">0</span><small>{x("tap for each movement", "tekan setiap gerakan")}</small></button>
   <p class="hint center" id="kick-time"></p>
-  <p class="center"><button type="button" class="link-btn muted" id="kick-reset">{x("Start again", "Mula semula")}</button></p>
+  <p class="center"><button type="button" class="link-btn muted" id="kick-reset" data-confirm="{x("Start counting again? Your count so far will be cleared.", "Mula mengira semula? Kiraan setakat ini akan dipadam.")}" data-yes="{x("Start again", "Mula semula")}">{x("Start again", "Mula semula")}</button></p>
 </section>
 </div>
 <div class="dpanel" role="tabpanel" id="tp-lb-con" aria-labelledby="tb-lb-con" data-group="lb" data-tab="con">
@@ -1156,7 +1156,7 @@ def p_labour(lang):
   <button type="button" class="btn con-btn" id="con-btn">{x("Start contraction", "Mula kontraksi")}</button>
   <p class="hint" id="con-sum"></p>
   <ol class="con-log" id="con-log"></ol>
-  <p><button type="button" class="link-btn muted" id="con-reset">{x("Clear", "Padam")}</button></p>
+  <p><button type="button" class="link-btn muted" id="con-reset" data-confirm="{x("Clear all your contraction times?", "Padam semua masa kontraksi anda?")}" data-yes="{x("Clear", "Padam")}">{x("Clear", "Padam")}</button></p>
 </section>
 </div>
 </div>
@@ -1292,7 +1292,7 @@ def p_newborn(lang):
 <div data-store="tm_newborn"></div>
 {page_head(x, "🧺", "t-kit", x("New mum", "Ibu baharu"), x("Newborn essentials", "Barang bayi baru lahir"), extra=tip(x("A starting list - you won't need everything at once. 'Shop' links open Shopee; some are affiliate links, so we may earn a small commission at no extra cost to you.",
                                                                                                                     "Senarai permulaan - anda tidak perlukan semuanya sekali gus. Pautan 'Beli' membuka Shopee; sesetengahnya pautan afiliasi, jadi kami mungkin mendapat komisen kecil tanpa kos tambahan kepada anda."), x))}
-<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset">{x("Untick everything", "Buang semua tanda")}</button></div>
+<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
 {nb_tabs}
 {nb_panels}
@@ -1353,7 +1353,7 @@ def p_afterbirth(lang):
                     ("savings", "🐷", "Savings for baby", "Simpanan bayi", x(f"{len(extra.SAVINGS)} accounts", f"{len(extra.SAVINGS)} akaun"), "ASB, SSPN, Tabung Haji, EPF", "ASB, SSPN, Tabung Haji, KWSP", False)],
                 hash_ok=True, prompt=x("What do you want to sort out?", "Apa yang anda mahu uruskan?"))}
 <div class="dpanel" role="tabpanel" id="tp-ab-docs" aria-labelledby="tb-ab-docs" data-group="ab" data-tab="docs">
-<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset">{x("Untick everything", "Buang semua tanda")}</button></div>
+<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
 <div class="check-grid">{"".join(secs)}</div>
 </div>
@@ -1574,7 +1574,7 @@ def p_planning(lang):
                     ("help", "💬", "Not pregnant yet?", "Belum hamil?", "LPPKN · KWSP", "", "", False)],
                 prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))}
 <div class="dpanel" role="tabpanel" id="tp-pl-check" aria-labelledby="tb-pl-check" data-group="pl" data-tab="check">
-<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset">{x("Untick everything", "Buang semua tanda")}</button></div>
+<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
 <section class="card"><h2><span aria-hidden="true">✅</span> {x("Before you try", "Sebelum mencuba")}</h2><ul class="checklist">{lis}</ul></section>
 <div class="tool-row">
@@ -2070,7 +2070,7 @@ def p_cost(lang):
   <div class="quotes">{"".join(quotes)}</div>
   <div class="q-actions">
     <button type="button" class="link-btn" id="q-add">+ {x("Add another quote", "Tambah sebut harga")}</button>
-    <button type="button" class="link-btn muted" id="q-clear">{x("Clear all", "Padam semua")}</button>
+    <button type="button" class="link-btn muted" id="q-clear" data-confirm="{x("Clear all the prices you've typed in?", "Padam semua harga yang anda masukkan?")}" data-yes="{x("Clear all", "Padam semua")}">{x("Clear all", "Padam semua")}</button>
   </div>
   <div id="q-result" aria-live="polite"></div>
 </section>
@@ -2145,7 +2145,7 @@ def p_bag(lang):
     body = f"""
 {page_head(x, "👜", "t-bag", x("Before the birth", "Sebelum bersalin"), x("Hospital bag checklist", "Senarai semak beg hospital"), extra=tip(x("Pack by about 36 weeks. Your ticks are saved on this phone. 'Shop' links open Shopee - some are affiliate links, so we may earn a small commission at no extra cost to you.",
                                                                        "Siapkan sebelum lebih kurang 36 minggu. Tanda anda disimpan dalam telefon ini. Pautan 'Beli' membuka Shopee - sesetengahnya pautan afiliasi, jadi kami mungkin mendapat komisen kecil tanpa kos tambahan kepada anda."), x))}
-<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset">{x("Untick everything", "Buang semua tanda")}</button></div>
+<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
 {bag_tabs}
 {bag_panels}
@@ -2327,7 +2327,7 @@ def p_nursery(lang):
   <div class="quotes">{"".join(nu_cards)}</div>
   <div class="q-actions">
     <button type="button" class="link-btn" id="nu-add">+ {x("Add another", "Tambah lagi")}</button>
-    <button type="button" class="link-btn muted" id="nu-clear">{x("Clear all", "Padam semua")}</button>
+    <button type="button" class="link-btn muted" id="nu-clear" data-confirm="{x("Clear all the prices you've typed in?", "Padam semua harga yang anda masukkan?")}" data-yes="{x("Clear all", "Padam semua")}">{x("Clear all", "Padam semua")}</button>
   </div>
   <div id="nu-result" aria-live="polite"></div>
 </section>"""
@@ -2660,7 +2660,7 @@ def p_aqiqah(lang):
                      "Hari ketujuh dikira dengan hari lahir sebagai hari pertama. Jika tidak mampu pada hari ketujuh, boleh pada hari ke-14 atau ke-21.")}
   {tip(x("Some scholars count differently for a baby born at night - ask your local mosque or ustaz.", "Sesetengah ulama mengira berbeza bagi bayi yang lahir pada waktu malam - tanya masjid atau ustaz berhampiran."), x)}</p>
 </section>
-<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset">{x("Untick everything", "Buang semua tanda")}</button></div>
+<div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
 <section class="card"><h2>🕌 {x("On the day", "Pada hari itu")}</h2><ul class="checklist">{steps}</ul></section>
 {ad("in_content", x)}
@@ -2706,7 +2706,7 @@ def myklinik(x, head=True):
 <label class="field">{x("Phone number", "Nombor telefon")}<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="03-1234 5678"></label>
 <div class="myk-row"><button class="btn" type="submit">{x("Save", "Simpan")}</button>
 <label class="btn ghost myk-scan"><span aria-hidden="true">📷</span> {x("Scan the klinik card", "Imbas kad klinik")}<input type="file" accept="image/*"></label>
-<button type="button" class="link-btn myk-del" hidden>{x("Remove", "Buang")}</button></div>
+<button type="button" class="link-btn myk-del" hidden data-confirm="{x("Remove your klinik's number from this phone?", "Buang nombor klinik daripada telefon ini?")}" data-yes="{x("Remove", "Buang")}">{x("Remove", "Buang")}</button></div>
 <p class="myk-status small" aria-live="polite"></p><div class="myk-picks"></div>
 </form>
 <p class="small muted myk-foot">{x("Don't know the number?", "Tidak tahu nombornya?")} <a href="https://www.google.com/maps/search/klinik+kesihatan" target="_blank" rel="noopener">{x("Find a klinik near you", "Cari klinik berdekatan")} ↗</a> · {x("Emergency", "Kecemasan")}: <a href="tel:999">999</a></p>

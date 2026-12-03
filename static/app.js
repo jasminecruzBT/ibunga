@@ -810,6 +810,33 @@
     }
   }
 
+  // ---------- "are you sure?" before any button that clears saved data (owner asked, 3 Dec 2026)
+  // Buttons carry data-confirm (the question) and data-yes (the confirm label). This listener runs first (capture phase),
+  // stops the click, asks, and replays the click on Yes - so each tool's own handler stays as it was.
+  function sureAsk() {
+    var dlg = null, msg, yes, pending = null;
+    function make() {
+      dlg = document.createElement("dialog"); dlg.className = "sure";
+      dlg.innerHTML = '<p class="sure-q"></p><div class="sure-btns"><button type="button" class="btn ghost sure-no"></button><button type="button" class="btn sure-yes"></button></div>';
+      document.body.appendChild(dlg);
+      msg = $(".sure-q", dlg); yes = $(".sure-yes", dlg);
+      $(".sure-no", dlg).textContent = S.sureNo;
+      $(".sure-no", dlg).addEventListener("click", function () { pending = null; dlg.close(); });
+      yes.addEventListener("click", function () { var el = pending; pending = null; dlg.close(); if (el) { el._sure = true; el.click(); } });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) { pending = null; dlg.close(); } });  // tap outside = cancel
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest ? e.target.closest("[data-confirm]") : null; if (!el) return;
+      if (el._sure) { el._sure = false; return; }   // the replayed click after Yes
+      e.preventDefault(); e.stopImmediatePropagation();
+      var q = el.getAttribute("data-confirm");
+      if (!window.HTMLDialogElement) { if (window.confirm(q)) { el._sure = true; el.click(); } return; }
+      if (!dlg) make();
+      pending = el; msg.textContent = q; yes.textContent = el.getAttribute("data-yes") || S.sureYes;
+      dlg.showModal();   // focus lands on Cancel, the safe choice
+    }, true);
+  }
+
   // ---------- hospital bag
   function bag() {
     var boxes = $$("input[data-key]"); if (!boxes.length) return;
@@ -1644,7 +1671,7 @@
         var rw = judge(m.w, "w", mo, st.sex), rl = judge(m.l, "l", mo, st.sex);
         return "<tr><td>" + esc(fmt(d)) + "<br><small>" + esc(fill(S.grAge, { m: Math.floor(mo) })) + "</small></td><td>" + (m.w ? esc(m.w + " kg") + (rw ? '<br><small class="' + rw.cls + '">' + rw.pc + "/100</small>" : "") : "–") +
           "</td><td>" + (m.l ? esc(m.l + " cm") + (rl ? '<br><small class="' + rl.cls + '">' + rl.pc + "/100</small>" : "") : "–") +
-          '</td><td><button type="button" class="link-btn muted" data-del="' + esc(m.d) + '" aria-label="' + esc(S.grDel) + '">✕</button></td></tr>';
+          '</td><td><button type="button" class="link-btn muted" data-del="' + esc(m.d) + '" data-confirm="' + esc(S.grDelQ) + '" data-yes="' + esc(S.grDel) + '" aria-label="' + esc(S.grDel) + '">✕</button></td></tr>';
       }).join("");
       return '<h3 class="gr-h">' + esc(S.grHist) + '</h3><div class="table-wrap"><table class="gr-table"><thead><tr><th>' + esc(S.grWhen) + "</th><th>" + esc(S.grW) + "</th><th>" + esc(S.grL) +
         "</th><th></th></tr></thead><tbody>" + rows + "</tbody></table></div>";
@@ -1716,7 +1743,7 @@
         '<div class="stat"><p class="stat-label">' + esc(S.logDirty) + '</p><p class="stat-big">' + dirty + "</p></div>" +
         '<div class="stat"><p class="stat-label">' + esc(S.logSleep) + '</p><p class="stat-big">' + ((mins >= 60 ? Math.floor(mins / 60) + S.logH + " " : "") + Math.round(mins % 60) + "m") + "</p></div>";
       out.innerHTML = day.length ? day.map(function (e) {
-        return '<li><span class="log-time">' + esc(hm(e.t)) + '</span><span class="log-what">' + ICON[e.k] + " " + esc(label(e.k)) + '</span><button type="button" class="link-btn muted" data-del="' + e.t + '" aria-label="' + esc(S.logDel) + '">✕</button></li>';
+        return '<li><span class="log-time">' + esc(hm(e.t)) + '</span><span class="log-what">' + ICON[e.k] + " " + esc(label(e.k)) + '</span><button type="button" class="link-btn muted" data-del="' + e.t + '" data-confirm="' + esc(S.logDelQ) + '" data-yes="' + esc(S.logDel) + '" aria-label="' + esc(S.logDel) + '">✕</button></li>';
       }).join("") : '<li class="muted">' + esc(S.logEmpty) + "</li>";
       var lastFeed = list.filter(function (e) { return e.k.charAt(0) === "f"; }).sort(function (x, y) { return y.t - x.t; })[0];
       var sl = sleeping();
@@ -2212,5 +2239,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk();
 })();
