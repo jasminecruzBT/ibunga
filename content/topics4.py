@@ -217,6 +217,45 @@ KKM_TDAP = "https://www.moh.gov.my/images/kenyataan-media/2023/KENYATAAN_MEDIA_K
 TOMMYS_PREG_SEX = "https://www.tommys.org/pregnancy-information/im-pregnant/sex-pregnancy"
 # NOT used (no official page found 3 Dec 2026): raising arms wraps the cord round the neck; durian 'heaty' causes
 #   miscarriage (SingHealth durian page has no pregnancy advice); coconut water for a 'clean' baby; urut / lenggang perut.
+
+# --- Newborn care 'Myths & facts' tab (3 Dec 2026, owner: "do the same myths card for newborn care"); replaces the
+# 'Traditions' tab. KKM Perinatal Care Manual (t3.PCM) Table 5.12 items as already on the page since 26 Nov (good:
+# breastfeeding only + often, rooming-in, coconut oil for cradle cap; harmful: ash / celak mata on the cord, herbal bath
+# for jaundice, goat's milk for jaundice, early food incl. glucose water, knitted cap with cradle cap, irritating things on
+# the skin or a heated object on the tummy / scrotum after a bath, washing eyes with breast milk; benefit unproven: gripe
+# water); PCM cord care: no dressing / binding, drops off in 1-2 weeks. All web pages below read 3 Dec 2026:
+# - NHS 'Washing and bathing your baby' (reviewed 23 Jul 2024): only wash around the cord if dirty with pee or poo - cotton
+#   wool and warm water, gently pat dry.
+NHS_BATH = "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"
+# - NHS 'Cradle cap' (reviewed 3 Oct 2025): harmless, usually goes in a few months; emollient or coconut oil to loosen
+#   scales, soft brush, baby shampoo; not olive oil (may not suit skin) or peanut oil; don't pick crusts (infection).
+NHS_CRADLE_CAP = "https://www.nhs.uk/conditions/cradle-cap/"
+# - NHS 'Colic' (reviewed 26 Apr 2022): usually stops by 3-4 months; anti-colic drops, herbal or probiotic supplements "not
+#   recommended and there's no evidence they help"; hold/cuddle, upright during feeds, rock, warm bath, white noise.
+NHS_COLIC = "https://www.nhs.uk/conditions/colic/"
+# - NHS 'SIDS' (t4.SIDS above; reviewed 25 Nov 2025): always on the back, feet-to-foot; own cot in your room 6 months; no
+#   pillows, duvets, bumpers, loose blankets, soft toys or anything to keep the baby in place like pods or nests.
+# - NHS 'Flat head syndrome' (reviewed 16 Jan 2026): doesn't affect the brain or development; tummy time while awake and
+#   watched; vary head position while carrying or feeding; never change the back-to-sleep position.
+NHS_FLAT_HEAD = "https://www.nhs.uk/conditions/plagiocephaly-brachycephaly/"
+# - Queensland Health 'Hip dysplasia' feature (updated 12 Jul 2024): wrapping, swaddling or carrying that pulls the legs
+#   down or straight strains the hip; legs loose, splayed out in the 'M' or 'froggie' position; same for slings/carriers.
+QLD_HIPS = "https://www.health.qld.gov.au/newsroom/features/what-is-hip-dysplasia-prevention-treatment-symptoms-baby-child"
+# - Raising Children Network (Australian Government funded) 'Hip dysplasia': DDH can be caused by wrapping legs too
+#   tightly so they're straight and can't move; keep legs loose so hips and knees can bend.
+RC_DDH = "https://raisingchildren.net.au/guides/a-z-health-reference/hip-dysplasia"
+# - Pregnancy, Birth and Baby (healthdirect, Australian Government) 'Swaddling your baby' (reviewed May 2026): stop
+#   swaddling as soon as the baby shows signs of trying to roll onto their tummy.
+PBB_SWADDLE = "https://www.pregnancybirthbaby.org.au/swaddling-your-baby"
+# - Pregnancy, Birth and Baby 'Common myths about babies' (reviewed Jan 2024): "You cannot spoil a young baby" - crying is
+#   communication; no honey under 12 months (botulism), no dummies coated in food or drink.
+PBB_MYTHS = "https://www.pregnancybirthbaby.org.au/babies/daily-care/common-myths-about-babies"
+# - Raising Children 'Can you spoil a baby?': "No!" - cold, hungry, dirty nappy, pain or needs comfort; consistent response
+#   helps baby become secure and confident; OK to ask for help and have a break.
+RC_SPOIL = "https://raisingchildren.net.au/newborns/connecting-communicating/bonding/can-you-spoil-a-baby"
+# - AAP sounds / hiccups and NHS sticky eye, drinks, honey, NICE jaundice: see their notes above.
+# NOT used: coin or binder on an umbilical hernia (NHS hernia page silent); spring cradles / buaian (no KKM notice found);
+#   shaving the head for thicker hair; celak on the eyes; minyak angin on the tummy (not named in any source).
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

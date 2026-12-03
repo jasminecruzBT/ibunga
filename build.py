@@ -3056,6 +3056,86 @@ def pregnancy_myths(x):
 <p class="tool-links"><a class="btn ghost" href="pregnancy-body.html">🤔 {x("Is this symptom normal?", "Normalkah simptom ini?")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a> <a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a></p></section>"""
 
 
+def newborn_myths(x):
+    """Newborn care > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for newborn care'). Replaces the old
+    'Traditions' tab (KKM Table 5.12 good / harmful / unsure lists) - its newborn items are rows here; colostrum, early food
+    and mum's pantang items live on the breastfeeding, solids and pantang myths. Sources in content/topics4.py above NHS_BATH."""
+    S = {
+        "pcm": (x("KKM perinatal care manual", "Manual penjagaan perinatal KKM"), t3.PCM),
+        "bath": (x("NHS: washing your baby", "NHS: memandikan bayi"), t4.NHS_BATH),
+        "nice": (x("NICE jaundice guideline (UK)", "Garis panduan kuning NICE (UK)"), t4.NICE_JAUNDICE),
+        "drinks": (x("NHS: drinks for babies", "NHS: minuman bayi"), t4.NHS_DRINKS),
+        "honey": (x("NHS: foods to avoid for babies", "NHS: makanan yang perlu dielak untuk bayi"), t4.NHS_HONEY),
+        "sticky": (x("NHS: sticky eyes", "NHS: mata bertahi"), t4.STICKY_EYE),
+        "cradle": (x("NHS: cradle cap", "NHS: kerak kepala"), t4.NHS_CRADLE_CAP),
+        "colic": (x("NHS: colic", "NHS: kolik"), t4.NHS_COLIC),
+        "sids": (x("NHS: safer sleep (SIDS)", "NHS: tidur selamat (SIDS)"), t4.SIDS),
+        "flat": (x("NHS: flat head", "NHS: kepala leper"), t4.NHS_FLAT_HEAD),
+        "qld": (x("Queensland Health: healthy hips", "Queensland Health: pinggul sihat"), t4.QLD_HIPS),
+        "rcddh": (x("Raising Children (Australian govt): hip dysplasia", "Raising Children (kerajaan Australia): displasia pinggul"), t4.RC_DDH),
+        "swad": (x("Pregnancy, Birth and Baby (Australian govt): swaddling", "Pregnancy, Birth and Baby (kerajaan Australia): membedung"), t4.PBB_SWADDLE),
+        "pbb": (x("Pregnancy, Birth and Baby: baby myths", "Pregnancy, Birth and Baby: mitos tentang bayi"), t4.PBB_MYTHS),
+        "spoil": (x("Raising Children: can you spoil a baby?", "Raising Children: bolehkah bayi dimanjakan?"), t4.RC_SPOIL),
+        "sounds": (x("AAP: newborn sounds", "AAP: bunyi bayi baru lahir"), t4.AAP_SOUNDS),
+        "hic": (x("AAP: hiccups", "AAP: sedu"), t4.AAP_HICCUPS),
+    }
+    rows = [
+        ("🪢", "no", x("'Put ash or celak on the cord stump, and bind the tummy'", "'Letak abu atau celak pada tali pusat, dan ikat perut bayi'"),
+         x("KKM lists putting ash or celak mata on the cord stump as harmful. Put nothing on it and don't cover or bind it - just keep it clean and dry. If pee or poo gets on it, clean it with warm water and gently pat it dry. It usually drops off in 1 to 2 weeks - see the Cord care tab.",
+           "KKM menyenaraikan perbuatan meletakkan abu atau celak mata pada tunggul tali pusat sebagai memudaratkan. Jangan letak apa-apa padanya dan jangan tutup atau ikat - pastikan ia bersih dan kering sahaja. Jika terkena air kencing atau najis, bersihkan dengan air suam dan tepuk perlahan-lahan hingga kering. Ia biasanya tanggal dalam 1 hingga 2 minggu - lihat tab Tali pusat."),
+         ["pcm", "bath"]),
+        ("🟡", "no", x("Home remedies for jaundice: herbal baths, sunbathing, goat's milk", "Petua untuk bayi kuning: mandi air herba, berjemur, susu kambing"),
+         x("KKM lists bathing a jaundiced baby in herbs, and goat's milk, as harmful - herbs can hide the yellow colour and can set off a dangerous reaction in babies with G6PD deficiency. The UK's NICE guideline says not to use sunlight as a treatment. Feed often and see your klinik - the Jaundice tab explains each remedy and when to go.",
+           "KKM menyenaraikan memandikan bayi kuning dengan air herba, dan susu kambing, sebagai memudaratkan - herba boleh menyembunyikan warna kuning dan mencetuskan tindak balas berbahaya pada bayi G6PD. Garis panduan NICE (UK) menyatakan cahaya matahari tidak boleh digunakan sebagai rawatan. Susukan dengan kerap dan jumpa klinik - tab Kuning menerangkan setiap petua dan bila perlu ke klinik."),
+         ["pcm", "nice"]),
+        ("💧", "no", x("'Give a newborn a little water, glucose water or honey'", "'Beri bayi baru lahir sedikit air, air glukosa atau madu'"),
+         x("KKM lists giving glucose water early as harmful. Breast milk alone gives your baby all the food and drink they need for the first 6 months, even in hot weather. Never give honey before age 1 - not even a little on a dummy. It can cause infant botulism, a very serious illness.",
+           "KKM menyenaraikan pemberian air glukosa terlalu awal sebagai memudaratkan. Susu ibu sahaja sudah membekalkan semua makanan dan minuman yang bayi perlukan dalam 6 bulan pertama, walaupun dalam cuaca panas. Jangan sekali-kali beri madu sebelum umur 1 tahun - walaupun sedikit pada puting tiruan. Madu boleh menyebabkan botulisme bayi, penyakit yang sangat serius."),
+         ["pcm", "drinks", "honey", "pbb"]),
+        ("👁️", "no", x("'Wash sticky eyes with breast milk'", "'Cuci mata bertahi dengan susu ibu'"),
+         x("KKM lists this as harmful. Sticky eyes are common while the tear ducts develop. Wipe with cotton wool and cooled boiled water, from the corner by the nose outwards, with a fresh piece for each wipe. See a doctor the same day if the eye or eyelid is red or swollen.",
+           "KKM menyenaraikannya sebagai memudaratkan. Mata bertahi adalah biasa semasa saluran air mata berkembang. Lap dengan kapas dan air masak yang telah disejukkan, dari sudut dekat hidung ke arah luar, guna kapas baharu untuk setiap lapan. Jumpa doktor pada hari yang sama jika mata atau kelopak mata merah atau bengkak."),
+         ["pcm", "sticky"]),
+        ("🧢", "no", x("'Cover cradle cap with a knitted cap'", "'Tutup kerak kepala dengan topi kait'"),
+         x("KKM says a knitted cap makes cradle cap worse. Massage a little coconut oil into the scalp to loosen the scales - KKM and the NHS both suggest it - then brush gently and wash with baby shampoo. Don't pick the crusts: it can cause an infection. It's harmless and usually clears in a few months.",
+           "KKM menyatakan topi kait memburukkan kerak kepala. Urut sedikit minyak kelapa pada kulit kepala untuk melembutkan kerak - KKM dan NHS sama-sama mencadangkannya - kemudian berus perlahan-lahan dan cuci dengan syampu bayi. Jangan kopek kerak itu kerana boleh menyebabkan jangkitan. Ia tidak berbahaya dan biasanya hilang dalam beberapa bulan."),
+         ["pcm", "cradle"]),
+        ("🔥", "no", x("'Press something warm on baby's tummy after a bath'", "'Tuam perut bayi dengan benda panas selepas mandi'"),
+         x("KKM lists putting a heated object on a baby's tummy or scrotum after a bath as harmful, and the same goes for putting things that irritate the skin on your baby.",
+           "KKM menyenaraikan perbuatan meletakkan objek panas pada perut atau skrotum bayi selepas mandi sebagai memudaratkan, begitu juga meletakkan bahan yang merengsa pada kulit bayi."),
+         ["pcm"]),
+        ("🌬️", "care", x("'Gripe water for wind and colic'", "'Air gripe untuk kembung dan kolik'"),
+         x("KKM lists gripe water as a practice whose benefit isn't proven, and the NHS says colic remedies such as anti-colic drops or herbal supplements aren't recommended - there's no evidence they help. Colic usually stops by 3 to 4 months. Hold and cuddle your baby, keep them upright during feeds, and try gentle rocking or a warm bath.",
+           "KKM menyenaraikan air gripe sebagai amalan yang manfaatnya belum terbukti, dan NHS menyatakan ubat kolik seperti titisan antikolik atau suplemen herba tidak disyorkan - tiada bukti ia membantu. Kolik biasanya berhenti menjelang umur 3 hingga 4 bulan. Dukung dan peluk bayi, pastikan dia tegak semasa menyusu, dan cuba buai perlahan-lahan atau mandi air suam."),
+         ["pcm", "colic"]),
+        ("🛌", "no", x("'Sleep baby on their tummy or side, or on a shaped pillow, for a nice round head'", "'Tidurkan bayi meniarap atau mengiring, atau atas bantal peleng, supaya kepala bulat cantik'"),
+         x("Always put your baby on their back to sleep - it lowers the risk of sudden infant death (SIDS). Keep pillows, nests and anything that holds your baby in place out of the cot. A flat spot on the head doesn't affect your baby's brain or development. To help it, give plenty of tummy time while your baby is awake and you're watching, and vary the position of their head when you carry or feed them.",
+           "Sentiasa tidurkan bayi secara telentang - ini mengurangkan risiko kematian mengejut bayi (SIDS). Jauhkan bantal, baby nest dan apa-apa yang menahan kedudukan bayi daripada katilnya. Kepala yang leper di satu bahagian tidak menjejaskan otak atau perkembangan bayi. Untuk membantu, beri banyak masa meniarap ketika bayi berjaga dan anda memerhatikannya, dan ubah-ubah kedudukan kepalanya semasa anda mendukung atau menyusukannya."),
+         ["sids", "flat"]),
+        ("🧣", "no", x("'Swaddle (bedung) tightly with the legs straight, so they grow straight'", "'Bedung ketat dengan kaki lurus supaya kaki tidak bengkok'"),
+         x("Wrapping the legs tightly and straight can harm your baby's hips (hip dysplasia). Wrap firmly around the body but keep the legs loose, so they can bend up and out in an 'M' or frog shape. The same goes for slings and carriers. Stop swaddling as soon as your baby shows signs of trying to roll over.",
+           "Membedung kaki dengan ketat dan lurus boleh merosakkan pinggul bayi (displasia pinggul). Bedung dengan kemas di bahagian badan tetapi longgarkan bahagian kaki, supaya kaki boleh membengkok ke atas dan terkangkang seperti huruf 'M' atau kaki katak. Begitu juga semasa menggunakan kain atau beg dukung. Berhenti membedung sebaik bayi menunjukkan tanda mahu berguling."),
+         ["qld", "rcddh", "swad"]),
+        ("🤗", "no", x("'Don't pick baby up every time they cry - they'll get too used to being held'", "'Jangan dukung setiap kali bayi menangis - nanti busuk tangan'"),
+         x("You can't spoil a young baby. Crying is how babies tell you they need something: they may be hungry, cold, in pain, need a nappy change or just want comfort. Responding calmly helps your baby learn to trust you and become secure and confident. It's fine to ask family to help so you can take a break.",
+           "Bayi kecil tidak akan menjadi manja. Menangis ialah cara bayi memberitahu dia memerlukan sesuatu: mungkin lapar, sejuk, sakit, perlu tukar lampin atau sekadar mahu dipujuk. Membalas tangisan dengan tenang membantu bayi belajar mempercayai anda dan membesar dengan rasa selamat dan yakin. Tidak salah meminta bantuan keluarga supaya anda dapat berehat seketika."),
+         ["pbb", "spoil"]),
+        ("🤧", "info", x("'Sneezing and hiccups mean baby has caught a chill (masuk angin)'", "'Bersin dan sedu tandanya bayi masuk angin'"),
+         x("Grunts, squeaks, sighs, sneezes and hiccups are all normal newborn sounds. Hiccups usually bother parents more than babies. If they start during a feed, change your baby's position, burp them and carry on when they've stopped.",
+           "Bunyi mendengus, merengek, mengeluh, bersin dan sedu semuanya normal bagi bayi baru lahir. Sedu biasanya lebih merisaukan ibu bapa berbanding bayi. Jika sedu bermula semasa menyusu, ubah kedudukan bayi, sendawakan, dan teruskan menyusu apabila sedu berhenti."),
+         ["sounds", "hic"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("KKM lists these as good: breastfeeding only (no water or other food) and feeding often, your baby sleeping in the same room as you, and coconut oil to loosen cradle cap. Put your baby on their back to sleep in their own cot, and bring them to every klinik check-up with their health record book.",
+           "KKM menyenaraikan amalan ini sebagai baik: menyusu badan sahaja (tanpa air atau makanan lain) dan menyusu dengan kerap, bayi tidur sebilik dengan anda, dan minyak kelapa untuk menanggalkan kerak kepala. Tidurkan bayi telentang dalam katilnya sendiri, dan bawa dia ke setiap pemeriksaan klinik bersama buku rekod kesihatannya."),
+         ["pcm", "sids"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Newborn beliefs: what doctors say", "Kepercayaan tentang bayi baru lahir: apa kata doktor")}</h2>
+<p>{x("Many family traditions are fine. Here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Banyak amalan tradisi keluarga tidak bermasalah. Ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure about a tradition? Ask at your baby's next klinik check-up.", "Tidak pasti tentang sesuatu amalan? Tanya semasa pemeriksaan klinik bayi yang seterusnya.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("First-food beliefs", "Kepercayaan makanan pertama")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3621,26 +3701,6 @@ def p_newborn_care(lang):
         ("The cord keeps bleeding, more than a few spots", "Tali pusat terus berdarah, lebih daripada beberapa titik"),
         ("Turns yellow (jaundice) in the first 24 hours, or the yellow is getting worse quickly", "Kulit atau mata menjadi kuning dalam 24 jam pertama, atau kuning semakin teruk dengan cepat"),
     ])
-    good = _lis(x, [
-        ("Breastfeeding only (no water or other food) and feeding often", "Menyusu badan sahaja (tanpa air atau makanan lain) dan menyusu dengan kerap"),
-        ("Baby sleeping in the same room as mum", "Bayi tidur sebilik dengan ibu"),
-        ("Coconut oil to loosen cradle cap", "Minyak kelapa untuk menanggalkan kerak kepala"),
-    ])
-    harm = _lis(x, [
-        ("Putting ash or 'celak mata' on the cord stump", "Meletakkan abu atau celak mata pada tunggul tali pusat"),
-        ("Bathing a jaundiced (kuning) baby in herbs - it can hide the jaundice and can set off a dangerous reaction in babies with G6PD deficiency", "Memandikan bayi kuning dengan air herba - ia boleh menyembunyikan tanda kuning dan mencetuskan tindak balas berbahaya pada bayi G6PD"),
-        ("Goat's milk for a jaundiced baby", "Susu kambing untuk bayi kuning"),
-        ("Giving food too early - mashed banana, rice porridge, glucose water", "Memberi makanan terlalu awal - pisang lenyek, bubur nasi, air glukosa"),
-        ("Throwing away the first yellow milk (colostrum)", "Membuang susu pertama yang kekuningan (kolostrum)"),
-        ("A knitted cap when your baby has cradle cap - it makes it worse", "Topi kait ketika bayi ada kerak kepala - ia memburukkan keadaan"),
-        ("Putting irritating things on baby's skin, or a heated object on the tummy or scrotum after a bath", "Meletakkan bahan yang merengsa pada kulit bayi, atau objek panas pada perut atau skrotum selepas mandi"),
-        ("Washing baby's eyes with breast milk", "Mencuci mata bayi dengan susu ibu"),
-        ("Mum cutting down on drinks, or on vegetables, fruit, chicken, eggs and seafood during pantang", "Ibu mengurangkan minum, atau mengelak sayur, buah, ayam, telur dan makanan laut semasa berpantang"),
-    ])
-    unsure = _lis(x, [
-        ("Gripe water for wind", "Air gripe untuk kembung"),
-        ("Herbs and jamu for mum after the birth - ask your doctor first, especially if you're breastfeeding", "Herba dan jamu untuk ibu selepas bersalin - tanya doktor dahulu, terutamanya jika menyusu badan"),
-    ])
     tabs = tabbar(x, "nc", [
         ("cord", "🪢", "Cord care", "Tali pusat", x("Falls off in 1-2 weeks", "Tanggal dalam 1-2 minggu"), "", "", False),
         ("bath", "🛁", "Bathing", "Mandi", x("Not in the first 6 hours", "Bukan dalam 6 jam pertama"), "", "", False),
@@ -3648,7 +3708,7 @@ def p_newborn_care(lang):
         ("jaundice", "🟡", "Jaundice & G6PD", "Kuning & G6PD", x("Usually gone in 2 weeks", "Biasanya hilang dalam 2 minggu"), "", "", False),
         ("skin", "🌸", "Skin & rashes", "Kulit & ruam", x("Most are harmless", "Kebanyakan normal"), "", "", False),
         ("spit", "🍼", "Spit-up & burping", "Gumoh & sendawa", x("Normal if thriving", "Normal jika membesar baik"), "", "", False),
-        ("trad", "🏡", "Traditions", "Amalan tradisi", x("What KKM says", "Apa kata KKM"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
         ("normal", "🤔", "Is this normal?", "Normal atau tidak?", x("Eyes, tongue, marks & more", "Mata, lidah, tanda lahir & lain-lain"), "", "", False),
         ("sleep", "😴", "Safe sleep", "Tidur selamat", x("On the back, own cot", "Telentang, katil sendiri"), "", "", False),
     ], hash_ok=True, prompt=x("What do you need help with?", "Apa yang anda perlukan?"))
@@ -3704,11 +3764,7 @@ def p_newborn_care(lang):
 <li>{x("Hold your baby upright for 30 to 60 minutes after a feed.", "Pegang bayi dalam keadaan tegak selama 30 hingga 60 minit selepas menyusu.")}</li>
 <li>{x("Avoid pressure on the tummy - check the nappy isn't tight when your baby sits up.", "Elakkan tekanan pada perut - pastikan lampin tidak ketat ketika bayi duduk.")}</li></ul>
 <p class="small muted">{x("Not getting better, or any of the hospital signs above? See a doctor.", "Tidak bertambah baik, atau ada tanda yang perlu ke hospital di atas? Jumpa doktor.")}</p></section>''')}
-{tabpanel("nc", "trad", f'''<p class="dp-intro">{x("Many family traditions are fine. KKM's newborn care manual sorts some common ones like this:", "Banyak amalan tradisi keluarga tidak bermasalah. Manual penjagaan bayi KKM menyenaraikan beberapa amalan biasa seperti berikut:")}</p>
-<section class="card"><h2>✅ {x("Good", "Baik")}</h2><ul>{good}</ul></section>
-<section class="card"><h2>⛔ {x("Harmful - avoid", "Memudaratkan - elakkan")}</h2><ul>{harm}</ul></section>
-<section class="card"><h2>❓ {x("Benefit not proven", "Manfaat belum terbukti")}</h2><ul>{unsure}</ul></section>
-<p class="tool-links"><a class="btn ghost" href="pantang.html">🍲 {x("Pantang planner", "Perancang pantang")} →</a></p>''')}
+{tabpanel("nc", "myths", newborn_myths(x))}
 {tabpanel("nc", "normal", f'''<p class="dp-intro">{x("Lots of things that worry new parents are normal. Tap each one to see what's normal - and when to see a doctor.", "Banyak perkara yang merisaukan ibu bapa baharu sebenarnya normal. Tekan setiap satu untuk melihat apa yang normal - dan bila perlu jumpa doktor.")}</p>
 <div class="acc-list">
 <details class="acc"><summary>👁️ {x("Sticky or watery eyes", "Mata bertahi atau berair")}</summary>
