@@ -1536,8 +1536,12 @@ def p_delivery(lang):
     <label class="check gv-ac"><input type="checkbox" id="gv-ac" checked> {x("Air-conditioned ward", "Wad berhawa dingin")}</label>
   </div>
   <div id="gv-result" aria-live="polite"></div>
-  <p class="hint">{x("Ministry of Health rates for Malaysians (updated", "Kadar Kementerian Kesihatan untuk warganegara (dikemas kini")} {_dmy(gov["updated"], lang)}). {x("Lab tests, scans, some medicines and your baby's own charges are extra. Civil servants and government pensioners: ask the hospital about your entitlement.",
-     "Ujian makmal, imbasan, sesetengah ubat dan caj bayi adalah tambahan. Penjawat awam dan pesara kerajaan: tanya hospital tentang kelayakan anda.")}
+  {ico_list([
+      ("🏛️", x("Ministry of Health rates for Malaysians (updated", "Kadar Kementerian Kesihatan untuk warganegara (dikemas kini") + f" {_dmy(gov['updated'], lang)})"),
+      ("➕", x("Lab tests, scans, some medicines and your baby's own charges are extra", "Ujian makmal, imbasan, sesetengah ubat dan caj bayi adalah tambahan")),
+      ("🪪", x("Civil servants and government pensioners: ask the hospital about your entitlement", "Penjawat awam dan pesara kerajaan: tanya hospital tentang kelayakan anda")),
+  ])}
+  <p class="hint">
      <a href="{esc(gov["source_url"])}" target="_blank" rel="noopener">{x("Delivery rates", "Kadar bersalin")} ↗</a> · <a href="{esc(gov["ward_url"])}" target="_blank" rel="noopener">{x("Ward rates", "Kadar wad")} ↗</a></p>
 </section>
 
@@ -1551,8 +1555,12 @@ def p_delivery(lang):
 </div>
 
 <div class="dpanel" role="tabpanel" id="tp-deliv-uni" aria-labelledby="tb-deliv-uni" data-group="deliv" data-tab="uni">
-<p class="dp-intro">{x("University hospitals are half government, half private. Their normal wards charge low fixed fees. Some also have a private wing (for example HASA Executive), where you pay more for a single room and your own specialist.",
-                       "Hospital universiti separuh kerajaan, separuh swasta. Wad biasa mengenakan caj tetap yang rendah. Ada juga yang mempunyai wad swasta (contohnya HASA Executive) - bayar lebih untuk bilik seorang dan pakar pilihan sendiri.")}</p>
+{ico_list([
+    ("🎓", x("University hospitals are half government, half private", "Hospital universiti separuh kerajaan, separuh swasta")),
+    ("🛏️", x("Their normal wards charge low fixed fees", "Wad biasa mengenakan caj tetap yang rendah")),
+    ("⭐", x("Some also have a private wing (for example HASA Executive): pay more for a single room and your own specialist",
+            "Ada juga yang mempunyai wad swasta (contohnya HASA Executive): bayar lebih untuk bilik seorang dan pakar pilihan sendiri")),
+])}
 <div class="pgrid">{uni_cards}</div>
 <details class="acc"><summary>{x("Other university hospitals (no prices online - call them)", "Hospital universiti lain (tiada harga dalam talian - hubungi mereka)")}</summary><ul>{ask}</ul></details>
 </div>
@@ -1871,19 +1879,24 @@ def p_week(lang, n):
 def p_pantang(lang):
     x = tr(lang)
     trads = [
-        ("Malay tradition (often 44 days)", "Tradisi Melayu (biasanya 44 hari)",
-         "Common practices: urut (traditional massage), bertungku (warm compress), barut or bengkung (tummy binder), mandi herba (herbal bath), jamu, and warm, simple food. Many families avoid 'cold' foods.",
-         "Amalan biasa: urut, bertungku, barut atau bengkung, mandi herba, jamu, dan makanan panas yang ringkas. Ramai keluarga mengelak makanan 'sejuk'."),
-        ("Chinese tradition (30 days, some 40)", "Tradisi Cina (30 hari, ada yang 40)",
-         "Known as zuo yue zi (坐月子). Common practices: warming food such as ginger, sesame oil and red dates, nourishing soups, avoiding cold drinks and wind, and resting at home for the month.",
-         "Dikenali sebagai zuo yue zi (坐月子). Amalan biasa: makanan 'panas' seperti halia, minyak bijan dan kurma merah, sup berkhasiat, mengelak minuman sejuk dan angin, serta berehat di rumah sebulan."),
-        ("Indian tradition (about 40 days)", "Tradisi India (lebih kurang 40 hari)",
-         "Common practices: warm home-cooked food with garlic and spices, herbal drinks, oil massage and herbal baths, and plenty of rest.",
-         "Amalan biasa: makanan panas masakan rumah dengan bawang putih dan rempah, minuman herba, urutan minyak dan mandi herba, serta banyak berehat."),
+        ("Malay tradition (often 44 days)", "Tradisi Melayu (biasanya 44 hari)", [
+            ("urut (traditional massage)", "urut"), ("bertungku (warm compress)", "bertungku"), ("barut or bengkung (tummy binder)", "barut atau bengkung"),
+            ("mandi herba (herbal bath)", "mandi herba"), ("jamu", "jamu"), ("Warm, simple food", "Makanan panas yang ringkas")],
+         ("Many families avoid 'cold' foods", "Ramai keluarga mengelak makanan 'sejuk'")),
+        ("Chinese tradition (30 days, some 40)", "Tradisi Cina (30 hari, ada yang 40)", [
+            ("Warming food: ginger, sesame oil, red dates", "Makanan 'panas': halia, minyak bijan, kurma merah"), ("Nourishing soups", "Sup berkhasiat"),
+            ("No cold drinks or wind", "Elak minuman sejuk dan angin"), ("Resting at home for the month", "Berehat di rumah sebulan")],
+         ("Known as zuo yue zi (坐月子)", "Dikenali sebagai zuo yue zi (坐月子)")),
+        ("Indian tradition (about 40 days)", "Tradisi India (lebih kurang 40 hari)", [
+            ("Warm home-cooked food with garlic and spices", "Makanan panas masakan rumah dengan bawang putih dan rempah"), ("Herbal drinks", "Minuman herba"),
+            ("Oil massage", "Urutan minyak"), ("Herbal baths", "Mandi herba"), ("Plenty of rest", "Banyak berehat")], None),
     ]
     ticons = ["🌙", "🏮", "🪔"]
-    cards = "".join(f'<div class="trad-card"><span class="trad-ico" aria-hidden="true">{ticons[i]}</span><h3>{esc(x(a, b))}</h3><p>{esc(x(c, d))}</p></div>'
-                    for i, (a, b, c, d) in enumerate(trads))
+    cards = "".join(f'<div class="trad-card"><span class="trad-ico" aria-hidden="true">{ticons[i]}</span><h3>{esc(x(a, b))}</h3>'
+                    + (f'<p>{esc(x(*note))}</p>' if note and i == 1 else "")
+                    + f'<p class="trad-lbl">{x("Common practices", "Amalan biasa")}</p>' + chip_row([esc(x(e, m)) for e, m in tags])
+                    + (f'<p>{esc(x(*note))}</p>' if note and i != 1 else "") + '</div>'
+                    for i, (a, b, tags, note) in enumerate(trads))
     body = f"""
 {page_head(x, "🍲", "t-pantang", x("Pantang", "Pantang"), x("Pantang planner", "Perancang pantang"),
              x("A dated timeline for before and after the birth.", "Jadual bertarikh sebelum dan selepas bersalin."))}
@@ -2090,9 +2103,13 @@ def p_cost(lang):
                                  ("perday:asc", "Cheapest per day", "Sehari paling murah"), ("name:asc", "Name A-Z", "Nama A-Z"), ("state:asc", "State", "Negeri")])}
 <div class="pgrid" id="centre-list">{"".join(centre_cards)}</div>
 {c_ask_html}
-<aside class="box note"><p>{x("In other states (Kedah, Perlis, Perak, Kelantan, Terengganu, Pahang, Negeri Sembilan, Melaka, Sabah, Sarawak) we checked again in November 2026: no confinement centre publishes its price online. Home pantang services with published prices do cover several of these states -",
-                            "Di negeri lain (Kedah, Perlis, Perak, Kelantan, Terengganu, Pahang, Negeri Sembilan, Melaka, Sabah, Sarawak) kami menyemak semula pada November 2026: tiada pusat berpantang yang menyiarkan harga dalam talian. Perkhidmatan pantang di rumah dengan harga diterbitkan meliputi beberapa negeri ini -")}
-<a href="#nanny">{x("see Nanny at home", "lihat Pengasuh di rumah")} →</a></p></aside>
+<aside class="box note"><h2>{x("Other states", "Negeri lain")}</h2>
+{chip_row([esc(s) for s in ["Kedah", "Perlis", "Perak", "Kelantan", "Terengganu", "Pahang", "Negeri Sembilan", "Melaka", "Sabah", "Sarawak"]])}
+{ico_list([
+    ("🔎", x("We checked again in November 2026: no confinement centre publishes its price online", "Kami menyemak semula pada November 2026: tiada pusat berpantang yang menyiarkan harga dalam talian")),
+    ("🏠", x("Home pantang services with published prices do cover several of these states", "Perkhidmatan pantang di rumah dengan harga diterbitkan meliputi beberapa negeri ini")
+     + f' - <a href="#nanny">{x("see Nanny at home", "lihat Pengasuh di rumah")} →</a>'),
+])}</aside>
 <section><h2>{x("Typical prices for 28 days", "Harga biasa untuk 28 hari")} {tip(x("Rough 2026 ranges from price guides (malaysia4u.com). Prices differ a lot by city and by what's included - always get a written quote.",
                                                                               "Anggaran julat 2026 daripada panduan harga (malaysia4u.com). Harga sangat berbeza mengikut bandar dan apa yang termasuk - sentiasa minta sebut harga bertulis."), x)}</h2>
 <ul class="price-list typ-list">
@@ -2363,8 +2380,11 @@ def p_nursery(lang):
                                        "Bantuan rasmi untuk yuran taska dan tadika. Pilih negeri anda - yang bertanda 'Seluruh Malaysia' terpakai di semua negeri.")}</p>
 {state_chips(x, "help-list", help_states)}
 <div class="pgrid" id="help-list">{"".join(help_cards)}</div>
-<aside class="box note"><p>{x("We checked every state in November 2026. Only Selangor and Sarawak publish their own fee help online; elsewhere, use the national subsidy and tax relief above, and ask your state assemblyman's (ADUN) office about local aid.",
-                            "Kami menyemak setiap negeri pada November 2026. Hanya Selangor dan Sarawak menyiarkan bantuan yuran negeri dalam talian; di negeri lain, gunakan subsidi kebangsaan dan pelepasan cukai di atas, dan tanya pejabat ADUN anda tentang bantuan setempat.")}</p></aside>"""
+<aside class="box note">{ico_list([
+    ("🔎", x("We checked every state in November 2026: only Selangor and Sarawak publish their own fee help online", "Kami menyemak setiap negeri pada November 2026: hanya Selangor dan Sarawak menyiarkan bantuan yuran negeri dalam talian")),
+    ("🇲🇾", x("Elsewhere, use the national subsidy and tax relief above", "Di negeri lain, gunakan subsidi kebangsaan dan pelepasan cukai di atas")),
+    ("🏢", x("Ask your state assemblyman's (ADUN) office about local aid", "Tanya pejabat ADUN anda tentang bantuan setempat")),
+])}</aside>"""
     nu_compare = f"""<p class="dp-intro">{x("Government taska and tadika - and a few private chains - publish their fees, so you can add them straight to your comparison. Most private ones don't - visit them, then enter their quote.",
                                          "Taska dan tadika kerajaan - serta beberapa rangkaian swasta - menyiarkan yuran mereka, jadi anda boleh terus menambahnya ke perbandingan. Kebanyakan yang swasta tidak - lawat dahulu, kemudian masukkan sebut harga mereka.")}</p>
 {sort_select(x, "nu-list", [("year:asc", "Cheapest first", "Paling murah dahulu"), ("age:asc", "Youngest age first", "Umur paling muda dahulu"),
@@ -2494,8 +2514,10 @@ def lmp_explainer(x, fold=False):
     <li><span class="fg-dot fg-brown" aria-hidden="true"></span><span><strong>{x("A few brown or pink spots before the flow starts", "Beberapa tompok perang atau merah jambu sebelum darah mengalir")}</strong><br>{x("Not day 1 yet - wait for the red flow and count from that day.", "Belum hari pertama - tunggu darah merah mengalir dan kira dari hari itu.")}</span></li>
     <li><span class="fg-dot fg-pink" aria-hidden="true"></span><span><strong>{x("Pink or brown at the end of your period", "Merah jambu atau perang di hujung haid")}</strong><br>{x("Normal - blood is red on the heaviest days and turns pink or brown on lighter days.", "Normal - darah berwarna merah pada hari paling banyak, dan menjadi merah jambu atau perang pada hari yang lebih sedikit.")}</span></li>
   </ul>
-  <p class="small muted">{x("A period usually lasts 2 to 7 days (about 5 on average) and is heaviest in the first 2 days. Most women lose about 20 to 90 ml of blood - roughly 1 to 5 tablespoons.",
-                          "Haid biasanya berlangsung 2 hingga 7 hari (purata lebih kurang 5 hari) dan paling banyak pada 2 hari pertama. Kebanyakan wanita kehilangan lebih kurang 20 hingga 90 ml darah - kira-kira 1 hingga 5 sudu besar.")}</p>
+  {ico_list([
+      ("🗓️", x("A period usually lasts 2 to 7 days (about 5 on average) - heaviest in the first 2 days", "Haid biasanya berlangsung 2 hingga 7 hari (purata lebih kurang 5 hari) - paling banyak pada 2 hari pertama")),
+      ("🩸", x("Most women lose about 20 to 90 ml of blood - roughly 1 to 5 tablespoons", "Kebanyakan wanita kehilangan lebih kurang 20 hingga 90 ml darah - kira-kira 1 hingga 5 sudu besar")),
+  ])}
 '''
     if fold:
         return f'<details class="acc" id="day1"><summary>{title}</summary>{body}</details>'
@@ -2538,8 +2560,11 @@ def p_antenatal(lang):
 <section class="card" id="ante-tool">
   <div class="due-row"><label class="field grow">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}<small class="field-hint">{x("The date your baby is expected, as given by your clinic or doctor. Each check-up is counted from this date.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor. Setiap pemeriksaan dikira dari tarikh ini.")}</small><input type="date" id="ante-due"></label></div>
   <div id="ante-result" aria-live="polite"></div>
-  <p class="hint">{x("How often: once a month until 28 weeks, every 2 weeks from 28 to 35 weeks, then every week from 36 weeks. Tick each one when it's done - saved on this phone.",
-                     "Kekerapan: sebulan sekali sehingga 28 minggu, setiap 2 minggu dari 28 hingga 35 minggu, kemudian setiap minggu dari 36 minggu. Tandakan setiap satu apabila selesai - disimpan dalam telefon ini.")}</p>
+  <h3 class="ante-h">{x("How often", "Kekerapan")}</h3>
+  {tl_list([("🗓️", x("Until 28 weeks", "Sehingga 28 minggu"), x("Once a month", "Sebulan sekali")),
+            ("🗓️", x("28 to 35 weeks", "28 hingga 35 minggu"), x("Every 2 weeks", "Setiap 2 minggu")),
+            ("🗓️", x("From 36 weeks", "Dari 36 minggu"), x("Every week", "Setiap minggu"))])}
+  <p class="hint">✅ {x("Tick each one when it's done - saved on this phone.", "Tandakan setiap satu apabila selesai - disimpan dalam telefon ini.")}</p>
   <p class="hint">📘 {x("After the birth, your baby gets their own health record book, with check-ups from birth to 6 years.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri, dengan jadual pemeriksaan dari lahir hingga 6 tahun.")}
   <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
@@ -2560,11 +2585,15 @@ def p_healthy(lang):
     avoid = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.FOOD_AVOID)
     do = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.FOOD_DO)
     brk = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.FAST_BREAK)
+    steps = lambda rows: tl_list([(i, x(we, wm), esc(x(e, m))) for i, we, wm, e, m in rows])
+    lines = lambda rows: ico_list([(i, esc(x(e, m))) for i, e, m in rows]) if rows else ""
     air = "".join(
-        f'<article class="card air-card"><h3>✈️ {esc(n)}</h3><p><strong>{x("One baby", "Seorang bayi")}:</strong> {esc(x(se, sm))}</p>'
-        f'<p><strong>{x("Twins or more", "Kembar atau lebih")}:</strong> {esc(x(me, mm))}</p><p>{esc(x(le, lm))}</p>'
-        f'<p class="small muted"><a href="{esc(u)}" target="_blank" rel="noopener">{x("Airline page", "Laman syarikat penerbangan")} ↗</a> · {x("checked", "disemak")} {_dmy(c, lang)}</p></article>'
-        for n, se, sm, me, mm, le, lm, u, c in tp.AIRLINES)
+        f'<article class="card air-card"><h3>✈️ {esc(a["name"])}</h3>'
+        f'<h4 class="air-h">{x("One baby", "Seorang bayi")}</h4>{steps(a["one"])}{lines(a["one_lines"])}'
+        f'<h4 class="air-h">{x("Twins or more", "Kembar atau lebih")}</h4>{steps(a["multi"])}'
+        f'<h4 class="air-h">{x("The letter", "Surat")}</h4>{lines(a["letter"])}'
+        f'<p class="small muted"><a href="{esc(a["url"])}" target="_blank" rel="noopener">{x("Airline page", "Laman syarikat penerbangan")} ↗</a> · {x("checked", "disemak")} {_dmy(a["checked"], lang)}</p></article>'
+        for a in tp.AIRLINES)
     tabs = tabbar(x, "hp", [
         ("food", "🥗", "Food", "Makanan", x("Eat & avoid", "Makan & elak"), "", "", False),
         ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
@@ -4081,8 +4110,10 @@ def p_growth(lang):
   <p class="hint">{x("Compares with the WHO Child Growth Standards (birth to 2 years) - the same charts as your child's health book. Saved only on this phone.",
                      "Dibandingkan dengan Piawaian Tumbesaran Kanak-kanak WHO (lahir hingga 2 tahun) - carta yang sama dalam buku kesihatan anak anda. Disimpan dalam telefon ini sahaja.")}</p>
 </section>''')}
-{tabpanel("gr", "milestones", f'''<p class="dp-intro">{x("Things most children (3 in 4) can do by each age. If your child can't, has lost skills they had, or you're worried - don't wait: talk to your klinik or doctor.",
-                                                    "Perkara yang kebanyakan kanak-kanak (3 daripada 4) boleh buat pada setiap umur. Jika anak anda belum boleh, hilang kemahiran yang pernah ada, atau anda risau - jangan tunggu: berbincang dengan klinik atau doktor.")}</p>
+{tabpanel("gr", "milestones", f'''{ico_list([
+    ("👶", x("Things most children (3 in 4) can do by each age", "Perkara yang kebanyakan kanak-kanak (3 daripada 4) boleh buat pada setiap umur")),
+    ("🩺", "<strong>" + x("Can't yet, lost skills they had, or you're worried? Don't wait - talk to your klinik or doctor", "Belum boleh, hilang kemahiran yang pernah ada, atau anda risau? Jangan tunggu - berbincang dengan klinik atau doktor") + "</strong>"),
+])}
 <div class="acc-list">{ms}</div>
 {src_line(x, [("CDC Learn the Signs. Act Early.", "https://www.cdc.gov/act-early/milestones/index.html")])}''')}
 {tabpanel("gr", "sleep", f'''<section class="card"><h2>🕒 {x("Sleep in 24 hours (including naps)", "Tidur dalam 24 jam (termasuk tidur siang)")}</h2><ul class="price-list">{sleep_rows}</ul>
@@ -4160,7 +4191,9 @@ def p_body(lang):
     x = tr(lang)
     sym = "".join(
         f'<details class="acc sym{" sym-urgent" if urg else ""}"><summary><span aria-hidden="true">{ico}</span> {esc(x(ne, nm))}</summary>'
-        f'<p>{esc(x(te, tm))}</p><div class="sym-when"><strong>{x("See your klinik if:", "Jumpa klinik jika:")}</strong><ul>'
+        f'<div class="sym-try"><strong>{x("Try this:", "Cuba ini:")}</strong><ul>'
+        + "".join(f"<li>{esc(t.strip().rstrip('.'))}</li>" for t in x(te, tm).split(". ") if t.strip())
+        + f'</ul></div><div class="sym-when"><strong>{x("See your klinik if:", "Jumpa klinik jika:")}</strong><ul>'
         + "".join(f"<li>{esc(t.strip().rstrip('.'))}</li>" for t in x(we, wm).split(". ") if t.strip())
         + '</ul></div></details>'
         for ico, ne, nm, te, tm, we, wm, urg in t2.SYMPTOMS)
@@ -4591,7 +4624,11 @@ def p_aid(lang):
       <option value="0">{x("None yet", "Belum ada")}</option><option value="1" selected>1 – 2</option><option value="2">3 – 4</option><option value="3">{x("5 or more", "5 atau lebih")}</option></select></label>
   </div>
   <div id="str-result" aria-live="polite"></div>
-  <p class="hint">{x("For married couples and single parents with a household income of RM5,000 or less. Applications are open all year; the amount can depend on when in the year your application is approved.", "Untuk pasangan berkahwin dan ibu atau bapa tunggal dengan pendapatan isi rumah RM5,000 ke bawah. Permohonan dibuka sepanjang tahun; jumlah bayaran bergantung pada fasa permohonan anda diluluskan.")}</p>
+  {ico_list([
+      ("👪", x("For married couples and single parents with a household income of RM5,000 or less", "Untuk pasangan berkahwin dan ibu atau bapa tunggal dengan pendapatan isi rumah RM5,000 ke bawah")),
+      ("📅", x("Applications are open all year", "Permohonan dibuka sepanjang tahun")),
+      ("💰", x("The amount can depend on when in the year your application is approved", "Jumlah bayaran bergantung pada fasa permohonan anda diluluskan")),
+  ])}
   <a class="btn" href="{t3.STR_PORTAL}" target="_blank" rel="noopener">{x("Apply or check status", "Mohon atau semak status")} ↗</a>
 </section>
 <div class="table-wrap"><table><thead><tr><th>{x("Household income", "Pendapatan isi rumah")}</th><th class="num">{x("No children", "Tiada anak")}</th><th class="num">1–2</th><th class="num">3–4</th><th class="num">5+</th></tr></thead><tbody>{str_rows}</tbody></table></div>

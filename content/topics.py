@@ -77,21 +77,25 @@ FAST_BREAK = [
     ("Your baby moving less than usual - break your fast and contact your klinik straight away", "Bayi kurang bergerak daripada biasa - berbuka dan hubungi klinik segera"),
 ]
 
-# Airlines: (name, single pregnancy EN, MS, multiple EN, MS, letter EN, MS, url, checked)
+# Airlines (week steps since 3 Dec 2026): one/multi = [(icon, when EN, when MS, EN, MS)], *_lines = [(icon, EN, MS)]
 AIRLINES = [
-    ("AirAsia",
-     "Up to 28 weeks: OK, sign a Release & Indemnity form at check-in. 29-36 weeks: also a doctor's letter. 37 weeks and above: not allowed.",
-     "Sehingga 28 minggu: boleh, isi borang Release & Indemnity semasa daftar masuk. 29-36 minggu: perlu juga surat doktor. 37 minggu ke atas: tidak dibenarkan.",
-     "Letter from 29 weeks; not allowed from 33 weeks.", "Surat dari 29 minggu; tidak dibenarkan dari 33 minggu.",
-     "Doctor's letter dated within 30 days of your flight.", "Surat doktor bertarikh dalam 30 hari sebelum penerbangan.",
-     "https://support.airasia.com/s/article/I-am-pregnant-en?language=en_GB", "2026-11-26"),
-    ("Malaysia Airlines",
-     "After 28 weeks: bring a letter from your doctor or midwife. Not accepted after 36 weeks. A Release & Indemnity form is signed at check-in.",
-     "Selepas 28 minggu: bawa surat daripada doktor atau bidan. Tidak diterima selepas 36 minggu. Borang Release & Indemnity diisi semasa daftar masuk.",
-     "Not accepted after 32 weeks - the same for a complicated pregnancy.", "Tidak diterima selepas 32 minggu - sama juga bagi kehamilan berkomplikasi.",
-     "Letter issued within 10 days of departure. With complications you need a MEDIF medical clearance form.",
-     "Surat dikeluarkan dalam 10 hari sebelum berlepas. Jika ada komplikasi, perlu borang kelulusan perubatan MEDIF.",
-     "https://www.malaysiaairlines.com/content/dam/mh/my/en/pdf-file/2024-12-28-General-Conditions-of-Carriage-Malaysia-Airlines.pdf", "2026-11-26"),
+    {"name": "AirAsia",
+     "one": [("✅", "Up to 28 weeks", "Sehingga 28 minggu", "OK - sign a Release & Indemnity form at check-in", "Boleh - isi borang Release & Indemnity semasa daftar masuk"),
+             ("📄", "29-36 weeks", "29-36 minggu", "Also a doctor's letter", "Perlu juga surat doktor"),
+             ("🚫", "37 weeks and above", "37 minggu ke atas", "Not allowed", "Tidak dibenarkan")],
+     "one_lines": [],
+     "multi": [("📄", "From 29 weeks", "Dari 29 minggu", "Letter needed", "Perlu surat"),
+               ("🚫", "From 33 weeks", "Dari 33 minggu", "Not allowed", "Tidak dibenarkan")],
+     "letter": [("🗓️", "Doctor's letter dated within 30 days of your flight", "Surat doktor bertarikh dalam 30 hari sebelum penerbangan")],
+     "url": "https://support.airasia.com/s/article/I-am-pregnant-en?language=en_GB", "checked": "2026-11-26"},
+    {"name": "Malaysia Airlines",
+     "one": [("📄", "After 28 weeks", "Selepas 28 minggu", "Bring a letter from your doctor or midwife", "Bawa surat daripada doktor atau bidan"),
+             ("🚫", "After 36 weeks", "Selepas 36 minggu", "Not accepted", "Tidak diterima")],
+     "one_lines": [("✍️", "A Release & Indemnity form is signed at check-in", "Borang Release & Indemnity diisi semasa daftar masuk")],
+     "multi": [("🚫", "After 32 weeks", "Selepas 32 minggu", "Not accepted - the same for a complicated pregnancy", "Tidak diterima - sama juga bagi kehamilan berkomplikasi")],
+     "letter": [("🗓️", "Letter issued within 10 days of departure", "Surat dikeluarkan dalam 10 hari sebelum berlepas"),
+                ("🩺", "With complications you need a MEDIF medical clearance form", "Jika ada komplikasi, perlu borang kelulusan perubatan MEDIF")],
+     "url": "https://www.malaysiaairlines.com/content/dam/mh/my/en/pdf-file/2024-12-28-General-Conditions-of-Carriage-Malaysia-Airlines.pdf", "checked": "2026-11-26"},
 ]
 
 # EPDS: (statement, [(answer, score)]), English official text. MS gloss is a plain explanation, not a validated translation.

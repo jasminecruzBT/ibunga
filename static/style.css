@@ -826,6 +826,12 @@ html.pinned .chat-panel { right: 24px; }
 /* healthy pregnancy */
 .air-card h3 { margin: 0 0 8px; }
 .air-card p { margin: 0 0 8px; }
+.air-h, .ante-h { margin: 10px 0 2px; font-size: .9rem; }
+.air-card .timeline { margin-top: 6px; }
+.air-card .care-list { margin: 0 0 10px; }
+.trad-card .trad-lbl { margin: 6px 0 0; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.trad-card .chips-static { margin: 6px 0 8px; }
+.card .chip-static, .trad-card .chip-static, .pc-body .chip-static, .acc .chip-static, .box .chip-static { background: var(--faint); box-shadow: none; }
 @media (min-width: 640px) { .info-grid:has(.air-card) { grid-template-columns: 1fr 1fr; } }
 /* budget */
 .bud-grid { display: grid; gap: 0 12px; }
@@ -913,6 +919,9 @@ tr.states-row td { background: var(--faint); padding: 12px 14px; }
 .acc.sym > summary span { margin-right: 4px; }
 .acc.sym-urgent > summary { color: var(--warn-ink); }
 .sym-when { background: var(--faint); border-radius: 10px; padding: 8px 10px; }
+.sym-try { padding: 0 2px; }
+.sym-try ul, .sym-when ul { margin: 4px 0 0; padding-left: 18px; }
+.sym-try li, .sym-when li { margin: 0 0 3px; }
 .acc.sym-urgent .sym-when { background: var(--warn-bg); }
 .wg-now { margin: 14px 0 0; }
 .wg-table td, .wg-table th { padding: 8px 10px; }
