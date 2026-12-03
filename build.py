@@ -217,6 +217,9 @@ JS_STR = {
         "gvEstimate": "Estimated bill for mum", "gvFee": "Delivery fee", "gvWard": "Ward ({n} days)", "gvCare": "Treatment ({n} days)",
         "gvRoom": "Delivery room (1st class)", "gvTheatre": "Operating theatre (1st class)", "gvFree": "Free",
         "toDark": "Switch to dark mode", "toLight": "Switch to light mode",
+        "srchTitle": "Search this site", "srchPh": "Search, e.g. jaundice, pantang, vaccines", "srchClose": "Close search",
+        "srchHint": "Type at least 2 letters. Tip: press / to search from any page.", "srchNone": "No pages found for \u201c{q}\u201d.",
+        "srchPrices": "Search shop prices for \u201c{q}\u201d", "srchErr": "Search couldn't load - check your connection and try again.",
     },
     "ms": {
         "pickDate": "Sila pilih tarikh dahulu.",
@@ -314,6 +317,9 @@ JS_STR = {
         "gvEstimate": "Anggaran bil ibu", "gvFee": "Caj bersalin", "gvWard": "Wad ({n} hari)", "gvCare": "Rawatan ({n} hari)",
         "gvRoom": "Bilik bersalin (kelas 1)", "gvTheatre": "Dewan bedah (kelas 1)", "gvFree": "Percuma",
         "toDark": "Tukar ke mod gelap", "toLight": "Tukar ke mod cerah",
+        "srchTitle": "Cari dalam laman ini", "srchPh": "Cari, cth. kuning, pantang, vaksin", "srchClose": "Tutup carian",
+        "srchHint": "Taip sekurang-kurangnya 2 huruf. Petua: tekan / untuk mencari dari mana-mana halaman.", "srchNone": "Tiada halaman ditemui untuk \u201c{q}\u201d.",
+        "srchPrices": "Cari harga kedai untuk \u201c{q}\u201d", "srchErr": "Carian tidak dapat dimuatkan - semak sambungan internet dan cuba lagi.",
     },
 }
 
@@ -709,6 +715,8 @@ for _lang in ("en", "ms"):
                       for i in BOT_KW]
     JS_STR[_lang]["bot"] = _ui
 
+SEARCH_ICON = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>')
 GLOBE_ICON = ('<svg class="globe" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
               'stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
 THEME_ICONS = ('<svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
@@ -932,6 +940,7 @@ def write_page(lang, path, title, desc, body, data=None):
   <div class="wrap top-row">
     {menu}
     <a class="brand" href="{lroot}index.html"><span class="logo" aria-hidden="true">🤰</span><span>{esc(site)}</span></a>
+    <button type="button" class="theme-btn srch-btn" id="srch-btn" aria-label="{x("Search this site", "Cari dalam laman ini")}" title="{x("Search this site", "Cari dalam laman ini")}">{SEARCH_ICON}</button>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="{x("Switch light or dark mode", "Tukar mod cerah atau gelap")}">{THEME_ICONS}</button>
     <a class="lang" href="{root}{other}/{path}" hreflang="{other}" lang="{other}" title="{"Tukar ke Bahasa Melayu" if other == "ms" else "Switch to English"}">{GLOBE_ICON}<span>{"BM" if other == "ms" else "EN"}</span></a>
   </div>
@@ -3592,6 +3601,28 @@ if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')==
             f.write(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
 
 
+def search_index():
+    """site/data/search-<lang>.json: title, description, headings and page text for every page (for the header search)."""
+    import re
+    strip = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    for lang in LANGS:
+        out = []
+        for lg, path in WRITTEN:
+            if lg != lang:
+                continue
+            page = open(os.path.join(OUT, lang, *path.split("/")), encoding="utf-8").read()
+            t = re.search(r"<title>(.*?)</title>", page, re.S)
+            d = re.search(r'<meta name="description" content="([^"]*)"', page)
+            main = page[page.find('<main id="main"'):page.find("</main>")]
+            main = re.sub(r"<(script|style|svg|select|template)\b.*?</\1>", " ", main, flags=re.S)
+            heads = " · ".join(strip(h) for h in re.findall(r"<(?:h1|h2|h3|summary)[^>]*>(.*?)</(?:h1|h2|h3|summary)>", main, re.S))
+            title = strip(t.group(1)).split(" | ")[0] if t else path
+            out.append({"u": path, "t": title, "d": html.unescape(d.group(1)) if d else "",
+                        "h": heads[:2000], "b": strip(main)[:12000]})
+        with open(os.path.join(OUT, "data", f"search-{lang}.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     global AD_PREVIEW
     ap = argparse.ArgumentParser()
@@ -3654,6 +3685,7 @@ def main():
         p_birth(lang)
         if config.FORUM_SUPABASE_URL and config.FORUM_SUPABASE_KEY:
             p_forum(lang)
+    search_index()
     root_files()
     print(f"built {len(WRITTEN)} pages into {OUT}" + (" (ad preview)" if AD_PREVIEW else ""))
 

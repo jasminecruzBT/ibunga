@@ -1970,6 +1970,73 @@
     });
   }
 
+  // ---------- header search: every page of the site, loaded on first open (data/search-<lang>.json)
+  function siteSearch() {
+    var btn = $("#srch-btn"); if (!btn) return;
+    var panel = null, idx = null, input, list;
+    function norm(v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function reEsc(v) { return v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function hl(text, words) {
+      var h = esc(text);
+      words.forEach(function (w) { if (w.length > 1) h = h.replace(new RegExp("(" + reEsc(esc(w)) + ")", "gi"), "<mark>$1</mark>"); });
+      return h;
+    }
+    function snip(p, words) {
+      var low = p.b.toLowerCase(), at = -1;
+      words.some(function (w) { at = low.indexOf(w); return at >= 0; });
+      if (at < 0) return hl(p.d.slice(0, 140), words);
+      var a = Math.max(0, at - 60), b = Math.min(p.b.length, at + 100);
+      return (a ? "… " : "") + hl(p.b.slice(a, b), words) + (b < p.b.length ? " …" : "");
+    }
+    function prep(p) { return { u: p.u, t: p.t, d: p.d, b: p.b, nt: norm(p.t), nh: norm(p.h), nd: norm(p.d), nb: norm(p.b) }; }
+    function more(q) {
+      return '<p class="srch-more"><a href="' + TM.root + LANG + "/prices.html?q=" + encodeURIComponent(q) + '">🏷️ ' + esc(fill(S.srchPrices, { q: q })) + " →</a></p>";
+    }
+    function run() {
+      var raw = input.value.trim(), q = norm(raw);
+      if (q.length < 2) { list.innerHTML = '<p class="muted small">' + esc(S.srchHint) + "</p>"; return; }
+      if (!idx) { list.innerHTML = '<p class="muted small">…</p>'; return; }
+      var words = q.split(/\s+/).filter(Boolean);
+      var res = idx.map(function (p) {
+        var sc = 0, all = true;
+        words.forEach(function (w) {
+          var x = (p.nt.indexOf(w) >= 0 ? 10 : 0) + (p.nh.indexOf(w) >= 0 ? 4 : 0) + (p.nd.indexOf(w) >= 0 ? 3 : 0) + (p.nb.indexOf(w) >= 0 ? 1 : 0);
+          if (!x) all = false; sc += x;
+        });
+        return { p: p, sc: all ? sc : 0 };
+      }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12);
+      list.innerHTML = (res.length ? "<ul>" + res.map(function (r) {
+        return '<li><a href="' + TM.root + LANG + "/" + r.p.u + '"><strong>' + hl(r.p.t, words) + "</strong><span>" + snip(r.p, words) + "</span></a></li>";
+      }).join("") + "</ul>" : '<p class="muted">' + esc(fill(S.srchNone, { q: raw })) + "</p>") + more(raw);
+    }
+    function build() {
+      panel = document.createElement("div");
+      panel.className = "srch"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", S.srchTitle);
+      panel.innerHTML = '<div class="srch-box"><div class="srch-row"><input type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(S.srchPh) +
+        '" aria-label="' + esc(S.srchTitle) + '"><button type="button" class="srch-x" aria-label="' + esc(S.srchClose) + '">✕</button></div><div class="srch-list" aria-live="polite"></div></div>';
+      document.body.appendChild(panel);
+      input = $("input", panel); list = $(".srch-list", panel);
+      input.addEventListener("input", run);
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { var a = $(".srch-list a", panel); if (a) location.href = a.href; } });
+      $(".srch-x", panel).addEventListener("click", close);
+      panel.addEventListener("click", function (e) { if (e.target === panel) close(); });
+    }
+    function open() {
+      if (!panel) build();
+      panel.hidden = false; document.body.classList.add("srch-open"); input.focus(); input.select(); run();
+      if (!idx) fetch(TM.root + "data/search-" + LANG + ".json?v=" + TM.ver).then(function (r) { return r.json(); })
+        .then(function (d) { idx = d.map(prep); run(); })
+        .catch(function () { list.innerHTML = '<p class="muted">' + esc(S.srchErr) + "</p>"; });
+    }
+    function close() { if (!panel) return; panel.hidden = true; document.body.classList.remove("srch-open"); btn.focus(); }
+    btn.addEventListener("click", open);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && panel && !panel.hidden) close();
+      var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+    });
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -1983,5 +2050,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch();
 })();
