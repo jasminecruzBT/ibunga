@@ -502,6 +502,8 @@ html.pinned .chat-panel { right: 24px; }
 .tl-ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--faint); font-size: 1rem; }
 .tl2 li.next .tl-ico { background: var(--brand-soft); box-shadow: 0 0 0 2px var(--brand); }
 .tl2 .badge { margin-left: 4px; }
+.care-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
+.care-list li { display: flex; gap: 12px; align-items: center; margin: 0; }
 .trad-grid { display: grid; gap: 10px; }
 .trad-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .trad-card h3 { margin: 8px 0 6px; font-size: .98rem; }

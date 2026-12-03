@@ -4224,13 +4224,18 @@ def p_newborn_care(lang):
 <li>{x("Not straight after a feed, or when your baby is hungry or tired.", "Elakkan sejurus selepas menyusu, atau ketika bayi lapar atau letih.")}</li>
 <li><strong>{x("Never leave your baby alone in the bath, even for a second.", "Jangan tinggalkan bayi seorang diri semasa mandi, walaupun sesaat.")}</strong></li>
 <li>{x("Jaundiced (kuning) baby: don't bath them in herbal water - see the Jaundice & G6PD tab.", "Bayi kuning: jangan mandikan dengan air herba - lihat bahagian Kuning & G6PD.")} <a href="#jaundice">→</a></li></ul></section>''')}
-{tabpanel("nc", "bcg", f'''<section class="card"><ul>
-<li>{x("Every newborn gets the BCG jab (against tuberculosis, TB) soon after birth - usually on day 2 or just before going home. The first hepatitis B jab is also given at birth.", "Setiap bayi baru lahir diberi suntikan BCG (untuk mencegah tibi, TB) sejurus selepas lahir - biasanya pada hari ke-2 atau sebelum pulang. Suntikan pertama hepatitis B juga diberi semasa lahir.")}</li>
-<li>{x("A small raised bump appears straight away. After about 2 weeks it turns into a blister or small sore.", "Bonjolan kecil timbul serta-merta. Selepas lebih kurang 2 minggu, ia menjadi lepuh atau luka kecil.")}</li>
-<li>{x("It then scabs over and can take a few weeks or months to heal, leaving a small flat scar. This is normal.", "Kemudian ia berkeruping dan mengambil masa beberapa minggu atau bulan untuk sembuh, meninggalkan parut kecil yang rata. Ini normal.")}</li>
-<li>{x("Leave it uncovered. If it oozes, you can use a dry dressing until a scab forms - but not a plaster.", "Biarkan terbuka. Jika ia berair, boleh tutup dengan kain kasa kering sehingga berkeruping - tetapi jangan guna plaster.")}</li>
-<li>{x("Worried it looks infected? See your klinik.", "Risau ia dijangkiti? Jumpa klinik.")}</li>
-<li>{x("Both jabs are written in your baby's health record book - bring it to every klinik visit.", "Kedua-dua suntikan dicatat dalam buku rekod kesihatan bayi - bawa setiap kali ke klinik.")}</li></ul>
+{tabpanel("nc", "bcg", f'''<section class="card"><h2>{x("What you'll see", "Apa yang akan anda lihat")}</h2>
+<ol class="timeline tl2">
+<li><span class="tl-ico" aria-hidden="true">💉</span><div><span class="when">{x("Before going home", "Sebelum pulang")}</span>{x("BCG jab (against TB), plus the first hepatitis B jab", "Suntikan BCG (cegah tibi) dan suntikan pertama hepatitis B")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">🔴</span><div><span class="when">{x("Straight away", "Serta-merta")}</span>{x("A small raised bump", "Bonjolan kecil")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">💧</span><div><span class="when">{x("About 2 weeks", "Lebih kurang 2 minggu")}</span>{x("Turns into a blister or small sore", "Menjadi lepuh atau luka kecil")}</div></li>
+<li><span class="tl-ico" aria-hidden="true">✨</span><div><span class="when">{x("Weeks to months", "Beberapa minggu hingga bulan")}</span>{x("Scabs, then leaves a small flat scar - normal", "Berkeruping, kemudian tinggal parut kecil yang rata - normal")}</div></li>
+</ol>
+<h2>{x("Caring for it", "Cara menjaganya")}</h2>
+<ul class="care-list">
+<li><span class="tl-ico" aria-hidden="true">🌬️</span>{x("Leave it uncovered", "Biarkan terbuka")}</li>
+<li><span class="tl-ico" aria-hidden="true">🩹</span>{x("Oozing? Dry gauze until it scabs - no plaster", "Berair? Tutup dengan kain kasa kering sehingga berkeruping - jangan plaster")}</li>
+<li><span class="tl-ico" aria-hidden="true">🏥</span>{x("Looks infected? See your klinik", "Nampak dijangkiti? Jumpa klinik")}</li></ul>
 {photo_fold(x, "bcg")}
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Your baby's vaccine dates", "Tarikh vaksin bayi")} →</a>
 <a class="btn ghost" href="klinik.html#record-book">📘 {x("Baby's record book", "Buku rekod bayi")} →</a></p></section>''')}
