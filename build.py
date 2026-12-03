@@ -1190,7 +1190,7 @@ def p_vaccines(lang):
 <li>{x("A little fever, fussiness or a sore spot is common for a day or two.", "Demam sedikit, meragam atau bengkak di tempat suntikan adalah biasa selama sehari dua.")}</li>
 <li>{x("Get medical help straight away for a high fever, fits, a floppy or unusually sleepy baby, or trouble breathing.", "Dapatkan rawatan segera jika demam tinggi, sawan, bayi lembik atau terlalu mengantuk, atau sukar bernafas.")}</li>
 <li>{x("Missed a date? Go to your klinik kesihatan - they will catch your baby up.", "Terlepas tarikh? Pergi ke klinik kesihatan - mereka akan menyusun semula jadual.")}</li>
-</ul></details>
+</ul></details>{vaccine_myths(x)}
 """
     write_page(lang, "vaccines.html", x("Baby vaccination schedule Malaysia (KKM)", "Jadual imunisasi bayi Malaysia (KKM)"),
                x("Malaysia's baby vaccination schedule (KKM National Immunisation Programme) with your baby's dates - BCG, Hepatitis B, 6-in-1, pneumococcal and MMR.",
@@ -3323,6 +3323,60 @@ def safety_myths(x):
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("In an emergency, call 999 first.", "Dalam kecemasan, hubungi 999 dahulu.")}</strong></p>
 <p class="tool-links"><a class="btn ghost" href="#choke">🆘 {x("Choking first aid", "Pertolongan cemas tercekik")} →</a> <a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever fits, baby walkers & more", "Sawan demam, baby walker & lain-lain")} →</a></p></section>"""
+
+
+def vaccine_myths(x):
+    """Vaccines > 'Myths & facts' card (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    Sources + quotes in content/topics4.py above NHS_WHY_VAX."""
+    S = {
+        "why": (x("NHS: why vaccination is safe and important", "NHS: kenapa vaksinasi selamat dan penting"), t4.NHS_WHY_VAX),
+        "hd": (x("healthdirect (Australian govt): vaccines for your child", "healthdirect (kerajaan Australia): vaksin untuk anak"), t4.HD_VAX),
+        "fever": (x("NHS: fever in children", "NHS: demam kanak-kanak"), t4.NHS_FEVER),
+        "mufti": (x("Federal Territory Mufti's Office: vaccines in Islam (2015)", "Jabatan Mufti Wilayah Persekutuan: hukum vaksin (2015)"), x(t4.MUFTI_VAX_EN, t4.MUFTI_VAX_MS)),
+    }
+    rows = [
+        ("🧩", "no", x("'Vaccines cause autism'", "'Vaksin menyebabkan autisme'"),
+         x("Studies have found no evidence of a link between the MMR (measles, mumps and rubella) vaccine and autism. Vaccines help protect your baby from many serious and potentially deadly diseases.",
+           "Kajian tidak menemui sebarang bukti kaitan antara vaksin MMR (campak, beguk dan rubela) dengan autisme. Vaksin membantu melindungi bayi daripada banyak penyakit serius yang boleh membawa maut."),
+         ["why"]),
+        ("🛡️", "no", x("'Too many vaccines at once will overload baby's immune system'", "'Terlalu banyak vaksin sekali gus akan membebankan sistem imun bayi'"),
+         x("Vaccines don't overload or weaken the immune system. It's safe for a baby to have several vaccines at one visit, and to have more than one vaccine in a single injection - which also means fewer jabs.",
+           "Vaksin tidak membebankan atau melemahkan sistem imun. Bayi selamat menerima beberapa vaksin dalam satu lawatan, dan lebih daripada satu vaksin dalam satu suntikan - jadi kurang cucukan."),
+         ["why", "hd"]),
+        ("🦠", "no", x("'Catching the disease gives better protection than a vaccine'", "'Kena penyakit itu sendiri beri perlindungan lebih baik daripada vaksin'"),
+         x("A vaccine teaches the immune system to make antibodies against a disease. It's much safer for the body to learn this from a vaccine than by catching the disease, which can be serious or even deadly.",
+           "Vaksin mengajar sistem imun menghasilkan antibodi untuk melawan sesuatu penyakit. Jauh lebih selamat badan belajar melalui vaksin berbanding dijangkiti penyakit itu sendiri, yang boleh menjadi serius malah membawa maut."),
+         ["why"]),
+        ("📉", "no", x("'These diseases are gone - there's no need to vaccinate any more'", "'Penyakit-penyakit ini dah tiada - tak perlu vaksin lagi'"),
+         x("Diseases like measles and diphtheria have become rare since vaccines were introduced. If people stop having vaccines, these diseases can quickly spread again - measles and mumps are coming back in England. Vaccinating your baby also helps protect babies too young for their vaccines and children too ill to have them.",
+           "Penyakit seperti campak dan difteria menjadi jarang sejak vaksin diperkenalkan. Jika orang berhenti mengambil vaksin, penyakit ini boleh merebak semula dengan cepat - campak dan beguk mula muncul semula di England. Memberi vaksin kepada bayi anda juga membantu melindungi bayi yang terlalu kecil untuk divaksin dan kanak-kanak yang terlalu sakit untuk menerimanya."),
+         ["why"]),
+        ("⚠️", "no", x("'The side effects are worse than the disease'", "'Kesan sampingan vaksin lebih teruk daripada penyakit itu'"),
+         x("Side effects are usually mild and short-lived - most often a little fever or a sore spot where the jab went in. Vaccines go through strict safety testing, and in Malaysia KKM and the National Pharmaceutical Regulatory Agency (NPRA) keep watching for side effects in every health facility.",
+           "Kesan sampingan biasanya ringan dan sekejap sahaja - selalunya demam sedikit atau sakit di tempat suntikan. Vaksin melalui ujian keselamatan yang ketat, dan di Malaysia, KKM serta Bahagian Regulatori Farmasi Negara (NPRA) sentiasa memantau kesan sampingan di semua fasiliti kesihatan."),
+         ["mufti", "why", "hd"]),
+        ("🕌", "info", x("'The vaccines in KKM's programme aren't halal'", "'Vaksin dalam program KKM tidak halal'"),
+         x("The Federal Territory Mufti's Office says vaccines made from halal materials are permissible (harus) for preventing disease, and that vaccines are now a necessity for the public, not just a choice. It notes KKM and JAKIM's concern that rumours of haram ingredients put children at risk of dangerous infections. Have a question about a particular vaccine? Ask your klinik kesihatan.",
+           "Jabatan Mufti Wilayah Persekutuan menyatakan vaksin yang dihasilkan daripada bahan halal adalah harus digunakan untuk mencegah penyakit, dan vaksin kini satu keperluan masyarakat, bukan sekadar pilihan. Ia turut menyebut kebimbangan KKM dan JAKIM bahawa khabar angin tentang bahan haram mendedahkan kanak-kanak kepada jangkitan berbahaya. Ada soalan tentang sesuatu vaksin? Tanya klinik kesihatan anda."),
+         ["mufti"]),
+        ("🤧", "no", x("'Wait until baby's runny nose is completely gone'", "'Tunggu sampai hingus bayi betul-betul hilang'"),
+         x("A minor illness without a fever, like a runny nose, is no reason to put off a vaccine. If your baby has a fever of 38.5°C or higher, or is quite unwell, the vaccine can wait until they're better - tell your klinik, and go back as soon as you can.",
+           "Sakit ringan tanpa demam, seperti hidung berair, bukan sebab untuk menangguhkan vaksin. Jika bayi demam 38.5°C atau lebih, atau agak teruk sakitnya, vaksin boleh ditangguhkan sehingga dia sembuh - maklumkan kepada klinik, dan kembali secepat mungkin."),
+         ["hd"]),
+        ("💊", "no", x("'Give paracetamol before the jab, just in case'", "'Beri parasetamol sebelum suntikan, untuk berjaga-jaga'"),
+         x("There's no need to give paracetamol before a vaccine 'just in case'. If your baby has pain where the jab went in, or a fever afterwards, ask your doctor about paracetamol - and don't give it under 2 months old unless a doctor tells you to.",
+           "Tidak perlu beri parasetamol sebelum vaksin 'untuk berjaga-jaga'. Jika bayi sakit di tempat suntikan atau demam selepas itu, tanya doktor tentang parasetamol - dan jangan beri kepada bayi bawah 2 bulan kecuali disuruh doktor."),
+         ["hd", "fever"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Follow the dates in your baby's health record book - the vaccines in KKM's programme are free at government clinics. Keep breastfeeding as usual - you can even breastfeed during the jab; ask your nurse how best to hold your baby.",
+           "Ikut tarikh dalam buku rekod kesihatan bayi - vaksin dalam program KKM percuma di klinik kerajaan. Teruskan menyusu seperti biasa - anda juga boleh menyusukan bayi semasa suntikan; tanya jururawat cara terbaik memegang bayi."),
+         ["mufti", "hd"]),
+    ]
+    return f"""<section class="card" id="myths"><h2>🧐 {x("Vaccine worries: what doctors say", "Kebimbangan tentang vaksin: apa kata doktor")}</h2>
+<p>{x("You'll hear a lot about vaccines, online and from family. Here's what doctors say about the common worries, and why. Tap a source to read it yourself.", "Banyak cerita tentang vaksin, di internet dan daripada keluarga. Ini kata doktor tentang kebimbangan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Still worried? Talk to the nurse at your klinik kesihatan - that's what they're there for.", "Masih bimbang? Berbincang dengan jururawat di klinik kesihatan - mereka sedia membantu.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever, cough syrup & more", "Demam, ubat batuk & lain-lain")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):

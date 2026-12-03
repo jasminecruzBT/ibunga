@@ -364,6 +364,33 @@ JPJ_CRS = "https://www.jpj.gov.my/en/child-restraint-system-crs/"
 # NOT used: holding a baby on your lap in the car (no Malaysian page says it; the Australian govt page allows it in a taxi
 #   with no choice); toothpaste / kicap / ice on burns (current NHS page names only creams, oils and butter); a key or
 #   cold spoon on the neck for a nosebleed.
+
+# --- Vaccines 'Myths & facts' card on vaccines.html (3 Dec 2026, owner: "do all"). The page has no tabs, so the card is a
+# section with id="myths". All read 3 Dec 2026:
+# - NHS 'Why vaccination is important and the safest way to protect yourself' (reviewed 28 Mar 2023; review was due 28 Mar
+#   2026, still live): do not overload or weaken the immune system - several vaccines at a time is safe and means fewer
+#   injections; do not cause autism - no evidence of a link between MMR and autism; much safer to learn through vaccination
+#   than by catching the disease; measles and diphtheria reduced to very few cases since vaccines; if people stop, diseases
+#   can quickly spread again - measles and mumps reappearing in England; protects babies too young to be vaccinated and
+#   people too ill; rigorous safety testing and monitoring; pork gelatine: "some faith group leaders have stated the use
+#   of gelatine in vaccines is acceptable".
+NHS_WHY_VAX = "https://www.nhs.uk/vaccinations/why-vaccination-is-important-and-the-safest-way-to-protect-yourself/"
+# - healthdirect (Australian Government) 'Immunisation and vaccinations for your child' (last reviewed Jul 2025): minor
+#   illness without fever - can be safely vaccinated; major illness or fever of 38.5C or higher - reschedule; safe to give
+#   more than one vaccine in a single injection and several at one time; side effects usually mild and short-lasting; "no
+#   recommendation to give your child paracetamol routinely before every vaccination, 'just in case'"; pain or fever after -
+#   ask your doctor about paracetamol; continue breastfeeding - ask the nurse how to position yourselves to feed during it.
+HD_VAX = "https://www.healthdirect.gov.au/immunisation-and-vaccinations-for-your-child"
+# - Jabatan Mufti Wilayah Persekutuan, Irsyad Hukum / Irsyad al-Fatwa 30 'Hukum vaksin daripada perspektif Islam' (12 Jun
+#   2015): a vaccine made from halal, clean and pure materials is permissible (harus) - prevention before an outbreak is
+#   allowed; KKM and JAKIM: rumours of haram ingredients spread by irresponsible people expose children to dangerous
+#   infections; KKM programme free in government clinics; side effects usually mild (fever, soreness) and monitored by the
+#   NPRA / KKM in all medical facilities; "a vaccine is no longer a choice but a necessity of the general public". It also
+#   records the 2008 Muzakarah ruling that BioThrax and RotaTeq (swine elements, alternatives exist) are NOT permissible -
+#   so the card does not say every vaccine is halal; the row is marked 'info', not 'myth'.
+MUFTI_VAX_EN = "https://muftiwp.gov.my/en/artikel/irsyad-fatwa/irsyad-fatwa-umum-cat/2069-30"
+MUFTI_VAX_MS = "https://www.muftiwp.gov.my/ms/artikel/irsyad-hukum/umum/2069-30"
+# NOT used: missed doses mean starting again (no official page read today says so); breastfed babies don't need vaccines.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"
