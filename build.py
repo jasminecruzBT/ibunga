@@ -47,10 +47,10 @@ NAV = [
     # top level so it's one tap away from any page (owner asked for it in the menu, 3 Dec 2026)
     ("klinik.html", "My klinik's number", "Nombor klinik saya", "📞", "t-klinik"),
     ("#before", "Before pregnancy", "Sebelum hamil", "🌱", ""),
-    # ordered by need: "am I pregnant?" is the most urgent question, then trying to conceive, then planning ahead
-    ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
-    ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
+    # journey order (owner's pick, 3 Dec 2026): get ready (folic acid ~3 months before), try, then test
     ("planning.html", "Planning a pregnancy", "Persediaan hamil", "📝", "t-plan"),
+    ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
+    ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
     ("#preg", "Pregnant", "Sedang hamil", "🤰", ""),
     # ordered by what a pregnant mum is most likely to need: her week and check-ups, "is this normal?",
     # staying healthy, then getting ready for the birth, names, and the money pages
