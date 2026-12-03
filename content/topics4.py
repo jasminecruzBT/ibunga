@@ -419,6 +419,25 @@ NHS_LABOUR_SIGNS = "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labou
 NHS_LABOUR_STAGES = "https://www.nhs.uk/pregnancy/labour-and-birth/what-happens/the-stages-of-labour-and-birth/"
 # NOT used: air selusuh / minyak selusuh (a religious and cultural practice; no official health page addresses it - the
 #   card names only foods, jamu and herbs, which NHS covers); 'a small woman can't give birth normally'; squatting rules.
+
+# --- Recovery 'Myths & facts' tab on recovery.html (3 Dec 2026, owner: "do all"). Pantang beliefs stay on pantang.html.
+# All NHS, read 3 Dec 2026:
+# - 'Your body after the birth' (reviewed 25 Apr 2024): can get pregnant 3 weeks after the birth even if breastfeeding and
+#   no period yet - contraception within 21 days; "very unlikely you'll break" stitches - tissue pad, don't strain; eat
+#   fruit, veg, wholegrains, drink water; quite common to leak a bit of pee - pelvic floor exercises, tell the GP at the
+#   postnatal check, may refer to a physio; bleeding redder and heavier when breastfeeding (womb contracts), cramps; large
+#   clots - tell your midwife, may need treatment.
+NHS_BODY_AFTER = "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"
+# - 'Your post-pregnancy body' (reviewed 20 Jul 2026): stomach muscles commonly separate (about 2 finger widths), usually
+#   back to normal by 8 weeks; avoid sit-ups, planks and high-impact exercise to start with, heavy lifting and straining;
+#   pelvic floor and deep stomach exercises, posture; build up to 10 repeats at least 3 times a day.
+NHS_POST_BODY = "https://www.nhs.uk/baby/support-and-services/your-post-pregnancy-body/"
+# - 'Caesarean section: recovery' (reviewed 4 Jan 2023): out of bed and moving as soon as possible; daily walk to reduce
+#   the risk of blood clots, don't overexert; can hold and carry your baby; driving, exercising, carrying anything heavier
+#   than your baby and sex - when you feel able, may not be for 6 weeks or so.
+NHS_CS_RECOVERY = "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/"
+# NOT used: 'bleeding must last exactly 40/44 days' (nifas is a religious ruling - left to the Pantang page's own wording);
+#   hair loss after birth (not on the pages read today).
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

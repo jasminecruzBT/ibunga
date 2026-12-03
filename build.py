@@ -3431,6 +3431,54 @@ def birth_myths(x):
 <p class="tool-links"><a class="btn ghost" href="healthy-pregnancy.html#myths">🤰 {x("Pregnancy beliefs", "Kepercayaan semasa hamil")} →</a> <a class="btn ghost" href="pantang.html#myths">🌿 {x("Pantang beliefs", "Kepercayaan semasa pantang")} →</a></p></section>"""
 
 
+def recovery_myths(x):
+    """Recovering after birth > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    Sources + quotes in content/topics4.py above NHS_BODY_AFTER. Pantang beliefs (water, food, bathing, bengkung) live on
+    pantang.html#myths - not repeated here."""
+    S = {
+        "body": (x("NHS: your body after the birth", "NHS: badan anda selepas bersalin"), t4.NHS_BODY_AFTER),
+        "post": (x("NHS: your post-pregnancy body", "NHS: badan anda selepas hamil"), t4.NHS_POST_BODY),
+        "csrec": (x("NHS: recovering from a caesarean", "NHS: pemulihan selepas caesarean"), t4.NHS_CS_RECOVERY),
+        "mygov": (x("MyGOV: mother's health after birth", "MyGOV: kesihatan ibu selepas bersalin"), t2.MYGOV_POSTNATAL),
+        "pcm": (x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM),
+    }
+    rows = [
+        ("🤱", "no", x("'You can't get pregnant while you're breastfeeding, or before your first period'", "'Tak boleh hamil semasa menyusu, atau sebelum datang haid pertama'"),
+         x("You can get pregnant again as soon as 3 weeks after the birth, even if you're breastfeeding and your periods haven't come back. Start using contraception within 21 days of the birth - your klinik or LPPKN can help you choose a method.",
+           "Anda boleh hamil semula seawal 3 minggu selepas bersalin, walaupun sedang menyusu dan haid belum datang semula. Mula guna kaedah perancang keluarga dalam masa 21 hari selepas bersalin - klinik kesihatan atau LPPKN boleh membantu anda memilih kaedah."),
+         ["body"]),
+        ("🧵", "no", x("'Going to the toilet will burst your stitches'", "'Membuang air besar akan menyebabkan jahitan terbuka'"),
+         x("It's very unlikely you'll break your stitches or open the cut or tear again. Holding a pad of clean tissue over the stitches when you poo may feel better - try not to strain. Eat plenty of fruit, vegetables and wholegrains and drink plenty of water to avoid constipation.",
+           "Sangat tidak mungkin jahitan akan putus atau luka koyak terbuka semula. Menekap tisu bersih pada jahitan semasa membuang air besar mungkin lebih selesa - cuba jangan meneran. Makan banyak buah, sayur dan bijirin penuh serta minum banyak air untuk mengelakkan sembelit."),
+         ["body"]),
+        ("🩸", "info", x("'Heavier, redder bleeding while breastfeeding means something's wrong'", "'Darah nifas jadi lebih banyak dan merah semasa menyusu - mesti ada yang tak kena'"),
+         x("This is normal. Breastfeeding makes your womb contract, so the bleeding can be redder and heavier during feeds, and you may feel cramps like period pains. Tell your nurse if you pass large clots - you may need treatment. Heavy bleeding, bleeding that keeps getting heavier, or a bad smell means hospital straight away (see the warning signs at the top of this page).",
+           "Ini normal. Menyusu menyebabkan rahim mengecut, jadi darah nifas boleh menjadi lebih merah dan banyak semasa menyusu, dan anda mungkin rasa kejang seperti senggugut. Beritahu jururawat jika keluar darah beku yang besar - anda mungkin perlukan rawatan. Pendarahan banyak, pendarahan yang bertambah, atau bau busuk bermakna perlu ke hospital segera (lihat tanda bahaya di bahagian atas halaman ini)."),
+         ["body", "pcm"]),
+        ("💧", "no", x("'Leaking a little pee after birth is something you just have to live with'", "'Terkencing sedikit selepas bersalin memang kena terima seumur hidup'"),
+         x("It's common to leak a bit of pee when you laugh, cough or move suddenly after having a baby - and pelvic floor exercises can help. Build up to 10 squeezes at least 3 times a day. If it's not getting better, tell the doctor at your postnatal check - you may be referred to a physiotherapist.",
+           "Memang biasa terkencing sedikit apabila ketawa, batuk atau bergerak secara tiba-tiba selepas bersalin - dan senaman otot pelvis boleh membantu. Tingkatkan sehingga 10 kali kemut, sekurang-kurangnya 3 kali sehari. Jika tidak bertambah baik, beritahu doktor semasa pemeriksaan selepas bersalin - anda mungkin dirujuk kepada ahli fisioterapi."),
+         ["body", "post"]),
+        ("🏋️", "no", x("'Do sit-ups to get your tummy flat again quickly'", "'Buat sit-up supaya perut cepat kempis'"),
+         x("During pregnancy, the two long muscles down the middle of your tummy often move apart. The gap usually closes by the time your baby is 8 weeks old. Avoid sit-ups, planks and high-impact exercise to start with - gentle pelvic floor and deep tummy exercises, and standing tall, help more. Avoid heavy lifting and straining on the toilet too.",
+           "Semasa hamil, dua otot panjang di tengah perut selalunya terpisah. Jarak ini biasanya rapat semula apabila bayi berumur 8 minggu. Elakkan sit-up, plank dan senaman berimpak tinggi pada awalnya - senaman otot pelvis dan otot dalam perut secara perlahan, serta berdiri tegak, lebih membantu. Elakkan juga mengangkat barang berat dan meneran di tandas."),
+         ["post"]),
+        ("✂️", "no", x("'After a caesarean, stay in bed until you've healed'", "'Selepas caesarean, kena berbaring sahaja sampai sembuh'"),
+         x("You'll be encouraged to get up and move around as soon as possible. Keep mobile with gentle activity, like a daily walk, to lower the risk of blood clots - but don't overdo it. You can hold and carry your baby, but wait on driving, exercise, sex and carrying anything heavier than your baby until you feel able - often around 6 weeks.",
+           "Anda akan digalakkan bangun dan bergerak secepat mungkin. Kekal aktif dengan aktiviti ringan, seperti berjalan setiap hari, untuk mengurangkan risiko darah beku - tetapi jangan terlalu memaksa diri. Anda boleh mendukung dan mengangkat bayi, tetapi tunggu dahulu sebelum memandu, bersenam, bersama suami atau mengangkat barang yang lebih berat daripada bayi sehingga anda rasa mampu - selalunya sekitar 6 minggu."),
+         ["csrec"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Do pelvic floor exercises every day, keep gently active, eat plenty of fruit, vegetables and wholegrains, and drink plenty of water. Go to your postnatal check-ups and tell the nurse or doctor about anything that worries you - even if it seems small.",
+           "Buat senaman otot pelvis setiap hari, kekal aktif secara ringan, makan banyak buah, sayur dan bijirin penuh, dan minum banyak air. Hadir ke pemeriksaan selepas bersalin dan beritahu jururawat atau doktor apa sahaja yang membimbangkan anda - walaupun nampak kecil."),
+         ["post", "body", "mygov"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Recovery beliefs: what doctors say", "Kepercayaan tentang pemulihan: apa kata doktor")}</h2>
+<p>{x("Your body has done something huge. Here's what doctors say about the common beliefs on healing after birth, and why. Tap a source to read it yourself.", "Badan anda baru melalui sesuatu yang besar. Ini kata doktor tentang kepercayaan yang biasa didengar tentang pemulihan selepas bersalin, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Something doesn't feel right? Ask your klinik - don't wait for your next check-up.", "Ada yang tidak kena? Tanya klinik - jangan tunggu pemeriksaan seterusnya.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="pantang.html#myths">🌿 {x("Pantang beliefs: water, food, bathing", "Kepercayaan pantang: air, makanan, mandi")} →</a> <a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3704,6 +3752,7 @@ def p_recovery(lang):
         ("body", "🩹", "Your body", "Badan anda", x("Bleeding, stitches, pelvic floor", "Darah nifas, jahitan, otot pelvis"), "", "", False),
         ("visits", "🏥", "Check-ups", "Pemeriksaan", x("Home visits & 1 month", "Lawatan rumah & 1 bulan"), "", "", False),
         ("family", "💞", "Sex & family planning", "Hubungan & perancang keluarga", x("You can get pregnant again soon", "Anda boleh hamil semula dengan cepat"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
     body = f"""
 {page_head(x, "🌷", "t-recover", x("New mum", "Ibu baharu"), x("Recovering after birth", "Pemulihan selepas bersalin"),
@@ -3732,9 +3781,11 @@ def p_recovery(lang):
 <section class="card"><h2>{x("Where to get help", "Di mana mendapatkan bantuan")}</h2>
 <p>{x("Your klinik kesihatan, or LPPKN (National Population and Family Development Board), offers family planning advice and methods such as pills, injections, implants and IUDs.", "Klinik kesihatan, atau LPPKN (Lembaga Penduduk dan Pembangunan Keluarga Negara), menawarkan nasihat perancang keluarga dan kaedah seperti pil, suntikan, implan dan IUD.")}</p>
 <a class="btn ghost" href="https://www.malaysia.gov.my/en/categories/family-institution/-family-planning" target="_blank" rel="noopener">MyGOV ↗</a></section>''')}
+{tabpanel("rc", "myths", recovery_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM), ("MyGOV", t2.MYGOV_POSTNATAL),
-              ("NHS: your body after birth", "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"), ("NHS: caesarean recovery", "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/")])}
+              ("NHS: your body after birth", "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/"), ("NHS: caesarean recovery", "https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/"),
+              (x("NHS: your post-pregnancy body", "NHS: badan anda selepas hamil"), t4.NHS_POST_BODY)])}
 """
     write_page(lang, "recovery.html", x("Recovering after birth: bleeding, stitches & check-ups", "Pemulihan selepas bersalin: darah nifas, jahitan & pemeriksaan"),
                x("How long bleeding lasts after birth, caesarean wound care, pelvic floor exercises, KKM postnatal visits, family planning - and the warning signs that need a hospital.",
