@@ -1301,13 +1301,20 @@ def p_newborn(lang):
                  "Apa perlu dibeli sebelum bayi lahir: tidur, menyusu, mandi, lampin, pakaian dan kerusi kereta - senarai semak percuma."), body)
 
 
+# checklist items that point to a page with more (3 Dec 2026: the record book item -> klinik.html)
+AB_LINKS = {
+    "klinik": lambda x: (f'<span class="cl-more"><a class="shop" href="klinik.html#record-book">📘 {x("Record book & check-up schedule", "Buku rekod & jadual pemeriksaan")}'
+                         f'<span aria-hidden="true"> →</span></a></span>'),
+}
+
+
 def p_afterbirth(lang):
     x = tr(lang)
     secs = []
     for te, tm, ico, items in extra.AFTER_BIRTH:
         lis = "".join(
             f'<li><label class="check"><input type="checkbox" data-key="ab_{k}"> {esc(x(en, ms))}</label>'
-            f'{tip(x(te_, tm_), x) if te_ else ""}</li>' for k, en, ms, te_, tm_ in items)
+            f'{tip(x(te_, tm_), x) if te_ else ""}{AB_LINKS.get(k, lambda x: "")(x)}</li>' for k, en, ms, te_, tm_ in items)
         secs.append(f'<section class="card"><h2><span aria-hidden="true">{ico}</span> {esc(x(te, tm))}</h2><ul class="checklist">{lis}</ul></section>')
     cards = []
     SAVE_START = {"th": 2, "asb": 10, "asm": 10, "sspn": 20, "epf": 999}  # RM to open; EPF only from age 14, so last
