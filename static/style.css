@@ -1323,3 +1323,8 @@ body.srch-open { overflow: hidden; }
 
 /* My klinik's number page (3 Dec 2026) */
 .t-klinik .mi-ico, .t-klinik .tool-ico, .t-klinik .ph-ico { background: #fde4ec; }
+/* menu: the klinik number item keeps its 📞 icon so it stands out (owner asked, 3 Dec 2026) - menu emoji are otherwise off */
+.menu-panel a.mi.t-klinik { gap: 10px; }
+.menu-panel a.mi.t-klinik .mi-ico { display: grid; width: 28px; height: 28px; border-radius: 8px; font-size: .95rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-klinik .mi-ico, :root:not([data-theme="light"]) .t-klinik .ph-ico { background: #4a2232; } }
+:root[data-theme="dark"] .t-klinik .mi-ico, :root[data-theme="dark"] .t-klinik .ph-ico { background: #4a2232; }
