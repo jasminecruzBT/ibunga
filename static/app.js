@@ -842,6 +842,12 @@
     }, true);
   }
 
+  // ---------- lets phones add the site to the home screen as an app (3 Dec 2026). sw.js caches nothing.
+  function appWorker() {
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:" && location.hostname !== "localhost") return;
+    try { navigator.serviceWorker.register(TM.root + "sw.js").catch(function () {}); } catch (e) {}
+  }
+
   // ---------- hospital bag
   function bag() {
     var boxes = $$("input[data-key]"); if (!boxes.length) return;
@@ -2244,5 +2250,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); appWorker();
 })();

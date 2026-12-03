@@ -933,6 +933,9 @@ def write_page(lang, path, title, desc, body, data=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{ICON}">
+<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Teman Mama">
 <script>try{{var t=JSON.parse(localStorage.getItem("tm_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css?v={VER}">
@@ -3819,6 +3822,10 @@ if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')==
             f.write(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
 
 
+# about-the-site pages stay out of search: 'Tentang kami' lists every source, so it matched 'vaksin' and more (3 Dec 2026)
+NO_SEARCH = {"about.html", "privacy.html", "feedback.html", "forum.html"}
+
+
 def search_index():
     """site/data/search-<lang>.json for the header search. One entry per page (text outside its tabs) plus one per tab
     (u = page#tab, t = tab label, pt = page heading), so long pages are fully searchable and a result can open its tab.
@@ -3838,7 +3845,7 @@ def search_index():
     for lang in LANGS:
         out = []
         for lg, path in WRITTEN:
-            if lg != lang:
+            if lg != lang or path in NO_SEARCH:
                 continue
             page = open(os.path.join(OUT, lang, *path.split("/")), encoding="utf-8").read()
             t = re.search(r"<title>(.*?)</title>", page, re.S)
