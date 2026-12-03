@@ -134,8 +134,16 @@ MYGOV_POSTNATAL = "https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-selepa
 # - NHS 'Sex and contraception after birth' (reviewed 7 Feb 2024): can get pregnant 3 weeks after the birth even if
 #   breastfeeding and no period; LAM only while exclusively breastfeeding + baby under 6 months + no periods; stops when
 #   baby over 6 months, periods return (even light spotting), breastfeeding less often; expressing may make it less effective.
-# NOT read: KKM/JKN Pahang breastfeeding flipchart (hq.moh.gov.my/nutrition ... FLIPCHART-PSI-JKNP-2021-1.pdf) - a PDF
-#   download, owner not asked yet. It reportedly also busts 'mum must drink milk to make milk' and 'babies need water'.
+# - KKM breastfeeding flipchart 'Penyusuan Susu Ibu - Pilihan Terbaik Untuk Bayi Dan Anda' (Unit Pemakanan, JKN Pahang,
+#   2021; hosted by KKM's nutrition division, PDF 1.7 MB, last modified 2 Jan 2024; downloaded with the owner's OK and
+#   read 3 Dec 2026). Mitos vs fakta pages: early milk is not stale - it contains colostrum needed for growth; mum need not
+#   drink milk - breastfeed on demand + balanced diet; right breast food / left breast water - both breasts make foremilk
+#   and hindmilk; swollen breasts are not a sign of lots of milk - wrong position/latch or infrequent feeding; small breasts
+#   - size doesn't affect production; babies under 6 months on breast milk don't need plain water. Also: colostrum =
+#   antibodies, vitamin A, growth factors, laxative (helps prevent jaundice); newborn stomach 20 ml = 4 teaspoons; feed on
+#   demand at least 8-12 times incl. night; finish one breast before the other for the hindmilk (rich in nutrients,
+#   increases supply).
+KKM_BF_FLIPCHART = "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/FLIPCHART-PSI-JKNP-2021-1.pdf"
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"
