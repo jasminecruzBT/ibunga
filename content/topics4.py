@@ -256,6 +256,46 @@ RC_SPOIL = "https://raisingchildren.net.au/newborns/connecting-communicating/bon
 # - AAP sounds / hiccups and NHS sticky eye, drinks, honey, NICE jaundice: see their notes above.
 # NOT used: coin or binder on an umbilical hernia (NHS hernia page silent); spring cradles / buaian (no KKM notice found);
 #   shaving the head for thicker hair; celak on the eyes; minyak angin on the tummy (not named in any source).
+
+# --- Baby health 'Myths & facts' tab on baby-health.html (3 Dec 2026, owner: "do the same myths card for baby health").
+# All read 3 Dec 2026:
+# - NHS 'High temperature (fever) in children' (reviewed 3 Jan 2024): natural response to fighting infections; do not
+#   undress or sponge down to cool; do not cover in too many clothes or bedclothes; no paracetamol under 2 months; digital
+#   thermometer inside the top of the armpit.
+NHS_FEVER = "https://www.nhs.uk/conditions/fever-in-children/"
+# - NHS 'Febrile seizures' (reviewed 26 Nov 2026): unlikely to harm or cause long-term effects; do not hold the child in
+#   place; do not put anything in the mouth; do not cool with cold water; after it ends check breathing, recovery position;
+#   first one needs a hospital check; "You cannot prevent febrile seizures" - paracetamol/ibuprofen will not prevent them.
+NHS_FEBRILE = "https://www.nhs.uk/conditions/febrile-seizures/"
+# - NHS 'Baby teething symptoms' (reviewed 14 May 2026): "Some people think that teething causes symptoms such as diarrhoea,
+#   but there's no evidence to support this." + Pregnancy, Birth and Baby myths (PBB_MYTHS): teething can cause a mild
+#   fever of up to 38C; higher may indicate an infection, teething usually 6-24 months when babies are prone to infections;
+#   baby walkers can be dangerous, can delay walking, not recommended in Australia; tummy play helps muscles for crawling
+#   and sitting.
+NHS_TEETHING_SYMPTOMS = "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/"
+# - NHS 'Common cold' (reviewed 22 Mar 2024): better in about 1-2 weeks; antibiotics not recommended for colds - won't
+#   relieve symptoms or speed recovery; colds are caused by viruses.
+NHS_COLD = "https://www.nhs.uk/conditions/common-cold/"
+# - NHS 'Antibiotics' (reviewed 11 Nov 2022): don't work for viral infections such as colds, flu and most coughs; taking
+#   them when not needed can mean they won't work in future (resistance).
+NHS_ANTIBIOTICS = "https://www.nhs.uk/medicines/antibiotics/"
+# - JKN Perlis (KKM) 'Kesan ubat batuk kepada kanak-kanak' (t3.COUGH_KKM): per the US FDA, cough and cold medicines should
+#   not be given under age 2 - serious adverse effects, possibly death, mainly from respiratory depression; KKM requires a
+#   safety warning on the label and insert of oral liquids with antihistamines, antitussives and decongestants;
+#   alternatives: saline nose drops/spray, mist humidifier, bulb syringe, frequent drinks; measure doses with a syringe
+#   (cups, spoons less accurate); don't share cough medicine between children; pharmacy call centre 1800-88-6722.
+# - NHS 'Diarrhoea and vomiting' (reviewed 21 Dec 2023): carry on breast or bottle feeding, small feeds more often if being
+#   sick; formula/solids babies small sips of water between feeds; don't make formula weaker; no fruit juice or fizzy
+#   drinks; GP if child stops feeding or under-5 has signs of dehydration such as fewer wet nappies.
+NHS_DV = "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"
+# - NHS 'Nappy rash' (reviewed 28 Aug 2026): do not use talcum powder or antiseptic creams or lotions; change wet or dirty
+#   nappies as soon as possible; water or fragrance-free, alcohol-free wipes; leave nappies off when possible; pharmacist
+#   may suggest a thin layer of barrier cream at each change.
+NHS_NAPPY_RASH = "https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/"
+# - NHS 'MMR vaccine' (reviewed 8 Mar 2024): "Research has shown there is no link between the MMR vaccine and autism."
+NHS_MMR = "https://www.nhs.uk/vaccinations/mmr-vaccine/"
+# NOT used: amber teething necklaces (no official page read today; the Teething tab already says never tie anything round
+#   the neck); bawang merah / leaves on the head for fever; fever patches; vaccines with a mild cold (NHS page 404).
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

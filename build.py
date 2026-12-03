@@ -3136,6 +3136,71 @@ def newborn_myths(x):
 <p class="tool-links"><a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("First-food beliefs", "Kepercayaan makanan pertama")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a></p></section>"""
 
 
+def babyhealth_myths(x):
+    """Baby health > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for baby health').
+    Sources + quotes in content/topics4.py above NHS_FEVER."""
+    S = {
+        "fever": (x("NHS: fever in children", "NHS: demam kanak-kanak"), t4.NHS_FEVER),
+        "fits": (x("NHS: fever fits", "NHS: sawan demam"), t4.NHS_FEBRILE),
+        "teeth": (x("NHS: teething symptoms", "NHS: tanda tumbuh gigi"), t4.NHS_TEETHING_SYMPTOMS),
+        "pbb": (x("Pregnancy, Birth and Baby (Australian govt): baby myths", "Pregnancy, Birth and Baby (kerajaan Australia): mitos tentang bayi"), t4.PBB_MYTHS),
+        "cold": (x("NHS: colds", "NHS: selesema"), t4.NHS_COLD),
+        "abx": (x("NHS: antibiotics", "NHS: antibiotik"), t4.NHS_ANTIBIOTICS),
+        "cough": (x("JKN Perlis (KKM): cough medicine for children", "JKN Perlis (KKM): ubat batuk kanak-kanak"), t3.COUGH_KKM),
+        "honey": (x("NHS: foods to avoid for babies", "NHS: makanan yang perlu dielak untuk bayi"), t4.NHS_HONEY),
+        "dv": (x("NHS: diarrhoea and vomiting", "NHS: cirit-birit dan muntah"), t4.NHS_DV),
+        "nappy": (x("NHS: nappy rash", "NHS: ruam lampin"), t4.NHS_NAPPY_RASH),
+        "mmr": (x("NHS: MMR vaccine", "NHS: vaksin MMR"), t4.NHS_MMR),
+    }
+    rows = [
+        ("🧣", "no", x("'Sweat a fever out under a thick blanket - or cool it down with cold water'", "'Biar demam keluar peluh dengan selimut tebal - atau lap dengan air sejuk'"),
+         x("A high temperature is the body's natural, healthy response to fighting an infection. Don't bundle your baby up in lots of clothes or blankets, and don't undress them or sponge them down to cool them. Keep breastfeeding or giving fluids. Under 3 months with 38°C or more: go to a klinik or hospital now.",
+           "Suhu badan yang tinggi ialah tindak balas semula jadi dan sihat badan untuk melawan jangkitan. Jangan balut bayi dengan banyak pakaian atau selimut, dan jangan buka pakaiannya atau lap badannya untuk menyejukkan. Teruskan menyusu atau beri cecair. Bawah 3 bulan dengan suhu 38°C atau lebih: pergi ke klinik atau hospital sekarang."),
+         ["fever"]),
+        ("⚡", "no", x("'Put a spoon in baby's mouth during a fit (sawan)'", "'Masukkan sudu ke dalam mulut bayi semasa sawan'"),
+         x("Never put anything in your child's mouth during a fit, and don't try to hold them still or cool them with cold water. When the fit stops, turn them onto their side and check their breathing is back to normal. A first fit always needs a hospital check. Fever fits are frightening but unlikely to cause lasting harm - and paracetamol won't prevent them.",
+           "Jangan sekali-kali masukkan apa-apa ke dalam mulut anak semasa sawan, dan jangan cuba memegangnya supaya diam atau menyejukkannya dengan air sejuk. Apabila sawan berhenti, baringkan dia mengiring dan pastikan pernafasannya kembali normal. Sawan kali pertama mesti diperiksa di hospital. Sawan demam memang menakutkan tetapi tidak mungkin meninggalkan kesan berpanjangan - dan parasetamol tidak dapat mencegahnya."),
+         ["fits"]),
+        ("🦷", "info", x("'Teething causes fever and diarrhoea'", "'Tumbuh gigi menyebabkan demam dan cirit-birit'"),
+         x("Teething can cause a mild temperature of up to 38°C. A higher fever may mean an infection - teething usually happens between 6 and 24 months, when babies also pick up lots of infections - so don't put it down to teething. There's no evidence that teething causes diarrhoea.",
+           "Tumbuh gigi boleh menyebabkan suhu naik sedikit, sehingga 38°C. Demam yang lebih tinggi mungkin tanda jangkitan - tumbuh gigi biasanya berlaku antara umur 6 hingga 24 bulan, iaitu ketika bayi juga mudah dijangkiti penyakit - jadi jangan anggap ia disebabkan tumbuh gigi. Tiada bukti tumbuh gigi menyebabkan cirit-birit."),
+         ["teeth", "pbb"]),
+        ("💊", "no", x("'Antibiotics will clear up a cold or cough faster'", "'Antibiotik cepat sembuhkan selesema atau batuk'"),
+         x("Colds and most coughs are caused by viruses, and antibiotics don't work on viruses - they won't ease the symptoms or speed up recovery. Taking them when they aren't needed can stop them working when your child really needs them. Most colds get better in 1 to 2 weeks.",
+           "Selesema dan kebanyakan batuk disebabkan oleh virus, dan antibiotik tidak berkesan terhadap virus - ia tidak melegakan gejala atau mempercepatkan pemulihan. Mengambil antibiotik apabila tidak perlu boleh menyebabkannya tidak berkesan lagi apabila anak benar-benar memerlukannya. Kebanyakan selesema sembuh dalam 1 hingga 2 minggu."),
+         ["cold", "abx"]),
+        ("🥄", "no", x("'Cough and cold syrup will help baby's cough'", "'Ubat batuk dan selesema boleh legakan batuk bayi'"),
+         x("JKN Perlis (KKM), citing the US Food and Drug Administration, says cough and cold medicines shouldn't be given to children under 2 - they can cause serious side effects, including breathing problems - and KKM makes these products carry a warning label. Instead, try saline (salt water) nose drops or spray, a mist humidifier, a bulb syringe to clear the nose, and plenty of fluids. No honey before age 1.",
+           "JKN Perlis (KKM), memetik Pentadbiran Makanan dan Ubat-ubatan AS (FDA), menyatakan ubat batuk dan selesema tidak harus diberi kepada kanak-kanak bawah 2 tahun - ia boleh menyebabkan kesan sampingan yang serius, termasuk masalah pernafasan - dan KKM mewajibkan produk ini membawa label amaran. Sebaliknya, cuba titisan atau semburan hidung air garam (saline), alat penyembur kelembapan, picagari bulb untuk menyedut hingus, dan banyakkan minum. Tiada madu sebelum umur 1 tahun."),
+         ["cough", "honey"]),
+        ("💩", "no", x("'Stop milk when baby has diarrhoea'", "'Berhenti beri susu bila bayi cirit-birit'"),
+         x("Carry on breastfeeding or bottle feeding - if your baby is being sick, give small feeds more often. Babies on formula or solids can have small sips of water between feeds. Don't make formula weaker, and don't give fruit juice or fizzy drinks: they can make diarrhoea worse. Get help if your baby stops feeding or has fewer wet nappies.",
+           "Teruskan menyusu badan atau susu botol - jika bayi muntah, beri susu sedikit-sedikit tetapi lebih kerap. Bayi yang minum susu formula atau sudah makan makanan pejal boleh diberi air sedikit-sedikit antara waktu menyusu. Jangan cairkan susu formula, dan jangan beri jus buah atau minuman bergas: ia boleh memburukkan cirit-birit. Dapatkan bantuan jika bayi berhenti menyusu atau lampin basah berkurangan."),
+         ["dv"]),
+        ("🧴", "no", x("'Baby powder keeps the nappy area dry and stops rash'", "'Bedak bayi pastikan kawasan lampin kering dan elak ruam'"),
+         x("The NHS says don't use talcum powder, or antiseptic creams or lotions, on nappy rash. Change wet or dirty nappies as soon as you can, clean the skin with water or fragrance-free, alcohol-free baby wipes, and leave the nappy off when possible. If the rash is sore, a pharmacist may suggest a thin layer of barrier cream at each change.",
+           "NHS menasihatkan supaya tidak menggunakan bedak talkum, atau krim dan losyen antiseptik, pada ruam lampin. Tukar lampin yang basah atau kotor secepat mungkin, bersihkan kulit dengan air atau tisu basah bayi tanpa pewangi dan tanpa alkohol, dan biarkan bayi tanpa lampin bila boleh. Jika ruam itu pedih, ahli farmasi mungkin mencadangkan krim pelindung disapu nipis setiap kali menukar lampin."),
+         ["nappy"]),
+        ("💉", "no", x("'Vaccines can cause autism'", "'Vaksin boleh menyebabkan autisme'"),
+         x("Research has shown there's no link between the MMR (measles, mumps and rubella) vaccine and autism. Vaccines protect your baby from serious illnesses - check your baby's dates on the vaccine page and keep them in the health record book.",
+           "Kajian telah menunjukkan tiada kaitan antara vaksin MMR (campak, beguk dan rubela) dengan autisme. Vaksin melindungi bayi daripada penyakit yang serius - semak tarikh vaksin bayi di halaman vaksin dan simpan rekodnya dalam buku rekod kesihatan."),
+         ["mmr"]),
+        ("🚶", "no", x("'A baby walker helps baby walk sooner'", "'Baby walker bantu bayi cepat berjalan'"),
+         x("This isn't true. Baby walkers can be dangerous and can actually delay a baby's walking - they're not recommended in Australia. Tummy play while your baby is awake helps build the muscles for crawling and sitting.",
+           "Ini tidak benar. Baby walker boleh membahayakan dan sebenarnya boleh melambatkan bayi berjalan - ia tidak disyorkan di Australia. Bermain secara meniarap ketika bayi berjaga membantu membina otot untuk merangkak dan duduk."),
+         ["pbb"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Check a fever with a digital thermometer under the armpit. Keep feeding when your baby is unwell. Only give medicine your klinik or pharmacist has advised - no paracetamol under 2 months - and measure it with a syringe, not a kitchen spoon. Never share one child's medicine with another.",
+           "Semak demam dengan termometer digital di bawah ketiak. Teruskan menyusu apabila bayi tidak sihat. Beri ubat yang dinasihatkan oleh klinik atau ahli farmasi sahaja - tiada parasetamol bawah umur 2 bulan - dan sukat dengan picagari, bukan sudu dapur. Jangan kongsi ubat seorang anak dengan anak yang lain."),
+         ["fever", "cough"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Baby health beliefs: what doctors say", "Kepercayaan tentang kesihatan bayi: apa kata doktor")}</h2>
+<p>{x("When a baby is unwell, everyone has a remedy. Here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Apabila bayi tidak sihat, semua orang ada petua. Ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure? Ask your klinik or pharmacist before trying a remedy.", "Tidak pasti? Tanya klinik atau ahli farmasi sebelum mencuba sesuatu petua.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Vaccination dates", "Tarikh vaksinasi")} →</a> <a class="btn ghost" href="newborn-care.html#myths">🛁 {x("Newborn beliefs", "Kepercayaan tentang bayi baru lahir")} →</a> <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice remedies", "Petua kuning bayi")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3469,6 +3534,7 @@ def p_babyhealth(lang):
         ("poo", "💩", "Poo & pee", "Najis & air kencing", x("Pale poo = klinik", "Najis pucat = klinik"), "", "", False),
         ("rash", "🧷", "Nappy rash", "Ruam lampin", x("Zinc cream", "Krim zink"), "", "", False),
         ("teeth", "🦷", "Teething", "Tumbuh gigi", x("Around 6 months", "Sekitar 6 bulan"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What's worrying you?", "Apa yang membimbangkan anda?"))
     body = f"""
 {page_head(x, "🩺", "t-bhealth", x("Mum & kids", "Ibu & anak"), x("Baby health: when to see the klinik", "Kesihatan bayi: bila perlu ke klinik"),
@@ -3485,7 +3551,8 @@ def p_babyhealth(lang):
 <li>{x("3 to 6 months and 39°C or more: see a doctor today.", "3 hingga 6 bulan dan 39°C atau lebih: jumpa doktor hari ini.")}</li>
 <li>{x("A fever that lasts 5 days or more needs a doctor.", "Demam yang berlarutan 5 hari atau lebih perlu jumpa doktor.")}</li>
 <li>{x("Keep breastfeeding or giving fluids. Don't undress your baby or sponge them down to cool them.", "Teruskan menyusu atau beri cecair. Jangan buka semua pakaian bayi atau lap badannya untuk menyejukkan.")}</li>
-<li>{x("If your baby has a fit with the fever, go to hospital.", "Jika bayi sawan semasa demam, pergi ke hospital.")}</li></ul></section>''')}
+<li>{x("If your baby has a fit with the fever, go to hospital.", "Jika bayi sawan semasa demam, pergi ke hospital.")}</li></ul>
+<p class="tool-links"><a class="btn ghost" href="#myths">🧐 {x("Blankets, cold water, a spoon in the mouth: what doctors say", "Selimut, air sejuk, sudu dalam mulut: apa kata doktor")} →</a></p></section>''')}
 {tabpanel("bh", "cry", f'''<section class="card"><h2>{x("Colic", "Kolik")}</h2>
 <p>{x("Colic is common - KKM says it affects 10-25% of newborns. It usually starts at about 2 weeks and should settle by 4 months.", "Kolik adalah biasa - KKM menyatakan ia berlaku kepada 10-25% bayi baru lahir. Biasanya bermula sekitar 2 minggu dan sepatutnya reda menjelang 4 bulan.")}</p>
 <ul><li>{x("Hold your baby upright during feeds, and burp them after.", "Pegang bayi dalam keadaan tegak semasa menyusu, dan sendawakan selepas itu.")}</li>
@@ -3512,6 +3579,7 @@ def p_babyhealth(lang):
 <li>{x("A teething ring (cooled in the fridge, never the freezer), cuddles and play can help.", "Gelang gigitan (disejukkan dalam peti sejuk, bukan peti beku), pelukan dan bermain boleh membantu.")}</li>
 <li><strong>{x("Never tie anything around your baby's neck - including teething necklaces. It's a choking risk.", "Jangan ikat apa-apa di leher bayi - termasuk rantai tumbuh gigi. Ia boleh menyebabkan tercekik.")}</strong></li>
 <li>{x("Pain-relief gels for adults aren't suitable for babies - ask your pharmacist.", "Gel penahan sakit untuk orang dewasa tidak sesuai untuk bayi - tanya ahli farmasi.")}</li></ul></section>''')}
+{tabpanel("bh", "myths", babyhealth_myths(x))}
 <p class="tool-links"><a class="btn ghost" href="illnesses.html">🤒 {x("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi")} →</a> <a class="btn ghost" href="newborn-care.html">🛁 {x("Newborn care", "Penjagaan bayi baru lahir")} →</a></p>
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM), ("NHS: fever in children", "https://www.nhs.uk/conditions/fever-in-children/"),
