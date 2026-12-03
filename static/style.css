@@ -1344,3 +1344,6 @@ body.srch-open { overflow: hidden; }
 .checklist li:has(.cl-more) > label { flex: 1 1 0; min-width: 0; }
 .cl-more { flex: 0 0 100%; padding: 0 0 12px 30px; margin-top: -4px; }
 .cl-more .shop { white-space: normal; display: inline-block; }
+
+/* Baby health: record book line under the klinik card (3 Dec 2026) */
+.hint.rb-hint { margin: 4px 0 22px; }

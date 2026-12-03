@@ -3063,6 +3063,8 @@ def p_babyhealth(lang):
 <aside class="box danger"><h2>{x("Go to hospital now, or call 999, if your baby has:", "Pergi ke hospital sekarang, atau hubungi 999, jika bayi anda:")}</h2><ul>{urgent}</ul>
 <p>{x("Trust your instinct - if you feel something is seriously wrong, get help.", "Percayai naluri anda - jika anda rasa ada sesuatu yang tidak kena, dapatkan bantuan.")}</p></aside>
 {myklinik(x)}
+<p class="hint rb-hint">📘 {x("Going to the klinik or hospital? Bring your baby's health record book.", "Ke klinik atau hospital? Bawa buku rekod kesihatan bayi.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 {tabs}
 {tabpanel("bh", "fever", f'''<section class="card"><ul>
 <li>{x("A high temperature is 38°C or more. Measure it under the armpit with a digital thermometer.", "Suhu tinggi ialah 38°C atau lebih. Ukur di bawah ketiak dengan termometer digital.")}</li>
