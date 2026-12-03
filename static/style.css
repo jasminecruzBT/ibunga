@@ -1324,6 +1324,11 @@ body.srch-open { overflow: hidden; }
 .petua .pt-ico { font-size: 1.4rem; line-height: 1.2; grid-row: span 2; }
 .petua h3 { margin: 0; font-size: .98rem; }
 .petua p { margin: 0; grid-column: 2; font-size: .92rem; }
+.petua p.pt-src { margin-top: 4px; font-size: .78rem; color: var(--muted); }
+.petua p.pt-src a { color: var(--brand); font-weight: 600; }
+/* phones: the icon sits beside the heading only, so the text can use the full width */
+@media (max-width: 480px) { .petua li { grid-template-columns: 1.7rem 1fr; padding: 12px; } .petua .pt-ico { grid-row: auto; font-size: 1.25rem; }
+  .petua p { grid-column: 1 / -1; } }
 .vd { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
 .vd.no { background: var(--warn-bg); color: var(--warn-ink); box-shadow: inset 0 0 0 1px var(--warn-line); }
 .vd.yes { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }

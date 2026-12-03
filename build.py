@@ -524,7 +524,7 @@ BOT_KW = {
     "feelings": ["sedih selepas bersalin", "rasa sedih", "kemurungan selepas bersalin", "postnatal depression", "postpartum depression", "sad after", "feel sad", "feeling low", "sedih", "=sad", "murung", "depress", "kemurungan", "baby blues", "stress", "tertekan", "anxious",
                  "cemas", "=epds", "mental", "emosi", "lonely", "sunyi", "tak larat"],
     "aqiqah": ["aqiqah", "akikah", "aqikah", "cukur jambul", "cukur rambut", "kambing", "goat", "zakat rambut"],
-    "jaundice": ["kuning", "jaundice", "jaundis", "=g6pd", "bilirubin", "phototherapy", "fototerapi", "jemur", "ubat gegat", "mothball"],
+    "jaundice": ["kuning", "jaundice", "jaundis", "=g6pd", "bilirubin", "phototherapy", "fototerapi", "jemur", "ubat gegat", "mothball", "susu kambing", "goat", "chuen lin", "huang lian", "madu", "honey", "air daun", "mandi herba", "petua"],
     "growth": ["berat bayi", "baby weight", "tinggi bayi", "panjang bayi", "growth", "tumbesaran", "percentile", "persentil", "milestone",
                "perkembangan", "merangkak", "crawl", "first steps", "mula berjalan", "mula bercakap", "first words", "tidur bayi", "baby sleep", "how much sleep"],
     "solids": ["makanan pejal", "solid food", "solids", "first food", "makanan pertama", "=mpasi", "bubur bayi", "baby porridge", "puree",
@@ -2775,32 +2775,61 @@ def p_klinik(lang):
 
 
 def jaundice_remedies(x):
-    """'Jemur' and other home remedies for jaundice: what doctors say (sources in content/topics4.py, 3 Dec 2026)."""
+    """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
+    (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
+    S = {
+        "myh": (x("KKM MyHEALTH", "KKM MyHEALTH"), t4.MYH_JAUNDICE),
+        "nice": (x("NICE guideline (UK)", "Garis panduan NICE (UK)"), t4.NICE_JAUNDICE),
+        "sun": (x("NHS: sun safety", "NHS: keselamatan matahari"), t4.NHS_SUN),
+        "drinks": (x("NHS: drinks for babies", "NHS: minuman bayi"), t4.NHS_DRINKS),
+        "honey": (x("NHS: honey", "NHS: madu"), t4.NHS_HONEY),
+        "pcm": (x("KKM newborn care manual", "Manual penjagaan perinatal KKM"), t3.PCM),
+        "nhs": (x("NHS: jaundice", "NHS: kuning"), t4.JAUNDICE_NHS),
+        "nih": (x("US NIH: berberine", "NIH Amerika: berberina"), t4.NIH_BERBERINE),
+        "cl": (x("1990 chuen lin study", "Kajian chuen lin 1990"), t4.CHUENLIN_1990),
+    }
     rows = [
         ("☀️", "no", x("'Jemur' - putting baby in the morning sun", "'Jemur' - meletakkan bayi di bawah matahari pagi"),
          x("Not a treatment. The Ministry of Health warns that keeping a baby in the morning sun for long can harm them, and UK guidelines say sunlight shouldn't be used to treat jaundice. At home there's no way to measure how much light is enough - the yellow can keep rising while your baby gets hot or sunburnt. In hospital, a measured blue light does this job safely.",
-           "Bukan rawatan. Kementerian Kesihatan mengingatkan bahawa menjemur bayi di bawah matahari pagi secara berterusan boleh membahayakan bayi, dan garis panduan UK menyatakan cahaya matahari tidak patut digunakan untuk merawat kuning. Di rumah, tiada cara untuk mengukur berapa banyak cahaya yang cukup - kuning boleh terus naik sementara bayi kepanasan atau kulitnya terbakar. Di hospital, cahaya biru yang diukur melakukan tugas ini dengan selamat.")),
+           "Bukan rawatan. Kementerian Kesihatan mengingatkan bahawa menjemur bayi di bawah matahari pagi secara berterusan boleh membahayakan bayi, dan garis panduan UK menyatakan cahaya matahari tidak patut digunakan untuk merawat kuning. Di rumah, tiada cara untuk mengukur berapa banyak cahaya yang cukup - kuning boleh terus naik sementara bayi kepanasan atau kulitnya terbakar. Di hospital, cahaya biru yang diukur melakukan tugas ini dengan selamat."),
+         ["myh", "nice"]),
         ("🌤️", "info", x("'But the morning sun has vitamin D?'", "'Tapi matahari pagi ada vitamin D?'"),
          x("Sunlight helps the skin make vitamin D - but that's a different thing, and it doesn't clear jaundice. Babies under 6 months should be kept out of direct strong sunlight. If you're worried about vitamin D, ask your klinik.",
-           "Cahaya matahari membantu kulit menghasilkan vitamin D - tetapi itu perkara lain, dan ia tidak menghilangkan kuning. Bayi bawah 6 bulan patut dijauhkan daripada cahaya matahari terik secara langsung. Jika risau tentang vitamin D, tanya klinik.")),
-        ("💧", "no", x("Plain water or glucose water", "Air kosong atau air glukosa"),
-         x("Don't. Babies under 6 months need only milk. Water fills their small tummy so they drink less milk - and frequent milk feeds are what help clear the yellow.",
-           "Jangan. Bayi bawah 6 bulan hanya perlukan susu. Air memenuhkan perut kecilnya sehingga dia kurang menyusu - sedangkan susuan yang kerap itulah yang membantu kuning hilang.")),
+           "Cahaya matahari membantu kulit menghasilkan vitamin D - tetapi itu perkara lain, dan ia tidak menghilangkan kuning. Bayi bawah 6 bulan patut dijauhkan daripada cahaya matahari terik secara langsung. Jika risau tentang vitamin D, tanya klinik."),
+         ["sun"]),
+        ("💧", "no", x("Plain water, glucose water or honey", "Air kosong, air glukosa atau madu"),
+         x("Don't. A fully breastfed baby needs no water before starting solid food. Water fills their small tummy so they drink less milk - and frequent milk feeds are what help clear the yellow. Never give honey before age 1: it can carry bacteria that cause infant botulism, a very serious illness.",
+           "Jangan. Bayi yang menyusu badan sepenuhnya tidak perlukan air sebelum mula makan makanan pejal. Air memenuhkan perut kecilnya sehingga dia kurang menyusu - sedangkan susuan yang kerap itulah yang membantu kuning hilang. Jangan sekali-kali beri madu sebelum umur 1 tahun: madu boleh membawa bakteria yang menyebabkan botulisme bayi, penyakit yang sangat serius."),
+         ["drinks", "honey"]),
+        ("🐐", "no", x("Goat's milk", "Susu kambing"),
+         x("KKM's newborn care manual lists goat's milk for a jaundiced baby as harmful. It doesn't clear jaundice, and before age 1 goat's milk isn't suitable as a baby's drink - like cow's milk, it lacks the iron and other nutrients a baby needs. Every feed of it is a breast milk or formula feed missed.",
+           "Manual penjagaan bayi KKM menyenaraikan susu kambing untuk bayi kuning sebagai amalan yang memudaratkan. Ia tidak menghilangkan kuning, dan sebelum umur 1 tahun susu kambing tidak sesuai sebagai minuman bayi - seperti susu lembu, ia kurang zat besi dan nutrien lain yang bayi perlukan. Setiap kali bayi minum susu kambing, dia terlepas satu susuan susu ibu atau susu formula."),
+         ["pcm", "drinks"]),
+        ("🛁", "no", x("Bathing baby in herbal water (air daun)", "Mandi air herba (air daun)"),
+         x("KKM's newborn care manual lists this as harmful. The herbal water can hide the yellow, so you can't tell whether it's getting worse - and some herbs can set off a dangerous reaction in babies with G6PD deficiency. Bathe your baby in plain water.",
+           "Manual penjagaan bayi KKM menyenaraikan amalan ini sebagai memudaratkan. Air herba boleh menyembunyikan warna kuning, jadi anda tidak dapat melihat sama ada ia semakin teruk - dan sesetengah herba boleh mencetuskan tindak balas berbahaya pada bayi yang kekurangan G6PD. Mandikan bayi dengan air biasa."),
+         ["pcm"]),
         ("🤱", "no", x("Stopping breastfeeding", "Berhenti menyusu badan"),
          x("Keep breastfeeding, 8 to 12 times a day. Some breastfed babies stay a little yellow for longer - that's usually harmless, as long as mum isn't taking traditional medicines. Still get it checked if the yellow lasts more than 2 weeks (3 weeks if your baby was premature).",
-           "Teruskan menyusu badan, 8 hingga 12 kali sehari. Sesetengah bayi yang menyusu badan kekal kekuningan sedikit lebih lama - biasanya tidak berbahaya, selagi ibu tidak mengambil ubat tradisional. Tetap dapatkan pemeriksaan jika kuning berlarutan lebih 2 minggu (3 minggu jika bayi pramatang).")),
-        ("🌿", "no", x("Herbs and traditional medicines - for baby, or for a breastfeeding mum", "Herba dan ubat tradisional - untuk bayi, atau untuk ibu yang menyusu"),
-         x("Don't give any to your baby, and ask a doctor before taking any yourself while breastfeeding. UK guidelines say traditional Chinese medicine shouldn't be used to treat jaundice, and some Chinese herbs are on the Ministry of Health's avoid list for G6PD deficiency.",
-           "Jangan beri apa-apa kepada bayi, dan tanya doktor dahulu sebelum mengambilnya sendiri semasa menyusu. Garis panduan UK menyatakan ubat tradisional Cina tidak patut digunakan untuk merawat kuning, dan sesetengah herba Cina tersenarai oleh Kementerian Kesihatan sebagai perlu dielakkan bagi kekurangan G6PD.")),
+           "Teruskan menyusu badan, 8 hingga 12 kali sehari. Sesetengah bayi yang menyusu badan kekal kekuningan sedikit lebih lama - biasanya tidak berbahaya, selagi ibu tidak mengambil ubat tradisional. Tetap dapatkan pemeriksaan jika kuning berlarutan lebih 2 minggu (3 minggu jika bayi pramatang)."),
+         ["myh", "nhs"]),
+        ("🌿", "no", x("Herbs and traditional medicines, such as chuen lin (huang lian)", "Herba dan ubat tradisional, seperti chuen lin (huang lian)"),
+         x("Don't give any to your baby, and ask a doctor before taking any yourself while breastfeeding. UK guidelines say traditional Chinese medicine shouldn't be used to treat jaundice. Chuen lin, a herbal tea once given to many Chinese newborns, contains berberine: a study found it loosens the yellow (bilirubin) from the protein that keeps it safely in the blood, and the US National Institutes of Health says berberine can cause or worsen newborn jaundice and lead to brain damage (kernicterus). It isn't safe for breastfeeding mums either. Some Chinese herbs are also on the Ministry of Health's avoid list for G6PD deficiency.",
+           "Jangan beri apa-apa kepada bayi, dan tanya doktor dahulu sebelum mengambilnya sendiri semasa menyusu. Garis panduan UK menyatakan ubat tradisional Cina tidak patut digunakan untuk merawat kuning. Chuen lin, teh herba yang dahulunya biasa diberi kepada bayi Cina, mengandungi berberina: satu kajian mendapati ia melepaskan bahan kuning (bilirubin) daripada protein yang menyimpannya dengan selamat dalam darah, dan Institut Kesihatan Kebangsaan Amerika Syarikat menyatakan berberina boleh menyebabkan atau memburukkan kuning bayi baru lahir dan membawa kepada kerosakan otak (kernikterus). Ia juga tidak selamat untuk ibu yang menyusu. Sesetengah herba Cina turut tersenarai oleh Kementerian Kesihatan sebagai perlu dielakkan bagi kekurangan G6PD."),
+         ["nice", "nih", "cl", "myh"]),
         ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
          x("Feed often and wake a sleepy baby for feeds. Check the colour every day in daylight by a window - and let the klinik measure it. Looking isn't enough: only a quick light check on the skin or a blood test shows how high it is.",
-           "Susukan dengan kerap dan kejutkan bayi yang mengantuk untuk menyusu. Periksa warna kulit setiap hari dalam cahaya siang dekat tingkap - dan biar klinik mengukurnya. Melihat sahaja tidak cukup: hanya pemeriksaan cahaya pada kulit atau ujian darah yang dapat menunjukkan tahapnya.")),
+           "Susukan dengan kerap dan kejutkan bayi yang mengantuk untuk menyusu. Periksa warna kulit setiap hari dalam cahaya siang dekat tingkap - dan biar klinik mengukurnya. Melihat sahaja tidak cukup: hanya pemeriksaan cahaya pada kulit atau ujian darah yang dapat menunjukkan tahapnya."),
+         ["nhs", "nice"]),
     ]
     chip = {"no": x("✗ Not advised", "✗ Tidak digalakkan"), "info": x("ℹ The facts", "ℹ Faktanya"), "yes": x("✓ Do this", "✓ Lakukan")}
-    items = "".join(f'<li class="pt-{v}"><span class="pt-ico" aria-hidden="true">{ico}</span><h3>{esc(t)} <span class="vd {v}">{chip[v]}</span></h3><p>{esc(b)}</p></li>'
-                    for ico, v, t, b in rows)
+    def srcs(keys):
+        return (f'<p class="pt-src">{x("Source", "Sumber")}: '
+                + " · ".join(f'<a href="{esc(S[k][1])}" target="_blank" rel="noopener">{esc(S[k][0])}</a>' for k in keys) + "</p>")
+    items = "".join(f'<li class="pt-{v}"><span class="pt-ico" aria-hidden="true">{ico}</span><h3>{esc(t)} <span class="vd {v}">{chip[v]}</span></h3><p>{esc(b)}</p>{srcs(keys)}</li>'
+                    for ico, v, t, b, keys in rows)
     return f"""<section class="card"><h2>🏠 {x("'Jemur' and other home remedies", "'Jemur' dan petua lain di rumah")}</h2>
-<p>{x("Family will share lots of advice. Here's what doctors say about the common ones.", "Keluarga akan berkongsi banyak petua. Ini kata doktor tentang yang biasa didengar.")}</p>
+<p>{x("Family will share lots of advice. Here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Keluarga akan berkongsi banyak petua. Ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{items}</ul>
 <p class="petua-go"><strong>{x("Whatever you try at home, still take your baby to the klinik to have the yellow checked.", "Apa pun yang dicuba di rumah, tetap bawa bayi ke klinik untuk memeriksa kuningnya.")}</strong></p>
 {photo_fold(x, "photo")}</section>"""

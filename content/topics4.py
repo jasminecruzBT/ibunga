@@ -69,6 +69,28 @@ JAUNDICE_NHS = "https://www.nhs.uk/conditions/jaundice-in-babies/"
 # - NHS sunscreen and sun safety (reviewed 24 Mar 2026): babies under 6 months kept out of direct strong sunlight.
 NICE_JAUNDICE = "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations"
 NHS_SUN = "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/"
+# Added to the same card later on 3 Dec 2026 (owner: "common myths on home remedies ... advice with evidence"); every
+# row now shows its own source links. All read on 3 Dec 2026:
+# - MyHEALTH jaundice page (the address the card links to; read via web.archive.org snapshot 25 Mar 2025).
+# - NHS 'Drinks and cups for babies and young children': fully breastfed babies need no water until they've started
+#   solid foods; goats' and sheep's milk are not suitable as a main drink under 1 year (like cows' milk, not enough
+#   iron and other nutrients); pasteurised from 1 year.
+# - NHS 'Foods to avoid giving babies and young children' (reviewed 18 Feb 2026): honey can contain bacteria that
+#   produce toxins in a baby's intestines -> infant botulism, a very serious illness; no honey until over 1 year.
+# - KKM Perinatal Care Manual (t3.PCM) Table 5.12 harmful practices: bathing a jaundiced baby in herbs (hides the
+#   jaundice; G6PD reaction) and goat's milk for a jaundiced baby (already on newborn-care 'trad' tab since 26 Nov).
+# - NCCIH 'In the News: Berberine' (US NIH, last updated June 2023, public domain): berberine is found in goldthread
+#   (coptis) and other plants; pregnant or breastfeeding people should not use it; should not be given to infants;
+#   can cause or worsen jaundice in newborns and could lead to kernicterus.
+# - Yeung CY et al., Biology of the Neonate 1990 (PMID 2223915, abstract via Europe PMC): 'Chuen-Lin' (Coptis),
+#   consumed by 28-51% of Chinese infants, displaced bilirubin from serum protein binding; use in the perinatal
+#   period must be strongly discouraged.
+# NOT used: 'mum must avoid turmeric / ginger / yellow food' - only parenting blogs call it a myth, no official source.
+MYH_JAUNDICE = "http://www.myhealth.gov.my/kekuningan-pada-bayi-baru-lahir/"
+NHS_DRINKS = "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/"
+NHS_HONEY = "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+NIH_BERBERINE = "https://www.nccih.nih.gov/health/in-the-news-berberine"
+CHUENLIN_1990 = "https://pubmed.ncbi.nlm.nih.gov/2223915/"
 # Child health record book (klinik.html, 3 Dec 2026): MyGovernment "Child Health Record Book" (updated 16 Mar 2026,
 # reference: Ministry of Health Malaysia) - every baby born in Malaysia gets one; MOH's official record of growth,
 # development and immunisation from birth to 6 years; bring it to every klinik/hospital visit (government or private);
