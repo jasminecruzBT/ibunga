@@ -44,6 +44,8 @@ def tr(lang):
 NAV = [
     # (page, English, Malay, icon, colour class); entries starting with "#" are group headings
     ("index.html", "Home", "Utama", "🏠", "t-home"),
+    # top level so it's one tap away from any page (owner asked for it in the menu, 3 Dec 2026)
+    ("klinik.html", "My klinik's number", "Nombor klinik saya", "📞", "t-klinik"),
     ("#before", "Before pregnancy", "Sebelum hamil", "🌱", ""),
     # ordered by need: "am I pregnant?" is the most urgent question, then trying to conceive, then planning ahead
     ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
@@ -2647,7 +2649,7 @@ def p_aqiqah(lang):
                body)
 
 
-def myklinik(x):
+def myklinik(x, head=True):
     """'My klinik's number' card (3 Dec 2026): the name + number are saved on this phone only (localStorage tm_klinik) and
     then shown as a one-tap call button on every page that has this card. 'Scan the klinik card' reads a photo of a
     klinik / appointment card ON THE PHONE (app.js myKlinik(): Tesseract.js from jsDelivr, loaded only when used) and
@@ -2666,8 +2668,9 @@ def myklinik(x):
         "removed": ("Removed from this phone.", "Dibuang dari telefon ini."),
     }
     data = "".join(f' data-{k}="{esc(x(en, ms))}"' for k, (en, ms) in msgs.items())
+    h2 = f'<h2>📞 {x("My klinik\'s number", "Nombor klinik saya")}</h2>' if head else ""
     return f"""<section class="card myk"{data}>
-<h2>📞 {x("My klinik's number", "Nombor klinik saya")}</h2>
+{h2}
 <div class="myk-show" hidden><a class="btn myk-call" href="tel:999"><span aria-hidden="true">📞</span> {x("Call", "Hubungi")} <span class="myk-name"></span></a>
 <p class="small muted myk-line"><span class="myk-num"></span> · <button type="button" class="link-btn myk-edit">{x("Change", "Tukar")}</button></p></div>
 <form class="myk-form" autocomplete="off" novalidate>
@@ -2682,6 +2685,34 @@ def myklinik(x):
 </form>
 <p class="small muted myk-foot">{x("Don't know the number?", "Tidak tahu nombornya?")} <a href="https://www.google.com/maps/search/klinik+kesihatan" target="_blank" rel="noopener">{x("Find a klinik near you", "Cari klinik berdekatan")} ↗</a> · {x("Emergency", "Kecemasan")}: <a href="tel:999">999</a></p>
 </section>"""
+
+
+def p_klinik(lang):
+    """klinik.html - 'My klinik's number' on its own page, top of the menu (3 Dec 2026): the myklinik() card, how the
+    card scan works, and links to the pages that say when to call or go."""
+    x = tr(lang)
+    body = f"""
+{page_head(x, "📞", "t-klinik", x("Tools", "Alat"), x("My klinik's number", "Nombor klinik saya"),
+           x("Save your klinik or hospital number once, then call in one tap. Or take a photo of the klinik card and we'll fill it in for you.",
+             "Simpan nombor klinik atau hospital sekali, kemudian hubungi dengan satu sentuhan. Atau ambil gambar kad klinik dan kami isikan untuk anda."))}
+{myklinik(x, head=False)}
+<section class="card"><h2>📷 {x("Scanning the klinik card", "Cara mengimbas kad klinik")}</h2><ol>
+<li>{x("Tap 'Scan the klinik card', then take a photo or choose one from your gallery.", "Tekan 'Imbas kad klinik', kemudian ambil gambar atau pilih dari galeri.")}</li>
+<li>{x("Lay the card flat in good light, with the card filling the photo.", "Letakkan kad rata dalam cahaya terang, dengan kad memenuhi gambar.")}</li>
+<li>{x("Check the name and number it finds. If there's more than one number, tap the right one - then tap Save.", "Semak nama dan nombor yang dijumpai. Jika ada lebih daripada satu nombor, pilih yang betul - kemudian tekan Simpan.")}</li></ol>
+<p class="small muted">{x("The photo is read on your phone and is never uploaded or kept. The first time, a free reading tool (about 7 MB) downloads - use Wi-Fi if you can. Handwritten numbers may not read well; you can always type or correct the number.",
+                         "Gambar dibaca dalam telefon anda dan tidak dimuat naik atau disimpan. Kali pertama, alat pembaca percuma (lebih kurang 7 MB) dimuat turun - gunakan Wi-Fi jika boleh. Nombor tulisan tangan mungkin sukar dibaca; anda boleh menaip atau membetulkan nombornya.")}</p></section>
+<section class="card"><h2>🩺 {x("When to call or go", "Bila perlu menelefon atau pergi")}</h2>
+<p class="tool-links"><a class="btn ghost" href="baby-health.html">👶 {x("Baby: when to see the klinik", "Bayi: bila ke klinik")} →</a>
+<a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a>
+<a class="btn ghost" href="antenatal.html">🤰 {x("Pregnant: warning signs", "Hamil: tanda bahaya")} →</a>
+<a class="btn ghost" href="birth.html">👣 {x("Signs of labour", "Tanda bersalin")} →</a></p>
+<p><strong>{x("Emergency: call", "Kecemasan: hubungi")} <a href="tel:999">999</a>.</strong></p></section>
+"""
+    write_page(lang, "klinik.html", x("My klinik's number: save it and call in one tap", "Nombor klinik saya: simpan dan hubungi dengan satu sentuhan"),
+               x("Save your klinik or hospital phone number on your phone and call it in one tap - or take a photo of the klinik card and the number is filled in for you. Nothing is uploaded.",
+                 "Simpan nombor telefon klinik atau hospital dalam telefon anda dan hubungi dengan satu sentuhan - atau ambil gambar kad klinik dan nombornya diisi untuk anda. Tiada apa yang dimuat naik."),
+               body)
 
 
 def jaundice_remedies(x):
@@ -3810,6 +3841,7 @@ def main():
         p_body(lang)
         p_recovery(lang)
         p_babyhealth(lang)
+        p_klinik(lang)
         p_safety(lang)
         p_delivery(lang)
         p_planning(lang)
