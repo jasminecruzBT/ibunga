@@ -947,7 +947,7 @@ def write_page(lang, path, title, desc, body, data=None):
   <div class="wrap top-row">
     {menu}
     <a class="brand" href="{lroot}index.html"><span class="logo" aria-hidden="true">🤰</span><span>{esc(site)}</span></a>
-    <button type="button" class="theme-btn srch-btn" id="srch-btn" aria-label="{x("Search this site", "Cari dalam laman ini")}" title="{x("Search this site", "Cari dalam laman ini")}">{SEARCH_ICON}</button>
+    <button type="button" class="theme-btn srch-btn" id="srch-btn" aria-label="{x("Search this site", "Cari dalam laman ini")}" title="{x("Search this site", "Cari dalam laman ini")}">{SEARCH_ICON}<span class="srch-lbl" aria-hidden="true">{x("Search", "Cari")}</span></button>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="{x("Switch light or dark mode", "Tukar mod cerah atau gelap")}">{THEME_ICONS}</button>
     <a class="lang" href="{root}{other}/{path}" hreflang="{other}" lang="{other}" title="{"Tukar ke Bahasa Melayu" if other == "ms" else "Switch to English"}">{GLOBE_ICON}<span>{"BM" if other == "ms" else "EN"}</span></a>
   </div>

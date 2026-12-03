@@ -1381,3 +1381,13 @@ dialog.sure::backdrop { background: rgba(20, 12, 18, .5); }
 .sure-btns { display: flex; gap: 10px; }
 .sure-btns .btn { flex: 1 1 0; min-height: 46px; margin: 0; padding-left: 12px; padding-right: 12px; }
 .bp-top .link-btn { white-space: nowrap; }
+
+/* search button: a bigger pill with the word "Search / Cari" so people can see what it is (owner, 3 Dec 2026) */
+.theme-btn.srch-btn { display: inline-flex; align-items: center; gap: 6px; width: auto; height: 40px; padding: 0 16px 0 13px;
+  font: inherit; font-size: .92rem; font-weight: 700; border-width: 1.5px; }
+.theme-btn.srch-btn svg { width: 20px; height: 20px; flex: none; }
+@media (max-width: 480px) { .theme-btn.srch-btn { height: 38px; padding: 0 12px 0 10px; gap: 5px; font-size: .88rem; } }
+/* narrow phones: the word fits only if the language button drops its globe and the logo goes on the very smallest */
+@media (max-width: 400px) { .top-row { gap: 6px; } .lang .globe { display: none; } .lang { padding: 7px 10px; }
+  .theme-btn.srch-btn { padding: 0 11px 0 9px; gap: 4px; } }
+@media (max-width: 350px) { .brand { display: none; } .theme-btn.srch-btn { margin-left: auto; } }
