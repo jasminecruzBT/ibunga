@@ -144,6 +144,30 @@ MYGOV_POSTNATAL = "https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-selepa
 #   demand at least 8-12 times incl. night; finish one breast before the other for the hindmilk (rich in nutrients,
 #   increases supply).
 KKM_BF_FLIPCHART = "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/FLIPCHART-PSI-JKNP-2021-1.pdf"
+# Solids 'what doctors say' card (3 Dec 2026, owner: "do the same myths card for solids"):
+# - KKM infant feeding guideline + KKM Nota Poket Panduan Diet Kanak-kanak 2026 (already the solids page sources, see
+#   content/topics.py notes): start at 6 months (180 days); texture step by step (finely blended -> puree -> mashed ->
+#   semi-solid); 6-8 months 2-3 tbsp building to 1/2 cup; no salt, sugar, artificial flavouring, juice or honey before 1;
+#   breastfeed to 2 years.
+# - KKM Perinatal Care Manual (t3.PCM) Table 5.12: giving food too early (mashed banana, rice porridge, glucose water) harmful.
+# - NHS 'Your baby's first solid foods' (reviewed 19 Feb 2026, read 3 Dec 2026): chewing fists, waking in the night, wanting
+#   extra milk feeds = normal, not signs of readiness; solids won't make baby more likely to sleep through the night; move
+#   from puree to mashed, lumpy, finger foods as soon as they can manage, some start with mashed; allergens from around 6
+#   months, 1 at a time, small amounts; choking is different from gagging; always stay with baby; avoid hard foods (whole
+#   nuts, raw carrots, apples); iron foods (meat, fish, fortified cereals, dark green veg, beans, lentils); go at baby's
+#   pace, stop when they close their mouth / turn away, don't force.
+# - NHS 'Foods to avoid giving babies' (NHS_HONEY, reviewed 18 Feb 2026): salt not good for kidneys, no stock cubes or
+#   gravy; no sugar, helps prevent tooth decay (incl. honey, juice); whole nuts not under 5, crushed/ground from ~6 months.
+# - NHS 'Drinks and cups' (NHS_DRINKS): nothing in a bottle but breast milk, formula or water (no cereals, baby rice);
+#   cows'/goats' milk not a main drink under 1 (not enough iron), fine in cooking from 6 months; no juice needed under 12
+#   months; sips of water from a cup with meals from 6 months.
+# - NHS 'Food allergies in babies' (reviewed 22 Oct 2024): introduce allergens one at a time from ~6 months; delaying
+#   peanut and hen's egg beyond 6-12 months may increase allergy risk; eczema/allergy/family history -> GP first.
+KKM_INFANT_FEEDING = "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/GP_Baby_Book-1.pdf"
+KKM_DIET_KIDS = ("https://hq.moh.gov.my/nutrition/wp-content/uploads/2026/09/"
+                 "4.-NOTA-POKET-PANDUAN-DIET-MALAYSIA-UNTUK-KANAK-KANAK-DAN-REMAJA-2026.pdf")
+NHS_FIRST_FOODS = "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
+NHS_ALLERGY = "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/"
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

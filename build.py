@@ -2917,7 +2917,68 @@ def breastfeeding_myths(x):
 <p>{x("Everyone has breastfeeding advice. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat tentang penyusuan. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("Worried about your milk or how your baby is feeding? Talk to your klinik nurse - don't wait.", "Risau tentang susu atau cara bayi menyusu? Berbincang dengan jururawat klinik - jangan tunggu lama.")}</strong></p>
-<p class="tool-links"><a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules: what doctors say", "Pantang larang: apa kata doktor")} →</a> <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice home remedies", "Petua kuning bayi")} →</a></p></section>"""
+<p class="tool-links"><a class="btn ghost" href="solids.html#myths">🥣 {x("First-food beliefs", "Kepercayaan makanan pertama")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules: what doctors say", "Pantang larang: apa kata doktor")} →</a> <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice home remedies", "Petua kuning bayi")} →</a></p></section>"""
+
+
+def solids_myths(x):
+    """Solids page 'what doctors say' card (3 Dec 2026, owner: 'do the same myths card for solids').
+    Sources + quotes in content/topics4.py above NHS_FIRST_FOODS."""
+    S = {
+        "kkm": (x("KKM infant feeding guideline (PDF)", "Garis panduan pemakanan bayi KKM (PDF)"), t4.KKM_INFANT_FEEDING),
+        "kkmd": (x("KKM diet guide for children 2026 (PDF)", "Panduan diet kanak-kanak KKM 2026 (PDF)"), t4.KKM_DIET_KIDS),
+        "pcm": (x("KKM perinatal care manual", "Manual penjagaan perinatal KKM"), t3.PCM),
+        "first": (x("NHS: first solid foods", "NHS: makanan pejal pertama"), t4.NHS_FIRST_FOODS),
+        "avoid": (x("NHS: foods to avoid", "NHS: makanan yang perlu dielak"), t4.NHS_HONEY),
+        "drinks": (x("NHS: drinks for babies", "NHS: minuman bayi"), t4.NHS_DRINKS),
+        "allergy": (x("NHS: food allergies", "NHS: alahan makanan"), t4.NHS_ALLERGY),
+    }
+    rows = [
+        ("🗓️", "no", x("'Start at 3 or 4 months - baby looks hungry'", "'Mula pada 3 atau 4 bulan - bayi nampak lapar'"),
+         x("KKM says start other food at 6 months (180 days), and its perinatal care manual lists giving food too early - mashed banana, rice porridge, glucose water - as harmful. Chewing fists, waking more at night or wanting extra milk are normal for babies, and not signs they're ready for solids.",
+           "KKM menyarankan makanan lain dimulakan pada umur 6 bulan (180 hari), dan manual penjagaan perinatal KKM menyenaraikan pemberian makanan terlalu awal - pisang lenyek, bubur nasi, air glukosa - sebagai memudaratkan. Menggigit penumbuk, lebih kerap terjaga waktu malam atau mahu lebih banyak susu adalah perkara biasa bagi bayi, dan bukan tanda dia sudah bersedia untuk makanan pejal."),
+         ["kkm", "pcm", "first"]),
+        ("😴", "no", x("'Solid food - or rice in the bottle - helps baby sleep through the night'", "'Makanan pejal - atau bubur dalam botol - buat bayi tidur lena sepanjang malam'"),
+         x("Starting solids won't make your baby any more likely to sleep through the night. Never put cereal, baby rice or anything else in the bottle - only breast milk, formula or water.",
+           "Memulakan makanan pejal tidak menjadikan bayi lebih mudah tidur sepanjang malam. Jangan sekali-kali masukkan bijirin, tepung beras bayi atau apa-apa lagi ke dalam botol - hanya susu ibu, susu formula atau air."),
+         ["first", "drinks"]),
+        ("🧂", "no", x("'Add a little salt, kicap or sugar so baby will eat'", "'Tambah sedikit garam, kicap atau gula supaya bayi mahu makan'"),
+         x("KKM says no salt, sugar or artificial flavouring before age 1. Salt isn't good for a baby's kidneys - and stock cubes, gravy and kicap are all salty. Babies don't need sugar either, and avoiding it helps prevent tooth decay.",
+           "KKM menyarankan tiada garam, gula atau perisa tiruan sebelum umur 1 tahun. Garam tidak baik untuk buah pinggang bayi - dan kiub stok, kuah pekat dan kicap semuanya masin. Bayi juga tidak memerlukan gula, dan mengelaknya membantu mencegah gigi rosak."),
+         ["kkmd", "avoid"]),
+        ("🍯", "no", x("'Honey is healthy for babies'", "'Madu baik untuk bayi'"),
+         x("No honey before age 1 - including yogurt, cereal or biscuits made with honey. Honey can carry bacteria that cause infant botulism, a very serious illness.",
+           "Tiada madu sebelum umur 1 tahun - termasuk yogurt, bijirin atau biskut yang mengandungi madu. Madu boleh membawa bakteria yang menyebabkan botulisme bayi, penyakit yang sangat serius."),
+         ["kkmd", "avoid"]),
+        ("🧃", "no", x("'Fruit juice is good for babies'", "'Jus buah bagus untuk bayi'"),
+         x("KKM says no fruit or vegetable juice before age 1. The sugar in juice can cause tooth decay. Give the whole fruit instead, and from 6 months offer sips of water from a cup with meals.",
+           "KKM menyarankan tiada jus buah atau sayur sebelum umur 1 tahun. Gula dalam jus boleh menyebabkan gigi rosak. Beri buah itu sendiri, dan mulai 6 bulan berikan air sedikit-sedikit dalam cawan semasa makan."),
+         ["kkmd", "avoid", "drinks"]),
+        ("🥚", "no", x("'Wait until age 1 for egg, peanut or fish'", "'Tunggu umur 1 tahun untuk telur, kacang atau ikan'"),
+         x("These can be started from around 6 months, one at a time and in small amounts, so you can spot any reaction. Delaying egg and peanut beyond 6 to 12 months may make an allergy more likely. Give nuts finely ground or as smooth nut butter - never whole before age 5. If your baby has eczema or a food allergy, or allergies run in the family, ask your klinik first.",
+           "Makanan ini boleh dimulakan sekitar umur 6 bulan, satu demi satu dan dalam jumlah kecil, supaya anda dapat mengesan sebarang tindak balas. Melewatkan telur dan kacang tanah melebihi 6 hingga 12 bulan mungkin menambah risiko alahan. Beri kacang yang dikisar halus atau sebagai mentega kacang yang licin - jangan beri kacang utuh sebelum umur 5 tahun. Jika bayi ada ekzema atau alahan makanan, atau keluarga ada sejarah alahan, tanya klinik dahulu."),
+         ["allergy", "first", "avoid"]),
+        ("🥣", "no", x("'Keep to smooth porridge for months'", "'Beri bubur halus sahaja berbulan-bulan'"),
+         x("KKM says change the texture step by step: finely blended at first, then puréed, mashed and semi-solid. Move on to mashed, lumpy and finger foods as soon as your baby can manage them - some babies are happy with mashed food from the start.",
+           "KKM menyarankan tekstur diubah sedikit demi sedikit: dikisar halus pada mulanya, kemudian dipuri, dilecek dan separa pejal. Beralih kepada makanan lecek, berketul dan makanan yang boleh dipegang sendiri sebaik bayi mampu - sesetengah bayi terus boleh makan makanan lecek dari awal."),
+         ["kkm", "first"]),
+        ("🤢", "info", x("'Gagging means baby isn't ready'", "'Bayi tersedak-sedak, tandanya belum bersedia'"),
+         x("Gagging is different from choking. Many babies gag when they start solids - it's how they learn to move food around their mouth. Always stay with your baby while they eat, and avoid hard foods like whole nuts or raw carrot and apple.",
+           "Mahu muntah (gagging) berbeza daripada tercekik. Ramai bayi berbuat begitu ketika mula makan makanan pejal - itulah cara mereka belajar menggerakkan makanan dalam mulut. Sentiasa duduk bersama bayi semasa dia makan, dan elakkan makanan keras seperti kacang utuh atau lobak merah dan epal mentah."),
+         ["first"]),
+        ("🥛", "no", x("'Fresh cow's milk can be the main drink before age 1'", "'Susu lembu segar boleh jadi minuman utama sebelum umur 1 tahun'"),
+         x("Not before age 1: like goat's milk, cow's milk doesn't have enough iron and other nutrients for a baby. A little in cooking is fine from 6 months. Breast milk (or infant formula) stays the main drink - and KKM says keep breastfeeding until 2 years.",
+           "Tidak sebelum umur 1 tahun: seperti susu kambing, susu lembu tidak cukup zat besi dan nutrien lain untuk bayi. Sedikit dalam masakan tidak mengapa mulai 6 bulan. Susu ibu (atau susu formula bayi) kekal sebagai minuman utama - dan KKM menyarankan penyusuan diteruskan sehingga 2 tahun."),
+         ["drinks", "kkm"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Start at 6 months with 2-3 tablespoons a meal and build up slowly. Include iron-rich food such as meat, fish, eggs, dark green vegetables, beans and lentils. Go at your baby's pace: stop when they close their mouth or turn away, and never force them to eat.",
+           "Mulakan pada 6 bulan dengan 2-3 sudu besar setiap kali makan dan tingkatkan perlahan-lahan. Sertakan makanan kaya zat besi seperti daging, ikan, telur, sayur hijau gelap, kekacang dan kacang dal. Ikut rentak bayi: berhenti apabila dia menutup mulut atau memalingkan muka, dan jangan paksa dia makan."),
+         ["kkmd", "first"]),
+    ]
+    return f"""<section class="card" id="myths"><h2>🧐 {x("First-food beliefs: what doctors say", "Kepercayaan tentang makanan pertama: apa kata doktor")}</h2>
+<p>{x("Family will share lots of feeding tips. Here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Keluarga akan berkongsi banyak petua pemakanan. Ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure about a food? Ask your klinik at your baby's next check-up.", "Tidak pasti tentang sesuatu makanan? Tanya klinik semasa pemeriksaan bayi yang seterusnya.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):
@@ -3078,6 +3139,7 @@ def p_solids(lang):
   <div id="sol-result" aria-live="polite"></div>
 </section>
 <section class="card"><h2>📋 {x("The basics (KKM)", "Asas (KKM)")}</h2><ul>{rules}</ul></section>
+{solids_myths(x)}
 <p class="hint">📘 {x("Your baby's health record book has a feeding guide too (pages 18-20).", "Buku rekod kesihatan bayi juga ada panduan pemakanan (muka surat 18-20).")}
 <a href="klinik.html#record-book">{x("About the record book", "Tentang buku rekod")} →</a></p>
 <p class="tool-links"><a class="btn ghost" href="prices.html#grp-food">🥣 {x("Baby food prices", "Harga makanan bayi")} →</a> <a class="btn ghost" href="growth.html">📈 {x("Baby's growth", "Tumbesaran bayi")} →</a></p>
