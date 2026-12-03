@@ -1633,8 +1633,11 @@ def p_planning(lang):
 </div>
 <div class="dpanel" role="tabpanel" id="tp-pl-test" aria-labelledby="tb-pl-test" data-group="pl" data-tab="test">
 <details class="acc" open><summary>{x("When can I take a pregnancy test?", "Bila boleh buat ujian kehamilan?")}</summary>
-<p>{x("Most home pregnancy tests work from the day your period is due. Testing earlier can show a negative even if you are pregnant - if your period still doesn't come, test again a few days later. The fertile-days calculator shows when your next period is due.",
-     "Kebanyakan ujian kehamilan di rumah berkesan mulai hari haid dijangka. Ujian lebih awal boleh menunjukkan negatif walaupun anda hamil - jika haid masih belum datang, uji semula beberapa hari kemudian. Kalkulator hari subur menunjukkan bila haid seterusnya dijangka.")}</p></details>
+{ico_list([
+    ("📅", x("Most home tests work from the day your period is due", "Kebanyakan ujian di rumah berkesan mulai hari haid dijangka")),
+    ("➖", x("Too early can show a negative even if you're pregnant - period still not here? Test again a few days later", "Terlalu awal boleh menunjukkan negatif walaupun anda hamil - haid masih belum datang? Uji semula beberapa hari kemudian")),
+    ("🧮", x("The fertile-days calculator shows when your next period is due", "Kalkulator hari subur menunjukkan bila haid seterusnya dijangka")),
+])}</details>
 <details class="acc" open><summary>{x("Early signs of pregnancy", "Tanda awal kehamilan")}</summary><ul>
 <li>{x("A missed period", "Haid tidak datang")}</li><li>{x("Feeling sick or vomiting (morning sickness)", "Loya atau muntah (alahan)")}</li>
 <li>{x("Sore or swollen breasts", "Payudara sakit atau membengkak")}</li><li>{x("Feeling very tired", "Sangat letih")}</li>
@@ -1642,16 +1645,15 @@ def p_planning(lang):
 <p class="small muted">{x("Once a test is positive, register at your klinik kesihatan for antenatal care as early as you can.", "Selepas ujian positif, daftar di klinik kesihatan untuk penjagaan antenatal secepat mungkin.")}</p></details>
 </div>
 <div class="dpanel" role="tabpanel" id="tp-pl-help" aria-labelledby="tb-pl-help" data-group="pl" data-tab="help">
-<aside class="box note"><h2>{x("Not pregnant yet?", "Belum hamil lagi?")}</h2><ul>
-<li>{x("See a doctor if you've tried for a year - or after 6 months if you're 35 or older, or sooner if your periods are irregular. Your klinik kesihatan can refer you.",
-       "Jumpa doktor jika sudah mencuba setahun - atau selepas 6 bulan jika berumur 35 tahun ke atas, atau lebih awal jika haid tidak teratur. Klinik kesihatan boleh merujuk anda.")}</li>
-<li>{x("LPPKN's fertility programme subsidises IUI treatment for eligible couples (both Malaysian, household income below RM10,000 a month, wife under 37).",
-       "Program kesuburan LPPKN memberi subsidi rawatan IUI kepada pasangan layak (kedua-duanya warganegara, pendapatan isi rumah bawah RM10,000 sebulan, isteri bawah 37 tahun).")}
-    <a href="https://www.lppkn.gov.my/lppkngateway/frontend/web/index.php?r=portal/article2&amp;menu=46&amp;id=MzZWR0JhNFZJbU9lbjNIZU9Rc1E2QT09" target="_blank" rel="noopener">LPPKN ↗</a></li>
-<li>{x("You can withdraw from your EPF Akaun Sejahtera to pay for fertility treatment (IVF, IUI, ICSI).", "Anda boleh mengeluarkan wang daripada Akaun Sejahtera KWSP untuk rawatan kesuburan (IVF, IUI, ICSI).")}
-    <a href="https://www.kwsp.gov.my/en/member/healthcare/fertility" target="_blank" rel="noopener">KWSP ↗</a></li>
-<li>{x("IVF and IUI costs for you or your spouse count towards the medical expenses income tax relief (up to RM10,000).", "Kos IVF dan IUI untuk anda atau pasangan boleh dituntut di bawah pelepasan cukai perbelanjaan perubatan (sehingga RM10,000).")}</li>
-</ul></aside>
+<aside class="box note"><h2>{x("Not pregnant yet?", "Belum hamil lagi?")}</h2>
+{ico_list([
+    ("🩺", x("See a doctor after a year of trying - after 6 months if you're 35 or older, or sooner if your periods are irregular. Your klinik kesihatan can refer you", "Jumpa doktor selepas setahun mencuba - selepas 6 bulan jika berumur 35 tahun ke atas, atau lebih awal jika haid tidak teratur. Klinik kesihatan boleh merujuk anda")),
+    ("🏛️", x("LPPKN subsidises IUI for eligible couples: both Malaysian, household income below RM10,000 a month, wife under 37", "LPPKN memberi subsidi IUI kepada pasangan layak: kedua-duanya warganegara, pendapatan isi rumah bawah RM10,000 sebulan, isteri bawah 37 tahun")
+     + ' <a href="https://www.lppkn.gov.my/lppkngateway/frontend/web/index.php?r=portal/article2&amp;menu=46&amp;id=MzZWR0JhNFZJbU9lbjNIZU9Rc1E2QT09" target="_blank" rel="noopener">LPPKN ↗</a>'),
+    ("🏦", x("EPF Akaun Sejahtera can pay for fertility treatment (IVF, IUI, ICSI)", "Akaun Sejahtera KWSP boleh digunakan untuk rawatan kesuburan (IVF, IUI, ICSI)")
+     + ' <a href="https://www.kwsp.gov.my/en/member/healthcare/fertility" target="_blank" rel="noopener">KWSP ↗</a>'),
+    ("🧾", x("IVF and IUI for you or your spouse count towards the medical expenses tax relief (up to RM10,000)", "Kos IVF dan IUI untuk anda atau pasangan boleh dituntut di bawah pelepasan cukai perbelanjaan perubatan (sehingga RM10,000)")),
+])}</aside>
 </div>
 {ad("in_content", x)}
 <p class="small muted">{x("Sources: KKM Pre-pregnancy Care guideline (Dec 2023), LPPKN, KWSP and LHDN websites, checked November 2026. General information only - follow your doctor's advice.",
@@ -1941,16 +1943,14 @@ def p_pantang(lang):
 </div></section>
 </div>
 {ad("in_content", x)}
-<aside class="box note"><h2>{x("Stay safe during pantang", "Berpantang dengan selamat")}</h2><ul>
-<li>{x("Ask your doctor before urut, bertungku or a tight binder - especially after a caesarean, when the wound needs to heal first.",
-       "Tanya doktor sebelum berurut, bertungku atau memakai bengkung yang ketat - terutama selepas pembedahan caesarean, kerana luka perlu sembuh dahulu.")}</li>
-<li>{x("Keep eating a variety of food and drink enough water - your body needs it to recover and to make milk. If your family's food rules cut out a lot, ask your doctor or a dietitian.",
-       "Teruskan makan pelbagai jenis makanan dan minum air secukupnya - badan memerlukannya untuk pulih dan menghasilkan susu. Jika pantang makanan keluarga terlalu ketat, tanya doktor atau pakar diet.")}</li>
-<li>{x("Go to hospital straight away for heavy bleeding, fever, smelly discharge, a painful swollen leg, chest pain or trouble breathing.",
-       "Pergi segera ke hospital jika pendarahan banyak, demam, lelehan berbau, kaki bengkak dan sakit, sakit dada atau sukar bernafas.")}</li>
-<li>{x("Feeling low for more than two weeks, or having thoughts of harming yourself or your baby? Talk to your doctor - postnatal depression is common and treatable. You can also call Talian HEAL 15555.",
-       "Berasa sedih lebih daripada dua minggu, atau terfikir untuk mencederakan diri atau bayi? Berbincang dengan doktor - kemurungan selepas bersalin adalah biasa dan boleh dirawat. Anda juga boleh menghubungi Talian HEAL 15555.")}</li>
-</ul></aside>
+<aside class="box note"><h2>{x("Stay safe during pantang", "Berpantang dengan selamat")}</h2>
+{ico_list([
+    ("🩺", x("Ask your doctor before urut, bertungku or a tight binder - especially after a caesarean, while the wound heals", "Tanya doktor sebelum berurut, bertungku atau memakai bengkung yang ketat - terutama selepas caesarean, semasa luka masih sembuh")),
+    ("🍲", x("Keep eating a variety of food and drink enough water - your body needs it to recover and make milk", "Teruskan makan pelbagai jenis makanan dan minum air secukupnya - badan memerlukannya untuk pulih dan menghasilkan susu")),
+    ("🥗", x("Family food rules cut out a lot? Ask your doctor or a dietitian", "Pantang makanan keluarga terlalu ketat? Tanya doktor atau pakar diet")),
+    ("🏥", "<strong>" + x("Hospital straight away: heavy bleeding, fever, smelly discharge, a painful swollen leg, chest pain or trouble breathing", "Ke hospital segera: pendarahan banyak, demam, lelehan berbau, kaki bengkak dan sakit, sakit dada atau sukar bernafas") + "</strong>"),
+    ("💛", x("Low for more than two weeks, or thoughts of harming yourself or your baby? Talk to your doctor - postnatal depression is common and treatable. Talian HEAL 15555", "Sedih lebih daripada dua minggu, atau terfikir untuk mencederakan diri atau bayi? Berbincang dengan doktor - kemurungan selepas bersalin adalah biasa dan boleh dirawat. Talian HEAL 15555")),
+])}</aside>
 <p><a class="btn ghost" href="confinement-cost.html">{x("Compare confinement costs →", "Banding kos berpantang →")}</a></p>
 """
     write_page(lang, "pantang.html", x("Pantang planner", "Perancang pantang"),
@@ -2222,16 +2222,13 @@ def p_leave(lang):
   <div id="lv-result" aria-live="polite"></div>
 </section>
 {ad("in_content", x)}
-<details class="acc"><summary>{x("The rules in short", "Peraturan secara ringkas")}</summary><ul>
-<li>{x("Under the Employment Act 1955 (as amended in 2023), mothers get 98 consecutive days of paid maternity leave.",
-       "Di bawah Akta Kerja 1955 (dipinda pada 2023), ibu layak mendapat 98 hari berturut-turut cuti bersalin bergaji.")}</li>
-<li>{x("Maternity leave can start up to 30 days before the birth, and no later than the day after.",
-       "Cuti bersalin boleh bermula sehingga 30 hari sebelum bersalin, dan tidak lewat daripada sehari selepas bersalin.")}</li>
-<li>{x("Married fathers get 7 consecutive days of paid paternity leave. Conditions apply - for example, at least 12 months with the employer and telling them early.",
-       "Bapa yang berkahwin layak mendapat 7 hari berturut-turut cuti paterniti bergaji. Syarat dikenakan - contohnya, bekerja sekurang-kurangnya 12 bulan dengan majikan dan memaklumkan awal.")}</li>
-<li>{x("Civil servants, and workers in Sabah and Sarawak, have their own rules. Check with your HR department.",
-       "Penjawat awam, serta pekerja di Sabah dan Sarawak, mempunyai peraturan sendiri. Semak dengan bahagian sumber manusia (HR).")}</li>
-</ul></details>
+<details class="acc"><summary>{x("The rules in short", "Peraturan secara ringkas")}</summary>
+{ico_list([
+    ("🤱", "<strong>" + x("98 days", "98 hari") + "</strong> " + x("paid maternity leave in a row - Employment Act 1955 (amended 2023)", "cuti bersalin bergaji berturut-turut - Akta Kerja 1955 (dipinda 2023)")),
+    ("📅", x("Can start up to 30 days before the birth - and no later than the day after", "Boleh bermula sehingga 30 hari sebelum bersalin - dan tidak lewat daripada sehari selepas bersalin")),
+    ("👨", "<strong>" + x("7 days", "7 hari") + "</strong> " + x("paid paternity leave in a row for married fathers - conditions apply, e.g. 12 months with the employer and telling them early", "cuti paterniti bergaji berturut-turut untuk bapa yang berkahwin - syarat dikenakan, cth. 12 bulan dengan majikan dan memaklumkan awal")),
+    ("🏛️", x("Civil servants, and workers in Sabah and Sarawak, have their own rules - check with HR", "Penjawat awam, serta pekerja di Sabah dan Sarawak, ada peraturan sendiri - semak dengan HR")),
+])}</details>
 """
     write_page(lang, "leave.html", x("Maternity leave calculator Malaysia (98 days)", "Kalkulator cuti bersalin Malaysia (98 hari)"),
                x("Calculate your 98 days of maternity leave and 7 days of paternity leave under Malaysia's Employment Act.",
@@ -2583,15 +2580,18 @@ def p_healthy(lang):
 {src_line(x, [("MyHEALTH", "http://www.myhealth.gov.my/pemakanan-semasa-mengandung/"), (x("MyHEALTH cravings", "MyHEALTH mengidam"), "http://www.myhealth.gov.my/mengidam-semasa-mengandung/")])}''')}
 {tabpanel("hp", "myths", pregnancy_myths(x))}
 {tabpanel("hp", "fast", f'''<section class="card"><h2>🩺 {x("Your health", "Kesihatan anda")}</h2>
-<p>{x("Talk to your doctor before you fast - especially if you have diabetes, anaemia or another health problem. Between iftar and sahur, drink enough plain water.",
-     "Berbincang dengan doktor sebelum berpuasa - terutama jika anda menghidap diabetes, anemia atau masalah kesihatan lain. Antara berbuka dan sahur, minum air kosong secukupnya.")}</p>
+{ico_list([
+    ("🩺", x("Talk to your doctor before you fast - especially with diabetes, anaemia or another health problem", "Berbincang dengan doktor sebelum berpuasa - terutama jika ada diabetes, anemia atau masalah kesihatan lain")),
+    ("💧", x("Between iftar and sahur, drink enough plain water", "Antara berbuka dan sahur, minum air kosong secukupnya")),
+])}
 <p><strong>{x("Break your fast straight away if you have:", "Berbuka segera jika anda mengalami:")}</strong></p><ul>{brk}</ul></section>
-<section class="card"><h2>🕌 {x("The ruling (Mufti of the Federal Territories)", "Hukum (Mufti Wilayah Persekutuan)")}</h2><ul>
-<li>{x("Pregnant and breastfeeding mothers may skip fasting if they worry about their own health or their baby's.", "Ibu hamil dan menyusu boleh tidak berpuasa jika bimbang akan kesihatan diri atau bayi.")}</li>
-<li>{x("Worried about yourself (or yourself and baby): replace the fast later (qada) - no fidyah.", "Bimbang akan diri sendiri (atau diri dan bayi): ganti puasa (qada) sahaja - tanpa fidyah.")}</li>
-<li>{x("Worried about the baby only: qada and fidyah (the main Syafi'i view).", "Bimbang akan bayi sahaja: qada dan fidyah (pandangan muktamad mazhab Syafi'i).")}</li>
-<li>{x("If pregnancy or breastfeeding delays your qada past next Ramadan, there's no extra fidyah for the delay.", "Jika hamil atau menyusu menyebabkan qada tertangguh melepasi Ramadan berikutnya, tiada fidyah tambahan kerana kelewatan itu.")}</li>
-</ul><p class="small muted">{x("Scholars differ on some points - ask your state mufti or ustaz/ustazah.", "Terdapat perbezaan pandangan ulama - rujuk mufti negeri atau ustaz/ustazah anda.")}</p></section>
+<section class="card"><h2>🕌 {x("The ruling (Mufti of the Federal Territories)", "Hukum (Mufti Wilayah Persekutuan)")}</h2>
+{ico_list([
+    ("🤰", x("Pregnant and breastfeeding mothers may skip fasting if they worry about their own health or their baby's", "Ibu hamil dan menyusu boleh tidak berpuasa jika bimbang akan kesihatan diri atau bayi")),
+    ("🙋", "<strong>" + x("Worried about yourself", "Bimbang akan diri sendiri") + "</strong> " + x("(or yourself and baby): qada only - no fidyah", "(atau diri dan bayi): qada sahaja - tanpa fidyah")),
+    ("👶", "<strong>" + x("Worried about the baby only", "Bimbang akan bayi sahaja") + "</strong>: " + x("qada and fidyah (the main Syafi'i view)", "qada dan fidyah (pandangan muktamad mazhab Syafi'i)")),
+    ("📅", x("Qada delayed past next Ramadan by pregnancy or breastfeeding? No extra fidyah for the delay", "Qada tertangguh melepasi Ramadan berikutnya kerana hamil atau menyusu? Tiada fidyah tambahan kerana kelewatan itu")),
+])}<p class="small muted">{x("Scholars differ on some points - ask your state mufti or ustaz/ustazah.", "Terdapat perbezaan pandangan ulama - rujuk mufti negeri atau ustaz/ustazah anda.")}</p></section>
 {src_line(x, [("MyHEALTH", "http://www.myhealth.gov.my/puasa-dan-ubat/"), ("Mufti WP Irsyad 31", "https://www.muftiwp.gov.my/ms/artikel/irsyad-hukum/umum/1969-31"),
               ("Mufti WP Irsyad 232", "https://www.muftiwp.gov.my/ms/artikel/irsyad-hukum/edisi-ramadhan/5594-irsyad-fatwa-edisi-khas-ramadhan-siri-ke-232-siapakah-golongan-yang-wajib-membayar-fidyah-puasa")])}''')}
 {tabpanel("hp", "fly", f'''<p class="dp-intro">{x("Each airline has its own rules - check yours before you book, and carry your pink book.", "Setiap syarikat penerbangan ada peraturan sendiri - semak sebelum menempah, dan bawa buku pink anda.")}</p>
@@ -2680,8 +2680,10 @@ def p_feelings(lang):
     body = f"""
 {page_head(x, "💛", "t-mind", x("New mum", "Ibu baharu"), x("How are you feeling?", "Bagaimana perasaan anda?"),
            x("A short private check for postnatal depression. Nothing you tick is saved or sent anywhere.", "Semakan ringkas dan peribadi untuk kemurungan selepas bersalin. Apa yang anda tanda tidak disimpan atau dihantar ke mana-mana."))}
-<aside class="box note"><p>{x("Feeling weepy or up and down in the first two weeks ('baby blues') is common. If it lasts longer than two weeks, or feels heavy, it may be postnatal depression - which is common and treatable.",
-                              "Mudah menangis atau emosi turun naik dalam dua minggu pertama ('baby blues') adalah biasa. Jika lebih lama daripada dua minggu, atau terasa berat, ia mungkin kemurungan selepas bersalin - yang biasa dan boleh dirawat.")}</p></aside>
+<aside class="box note">{tl_list([
+    ("🌧️", x("First two weeks", "Dua minggu pertama"), x("Weepy or up and down ('baby blues') - common", "Mudah menangis atau emosi turun naik ('baby blues') - biasa")),
+    ("💛", x("Longer than two weeks, or feels heavy", "Lebih dua minggu, atau terasa berat"), x("May be postnatal depression - common and treatable", "Mungkin kemurungan selepas bersalin - biasa dan boleh dirawat")),
+])}</aside>
 <form class="card" id="epds" onsubmit="return false">
   <p class="field-label">{x("Think about the past 7 days, not just today.", "Fikirkan tentang 7 hari yang lalu, bukan hari ini sahaja.")}
   {tip(x("These are the 10 questions of the Edinburgh Postnatal Depression Scale, used by KKM clinics. Questions are in the original English.", "Ini 10 soalan Skala Kemurungan Postnatal Edinburgh (EPDS) yang digunakan di klinik KKM. Soalan dalam Bahasa Inggeris asal, dengan maksud ringkas dalam BM."), x)}</p>
@@ -2759,8 +2761,7 @@ def myklinik(x, head=True):
 <div class="myk-show" hidden><a class="btn myk-call" href="tel:999"><span aria-hidden="true">📞</span> {x("Call", "Hubungi")} <span class="myk-name"></span></a>
 <p class="small muted myk-line"><span class="myk-num"></span> · <button type="button" class="link-btn myk-edit">{x("Change", "Tukar")}</button></p></div>
 <form class="myk-form" autocomplete="off" novalidate>
-<p class="hint">{x("Save your klinik's number here so you can call in one tap. It stays on this phone only. Type it in - or take a photo of your klinik card or appointment card and we'll read the number for you.",
-                   "Simpan nombor klinik anda di sini supaya boleh menelefon dengan satu sentuhan. Ia disimpan dalam telefon ini sahaja. Taip sendiri - atau ambil gambar kad klinik atau kad temu janji dan kami akan bacakan nombornya.")}</p>
+<p class="hint">{x("Save it once, call in one tap. Type it in - or snap your klinik or appointment card and we'll read the number. Stays on this phone only.", "Simpan sekali, hubungi dengan satu sentuhan. Taip sendiri - atau ambil gambar kad klinik atau kad temu janji dan kami bacakan nombornya. Disimpan dalam telefon ini sahaja.")}</p>
 <label class="field">{x("Klinik or hospital name", "Nama klinik atau hospital")}<input name="name" maxlength="80" placeholder="{esc(x("e.g. Klinik Kesihatan Taman Desa", "cth. Klinik Kesihatan Taman Desa"))}"></label>
 <label class="field">{x("Phone number", "Nombor telefon")}<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="03-1234 5678"></label>
 <div class="myk-row"><button class="btn" type="submit">{x("Save", "Simpan")}</button>
@@ -2808,12 +2809,17 @@ def p_klinik(lang):
            x("Save your klinik or hospital number once, then call in one tap. Or take a photo of the klinik card and we'll fill it in for you.",
              "Simpan nombor klinik atau hospital sekali, kemudian hubungi dengan satu sentuhan. Atau ambil gambar kad klinik dan kami isikan untuk anda."))}
 {myklinik(x, head=False)}
-<section class="card"><h2>📷 {x("Scanning the klinik card", "Cara mengimbas kad klinik")}</h2><ol>
-<li>{x("Tap 'Scan the klinik card', then take a photo or choose one from your gallery.", "Tekan 'Imbas kad klinik', kemudian ambil gambar atau pilih dari galeri.")}</li>
-<li>{x("Lay the card flat in good light, with the card filling the photo.", "Letakkan kad rata dalam cahaya terang, dengan kad memenuhi gambar.")}</li>
-<li>{x("Check the name and number it finds. If there's more than one number, tap the right one - then tap Save.", "Semak nama dan nombor yang dijumpai. Jika ada lebih daripada satu nombor, pilih yang betul - kemudian tekan Simpan.")}</li></ol>
-<p class="small muted">{x("The photo is read on your phone and is never uploaded or kept. The first time, a free reading tool (about 7 MB) downloads - use Wi-Fi if you can. Handwritten numbers may not read well; you can always type or correct the number.",
-                         "Gambar dibaca dalam telefon anda dan tidak dimuat naik atau disimpan. Kali pertama, alat pembaca percuma (lebih kurang 7 MB) dimuat turun - gunakan Wi-Fi jika boleh. Nombor tulisan tangan mungkin sukar dibaca; anda boleh menaip atau membetulkan nombornya.")}</p></section>
+<section class="card"><h2>📷 {x("Scanning the klinik card", "Cara mengimbas kad klinik")}</h2>
+{tl_list([
+    ("📷", "1", x("Tap 'Scan the klinik card', then take a photo or choose one from your gallery", "Tekan 'Imbas kad klinik', kemudian ambil gambar atau pilih dari galeri")),
+    ("💡", "2", x("Card flat, in good light, filling the photo", "Kad rata, dalam cahaya terang, memenuhi gambar")),
+    ("✅", "3", x("Check the name and number - more than one number? Tap the right one, then Save", "Semak nama dan nombor - lebih daripada satu nombor? Pilih yang betul, kemudian Simpan")),
+])}
+{ico_list([
+    ("🔒", x("The photo is read on your phone - never uploaded or kept", "Gambar dibaca dalam telefon anda - tidak dimuat naik atau disimpan")),
+    ("📶", x("First time: a free reading tool (about 7 MB) downloads - use Wi-Fi if you can", "Kali pertama: alat pembaca percuma (lebih kurang 7 MB) dimuat turun - gunakan Wi-Fi jika boleh")),
+    ("✍️", x("Handwritten numbers may not read well - you can always type or correct it", "Nombor tulisan tangan mungkin sukar dibaca - anda boleh menaip atau membetulkannya")),
+])}</section>
 {record_book(x)}
 <section class="card"><h2>🩺 {x("When to call or go", "Bila perlu menelefon atau pergi")}</h2>
 <p class="tool-links"><a class="btn ghost" href="baby-health.html">👶 {x("Baby: when to see the klinik", "Bayi: bila ke klinik")} →</a>
@@ -4115,7 +4121,9 @@ def p_body(lang):
     x = tr(lang)
     sym = "".join(
         f'<details class="acc sym{" sym-urgent" if urg else ""}"><summary><span aria-hidden="true">{ico}</span> {esc(x(ne, nm))}</summary>'
-        f'<p>{esc(x(te, tm))}</p><p class="sym-when"><strong>{x("See your klinik if:", "Jumpa klinik jika:")}</strong> {esc(x(we, wm))}</p></details>'
+        f'<p>{esc(x(te, tm))}</p><div class="sym-when"><strong>{x("See your klinik if:", "Jumpa klinik jika:")}</strong><ul>'
+        + "".join(f"<li>{esc(t.strip().rstrip('.'))}</li>" for t in x(we, wm).split(". ") if t.strip())
+        + '</ul></div></details>'
         for ico, ne, nm, te, tm, we, wm, urg in t2.SYMPTOMS)
     wg_rows = "".join(
         f'<tr><td>{x(lab_en, lab_ms)}</td><td>{band}</td><td class="num">{lo:g}–{hi:g} kg</td><td class="num">{wl:g}–{wh:g} kg</td></tr>'
@@ -4155,13 +4163,17 @@ def p_body(lang):
 <li><span>7 – {x("below", "bawah")} 9</span><strong>{x("Moderate", "Sederhana")}</strong></li>
 <li><span>{x("Below 7", "Bawah 7")}</span><strong>{x("Severe - needs urgent care", "Teruk - perlu rawatan segera")}</strong></li></ul>
 <p class="small muted">{x("From the HB chart in your pink book.", "Daripada carta HB dalam buku pink anda.")}</p></section>
-<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2><p>{x("Feeling tired or weak, breathless, heart racing, light-headed, looking pale. Some mums have no signs - that's why the klinik checks your blood.",
-                                                                                 "Letih atau lemah, sesak nafas, jantung berdebar, pening, kelihatan pucat. Sesetengah ibu tiada tanda - sebab itu klinik memeriksa darah anda.")}</p></section>
-<section class="card"><h2>{x("What helps", "Apa yang membantu")}</h2><ul>
-<li>{x("KKM recommends iron tablets for all pregnant mums - take them as your klinik tells you. If you're anaemic, your dose will be higher.", "KKM mengesyorkan pil zat besi untuk semua ibu hamil - ambil seperti yang diarahkan klinik. Jika anda anemia, dosnya lebih tinggi.")}</li>
-<li>{x("Take iron tablets with or after food to reduce stomach upset. A glass of orange juice may help you absorb it.", "Ambil pil zat besi bersama atau selepas makan untuk mengurangkan rasa tidak selesa. Segelas jus oren boleh membantu penyerapan.")}</li>
-<li>{x("Large amounts of tea, coffee and milk make iron harder to absorb - have them away from meals and tablets.", "Teh, kopi dan susu yang banyak menyukarkan penyerapan zat besi - ambil jauh dari waktu makan dan pil.")}</li>
-<li>{x("Eat iron-rich food:", "Makan makanan kaya zat besi:")}<ul>{food}</ul></li></ul></section>''')}
+<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2>
+{chip_row([x("Tired or weak", "Letih atau lemah"), x("Breathless", "Sesak nafas"), x("Heart racing", "Jantung berdebar"), x("Light-headed", "Pening"), x("Looking pale", "Kelihatan pucat")])}
+<p class="small muted">{x("Some mums have no signs - that's why the klinik checks your blood.", "Sesetengah ibu tiada tanda - sebab itu klinik memeriksa darah anda.")}</p></section>
+<section class="card"><h2>{x("What helps", "Apa yang membantu")}</h2>
+{ico_list([
+    ("💊", x("Iron tablets for all pregnant mums (KKM) - take them as your klinik says; a higher dose if you're anaemic", "Pil zat besi untuk semua ibu hamil (KKM) - ambil seperti yang diarahkan klinik; dos lebih tinggi jika anda anemia")),
+    ("🍽️", x("Take them with or after food to reduce stomach upset", "Ambil bersama atau selepas makan untuk mengurangkan rasa tidak selesa")),
+    ("🍊", x("A glass of orange juice may help you absorb iron", "Segelas jus oren boleh membantu penyerapan zat besi")),
+    ("☕", x("Lots of tea, coffee and milk make iron harder to absorb - have them away from meals and tablets", "Teh, kopi dan susu yang banyak menyukarkan penyerapan zat besi - ambil jauh dari waktu makan dan pil")),
+])}
+<h2>{x("Iron-rich food", "Makanan kaya zat besi")}</h2><ul>{food}</ul></section>''')}
 {danger(x)}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM), (x("KKM pink book", "Buku pink KKM"), t2.KIK),
@@ -4189,25 +4201,45 @@ def p_recovery(lang):
 <p>{x("Feeling very low, or thoughts of harming yourself or your baby:", "Berasa sangat sedih, atau terfikir untuk mencederakan diri atau bayi:")} <a href="feelings.html">{x("get help now", "dapatkan bantuan sekarang")}</a> · <strong>999</strong> · Talian HEAL 15555</p></aside>
 {tabs}
 {tabpanel("rc", "body", f'''<section class="card"><h2>🩸 {x("Bleeding after birth (nifas)", "Darah nifas")}</h2>
-<p>{x("Bleeding carries on for a few weeks, gradually turns brownish and gets less until it stops - usually by 6 to 8 weeks. Tell your nurse if you pass large clots.", "Pendarahan berterusan selama beberapa minggu, beransur-ansur menjadi keperangan dan berkurang sehingga berhenti - biasanya dalam 6 hingga 8 minggu. Beritahu jururawat jika keluar ketulan darah yang besar.")}</p></section>
+{tl_list([
+    ("🩸", x("First few weeks", "Beberapa minggu pertama"), x("Bleeding carries on, gradually turning brownish and getting less", "Pendarahan berterusan, beransur-ansur menjadi keperangan dan berkurang")),
+    ("✨", x("6 to 8 weeks", "6 hingga 8 minggu"), x("It has usually stopped", "Biasanya sudah berhenti")),
+])}
+{ico_list([("🩺", x("Pass large clots? Tell your nurse", "Keluar ketulan darah yang besar? Beritahu jururawat"))])}</section>
 <section class="card"><h2>✂️ {x("Caesarean wound", "Luka pembedahan caesarean")}</h2>
-<p>{x("Gently clean and dry the wound every day. Take things slowly - lifting heavy things and driving may need to wait about 6 weeks. See your klinik straight away if the wound gets redder, more painful or swollen, or leaks pus or bad-smelling fluid.", "Bersihkan dan keringkan luka dengan lembut setiap hari. Bertenang - mengangkat barang berat dan memandu mungkin perlu ditangguh lebih kurang 6 minggu. Jumpa klinik segera jika luka semakin merah, sakit atau bengkak, atau mengeluarkan nanah atau cecair berbau busuk.")}</p></section>
-<section class="card"><h2>💪 {x("Pelvic floor exercises", "Senaman otot pelvis")}</h2><ol>
-<li>{x("Squeeze the muscles you'd use to stop a wee - try not to pull your tummy in.", "Kemut otot yang digunakan untuk menahan kencing - cuba jangan tarik perut ke dalam.")}</li>
-<li>{x("Hold for 2 seconds, then relax. Repeat 10 times, breathing normally.", "Tahan 2 saat, kemudian lepaskan. Ulang 10 kali sambil bernafas seperti biasa.")}</li>
-<li>{x("Slowly build up to holding for 10 seconds. It can take a few months to help.", "Tingkatkan perlahan-lahan sehingga dapat menahan 10 saat. Ia mungkin mengambil masa beberapa bulan untuk membantu.")}</li></ol>
+{ico_list([
+    ("🧼", x("Gently clean and dry the wound every day", "Bersihkan dan keringkan luka dengan lembut setiap hari")),
+    ("🐢", x("Take things slowly - lifting heavy things and driving may need to wait about 6 weeks", "Bertenang - mengangkat barang berat dan memandu mungkin perlu ditangguh lebih kurang 6 minggu")),
+])}
+<h2>{x("See your klinik straight away if the wound", "Jumpa klinik segera jika luka")}</h2>
+{chip_row([x("Gets redder", "Semakin merah"), x("Gets more painful or swollen", "Semakin sakit atau bengkak"), x("Leaks pus or bad-smelling fluid", "Keluar nanah atau cecair berbau busuk")])}</section>
+<section class="card"><h2>💪 {x("Pelvic floor exercises", "Senaman otot pelvis")}</h2>
+{tl_list([
+    ("🤏", "1", x("Squeeze the muscles you'd use to stop a wee - try not to pull your tummy in", "Kemut otot yang digunakan untuk menahan kencing - cuba jangan tarik perut ke dalam")),
+    ("⏱️", "2", x("Hold for 2 seconds, then relax. Repeat 10 times, breathing normally", "Tahan 2 saat, kemudian lepaskan. Ulang 10 kali sambil bernafas seperti biasa")),
+    ("📈", "3", x("Slowly build up to holding for 10 seconds - it can take a few months to help", "Tingkatkan perlahan-lahan sehingga dapat menahan 10 saat - mungkin mengambil masa beberapa bulan untuk membantu")),
+])}
 <p class="small muted">{x("Still leaking urine? Tell the doctor at your postnatal check.", "Masih terkencing? Beritahu doktor semasa pemeriksaan selepas bersalin.")}</p></section>''')}
 {tabpanel("rc", "visits", f'''<section class="card"><h2>{x("Your postnatal care", "Penjagaan selepas bersalin anda")}</h2>
-<p>{x("A nurse from the klinik kesihatan visits you at home regularly after you give birth. You also need a check-up at the klinik kesihatan one month after the birth.", "Jururawat klinik kesihatan akan membuat lawatan ke rumah secara berkala selepas anda bersalin. Anda juga perlu membuat pemeriksaan di klinik kesihatan sebulan selepas bersalin.")}</p>
-<p>{x("At the visits they check your bleeding, your blood pressure, your wound and stitches, breastfeeding and how you're feeling - and look at your baby too.", "Semasa lawatan, mereka memeriksa darah nifas, tekanan darah, luka dan jahitan, penyusuan dan perasaan anda - serta bayi anda.")}</p>
-<p>{x("Tell them about anything that worries you - even if it seems small.", "Beritahu mereka apa sahaja yang membimbangkan anda - walaupun nampak kecil.")}</p>
+{ico_list([
+    ("🏠", x("A klinik kesihatan nurse visits you at home regularly after the birth", "Jururawat klinik kesihatan membuat lawatan ke rumah secara berkala selepas bersalin")),
+    ("🗓️", x("Check-up at the klinik kesihatan one month after the birth", "Pemeriksaan di klinik kesihatan sebulan selepas bersalin")),
+])}
+<h2>{x("They check", "Mereka memeriksa")}</h2>
+{chip_row([x("Your bleeding", "Darah nifas"), x("Blood pressure", "Tekanan darah"), x("Wound and stitches", "Luka dan jahitan"), x("Breastfeeding", "Penyusuan"), x("How you're feeling", "Perasaan anda"), x("Your baby", "Bayi anda")])}
+{ico_list([("💬", x("Tell them about anything that worries you - even if it seems small", "Beritahu mereka apa sahaja yang membimbangkan anda - walaupun nampak kecil"))])}
 <p class="hint">📘 {x("Bring your baby's health record book to klinik visits.", "Bawa buku rekod kesihatan bayi setiap kali ke klinik.")}
 <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p></section>''')}
 {tabpanel("rc", "family", f'''<section class="card"><h2>{x("You can get pregnant before your first period", "Anda boleh hamil sebelum haid pertama")}</h2>
-<p>{x("KKM says mums can become pregnant again even before their first period, and breastfeeding is not a reliable form of birth control. Get advice on family planning within one month of the birth at your klinik.", "KKM menyatakan ibu boleh hamil semula walaupun sebelum haid pertama, dan penyusuan susu ibu bukan cara mencegah kehamilan yang boleh dipercayai. Dapatkan nasihat perancang keluarga dalam masa sebulan selepas bersalin di klinik.")}</p>
-<p>{x("Sex can start again once the bleeding has stopped and any stitches have healed - usually 4 to 6 weeks after the birth.", "Hubungan suami isteri boleh disambung semula selepas darah nifas berhenti dan jahitan sembuh - biasanya 4 hingga 6 minggu selepas bersalin.")}</p></section>
+{ico_list([
+    ("🤰", x("You can get pregnant again even before your first period (KKM)", "Ibu boleh hamil semula walaupun sebelum haid pertama (KKM)")),
+    ("🤱", x("Breastfeeding is not reliable birth control", "Penyusuan susu ibu bukan cara mencegah kehamilan yang boleh dipercayai")),
+    ("🗓️", x("Get family planning advice at your klinik within one month of the birth", "Dapatkan nasihat perancang keluarga di klinik dalam masa sebulan selepas bersalin")),
+    ("❤️", x("Sex can start again once the bleeding has stopped and any stitches have healed - usually 4 to 6 weeks after the birth", "Hubungan suami isteri boleh disambung semula selepas darah nifas berhenti dan jahitan sembuh - biasanya 4 hingga 6 minggu selepas bersalin")),
+])}</section>
 <section class="card"><h2>{x("Where to get help", "Di mana mendapatkan bantuan")}</h2>
-<p>{x("Your klinik kesihatan, or LPPKN (National Population and Family Development Board), offers family planning advice and methods such as pills, injections, implants and IUDs.", "Klinik kesihatan, atau LPPKN (Lembaga Penduduk dan Pembangunan Keluarga Negara), menawarkan nasihat perancang keluarga dan kaedah seperti pil, suntikan, implan dan IUD.")}</p>
+{ico_list([("🏥", x("Your klinik kesihatan, or LPPKN (National Population and Family Development Board), gives family planning advice and methods", "Klinik kesihatan, atau LPPKN (Lembaga Penduduk dan Pembangunan Keluarga Negara), menawarkan nasihat dan kaedah perancang keluarga"))])}
+{chip_row([x("Pills", "Pil"), x("Injections", "Suntikan"), x("Implants", "Implan"), x("IUDs", "IUD")])}
 <a class="btn ghost" href="https://www.malaysia.gov.my/en/categories/family-institution/-family-planning" target="_blank" rel="noopener">MyGOV ↗</a></section>''')}
 {tabpanel("rc", "myths", recovery_myths(x))}
 {ad("in_content", x)}
@@ -4524,26 +4556,38 @@ def p_aid(lang):
   <a class="btn" href="{t3.STR_PORTAL}" target="_blank" rel="noopener">{x("Apply or check status", "Mohon atau semak status")} ↗</a>
 </section>
 <div class="table-wrap"><table><thead><tr><th>{x("Household income", "Pendapatan isi rumah")}</th><th class="num">{x("No children", "Tiada anak")}</th><th class="num">1–2</th><th class="num">3–4</th><th class="num">5+</th></tr></thead><tbody>{str_rows}</tbody></table></div>
-<section class="card"><h2>🛒 SARA</h2><p>{x("Every STR 2026 household also gets Sumbangan Asas Rahmah (SARA) credit for cashless purchases: RM100 a month (RM1,200 a year), or RM200 a month (RM2,400 a year) for households listed as poor or hardcore poor in eKasih.",
-      "Setiap isi rumah penerima STR 2026 juga menerima kredit Sumbangan Asas Rahmah (SARA) untuk pembelian tanpa tunai: RM100 sebulan (RM1,200 setahun), atau RM200 sebulan (RM2,400 setahun) bagi isi rumah berstatus miskin atau miskin tegar dalam eKasih.")}</p></section>''')}
+<section class="card"><h2>🛒 SARA</h2>
+{ico_list([
+    ("🏠", x("Every STR 2026 household also gets Sumbangan Asas Rahmah (SARA) credit for cashless purchases", "Setiap isi rumah penerima STR 2026 juga menerima kredit Sumbangan Asas Rahmah (SARA) untuk pembelian tanpa tunai")),
+    ("💳", "<strong>RM100</strong> " + x("a month (RM1,200 a year)", "sebulan (RM1,200 setahun)")),
+    ("💳", "<strong>RM200</strong> " + x("a month (RM2,400 a year) if listed as poor or hardcore poor in eKasih", "sebulan (RM2,400 setahun) jika berstatus miskin atau miskin tegar dalam eKasih")),
+])}</section>''')}
 {tabpanel("ad", "tax", f'''<p class="dp-intro">{x("Income tax reliefs for year of assessment 2025 (income earned in 2025, declared in 2026) that matter to parents. Each amount is the maximum you can claim.", "Pelepasan cukai pendapatan bagi tahun taksiran 2025 (pendapatan tahun 2025, diisytihar pada 2026) yang berkaitan dengan ibu bapa. Setiap amaun ialah had maksimum yang boleh dituntut.")}</p>
 <ul class="price-list">{tax}</ul>
 <aside class="box"><h2>{x("Proposed in Budget 2027", "Dicadangkan dalam Belanjawan 2027")}</h2>
-<p>{x("From year of assessment 2027, the government proposes adding postnatal care (by a confinement centre or a qualified carer) of up to RM3,000 to the RM10,000 medical relief, and letting either parent claim the RM1,000 breastfeeding equipment relief. It is a proposal until the law is passed - keep your receipts.",
-      "Mulai tahun taksiran 2027, kerajaan mencadangkan perkhidmatan penjagaan selepas bersalin (oleh pusat penjagaan atau individu yang layak) sehingga RM3,000 dimasukkan ke dalam pelepasan perubatan RM10,000, dan pelepasan peralatan penyusuan RM1,000 boleh dituntut sama ada oleh diri sendiri atau pasangan. Ia masih cadangan sehingga undang-undang diluluskan - simpan resit anda.")}</p></aside>
+{ico_list([
+    ("🤱", x("Postnatal care (a confinement centre or qualified carer), up to RM3,000, inside the RM10,000 medical relief - from year of assessment 2027", "Penjagaan selepas bersalin (pusat penjagaan atau individu yang layak), sehingga RM3,000, dalam pelepasan perubatan RM10,000 - mulai tahun taksiran 2027")),
+    ("🍼", x("Either parent can claim the RM1,000 breastfeeding equipment relief", "Pelepasan peralatan penyusuan RM1,000 boleh dituntut oleh diri sendiri atau pasangan")),
+    ("🧾", x("Still a proposal until the law is passed - keep your receipts", "Masih cadangan sehingga undang-undang diluluskan - simpan resit anda")),
+])}</aside>
 <p class="tool-links"><a class="btn ghost" href="{t3.HASIL_RELIEF}" target="_blank" rel="noopener">HASiL ↗</a> <a class="btn ghost" href="after-birth.html#savings">🐷 {x("SSPN & savings for baby", "SSPN & simpanan bayi")} →</a> <a class="btn ghost" href="nursery.html#help">🧸 {x("Help with taska fees", "Bantuan yuran taska")} →</a></p>''')}
 {tabpanel("ad", "state", f'''<div class="cards2">
 <section class="card"><h2>🌺 {x("Sarawak: Bantuan Ibu Bersalin", "Sarawak: Bantuan Ibu Bersalin")}</h2>
 <p class="big-num">RM450</p>
-<ul><li>{x("Cash for every mum who gives birth to a Sarawak child - for healthy food and self-care during confinement.", "Tunai untuk setiap ibu yang melahirkan anak Sarawak - untuk pemakanan sihat dan penjagaan diri semasa berpantang.")}</li>
-<li>{x("You (or your husband) must have Sarawak 'K' status. The birth can be in or outside Sarawak, at 22 weeks of pregnancy or later.", "Anda (atau suami) mesti berstatus 'K' (Sarawak). Kelahiran boleh di dalam atau di luar Sarawak, pada usia kandungan 22 minggu ke atas.")}</li>
-<li><strong>{x("Apply within 3 months after giving birth", "Mohon dalam tempoh 3 bulan selepas bersalin")}</strong> {x("through iSarawakCare. You need an active SarawakPass and SPay Global account.", "melalui iSarawakCare. Anda perlu akaun SarawakPass dan SPay Global yang aktif.")}</li></ul>
+{ico_list([
+    ("🍲", x("Cash for every mum who gives birth to a Sarawak child - for healthy food and self-care in confinement", "Tunai untuk setiap ibu yang melahirkan anak Sarawak - untuk pemakanan sihat dan penjagaan diri semasa berpantang")),
+    ("🪪", x("You or your husband must have Sarawak 'K' status", "Anda atau suami mesti berstatus 'K' (Sarawak)")),
+    ("🏥", x("Birth in or outside Sarawak, at 22 weeks of pregnancy or later", "Kelahiran di dalam atau di luar Sarawak, pada usia kandungan 22 minggu ke atas")),
+    ("⏰", "<strong>" + x("Apply within 3 months of the birth", "Mohon dalam tempoh 3 bulan selepas bersalin") + "</strong> " + x("on iSarawakCare - you need active SarawakPass and SPay Global accounts", "melalui iSarawakCare - perlu akaun SarawakPass dan SPay Global yang aktif")),
+])}
 <a class="btn ghost" href="{t3.SWK_BIB}" target="_blank" rel="noopener">KPWK ↗</a></section>
 <section class="card"><h2>🎓 {x("Sarawak: Endowment Fund (EFS)", "Sarawak: Endowment Fund (EFS)")}</h2>
 <p class="big-num">RM1,000</p>
-<ul><li>{x("Savings held in trust for every Sarawak child born from 2019 - for further studies, a career or a small business later.", "Simpanan amanah untuk setiap anak Sarawak yang lahir mulai 2019 - untuk melanjutkan pelajaran, memulakan kerjaya atau modal perniagaan kecil kelak.")}</li>
-<li>{x("One or both parents must have Sarawak 'K' status.", "Salah seorang atau kedua-dua ibu bapa mesti berstatus 'K' (Sarawak).")}</li>
-<li><strong>{x("Apply within 1 year of the birth", "Mohon dalam tempoh 1 tahun selepas kelahiran")}</strong> {x("on the Sarawak Gov Portal - you need your baby's MyKid number.", "di Sarawak Gov Portal - anda perlu nombor MyKid bayi.")}</li></ul>
+{ico_list([
+    ("🎓", x("Savings held in trust for every Sarawak child born from 2019 - for studies, a career or a small business later", "Simpanan amanah untuk setiap anak Sarawak yang lahir mulai 2019 - untuk pelajaran, kerjaya atau modal perniagaan kecil kelak")),
+    ("🪪", x("One or both parents must have Sarawak 'K' status", "Salah seorang atau kedua-dua ibu bapa mesti berstatus 'K' (Sarawak)")),
+    ("⏰", "<strong>" + x("Apply within 1 year of the birth", "Mohon dalam tempoh 1 tahun selepas kelahiran") + "</strong> " + x("on the Sarawak Gov Portal - you need your baby's MyKid number", "di Sarawak Gov Portal - perlu nombor MyKid bayi")),
+])}
 <a class="btn ghost" href="{t3.SWK_EFS}" target="_blank" rel="noopener">KPWK ↗</a></section></div>
 <aside class="box"><p>{x("Other states: we couldn't confirm a current newborn payment on an official state website. Ask at your state government office or your ADUN's service centre - and tell us if you find one.",
                        "Negeri lain: kami tidak dapat mengesahkan bantuan bayi baru lahir yang terkini di laman web rasmi kerajaan negeri. Tanya di pejabat kerajaan negeri atau pusat khidmat ADUN anda - dan beritahu kami jika anda menemuinya.")}</p></aside>''')}
