@@ -1988,7 +1988,12 @@
       var a = Math.max(0, at - 60), b = Math.min(p.b.length, at + 100);
       return (a ? "… " : "") + hl(p.b.slice(a, b), words) + (b < p.b.length ? " …" : "");
     }
-    function prep(p) { return { u: p.u, t: p.t, d: p.d, b: p.b, nt: norm(p.t), nh: norm(p.h), nd: norm(p.d), nb: norm(p.b) }; }
+    function prep(p) { return { u: p.u, t: p.t, pt: p.pt || "", d: p.d, b: p.b, nt: norm(p.t), nh: norm(p.h), nd: norm(p.d), nb: norm(p.b) }; }
+    // a result opens the page at the words: ?find= is read by findHit() there (tab + fold-out + scroll + highlight)
+    function href(u, raw) {
+      var i = u.indexOf("#"), path = i >= 0 ? u.slice(0, i) : u, hash = i >= 0 ? u.slice(i) : "";
+      return TM.root + LANG + "/" + path + "?find=" + encodeURIComponent(raw) + hash;
+    }
     function more(q) {
       return '<p class="srch-more"><a href="' + TM.root + LANG + "/prices.html?q=" + encodeURIComponent(q) + '">🏷️ ' + esc(fill(S.srchPrices, { q: q })) + " →</a></p>";
     }
@@ -2004,9 +2009,12 @@
           if (!x) all = false; sc += x;
         });
         return { p: p, sc: all ? sc : 0 };
-      }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12);
+      }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
+      var per = {};  // at most 3 results from one page (the page + 2 of its tabs)
+      res = res.filter(function (r) { var k = r.p.u.split("#")[0]; per[k] = (per[k] || 0) + 1; return per[k] <= 3; }).slice(0, 12);
       list.innerHTML = (res.length ? "<ul>" + res.map(function (r) {
-        return '<li><a href="' + TM.root + LANG + "/" + r.p.u + '"><strong>' + hl(r.p.t, words) + "</strong><span>" + snip(r.p, words) + "</span></a></li>";
+        return '<li><a href="' + esc(href(r.p.u, raw)) + '"><strong>' + hl(r.p.t, words) + (r.p.pt ? ' <em class="srch-pt">· ' + esc(r.p.pt) + "</em>" : "") +
+          "</strong><span>" + snip(r.p, words) + "</span></a></li>";
       }).join("") + "</ul>" : '<p class="muted">' + esc(fill(S.srchNone, { q: raw })) + "</p>") + more(raw);
     }
     function build() {
@@ -2037,6 +2045,39 @@
     });
   }
 
+  // ---------- arriving from the site search (?find=words): open the tab and fold-outs holding the words,
+  // scroll there and flash it. The ?find= is then removed from the address bar.
+  function findHit() {
+    var q; try { q = new URL(location.href).searchParams.get("find"); } catch (e) { return; }
+    if (!q) return;
+    try { var u = new URL(location.href); u.searchParams.delete("find"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { /* old browser */ }
+    function norm(v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    var words = norm(q).split(/\s+/).filter(function (w) { return w.length > 1; }), main = $("#main");
+    if (!words.length || !main) return;
+    var h = location.hash.slice(1), scope = (h && /^[\w-]+$/.test(h) && $('.dpanel[data-tab="' + h + '"]', main)) || main;
+    function best(root) {
+      var top = null, topN = 0;
+      $$("h2, h3, summary, li, p, td, th, figcaption, dt, dd, .stat", root).forEach(function (el) {
+        if (el.closest(".tool-links, .src-line, .ph-credit, .ph-note, .dtabs, [hidden]:not(.dpanel)")) return;
+        var t = norm(el.textContent), n = 0;
+        words.forEach(function (w) { if (t.indexOf(w) >= 0) n++; });
+        if (n > topN || (n && n === topN && top.contains(el))) { top = el; topN = n; }  // most words; then the smallest element
+      });
+      return top;
+    }
+    var el = best(scope) || (scope !== main ? best(main) : null); if (!el) return;
+    var pnl = el.closest(".dpanel");
+    if (pnl && pnl.hidden) {
+      var bar = $('.dtabs[data-group="' + pnl.getAttribute("data-group") + '"]'), b = bar && $('.dtab[data-tab="' + pnl.getAttribute("data-tab") + '"]', bar);
+      if (b) b.click();
+    }
+    for (var d = el.closest("details"); d; d = d.parentElement ? d.parentElement.closest("details") : null) d.open = true;
+    setTimeout(function () {
+      el.scrollIntoView({ block: "center" });
+      el.classList.add("find-hit"); setTimeout(function () { el.classList.remove("find-hit"); }, 3000);
+    }, 80);
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -2060,5 +2101,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit();
 })();

@@ -1285,3 +1285,8 @@ body.srch-open { overflow: hidden; }
 .ph-credit { display: block; font-size: .74rem; color: var(--muted); margin-top: 2px; }
 .ph-credit a { color: inherit; }
 .ph-note { margin: 10px 0 0; }
+
+/* Site search: tab results show their page; arriving from a result flashes the spot (findHit, 3 Dec 2026) */
+.srch-pt { font-style: normal; font-weight: 500; color: var(--muted); font-size: .86em; }
+@keyframes findhit { 0%, 70% { background: var(--brand-soft); box-shadow: 0 0 0 6px var(--brand-soft); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+.find-hit { animation: findhit 3s ease-out; border-radius: 6px; }

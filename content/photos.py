@@ -1,4 +1,5 @@
-"""Real photos for the newborn-care page - free licences only, from Wikimedia Commons (added 3 Dec 2026).
+"""Real photos for the newborn-care page - free licences only, from Wikimedia Commons and open-access medical
+journals (added 3 Dec 2026).
 
 Rules (agreed with the owner):
 - Only public domain / CC0 / CC BY / CC BY-SA files. Every photo is credited under itself: author, licence (linked),
@@ -10,11 +11,18 @@ Rules (agreed with the owner):
   (only adults, or a stock-looking upload).
 - Licences + "own work" read from the Commons API (extmetadata + file-page templates) on 3 Dec 2026.
 - Photos sit behind a closed "Lihat gambar sebenar" fold so the page stays calm; nothing loads until it's opened.
+- JOURNAL photos (heat rash, erythema toxicum): figures from CC BY journal articles, shown as the US National Library
+  of Medicine's Open-i copy (openi.nlm.nih.gov/imgs/512/..., 512 px PNG, hotlinked unchanged). Credited to the article's
+  authors + journal, linked to the article (doi). Licence + version read from Europe PMC full-text XML <permissions>
+  on 3 Dec 2026. Only CC BY - the site carries ads, so no "NC" (non-commercial) licences. Rejected 3 Dec 2026:
+  PAMJ 2018 miliaria photo (the patient was a 70-year-old adult); every sticky-eye (blocked tear duct) photo found
+  was CC BY-NC or an illustration - none used, the page keeps its own drawing.
 """
 
 CC = {
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -103,7 +111,38 @@ PHOTOS = {
 }
 
 
+_OI = "https://openi.nlm.nih.gov/imgs/512/"
+
+# key: (Open-i path after /imgs/512/, article link, source label, height at 500 px wide, authors, licence,
+#       caption EN, caption MS, alt EN, alt MS)
+JOURNAL = {
+    "heatclear": ("199/3918370/PMC3918370_ISRN.DERMATOLOGY2014-360590.011.png", "https://doi.org/10.1155/2014/360590",
+                  "ISRN Dermatology 2014", 335, "Haveri & Inamadar", "CC BY 3.0",
+                  "Clear heat rash: tiny clear spots like drops of water on a newborn's chest and arm.",
+                  "Biang peluh jernih: bintik halus jernih seperti titisan air pada dada dan lengan bayi baru lahir.",
+                  "A newborn's chest and arm covered in tiny clear spots",
+                  "Dada dan lengan bayi baru lahir dipenuhi bintik halus jernih"),
+    "heatred": ("211/4563190/PMC4563190_JCRPE-7-155-g1.png", "https://doi.org/10.4274/jcrpe.1740",
+                "J Clin Res Pediatr Endocrinol 2015", 557, "Korkut et al.", "CC BY 2.5",
+                "Red heat rash: small red bumps on a newborn's arm and chest. (This baby was in hospital for another illness.)",
+                "Biang peluh merah: bintil merah kecil pada lengan dan dada bayi baru lahir. (Bayi ini di hospital kerana penyakit lain.)",
+                "A newborn's arm and chest with small red bumps",
+                "Lengan dan dada bayi baru lahir dengan bintil merah kecil"),
+    "toxicum": ("199/3918370/PMC3918370_ISRN.DERMATOLOGY2014-360590.010.png", "https://doi.org/10.1155/2014/360590",
+                "ISRN Dermatology 2014", 334, "Haveri & Inamadar", "CC BY 3.0",
+                "Erythema toxicum: red blotches on a newborn's chest and tummy, some with a small pale spot in the middle.",
+                "Eritema toksikum: tompok merah pada dada dan perut bayi baru lahir, ada yang dengan bintik pucat kecil di tengah.",
+                "A newborn's chest and tummy with scattered red blotches, cord clip at the bottom",
+                "Dada dan perut bayi baru lahir dengan tompok merah bertaburan, klip tali pusat di bawah"),
+}
+
+
 def get(key):
+    """src, page (where the photo comes from), srcname (link text for page), h, author, lic, licurl, cap, alt."""
+    if key in JOURNAL:
+        path, page, srcname, h, author, lic, ce, cm, ae, am = JOURNAL[key]
+        return {"src": _OI + path, "page": page, "srcname": srcname, "h": h, "author": author, "lic": lic,
+                "licurl": CC[lic], "cap": (ce, cm), "alt": (ae, am)}
     th, page, h, author, lic, ce, cm, ae, am = PHOTOS[key]
-    return {"src": _T + th, "page": _P + page, "h": h, "author": author, "lic": lic, "licurl": CC[lic],
-            "cap": (ce, cm), "alt": (ae, am)}
+    return {"src": _T + th, "page": _P + page, "srcname": "Wikimedia Commons", "h": h, "author": author, "lic": lic,
+            "licurl": CC[lic], "cap": (ce, cm), "alt": (ae, am)}

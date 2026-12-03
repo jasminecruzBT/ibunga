@@ -778,8 +778,9 @@ def tabbar(x, group, items, hash_ok=False, prompt=""):
 
 
 def tabpanel(group, key, html):
-    return (f'<div class="dpanel" role="tabpanel" id="tp-{group}-{key}" aria-labelledby="tb-{group}-{key}" '
-            f'data-group="{group}" data-tab="{key}">{html}</div>')
+    # the <!--tp ...--> markers let search_index() give every tab its own search result
+    return (f'<!--tp {group} {key}--><div class="dpanel" role="tabpanel" id="tp-{group}-{key}" aria-labelledby="tb-{group}-{key}" '
+            f'data-group="{group}" data-tab="{key}">{html}</div><!--/tp {group} {key}-->')
 
 
 def pcard(x, kind, ico, name, loc, meta, price_html, body, state="", extra_cls="", sort=None):
@@ -2430,9 +2431,9 @@ def src_line(x, items):
 
 
 def photo_fold(x, *keys):
-    """Closed 'Lihat gambar sebenar' fold with free-licence Wikimedia Commons photos (content/photos.py), each credited
-    (author, licence link, file page). The address is in data-src; app.js photoFolds() sets src only when the fold
-    is opened, so nothing loads from Wikimedia before that (the privacy page says so)."""
+    """Closed 'Lihat gambar sebenar' fold with free-licence photos (content/photos.py: Wikimedia Commons, or CC BY journal
+    figures via Open-i), each credited (author, licence link, file page / article). The address is in data-src;
+    app.js photoFolds() sets src only when the fold is opened, so nothing loads before that (the privacy page says so)."""
     figs = []
     for k in keys:
         p = ph.get(k)
@@ -2442,7 +2443,7 @@ def photo_fold(x, *keys):
             f'<figure class="photo"><img data-src="{esc(p["src"])}" width="500" height="{p["h"]}" decoding="async" '
             f'alt="{esc(x(*p["alt"]))}"><figcaption>{esc(x(*p["cap"]))}'
             f'<span class="ph-credit">{x("Photo", "Foto")}: {esc(p["author"])} · {lic} · '
-            f'<a href="{esc(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>')
+            f'<a href="{esc(p["page"])}" target="_blank" rel="noopener">{esc(p["srcname"])}</a></span></figcaption></figure>')
     label = x("See real photos" if len(keys) > 1 else "See a real photo", "Lihat gambar sebenar")
     return (f'<details class="photo-fold"><summary><span aria-hidden="true">📷</span> {label}</summary>'
             f'<div class="photo-grid">{"".join(figs)}</div>'
@@ -2652,7 +2653,7 @@ def jaundice_panel(x):
     avoid = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.G6PD_AVOID)
     return f"""<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
 <p>{x("Your risk is higher if an older child had severe jaundice - tell the nurse.", "Risiko lebih tinggi jika anak sebelum ini pernah kuning teruk - beritahu jururawat.")}</p></aside>
-<section class="card"><h2>🔍 {x("How to check for jaundice", "Cara memeriksa kuning")}</h2><ul>
+<section class="card"><h2>🔍 {x("How to check for jaundice", "Cara memeriksa kuning (jaundis)")}</h2><ul>
 <li>{x("Look for yellow in the whites of the eyes, on the skin - it usually starts on the face and head, then spreads - and under the tongue or inside the cheeks.", "Lihat warna kuning pada bahagian putih mata, pada kulit - biasanya bermula di muka dan kepala, kemudian merebak - dan di bawah lidah atau di bahagian dalam pipi.")}</li>
 <li>{x("Check in bright light, for example by a window. Pressing gently on the tip of the nose or the forehead can make the yellow easier to see.", "Periksa dalam cahaya terang, contohnya dekat tingkap. Menekan perlahan-lahan hujung hidung atau dahi bayi boleh memudahkan warna kuning dilihat.")}</li>
 <li>{x("Yellow is harder to see on brown skin - so check the eyes and mouth too.", "Warna kuning lebih sukar dilihat pada kulit sawo matang - jadi periksa juga mata dan mulut.")}</li>
@@ -3213,9 +3214,9 @@ def p_newborn_care(lang):
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Your baby's vaccine dates", "Tarikh vaksin bayi")} →</a></p></section>''')}
 {tabpanel("nc", "jaundice", jaundice_panel(x))}
 {tabpanel("nc", "skin", f'''<div class="acc-list">
-<details class="acc"><summary>🔴 {x("Red blotches with tiny yellow-white spots", "Tompok merah dengan bintik kecil putih-kuning")}</summary><p>{x("Erythema toxicum - the most common newborn rash (40-70% of babies). Usually appears on day 2 or 3 and goes away by itself in a few days. No treatment needed.", "Eritema toksikum - ruam bayi baru lahir yang paling biasa (40-70% bayi). Biasanya muncul pada hari ke-2 atau ke-3 dan hilang sendiri dalam beberapa hari. Tidak perlu rawatan.")}</p></details>
+<details class="acc"><summary>🔴 {x("Red blotches with tiny yellow-white spots", "Tompok merah dengan bintik kecil putih-kuning")}</summary><p>{x("Erythema toxicum - the most common newborn rash (40-70% of babies). Usually appears on day 2 or 3 and goes away by itself in a few days. No treatment needed.", "Eritema toksikum - ruam bayi baru lahir yang paling biasa (40-70% bayi). Biasanya muncul pada hari ke-2 atau ke-3 dan hilang sendiri dalam beberapa hari. Tidak perlu rawatan.")}</p>{photo_fold(x, "toxicum")}</details>
 <details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary><p>{x("Milia - blocked oil glands. They clear up in a few weeks without treatment. Don't squeeze them.", "Milia - kelenjar minyak tersumbat. Ia hilang sendiri dalam beberapa minggu tanpa rawatan. Jangan picit.")}</p>{photo_fold(x, "milia")}</details>
-<details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary><p>{x("Tiny clear or red spots on the head, neck, upper chest and skin folds, from blocked sweat glands. It goes by itself - keep your baby cool and don't dress them too warmly or tightly.", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit akibat kelenjar peluh tersumbat. Ia hilang sendiri - pastikan bayi sejuk dan jangan pakaikan baju terlalu tebal atau ketat.")}</p></details>
+<details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary><p>{x("Tiny clear or red spots on the head, neck, upper chest and skin folds, from blocked sweat glands. It goes by itself - keep your baby cool and don't dress them too warmly or tightly.", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit akibat kelenjar peluh tersumbat. Ia hilang sendiri - pastikan bayi sejuk dan jangan pakaikan baju terlalu tebal atau ketat.")}</p>{photo_fold(x, "heatclear", "heatred")}</details>
 <details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary><p>{x("Mild cradle cap: rub in a little olive or coconut oil to soften it, then wash with a mild baby shampoo. Don't use a knitted cap. If it spreads over the body, see a doctor.", "Kerak kepala ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya, kemudian cuci dengan syampu bayi yang lembut. Jangan pakaikan topi kait. Jika merebak ke badan, jumpa doktor.")}</p>{photo_fold(x, "cradle")}</details>
 <details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary><p>{x("Septic spots - a skin infection, often in the neck, armpits or lower back. See your klinik; if there are many spots or your baby has a fever, go the same day.", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah. Jumpa klinik; jika banyak bintik atau bayi demam, pergi pada hari yang sama.")}</p></details>
 <details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary><p>{x("Oral thrush - a yeast infection (milk wipes off, thrush doesn't). Your klinik can give antifungal drops. Mum's nipples may need treatment too.", "Kulat mulut (oral thrush) - jangkitan yis (sisa susu boleh dilap, kulat tidak). Klinik boleh memberi ubat titis antikulat. Puting ibu mungkin perlu dirawat juga.")}</p>{photo_fold(x, "thrush")}</details>
@@ -3313,7 +3314,7 @@ def p_newborn_care(lang):
               (x("MyHEALTH: G6PD screening", "MyHEALTH: saringan G6PD"), "http://www.myhealth.gov.my/en/g6pd-screening-newborn/"),
               (x("MyHEALTH: G6PD deficiency", "MyHEALTH: kekurangan G6PD"), "http://myhealth.moh.gov.my/en/g6pd-deficiency-2/"),
               ("NHS: jaundice in babies", t4.JAUNDICE_NHS)])}
-<p class="small muted">{x("Photos: Wikimedia Commons, free licences - the photographer and licence are under each photo.", "Foto: Wikimedia Commons, lesen bebas - nama jurugambar dan lesen ada di bawah setiap foto.")}</p>
+<p class="small muted">{x("Photos: Wikimedia Commons and open-access medical journals (shown from Open-i, US National Library of Medicine), free licences - the photographer or authors and the licence are under each photo.", "Foto: Wikimedia Commons dan jurnal perubatan akses terbuka (dipaparkan dari Open-i, Perpustakaan Perubatan Kebangsaan Amerika Syarikat), lesen bebas - nama jurugambar atau penulis dan lesen ada di bawah setiap foto.")}</p>
 """
     write_page(lang, "newborn-care.html", x("Newborn care: cord, bathing, jaundice, rashes, is this normal? & safe sleep", "Penjagaan bayi baru lahir: tali pusat, mandi, kuning, ruam, normal atau tidak & tidur selamat"),
                x("How to look after your newborn's cord stump, bathing, the BCG blister, jaundice (kuning) and G6PD, common rashes and spit-up, sticky eyes, tongue-tie, blue-grey birthmarks, a belly-button bulge, first-week weight loss, safe sleep - and the KKM list of harmful traditional practices.",
@@ -3573,8 +3574,8 @@ def p_privacy(lang):
        "Cadangan yang dihantar melalui borang kami dikumpul oleh Google Forms. Tinggalkan e-mel hanya jika mahu balasan, dan jangan kongsi butiran perubatan di sana.")}</p>
 {forum_privacy}
 <h2>{x("Other sites", "Laman lain")}</h2>
-<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Real photos on the newborn care page load from Wikimedia Commons, only when you open them. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
-       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Gambar sebenar di halaman penjagaan bayi dimuatkan dari Wikimedia Commons, hanya apabila anda membukanya. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
+<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Real photos on the newborn care page load from Wikimedia Commons and from Open-i (US National Library of Medicine), only when you open them. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
+       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Gambar sebenar di halaman penjagaan bayi dimuatkan dari Wikimedia Commons dan Open-i (Perpustakaan Perubatan Kebangsaan Amerika Syarikat), hanya apabila anda membukanya. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
 <h2>{x("Contact", "Hubungi")}</h2>
 <p>{x("Questions about privacy? Write to", "Soalan tentang privasi? Tulis kepada")} {email}.</p>
 """
@@ -3649,9 +3650,21 @@ if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')==
 
 
 def search_index():
-    """site/data/search-<lang>.json: title, description, headings and page text for every page (for the header search)."""
+    """site/data/search-<lang>.json for the header search. One entry per page (text outside its tabs) plus one per tab
+    (u = page#tab, t = tab label, pt = page heading), so long pages are fully searchable and a result can open its tab.
+    Cross-links (.tool-links), source lines and photo credits are left out - they made other pages match."""
     import re
     strip = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+    def clean(h):
+        h = re.sub(r"<(script|style|svg|select|template)\b.*?</\1>", " ", h, flags=re.S)
+        h = re.sub(r'<p class="(?:tool-links|small muted src-line|small muted ph-note)">.*?</p>', " ", h, flags=re.S)
+        return re.sub(r'<span class="ph-credit">.*?</span></figcaption>', " ", h, flags=re.S)
+
+    def heads(h):
+        return " · ".join(strip(x) for x in re.findall(r"<(?:h1|h2|h3|summary)[^>]*>(.*?)</(?:h1|h2|h3|summary)>", h, re.S))[:2000]
+
+    tp = re.compile(r"<!--tp (\S+) (\S+)-->(.*?)<!--/tp \1 \2-->", re.S)
     for lang in LANGS:
         out = []
         for lg, path in WRITTEN:
@@ -3661,11 +3674,17 @@ def search_index():
             t = re.search(r"<title>(.*?)</title>", page, re.S)
             d = re.search(r'<meta name="description" content="([^"]*)"', page)
             main = page[page.find('<main id="main"'):page.find("</main>")]
-            main = re.sub(r"<(script|style|svg|select|template)\b.*?</\1>", " ", main, flags=re.S)
-            heads = " · ".join(strip(h) for h in re.findall(r"<(?:h1|h2|h3|summary)[^>]*>(.*?)</(?:h1|h2|h3|summary)>", main, re.S))
             title = strip(t.group(1)).split(" | ")[0] if t else path
-            out.append({"u": path, "t": title, "d": html.unescape(d.group(1)) if d else "",
-                        "h": heads[:2000], "b": strip(main)[:12000]})
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", main, re.S)
+            pt = strip(h1.group(1)) if h1 else title
+            rest = clean(tp.sub(" ", main))
+            out.append({"u": path, "t": title, "d": html.unescape(d.group(1)) if d else "", "h": heads(rest), "b": strip(rest)[:12000]})
+            for g, k, inner in tp.findall(main):
+                lab = re.search(r'id="tb-' + re.escape(g) + "-" + re.escape(k) + r'".*?<span class="dt-lbl"><span aria-hidden="true">.*?</span>(.*?)</span>'
+                                r'(?:<span class="dt-big">(.*?)</span>)?', main, re.S)
+                inner = clean(inner)
+                out.append({"u": f"{path}#{k}", "t": strip(lab.group(1)) if lab else pt, "pt": pt,
+                            "d": strip(lab.group(2) or "") if lab else "", "h": heads(inner), "b": strip(inner)[:12000]})
         with open(os.path.join(OUT, "data", f"search-{lang}.json"), "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
