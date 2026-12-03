@@ -3570,7 +3570,7 @@ def p_babyhealth(lang):
 {tabpanel("bh", "rash", f'''<section class="card"><ul>
 <li>{x("Change nappies often, and clean the skin with warm water after each wee or poo.", "Tukar lampin dengan kerap, dan bersihkan kulit dengan air suam setiap kali bayi kencing atau membuang air besar.")}</li>
 <li>{x("Protect the skin with a barrier cream containing zinc oxide.", "Lindungi kulit dengan krim pelindung yang mengandungi zink oksida.")}</li>
-<li>{x("Avoid wipes with alcohol, baby powder or cornstarch, and steroid creams.", "Elakkan tisu basah beralkohol, bedak bayi atau tepung jagung, dan krim steroid.")}</li>
+<li>{x("Avoid wipes with alcohol, baby powder or cornstarch. Only use a steroid cream if your doctor prescribes it.", "Elakkan tisu basah beralkohol, bedak bayi atau tepung jagung. Gunakan krim steroid hanya jika diberi oleh doktor.")}</li>
 <li>{x("A moist red rash with little white or yellow spots may be thrush (a fungal rash) - it needs an antifungal cream from your klinik.", "Ruam merah yang lembap dengan bintik putih atau kuning mungkin jangkitan kulat - perlu krim antikulat daripada klinik.")}</li>
 <li>{x("See your klinik if it doesn't go away, spreads, or your baby has a fever.", "Jumpa klinik jika ruam tidak hilang, merebak, atau bayi demam.")}</li></ul></section>''')}
 {tabpanel("bh", "teeth", f'''<section class="card"><ul>
@@ -3583,7 +3583,8 @@ def p_babyhealth(lang):
 <p class="tool-links"><a class="btn ghost" href="illnesses.html">🤒 {x("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi")} →</a> <a class="btn ghost" href="newborn-care.html">🛁 {x("Newborn care", "Penjagaan bayi baru lahir")} →</a></p>
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM), ("NHS: fever in children", "https://www.nhs.uk/conditions/fever-in-children/"),
-              ("NHS: colic", "https://www.nhs.uk/conditions/colic/"), ("NHS: teething", "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/")])}
+              ("NHS: colic", "https://www.nhs.uk/conditions/colic/"), ("NHS: teething", "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/"),
+              (x("NHS: nappy rash", "NHS: ruam lampin"), t4.NHS_NAPPY_RASH)])}
 """
     write_page(lang, "baby-health.html", x("Baby fever, crying, poo & rashes: when to see the klinik", "Demam, tangisan, najis & ruam bayi: bila perlu ke klinik"),
                x("When a baby's fever needs a doctor, colic and never shaking a baby, pale poo, nappy rash and teething - with the danger signs that need a hospital.",
