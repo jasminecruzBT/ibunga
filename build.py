@@ -1199,8 +1199,93 @@ def p_vaccines(lang):
                  "Jadual imunisasi bayi Malaysia (Program Imunisasi Kebangsaan KKM) beserta tarikh bayi anda - BCG, Hepatitis B, 6-dalam-1, pneumokokal dan MMR."), body, {"vax": vax})
 
 
+def bf_tabs(x):
+    """Breastfeeding > Getting started, Common problems, Pumping, Back to work tabs and the storing 'Good habits'
+    (short one-liners since 3 Dec 2026). Sources: t2.PCM, KKM working-mums poster, NHS breastfeeding + sterilising."""
+    start = f'''<section class="card"><h2>{x("Breast milk is all your baby needs", "Susu ibu sudah mencukupi untuk bayi")}</h2>
+{tl_list([
+    ("🤱", x("First 6 months", "6 bulan pertama"), x("Only breast milk - no water, other drinks or food (KKM strongly recommends this)", "Susu ibu sahaja - tiada air, minuman lain atau makanan (KKM sangat mengesyorkannya)")),
+    ("🥣", x("6 months to 2 years", "6 bulan hingga 2 tahun"), x("Keep breastfeeding alongside other food", "Teruskan menyusu bersama makanan lain")),
+])}</section>
+<section class="card"><h2>{x("How often", "Berapa kerap")}</h2>
+{ico_list([
+    ("🕐", x("Whenever your baby shows hunger cues - no limit on how often or how long, night too", "Bila-bila bayi menunjukkan tanda lapar - tiada had kekerapan atau tempoh, waktu malam juga")),
+    ("8️⃣", x("First weeks: usually at least 8 times in 24 hours - feeding often keeps your milk supply up", "Minggu-minggu awal: biasanya sekurang-kurangnya 8 kali dalam 24 jam - menyusu dengan kerap mengekalkan bekalan susu")),
+    ("😭", x("Crying is a late sign of hunger - watch for rooting and sucking on hands first", "Menangis ialah tanda lapar yang lewat - perhatikan dahulu bayi mencari puting dan menghisap tangan")),
+])}</section>
+<section class="card"><h2>{x("A good latch", "Pelekapan yang betul")}</h2>
+{ico_list([
+    ("👄", x("Mouth wide open, chin touching your breast, cheeks rounded", "Mulut terbuka luas, dagu menyentuh payudara, pipi membulat")),
+    ("👀", x("More of the dark skin around your nipple shows above the top lip than below the bottom lip", "Lebih banyak kulit gelap sekeliling puting kelihatan di atas bibir atas berbanding di bawah bibir bawah")),
+    ("👂", x("You hear swallowing, and it doesn't hurt after the first few sucks", "Anda dengar bayi menelan, dan tidak sakit selepas beberapa hisapan pertama")),
+])}</section>
+<section class="card"><h2>{x("Is my baby getting enough?", "Adakah bayi mendapat susu yang cukup?")}</h2>
+{chip_row([x("6-8 wet nappies a day, clear pee", "6-8 lampin basah sehari, air kencing jernih"), x("Several soft yellow poos a day (early weeks)", "Beberapa kali najis kuning lembut sehari (minggu awal)"),
+           x("Alert, and satisfied after feeds", "Cergas, dan puas selepas menyusu")])}
+<h2>{x("Weight", "Berat badan")}</h2>
+{tl_list([
+    ("⚖️", x("First 3-4 days", "3-4 hari pertama"), x("Losing a little weight is normal", "Turun sedikit berat badan adalah normal")),
+    ("🩺", x("Day 5-6: lost 5-10%", "Hari 5-6: turun 5-10%"), x("See the klinik doctor (KKM)", "Jumpa doktor klinik (KKM)")),
+    ("🏥", x("Day 5-6: lost more than 10%", "Hari 5-6: turun lebih 10%"), x("Go to hospital", "Pergi ke hospital")),
+])}
+<p class="hint">📘 {x("Your klinik weighs your baby at each check-up and writes it in the baby's health record book.", "Klinik menimbang bayi setiap kali pemeriksaan dan mencatatnya dalam buku rekod kesihatan bayi.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
+<a class="btn ghost" href="baby-log.html">📝 {x("Count feeds & nappies", "Kira susuan & lampin")} →</a></section>'''
+    problems = f'''<section class="card"><h2>{x("Sore or cracked nipples", "Puting sakit atau merekah")}</h2>
+{ico_list([
+    ("🤱", x("Usually the baby isn't positioned or attached well", "Biasanya kedudukan atau pelekapan bayi kurang betul")),
+    ("🩺", x("Every feed hurts, or nipples crack or bleed? Get help from your klinik nurse soon", "Setiap kali menyusu sakit, atau puting merekah atau berdarah? Dapatkan bantuan jururawat klinik segera")),
+])}</section>
+<section class="card"><h2>{x("Engorgement (overfull breasts)", "Payudara bengkak (terlalu penuh)")}</h2>
+{ico_list([
+    ("🍼", x("Feed often", "Susukan dengan kerap")),
+    ("✋", x("Express just enough to feel comfortable", "Perah sekadar untuk rasa selesa")),
+    ("🧊", x("Cold and warm compresses", "Tuaman sejuk dan suam")),
+])}</section>
+<section class="card"><h2>{x("Mastitis", "Mastitis (radang payudara)")}</h2>
+{chip_row([x("Breast hot, red and tender", "Payudara panas, merah dan sakit"), x("Feels like flu", "Rasa seperti demam selsema")])}
+{ico_list([
+    ("💧", x("Keep the milk flowing - too painful to feed? Express that side", "Pastikan susu terus keluar - terlalu sakit untuk menyusu? Perah sebelah itu")),
+    ("🩺", x("Feeling worse, or not better in 12-24 hours: see a doctor", "Semakin teruk, atau tidak pulih dalam 12-24 jam: jumpa doktor")),
+    ("🔄", x("An abscess? Keep feeding from the other breast", "Ada abses? Teruskan menyusu dari payudara sebelah lagi")),
+])}</section>'''
+    pump = f'''<section class="card"><h2>{x("Expressing by hand", "Memerah dengan tangan")}</h2>
+{tl_list([
+    ("🛋️", "1", x("Get comfortable somewhere warm and quiet", "Duduk dengan selesa di tempat yang hangat dan tenang")),
+    ("✋", "2", x("Cup your breast in a C-shape with thumb and finger, 2-3 cm back from the nipple", "Pegang payudara dalam bentuk C dengan ibu jari dan jari, 2-3 cm dari puting")),
+    ("🔁", "3", x("Press together gently, release, repeat in a rhythm - then the other breast", "Tekan perlahan, lepaskan, ulang secara berirama - kemudian payudara sebelah lagi")),
+])}</section>
+<section class="card"><h2>{x("Breast pumps", "Pam susu")}</h2>
+{ico_list([
+    ("✊", "<strong>" + x("Manual", "Manual") + "</strong>: " + x("cheaper, lighter and quieter", "lebih murah, ringan dan senyap")),
+    ("⚡", "<strong>" + x("Electric", "Elektrik") + "</strong>: " + x("does the work for you, and quicker", "lebih mudah dan cepat")),
+])}
+<p class="small muted">{x("Common brands in Malaysia include Philips Avent, Medela, Spectra and Pigeon.", "Jenama biasa di Malaysia termasuk Philips Avent, Medela, Spectra dan Pigeon.")}</p></section>
+<section class="card"><h2>{x("Cleaning & sterilising", "Mencuci & mensteril")}</h2>
+{tl_list([
+    ("🧼", x("Wash", "Basuh"), x("Pump parts, bottles and teats in hot soapy water, as soon as possible after use", "Bahagian pam, botol dan puting botol dengan air sabun panas, secepat mungkin selepas digunakan")),
+    ("♨️", x("Sterilise", "Steril"), x("Boil at least 10 minutes, fully under the water", "Rebus sekurang-kurangnya 10 minit, tenggelam sepenuhnya dalam air")),
+])}
+<p class="small muted">{x("Or use a sterilising solution (at least 30 minutes) or a steam steriliser, following its instructions.", "Atau guna larutan pensteril (sekurang-kurangnya 30 minit) atau pensteril wap, ikut arahannya.")}</p></section>'''
+    work = f'''<section class="card">
+{ico_list([
+    ("🧊", x("Start expressing and storing milk a few weeks before you go back, so there's a supply ready", "Mula memerah dan menyimpan susu beberapa minggu sebelum kembali bekerja, supaya ada bekalan")),
+    ("💬", x("The Employment Act has no rule on breastfeeding breaks - ask your employer early for time and a clean, private place to express", "Akta Kerja tiada peruntukan rehat menyusu - bincang awal dengan majikan tentang masa dan tempat yang bersih dan tertutup untuk memerah")),
+    ("🏥", x("Ask your klinik before you return - KKM's klinik kesihatan counsel mums on going back to work", "Minta nasihat klinik sebelum kembali bekerja - klinik kesihatan KKM memberi kaunseling kepada ibu yang akan kembali bekerja")),
+])}
+<a class="btn ghost" href="leave.html">🗓️ {x("Maternity leave dates", "Tarikh cuti bersalin")} →</a></section>'''
+    habits = ico_list([
+        ("🏷️", x("Clean, closed container or bag - label it with the date and time", "Bekas atau beg yang bersih dan bertutup - labelkan dengan tarikh dan masa")),
+        ("⬅️", x("Use the oldest milk first", "Guna susu yang paling lama dahulu")),
+        ("❄️", x("Thaw frozen milk in the chiller overnight - once thawed, don't freeze it again", "Cairkan susu beku dalam bahagian dingin semalaman - yang sudah cair tidak boleh dibekukan semula")),
+        ("🫕", x("Warm it in a bowl of warm water - never a microwave - and test it on your wrist", "Panaskan dalam mangkuk air suam - jangan ketuhar gelombang mikro - dan uji pada pergelangan tangan")),
+    ])
+    return start, problems, pump, work, habits
+
+
 def p_breastmilk(lang):
     x = tr(lang)
+    bf_start, bf_problems, bf_pump, bf_work, bf_habits = bf_tabs(x)
     rows = "".join(f'<li><span class="ms-ico" aria-hidden="true">{ic}</span><div><strong>{esc(x(pe, pm))}</strong>{f" <span class=muted>{t}</span>" if t else ""}</div>'
                    f'<span class="ms-time">{esc(x(he, hm))}</span></li>' for k, ic, pe, pm, t, h, he, hm in extra.MILK)
     opts = "".join(f'<option value="{k}" data-h="{h}">{esc(x(pe, pm))}{(" (" + t + ")") if t else ""}</option>' for k, ic, pe, pm, t, h, he, hm in extra.MILK)
@@ -1216,46 +1301,8 @@ def p_breastmilk(lang):
 {page_head(x, "🤱", "t-milk", x("New mum", "Ibu baharu"), x("Breastfeeding guide", "Panduan penyusuan susu ibu"),
            x("From the first feeds to going back to work - from KKM's guidance.", "Dari susuan pertama hingga kembali bekerja - berdasarkan panduan KKM."))}
 {tabs}
-{tabpanel("bf", "start", f'''<section class="card"><h2>{x("Breast milk is all your baby needs", "Susu ibu sudah mencukupi untuk bayi")}</h2>
-<p>{x("KKM strongly recommends only breast milk for the first 6 months - your baby doesn't need water, other drinks or food. Keep breastfeeding after 6 months alongside other food, up to 2 years.", "KKM sangat mengesyorkan susu ibu sahaja untuk 6 bulan pertama - bayi tidak memerlukan air, minuman lain atau makanan. Teruskan menyusu selepas 6 bulan bersama makanan lain, sehingga 2 tahun.")}</p></section>
-<section class="card"><h2>{x("How often", "Berapa kerap")}</h2><ul>
-<li>{x("Feed whenever your baby shows hunger cues - no limits on how often or how long, including at night.", "Susukan bila-bila bayi menunjukkan tanda lapar - tiada had kekerapan atau tempoh, termasuk waktu malam.")}</li>
-<li>{x("In the first weeks that's usually at least 8 times in 24 hours. Feeding often keeps your milk supply up.", "Pada minggu-minggu awal biasanya sekurang-kurangnya 8 kali dalam 24 jam. Menyusu dengan kerap mengekalkan bekalan susu.")}</li>
-<li>{x("Crying is a late sign of hunger - look for earlier cues like rooting and sucking on hands.", "Menangis ialah tanda lapar yang lewat - perhatikan tanda awal seperti mencari puting dan menghisap tangan.")}</li></ul></section>
-<section class="card"><h2>{x("A good latch", "Pelekapan yang betul")}</h2><ul>
-<li>{x("Baby's mouth is wide open, chin touching your breast, cheeks rounded.", "Mulut bayi terbuka luas, dagu menyentuh payudara, pipi membulat.")}</li>
-<li>{x("You can see more of the dark skin around your nipple above baby's top lip than below the bottom lip.", "Lebih banyak kulit gelap sekeliling puting kelihatan di atas bibir atas bayi berbanding di bawah bibir bawah.")}</li>
-<li>{x("You can hear swallowing, and it doesn't hurt after the first few sucks.", "Anda boleh dengar bayi menelan, dan tidak sakit selepas beberapa hisapan pertama.")}</li></ul></section>
-<section class="card"><h2>{x("Is my baby getting enough?", "Adakah bayi mendapat susu yang cukup?")}</h2><ul>
-<li>{x("6 to 8 wet nappies a day, with clear (not dark) urine.", "6 hingga 8 lampin basah sehari, dengan air kencing yang jernih (tidak pekat).")}</li>
-<li>{x("Several soft yellow poos a day in the early weeks.", "Beberapa kali najis kuning yang lembut sehari pada minggu-minggu awal.")}</li>
-<li>{x("Baby is alert, shows hunger at times and seems satisfied after feeds.", "Bayi cergas, menunjukkan lapar sekali-sekala dan nampak puas selepas menyusu.")}</li>
-<li>{x("Losing a little weight in the first 3-4 days is normal. KKM: if baby has lost 5-10% of birth weight by day 5-6, see the klinik doctor; more than 10%, go to hospital.", "Turun sedikit berat badan dalam 3-4 hari pertama adalah normal. KKM: jika bayi turun 5-10% berat lahir pada hari ke-5 hingga 6, jumpa doktor klinik; lebih 10%, pergi ke hospital.")}</li></ul>
-<p class="hint">📘 {x("Your klinik weighs your baby at each check-up and writes it in the baby's health record book.", "Klinik menimbang bayi setiap kali pemeriksaan dan mencatatnya dalam buku rekod kesihatan bayi.")}
-<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
-<a class="btn ghost" href="baby-log.html">📝 {x("Count feeds & nappies", "Kira susuan & lampin")} →</a></section>''')}
-{tabpanel("bf", "problems", f'''<section class="card"><h2>{x("Sore or cracked nipples", "Puting sakit atau merekah")}</h2>
-<p>{x("Usually caused by the baby not being positioned or attached well. If every feed hurts, or your nipples crack or bleed, get help from your klinik nurse soon.", "Biasanya kerana kedudukan atau pelekapan bayi kurang betul. Jika setiap kali menyusu terasa sakit, atau puting merekah atau berdarah, dapatkan bantuan jururawat klinik segera.")}</p></section>
-<section class="card"><h2>{x("Engorgement (overfull breasts)", "Payudara bengkak (terlalu penuh)")}</h2>
-<p>{x("Feed often, express just enough to feel comfortable, and use cold and warm compresses.", "Susukan dengan kerap, perah sekadar untuk rasa selesa, dan gunakan tuaman sejuk dan suam.")}</p></section>
-<section class="card"><h2>{x("Mastitis", "Mastitis (radang payudara)")}</h2>
-<p>{x("A breast that's hot, red and tender, and feeling like you have the flu. Keep the milk flowing - if feeding is too painful, express that side. See a doctor if you feel worse, or aren't better within 12-24 hours. If an abscess forms, keep feeding from the other breast.", "Payudara panas, merah dan sakit, serta rasa seperti demam selsema. Pastikan susu terus keluar - jika menyusu terlalu sakit, perah susu di sebelah itu. Jumpa doktor jika semakin teruk, atau tidak pulih dalam 12-24 jam. Jika ada abses, teruskan menyusu dari payudara sebelah lagi.")}</p></section>''')}
-{tabpanel("bf", "myths", breastfeeding_myths(x))}
-{tabpanel("bf", "pump", f'''<section class="card"><h2>{x("Expressing by hand", "Memerah dengan tangan")}</h2><ol>
-<li>{x("Get comfortable somewhere warm and quiet.", "Duduk dengan selesa di tempat yang hangat dan tenang.")}</li>
-<li>{x("Cup your breast in a C-shape with your thumb and finger, 2-3 cm back from the nipple.", "Pegang payudara dalam bentuk C dengan ibu jari dan jari, 2-3 cm dari puting.")}</li>
-<li>{x("Gently press together, release, and repeat in a rhythm. Then do the other breast.", "Tekan perlahan, lepaskan, dan ulang secara berirama. Kemudian buat pada payudara sebelah lagi.")}</li></ol></section>
-<section class="card"><h2>{x("Breast pumps", "Pam susu")}</h2>
-<p>{x("Manual pumps are cheaper, lighter and quieter; electric pumps do the work for you and are quicker. Common brands in Malaysia include Philips Avent, Medela, Spectra and Pigeon.", "Pam manual lebih murah, ringan dan senyap; pam elektrik lebih mudah dan cepat. Jenama biasa di Malaysia termasuk Philips Avent, Medela, Spectra dan Pigeon.")}</p></section>
-<section class="card"><h2>{x("Cleaning & sterilising", "Mencuci & mensteril")}</h2><ul>
-<li>{x("Wash pump parts, bottles and teats in hot soapy water as soon as possible after use.", "Basuh bahagian pam, botol dan puting botol dengan air sabun panas secepat mungkin selepas digunakan.")}</li>
-<li>{x("Then sterilise: boil them for at least 10 minutes, fully under the water - or use a sterilising solution (at least 30 minutes) or a steam steriliser, following its instructions.", "Kemudian steril: rebus sekurang-kurangnya 10 minit, tenggelam sepenuhnya dalam air - atau guna larutan pensteril (sekurang-kurangnya 30 minit) atau pensteril wap, ikut arahannya.")}</li></ul></section>''')}
-{tabpanel("bf", "work", f'''<section class="card"><ul>
-<li>{x("Start expressing and storing milk a few weeks before you go back, so there's a supply ready.", "Mula memerah dan menyimpan susu beberapa minggu sebelum kembali bekerja, supaya ada bekalan.")}</li>
-<li>{x("Malaysia's Employment Act has no rule on breastfeeding breaks - talk to your employer early about time and a clean, private place to express.", "Akta Kerja Malaysia tiada peruntukan rehat menyusu - bincang awal dengan majikan tentang masa dan tempat yang bersih dan tertutup untuk memerah.")}</li>
-<li>{x("Ask your klinik for advice before you return - KKM's klinik kesihatan counsel mums on going back to work.", "Minta nasihat klinik sebelum kembali bekerja - klinik kesihatan KKM memberi kaunseling kepada ibu yang akan kembali bekerja.")}</li></ul>
-<a class="btn ghost" href="leave.html">🗓️ {x("Maternity leave dates", "Tarikh cuti bersalin")} →</a></section>''')}
-{tabpanel("bf", "store", f'''<p class="dp-intro">{x("How long expressed milk keeps, from KKM's nutrition division poster for working mothers.", "Berapa lama susu perahan tahan, daripada poster Bahagian Pemakanan KKM untuk ibu bekerja.")}
+{tabpanel("bf", "start", bf_start)}\n{tabpanel("bf", "problems", bf_problems)}\n{tabpanel("bf", "myths", breastfeeding_myths(x))}
+{tabpanel("bf", "pump", bf_pump)}\n{tabpanel("bf", "work", bf_work)}\n{tabpanel("bf", "store", f'''<p class="dp-intro">{x("How long expressed milk keeps, from KKM's nutrition division poster for working mothers.", "Berapa lama susu perahan tahan, daripada poster Bahagian Pemakanan KKM untuk ibu bekerja.")}
 {tip(x("Ask your klinik if your baby is premature or unwell - times can be shorter.", "Tanya klinik jika bayi pramatang atau kurang sihat - tempohnya mungkin lebih singkat."), x)}</p>
 <ul class="milk-list">{rows}</ul>
 <section class="card" id="milk-tool">
@@ -1266,12 +1313,7 @@ def p_breastmilk(lang):
   </div>
   <div id="milk-result" aria-live="polite"></div>
 </section>
-<details class="acc"><summary>{x("Good habits", "Amalan baik")}</summary><ul>
-<li>{x("Store milk in a clean, closed container or bag and label it with the date and time.", "Simpan susu dalam bekas atau beg yang bersih dan bertutup, dan labelkan dengan tarikh dan masa.")}</li>
-<li>{x("Use the oldest milk first.", "Guna susu yang paling lama dahulu.")}</li>
-<li>{x("Thaw frozen milk in the chiller overnight. Once thawed, don't freeze it again.", "Cairkan susu beku dalam bahagian dingin semalaman. Susu yang sudah cair tidak boleh dibekukan semula.")}</li>
-<li>{x("Warm it in a bowl of warm water - never in a microwave - and test it on your wrist.", "Panaskan dalam mangkuk air suam - jangan guna ketuhar gelombang mikro - dan uji pada pergelangan tangan.")}</li>
-</ul></details>''')}
+<details class="acc"><summary>{x("Good habits", "Amalan baik")}</summary>{bf_habits}</details>''')}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM),
               (x("KKM breastfeeding poster (working mums)", "Poster penyusuan KKM (ibu bekerja)"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/Poster-Penyusuan-Susu-Ibu-Ibu-Bekerja-1-1.pdf"),
@@ -4299,8 +4341,63 @@ def p_babyhealth(lang):
                body)
 
 
+def sf_tabs(x):
+    """Child safety > Car seats, At home and Choking tabs (short one-liners since 3 Dec 2026).
+    Sources: JPJ CRS page, KPWKM, NHS baby safety, choking, burns, poisoning."""
+    car = f'''<section class="card"><h2>{x("Malaysia's car seat law", "Undang-undang kerusi keselamatan kanak-kanak")}</h2>
+{ico_list([
+    ("📅", x("Compulsory in private cars since 1 January 2020", "Wajib dalam kenderaan persendirian sejak 1 Januari 2020")),
+    ("🏷️", x("The seat must meet UN Regulation R44 or R129 - look for the label", "Kerusi mesti mematuhi Peraturan PBB R44 atau R129 - cari labelnya")),
+])}
+<h2>{x("Every child passenger who is", "Setiap penumpang kanak-kanak yang")}</h2>
+{chip_row([x("Under 12 years old", "Bawah 12 tahun"), x("Under 36 kg", "Kurang 36 kg"), x("Under 136 cm", "Kurang 136 cm")])}
+<h2>{x("Fitting it", "Cara memasang")}</h2>
+{ico_list([
+    ("🔙", x("Keep your baby rear-facing for as long as they fit the seat", "Kekalkan bayi menghadap belakang selagi muat dalam kerusi itu")),
+    ("🚫", "<strong>" + x("Never a rear-facing seat in front of a passenger airbag that is switched on", "Jangan letak kerusi menghadap belakang di hadapan beg udara penumpang yang aktif") + "</strong>"),
+])}
+<a class="btn ghost" href="https://www.jpj.gov.my/en/child-restraint-system-crs/" target="_blank" rel="noopener">JPJ ↗</a></section>
+<aside class="box danger"><h2>{x("Never leave a child alone in a car", "Jangan sekali-kali tinggalkan kanak-kanak seorang diri dalam kereta")}</h2><ul>
+<li>{x("Not directly behind the driver's seat - it's a blind spot", "Jangan letak bayi betul-betul di belakang kerusi pemandu - ia titik buta")}</li>
+<li>{x("Handbag or phone in the back, baby's bag on the front seat - as a reminder", "Beg tangan atau telefon di belakang, beg keperluan bayi di kerusi hadapan - sebagai peringatan")}</li>
+<li>{x("See a child left alone in a car? Report it straight away", "Nampak kanak-kanak ditinggalkan dalam kereta? Laporkan segera")}</li></ul></aside>'''
+    home = f'''<section class="card"><h2>{x("Falls", "Jatuh")}</h2>
+{ico_list([
+    ("🛏️", "<strong>" + x("Never leave your baby alone on a bed, sofa or changing table - even for a second", "Jangan tinggalkan bayi seorang diri di atas katil, sofa atau meja salin lampin - walaupun sesaat") + "</strong>"),
+    ("🚧", x("Safety gates at the top and bottom of stairs, until at least age 2", "Pagar keselamatan di atas dan bawah tangga, sehingga sekurang-kurangnya umur 2 tahun")),
+    ("🪟", x("Window locks that open less than 6.5 cm - and furniture away from windows", "Kunci tingkap yang terbuka kurang daripada 6.5 cm - dan jauhkan perabot dari tingkap")),
+])}
+<h2>{x("Water", "Air")}</h2>
+{ico_list([
+    ("🚿", x("Bath: cold water first, then add hot", "Mandi: air sejuk dahulu, kemudian air panas")),
+    ("👀", "<strong>" + x("Stay with your baby the whole time - babies can drown in 5 cm of water", "Sentiasa bersama bayi - bayi boleh lemas dalam air sedalam 5 cm") + "</strong>"),
+    ("🪣", x("Empty baths, buckets and basins after use", "Kosongkan tab mandi, baldi dan besen selepas digunakan")),
+])}
+<h2>{x("Burns", "Melecur")}</h2>
+{ico_list([
+    ("☕", x("A hot drink can still scald 15 minutes after it's made", "Minuman panas masih boleh melecurkan 15 minit selepas dibuat")),
+    ("🔥", x("Keep children away from the stove, hot water and electrical items", "Jauhkan kanak-kanak dari dapur, air panas dan barang elektrik")),
+])}
+<h2>{x("Swallowing", "Tertelan")}</h2>
+{ico_list([
+    ("🔒", x("Medicines and cleaning products locked away, high up", "Ubat-ubatan dan bahan pencuci di tempat tinggi dan berkunci")),
+    ("🪙", x("Buttons, coins and small toy parts out of reach", "Jauhkan butang, syiling dan bahagian kecil mainan")),
+    ("🔋", "<strong>" + x("Button batteries can cause severe internal burns - think one was swallowed? Hospital immediately", "Bateri butang boleh menyebabkan lecur dalaman yang teruk - rasa ia tertelan? Ke hospital segera") + "</strong>"),
+])}</section>'''
+    choke = f'''<section class="card"><h2>{x("If a baby under 1 is choking", "Jika bayi bawah 1 tahun tercekik")}</h2>
+{tl_list([
+    ("✋", x("1. Back blows", "1. Tepukan belakang"), x("Baby face down along your thigh or forearm, head supported. Up to 5 firm blows between the shoulder blades", "Tiarapkan bayi di atas paha atau lengan, sokong kepalanya. Sehingga 5 tepukan kuat di antara tulang belikat")),
+    ("👆", x("2. Chest thrusts", "2. Tekanan dada"), x("Baby face up. 2 fingers in the middle of the chest, just below the nipple line - up to 5 sharp pushes", "Telentangkan bayi. 2 jari di tengah dada, betul-betul di bawah garisan puting - sehingga 5 tekanan pantas")),
+    ("🔁", x("3. Repeat", "3. Ulang"), x("Object not coming out? Call 999", "Benda itu tidak keluar? Hubungi 999")),
+])}
+<p><strong>🆘 {x("Baby becomes unresponsive: call 999 and start CPR.", "Bayi tidak memberi respons: hubungi 999 dan mulakan CPR.")}</strong></p>
+<p class="small muted">{x("A first aid course teaches you this hands-on - worth doing before your baby starts eating solids.", "Kursus pertolongan cemas mengajar cara ini secara praktikal - elok dihadiri sebelum bayi mula makan makanan pejal.")}</p></section>'''
+    return car, home, choke
+
+
 def p_safety(lang):
     x = tr(lang)
+    sf_car, sf_home, sf_choke = sf_tabs(x)
     tabs = tabbar(x, "sf", [
         ("car", "🚗", "Car seats", "Kerusi keselamatan kereta", x("The law since 2020", "Undang-undang sejak 2020"), "", "", False),
         ("home", "🏠", "At home", "Di rumah", x("Falls, burns, water", "Jatuh, melecur, air"), "", "", False),
@@ -4311,31 +4408,7 @@ def p_safety(lang):
 {page_head(x, "🛡️", "t-safety", x("Mum & kids", "Ibu & anak"), x("Child safety", "Keselamatan kanak-kanak"),
            x("Car seats, a safer home, and what to do if your baby chokes.", "Kerusi keselamatan kereta, rumah yang lebih selamat, dan apa perlu dibuat jika bayi tercekik."))}
 {tabs}
-{tabpanel("sf", "car", f'''<section class="card"><h2>{x("Malaysia's car seat law", "Undang-undang kerusi keselamatan kanak-kanak")}</h2><ul>
-<li>{x("Since 1 January 2020, child car seats have been compulsory in private cars.", "Sejak 1 Januari 2020, kerusi keselamatan kanak-kanak diwajibkan dalam kenderaan persendirian.")}</li>
-<li>{x("Every child passenger under 12 years old, under 36 kg and under 136 cm must use one.", "Setiap penumpang kanak-kanak bawah 12 tahun, kurang 36 kg dan kurang 136 cm wajib menggunakannya.")}</li>
-<li>{x("The seat must meet UN Regulation R44 or R129 - look for the label.", "Kerusi mesti mematuhi Peraturan PBB R44 atau R129 - cari labelnya.")}</li>
-<li>{x("Never put a rear-facing seat in front of a passenger airbag that is switched on.", "Jangan letak kerusi menghadap belakang di hadapan beg udara penumpang yang aktif.")}</li>
-<li>{x("Keep your baby rear-facing for as long as they fit the seat.", "Kekalkan bayi menghadap belakang selagi muat dalam kerusi itu.")}</li></ul>
-<a class="btn ghost" href="https://www.jpj.gov.my/en/child-restraint-system-crs/" target="_blank" rel="noopener">JPJ ↗</a></section>
-<aside class="box danger"><h2>{x("Never leave a child alone in a car", "Jangan sekali-kali tinggalkan kanak-kanak seorang diri dalam kereta")}</h2><ul>
-<li>{x("Don't put your baby directly behind the driver's seat - it's a blind spot.", "Jangan letak bayi betul-betul di belakang kerusi pemandu - ia titik buta.")}</li>
-<li>{x("Put your handbag or phone in the back, and your baby's bag on the front seat, as a reminder.", "Letak beg tangan atau telefon di belakang, dan beg keperluan bayi di kerusi hadapan, sebagai peringatan.")}</li>
-<li>{x("If you see a child left alone in a car, report it straight away.", "Jika anda nampak kanak-kanak ditinggalkan dalam kereta, laporkan segera.")}</li></ul></aside>''')}
-{tabpanel("sf", "home", f'''<section class="card"><ul>
-<li>{x("Never leave your baby alone on a bed, sofa or changing table - even for a second.", "Jangan tinggalkan bayi seorang diri di atas katil, sofa atau meja salin lampin - walaupun sesaat.")}</li>
-<li>{x("Use safety gates at the top and bottom of stairs until at least 2 years old.", "Guna pagar keselamatan di atas dan bawah tangga sehingga sekurang-kurangnya umur 2 tahun.")}</li>
-<li>{x("Fit window locks that open less than 6.5 cm, and move furniture away from windows.", "Pasang kunci tingkap yang terbuka kurang daripada 6.5 cm, dan jauhkan perabot dari tingkap.")}</li>
-<li>{x("Bath time: run cold water first, then add hot. Stay with your baby the whole time - babies can drown in 5 cm of water. Empty baths, buckets and basins after use.", "Waktu mandi: masukkan air sejuk dahulu, kemudian air panas. Sentiasa bersama bayi - bayi boleh lemas dalam air sedalam 5 cm. Kosongkan tab mandi, baldi dan besen selepas digunakan.")}</li>
-<li>{x("A hot drink can still scald 15 minutes after it's made. Keep children away from the stove, hot water and electrical items.", "Minuman panas masih boleh melecurkan 15 minit selepas dibuat. Jauhkan kanak-kanak dari dapur, air panas dan barang elektrik.")}</li>
-<li>{x("Lock medicines and cleaning products away, high up.", "Simpan ubat-ubatan dan bahan pencuci di tempat tinggi dan berkunci.")}</li>
-<li>{x("Keep buttons, coins and small toy parts out of reach. Button batteries can cause severe internal burns if swallowed - go to hospital immediately if you think one was swallowed.", "Jauhkan butang, syiling dan bahagian kecil mainan. Bateri butang boleh menyebabkan lecur dalaman yang teruk jika tertelan - pergi ke hospital segera jika anda rasa ia tertelan.")}</li></ul></section>''')}
-{tabpanel("sf", "choke", f'''<section class="card"><h2>{x("If a baby under 1 is choking", "Jika bayi bawah 1 tahun tercekik")}</h2><ol>
-<li>{x("Back blows: lay your baby face down along your thigh or forearm, supporting their head. Give up to 5 firm blows between the shoulder blades.", "Tepukan belakang: tiarapkan bayi di atas paha atau lengan anda sambil menyokong kepalanya. Beri sehingga 5 tepukan kuat di antara tulang belikat.")}</li>
-<li>{x("Chest thrusts: turn your baby face up. Put 2 fingers in the middle of the chest, just below the nipple line, and give up to 5 sharp pushes.", "Tekanan dada: telentangkan bayi. Letak 2 jari di tengah dada, betul-betul di bawah garisan puting, dan beri sehingga 5 tekanan pantas.")}</li>
-<li>{x("Repeat. Call 999 if the object doesn't come out. If your baby becomes unresponsive, call 999 and start CPR.", "Ulang. Hubungi 999 jika benda itu tidak keluar. Jika bayi tidak memberi respons, hubungi 999 dan mulakan CPR.")}</li></ol>
-<p class="small muted">{x("A first aid course teaches you this hands-on - worth doing before your baby starts eating solids.", "Kursus pertolongan cemas mengajar cara ini secara praktikal - elok dihadiri sebelum bayi mula makan makanan pejal.")}</p></section>''')}
-{tabpanel("sf", "myths", safety_myths(x))}
+{tabpanel("sf", "car", sf_car)}\n{tabpanel("sf", "home", sf_home)}\n{tabpanel("sf", "choke", sf_choke)}\n{tabpanel("sf", "myths", safety_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [("JPJ", "https://www.jpj.gov.my/en/child-restraint-system-crs/"), ("KPWKM", "https://www.kpwkm.gov.my/uploads/content-downloads/file_20250105145431.pdf"),
               ("NHS: baby safety", "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"), ("NHS: choking", "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"),
