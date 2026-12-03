@@ -1668,6 +1668,11 @@ def p_home(lang):
         "newborn-care.html": ("Cord, jaundice, rashes & is it normal?", "Tali pusat, kuning, ruam & normal atau tidak"),
         "illnesses.html": ("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi"),
     })
+    # record book card (3 Dec 2026): New mum after the vaccine dates, Mum & kids after growth (the book runs to age 6)
+    record_after = {"vaccines.html", "growth.html"}
+    record_card = (f'<a class="tool-card t-klinik" href="klinik.html#record-book"><span class="tool-ico" aria-hidden="true">📘</span>'
+                   f'<span><strong>{x("Baby&#39;s health record book", "Buku rekod kesihatan bayi")}</strong>'
+                   f'<span class="muted">{x("What&#39;s inside & check-ups to age 6", "Isi buku & jadual pemeriksaan hingga 6 tahun")}</span></span></a>')
     stages, cur_stage = [], None
     for h, en, ms, ico, cls in NAV:
         if h.startswith("#"):
@@ -1677,6 +1682,8 @@ def p_home(lang):
             de, dm = desc.get(h, ("", ""))
             cur_stage[3].append(f'<a class="tool-card {cls}" href="{h}"><span class="tool-ico" aria-hidden="true">{ico}</span>'
                                 f'<span><strong>{esc(x(en, ms))}</strong><span class="muted">{esc(x(de, dm))}</span></span></a>')
+            if h in record_after:  # home-only card for the record book (klinik.html sits at the top of the menu, in no stage)
+                cur_stage[3].append(record_card)
     stage_tabs = "".join(f'<button type="button" class="stage-tab" role="tab" data-stage="{k}" aria-selected="false"><span aria-hidden="true">{ic}</span> {esc(lbl)}</button>'
                          for k, ic, lbl, _ in stages)
     forum_card = (f'''<a class="tool-card t-forum home-forum" href="forum.html"><span class="tool-ico" aria-hidden="true">💬</span>
