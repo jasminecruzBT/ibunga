@@ -781,9 +781,14 @@
     var c = $("#con-tool");
     if (c) {
       var btn = $("#con-btn"), log = $("#con-log"), sum = $("#con-sum"), cst = get("tm_con", []), cur = null, tick;
+      // circle button like the kick counter (3 Dec 2026): while timing, big running time + small 'Stop'
+      function conLabel() {
+        if (cur) btn.innerHTML = "<span>" + mmss(Date.now() - cur.s) + "</span><small>" + esc(S.conStop) + "</small>";
+        else btn.textContent = S.conStart;
+      }
       function mmss(ms) { var s2 = Math.round(ms / 1000); return Math.floor(s2 / 60) + ":" + ("0" + (s2 % 60)).slice(-2); }
       function cr() {
-        btn.textContent = cur ? S.conStop : S.conStart;
+        conLabel();
         btn.classList.toggle("running", !!cur);
         var rows = cst.slice(-8).reverse();
         log.innerHTML = rows.map(function (r, i) {
@@ -801,7 +806,7 @@
         } else sum.textContent = S.conHint;
       }
       btn.addEventListener("click", function () {
-        if (!cur) { cur = { s: Date.now() }; tick = setInterval(function () { btn.textContent = S.conStop + " · " + mmss(Date.now() - cur.s); }, 1000); }
+        if (!cur) { cur = { s: Date.now() }; tick = setInterval(conLabel, 1000); }
         else { clearInterval(tick); cur.e = Date.now(); cst.push(cur); cur = null; set("tm_con", cst.slice(-50)); }
         cr();
       });
