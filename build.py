@@ -2443,8 +2443,11 @@ def lmp_explainer(x, fold=False):
     NHS periods pages + UHCW NHS fertility booklet ('first full day of red bleeding'), checked 30 Nov 2026.
     fold=True gives a fold-out (opens when someone follows a #day1 link)."""
     title = x("What does “first day of your last period” mean?", "Apa maksud “hari pertama haid terakhir”?")
-    body = f'''  <p>{x("Every month, the lining of your womb thickens to get ready for a baby. If no egg is fertilised, your hormone levels (oestrogen and progesterone) drop, and the lining comes away and leaves your body with some blood. That is your period - and the day it starts is <strong>day 1</strong> of your cycle.",
-        "Setiap bulan, lapisan dinding rahim menebal sebagai persediaan untuk kehamilan. Jika tiada telur yang disenyawakan, paras hormon (estrogen dan progesteron) menurun, lalu lapisan itu tertanggal dan keluar bersama sedikit darah. Itulah haid - dan hari ia bermula ialah <strong>hari pertama</strong> kitaran anda.")}</p>
+    body = f'''{tl_list([
+    ("🌱", x("Every month", "Setiap bulan"), x("The lining of your womb thickens to get ready for a baby", "Lapisan dinding rahim menebal sebagai persediaan untuk kehamilan")),
+    ("📉", x("No egg fertilised", "Tiada telur disenyawakan"), x("Your hormones (oestrogen and progesterone) drop", "Paras hormon (estrogen dan progesteron) menurun")),
+    ("🩸", x("Your period", "Haid"), x("The lining comes away with some blood - the day it starts is <strong>day 1</strong> of your cycle", "Lapisan itu tertanggal dan keluar bersama sedikit darah - hari ia bermula ialah <strong>hari pertama</strong> kitaran anda")),
+])}
   <h3>{x("How to tell which day is day 1", "Cara mengenal pasti hari pertama")}</h3>
   <ul class="flow-guide">
     <li><span class="fg-dot fg-red" aria-hidden="true"></span><span><strong>{x("Red blood that flows - you need a pad", "Darah merah yang mengalir - perlu pakai tuala wanita")}</strong><br>{x("This is day 1. Fertility clinics count day 1 as the first full day of red bleeding.", "Inilah hari pertama. Klinik kesuburan mengira hari pertama sebagai hari pertama darah merah benar-benar mengalir.")}</span></li>
@@ -4180,8 +4183,82 @@ def _lis(x, items):
     return "".join(f"<li>{esc(x(e, m))}</li>" for e, m in items)
 
 
+def bh_tabs(x):
+    """Baby health > Fever, Crying, Poo, Nappy rash and Teething tabs (short one-liners since 3 Dec 2026).
+    Sources: t2.PCM, NHS fever in children, colic, teething, t4.NHS_NAPPY_RASH."""
+    fever = f'''<section class="card">
+{ico_list([
+    ("🌡️", x("High temperature = 38°C or more. Measure under the armpit with a digital thermometer", "Suhu tinggi = 38°C atau lebih. Ukur di bawah ketiak dengan termometer digital")),
+])}
+<h2>{x("When to get help", "Bila perlu bantuan")}</h2>
+{ico_list([
+    ("🏥", "<strong>" + x("Under 3 months and 38°C or more: klinik or hospital now", "Bawah 3 bulan dan 38°C atau lebih: klinik atau hospital sekarang") + "</strong>"),
+    ("🩺", x("3 to 6 months and 39°C or more: see a doctor today", "3 hingga 6 bulan dan 39°C atau lebih: jumpa doktor hari ini")),
+    ("📅", x("Fever for 5 days or more: see a doctor", "Demam 5 hari atau lebih: jumpa doktor")),
+    ("⚡", x("A fit with the fever: go to hospital", "Sawan semasa demam: pergi ke hospital")),
+])}
+<h2>{x("At home", "Di rumah")}</h2>
+{ico_list([
+    ("🤱", x("Keep breastfeeding or giving fluids", "Teruskan menyusu atau beri cecair")),
+    ("🚫", x("Don't undress your baby or sponge them down to cool them", "Jangan buka semua pakaian bayi atau lap badannya untuk menyejukkan")),
+])}
+<p class="tool-links"><a class="btn ghost" href="#myths">🧐 {x("Blankets, cold water, a spoon in the mouth: what doctors say", "Selimut, air sejuk, sudu dalam mulut: apa kata doktor")} →</a></p></section>'''
+    cry = f'''<section class="card"><h2>{x("Colic", "Kolik")}</h2>
+{tl_list([
+    ("👶", x("About 2 weeks", "Sekitar 2 minggu"), x("It usually starts - KKM says 10-25% of newborns get it", "Biasanya bermula - KKM menyatakan 10-25% bayi baru lahir mengalaminya")),
+    ("🌤️", x("By 4 months", "Menjelang 4 bulan"), x("It should settle", "Sepatutnya reda")),
+])}
+{ico_list([
+    ("🧍", x("Hold your baby upright during feeds, and burp them after", "Pegang bayi tegak semasa menyusu, dan sendawakan selepas itu")),
+    ("🌯", x("Try swaddling, walking with your baby on your shoulder, or gentle rocking", "Cuba bedung, berjalan sambil bayi di bahu, atau buai perlahan-lahan")),
+])}</section>
+<aside class="box danger"><h2>{x("Never shake a baby", "Jangan sekali-kali menggoncang bayi")}</h2>
+<p>{x("Shaking can cause serious brain injury or death.", "Menggoncang boleh menyebabkan kecederaan otak yang serius atau kematian.")}</p>
+<ul><li>{x("Stressed or angry? Put your baby somewhere safe, like their cot, and step away for a few minutes", "Tertekan atau marah? Letakkan bayi di tempat selamat seperti katilnya dan beredar seketika")}</li>
+<li>{x("Can't cope, or your baby can't be comforted? Go to your klinik or hospital", "Tidak dapat menghadapinya, atau bayi tidak dapat ditenangkan? Pergi ke klinik atau hospital")}</li>
+<li>{x("A weak, high-pitched or unusual cry: see a doctor urgently", "Tangisan yang lemah, nyaring atau luar biasa: jumpa doktor segera")}</li></ul></aside>'''
+    poo = f'''<section class="card">
+{ico_list([
+    ("🟡", x("Breastfed babies: soft yellow poo - often several times a day in the first weeks", "Bayi menyusu badan: najis kuning yang lembut - selalunya beberapa kali sehari pada minggu-minggu awal")),
+])}
+<h2>{x("See your klinik straight away", "Jumpa klinik segera")}</h2>
+{chip_row([x("Pale, white or clay-coloured poo", "Najis pucat, putih atau seperti tanah liat"), x("Dark yellow or brown pee", "Air kencing kuning pekat atau perang")])}
+{ico_list([
+    ("🫀", x("It can be a liver problem (biliary atresia) - KKM says these babies need to see a surgeon before 2 months of age", "Ia mungkin masalah hati (atresia biliari) - KKM menyatakan bayi ini perlu berjumpa pakar bedah sebelum umur 2 bulan")),
+    ("📸", x("Take a photo or keep the nappy to show the doctor", "Ambil gambar atau simpan lampin untuk ditunjukkan kepada doktor")),
+])}
+<h2>{x("See a doctor today", "Jumpa doktor hari ini")}</h2>
+{chip_row([x("Green vomit", "Muntah hijau"), x("Blood in poo", "Darah dalam najis"), x("Fewer wet nappies than usual", "Lampin basah kurang daripada biasa")])}
+<p class="tool-links"><a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a> <a class="btn ghost" href="baby-log.html">📝 {x("Count nappies", "Kira lampin")} →</a></p></section>'''
+    rash = f'''<section class="card">
+{ico_list([
+    ("🔄", x("Change nappies often", "Tukar lampin dengan kerap")),
+    ("💧", x("Clean the skin with warm water after each wee or poo", "Bersihkan kulit dengan air suam setiap kali bayi kencing atau membuang air besar")),
+    ("🧴", x("Protect the skin with a barrier cream containing zinc oxide", "Lindungi kulit dengan krim pelindung yang mengandungi zink oksida")),
+    ("🚫", x("No wipes with alcohol, baby powder or cornstarch", "Elakkan tisu basah beralkohol, bedak bayi atau tepung jagung")),
+    ("💊", x("Steroid cream only if your doctor prescribes it", "Krim steroid hanya jika diberi oleh doktor")),
+])}
+<h2>{x("See your klinik if", "Jumpa klinik jika")}</h2>
+{ico_list([
+    ("🍄", x("A moist red rash with little white or yellow spots - may be thrush (a fungal rash), which needs an antifungal cream", "Ruam merah yang lembap dengan bintik putih atau kuning - mungkin jangkitan kulat, yang perlu krim antikulat")),
+    ("🩺", x("It doesn't go away, spreads, or your baby has a fever", "Ruam tidak hilang, merebak, atau bayi demam")),
+])}</section>'''
+    teeth = f'''<section class="card">
+{tl_list([
+    ("🦷", x("Around 6 months", "Sekitar 6 bulan"), x("Most babies start teething", "Kebanyakan bayi mula tumbuh gigi")),
+])}
+{ico_list([
+    ("🌡️", x("Temperature may rise a little - but teething doesn't cause a high fever (38°C or more). If your baby has one, look for another cause", "Suhu mungkin naik sedikit - tetapi tumbuh gigi tidak menyebabkan demam tinggi (38°C atau lebih). Jika bayi demam tinggi, mungkin ada punca lain")),
+    ("🧊", x("A teething ring cooled in the fridge (never the freezer), cuddles and play can help", "Gelang gigitan yang disejukkan dalam peti sejuk (bukan peti beku), pelukan dan bermain boleh membantu")),
+    ("📿", "<strong>" + x("Never tie anything around your baby's neck - including teething necklaces. It's a choking risk", "Jangan ikat apa-apa di leher bayi - termasuk rantai tumbuh gigi. Ia boleh menyebabkan tercekik") + "</strong>"),
+    ("💊", x("Pain-relief gels for adults aren't suitable for babies - ask your pharmacist", "Gel penahan sakit untuk orang dewasa tidak sesuai untuk bayi - tanya ahli farmasi")),
+])}</section>'''
+    return fever, cry, poo, rash, teeth
+
+
 def p_babyhealth(lang):
     x = tr(lang)
+    bh_fever, bh_cry, bh_poo, bh_rash, bh_teeth = bh_tabs(x)
     urgent = _lis(x, [
         ("Blue, grey or very pale lips or tongue", "Bibir atau lidah biru, kelabu atau sangat pucat"),
         ("A fit (seizure)", "Sawan"),
@@ -4209,41 +4286,7 @@ def p_babyhealth(lang):
 <p class="hint rb-hint">📘 {x("Going to the klinik or hospital? Bring your baby's health record book.", "Ke klinik atau hospital? Bawa buku rekod kesihatan bayi.")}
 <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 {tabs}
-{tabpanel("bh", "fever", f'''<section class="card"><ul>
-<li>{x("A high temperature is 38°C or more. Measure it under the armpit with a digital thermometer.", "Suhu tinggi ialah 38°C atau lebih. Ukur di bawah ketiak dengan termometer digital.")}</li>
-<li><strong>{x("Under 3 months and 38°C or more: go to a klinik or hospital now.", "Bawah 3 bulan dan 38°C atau lebih: pergi ke klinik atau hospital sekarang.")}</strong></li>
-<li>{x("3 to 6 months and 39°C or more: see a doctor today.", "3 hingga 6 bulan dan 39°C atau lebih: jumpa doktor hari ini.")}</li>
-<li>{x("A fever that lasts 5 days or more needs a doctor.", "Demam yang berlarutan 5 hari atau lebih perlu jumpa doktor.")}</li>
-<li>{x("Keep breastfeeding or giving fluids. Don't undress your baby or sponge them down to cool them.", "Teruskan menyusu atau beri cecair. Jangan buka semua pakaian bayi atau lap badannya untuk menyejukkan.")}</li>
-<li>{x("If your baby has a fit with the fever, go to hospital.", "Jika bayi sawan semasa demam, pergi ke hospital.")}</li></ul>
-<p class="tool-links"><a class="btn ghost" href="#myths">🧐 {x("Blankets, cold water, a spoon in the mouth: what doctors say", "Selimut, air sejuk, sudu dalam mulut: apa kata doktor")} →</a></p></section>''')}
-{tabpanel("bh", "cry", f'''<section class="card"><h2>{x("Colic", "Kolik")}</h2>
-<p>{x("Colic is common - KKM says it affects 10-25% of newborns. It usually starts at about 2 weeks and should settle by 4 months.", "Kolik adalah biasa - KKM menyatakan ia berlaku kepada 10-25% bayi baru lahir. Biasanya bermula sekitar 2 minggu dan sepatutnya reda menjelang 4 bulan.")}</p>
-<ul><li>{x("Hold your baby upright during feeds, and burp them after.", "Pegang bayi dalam keadaan tegak semasa menyusu, dan sendawakan selepas itu.")}</li>
-<li>{x("Try swaddling, walking with your baby on your shoulder, or gentle rocking.", "Cuba bedung, berjalan sambil bayi di bahu, atau buai perlahan-lahan.")}</li></ul></section>
-<aside class="box danger"><h2>{x("Never shake a baby", "Jangan sekali-kali menggoncang bayi")}</h2>
-<p>{x("Shaking can cause serious brain injury or death. If you feel stressed or angry, put your baby somewhere safe, like their cot, and step away for a few minutes. If you can't cope or your baby can't be comforted, go to your klinik or hospital.",
-     "Menggoncang boleh menyebabkan kecederaan otak yang serius atau kematian. Jika anda rasa tertekan atau marah, letakkan bayi di tempat selamat seperti katilnya dan beredar seketika. Jika anda tidak dapat menghadapinya atau bayi tidak dapat ditenangkan, pergi ke klinik atau hospital.")}</p>
-<p>{x("A weak, high-pitched or unusual cry: see a doctor urgently.", "Tangisan yang lemah, nyaring atau luar biasa: jumpa doktor segera.")}</p></aside>''')}
-{tabpanel("bh", "poo", f'''<section class="card"><ul>
-<li>{x("Breastfed babies usually have soft yellow poo - often several times a day in the first weeks.", "Bayi yang menyusu badan biasanya membuang najis kuning yang lembut - selalunya beberapa kali sehari pada minggu-minggu awal.")}</li>
-<li><strong>{x("Pale, white or clay-coloured poo, or dark yellow or brown pee: see your klinik straight away.", "Najis pucat, putih atau seperti tanah liat, atau air kencing kuning pekat atau perang: jumpa klinik segera.")}</strong>
-{x("It can be a sign of a liver problem (biliary atresia) - KKM says babies with it need to see a surgeon before 2 months of age. Take a photo or keep a nappy to show the doctor.", "Ia mungkin tanda masalah hati (atresia biliari) - KKM menyatakan bayi dengan masalah ini perlu berjumpa pakar bedah sebelum umur 2 bulan. Ambil gambar atau simpan lampin untuk ditunjukkan kepada doktor.")}</li>
-<li>{x("Green vomit, blood in poo, or fewer wet nappies than usual: see a doctor today.", "Muntah hijau, darah dalam najis, atau lampin basah kurang daripada biasa: jumpa doktor hari ini.")}</li></ul>
-<p class="tool-links"><a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a> <a class="btn ghost" href="baby-log.html">📝 {x("Count nappies", "Kira lampin")} →</a></p></section>''')}
-{tabpanel("bh", "rash", f'''<section class="card"><ul>
-<li>{x("Change nappies often, and clean the skin with warm water after each wee or poo.", "Tukar lampin dengan kerap, dan bersihkan kulit dengan air suam setiap kali bayi kencing atau membuang air besar.")}</li>
-<li>{x("Protect the skin with a barrier cream containing zinc oxide.", "Lindungi kulit dengan krim pelindung yang mengandungi zink oksida.")}</li>
-<li>{x("Avoid wipes with alcohol, baby powder or cornstarch. Only use a steroid cream if your doctor prescribes it.", "Elakkan tisu basah beralkohol, bedak bayi atau tepung jagung. Gunakan krim steroid hanya jika diberi oleh doktor.")}</li>
-<li>{x("A moist red rash with little white or yellow spots may be thrush (a fungal rash) - it needs an antifungal cream from your klinik.", "Ruam merah yang lembap dengan bintik putih atau kuning mungkin jangkitan kulat - perlu krim antikulat daripada klinik.")}</li>
-<li>{x("See your klinik if it doesn't go away, spreads, or your baby has a fever.", "Jumpa klinik jika ruam tidak hilang, merebak, atau bayi demam.")}</li></ul></section>''')}
-{tabpanel("bh", "teeth", f'''<section class="card"><ul>
-<li>{x("Most babies start teething at around 6 months.", "Kebanyakan bayi mula tumbuh gigi sekitar umur 6 bulan.")}</li>
-<li>{x("Their temperature may rise a little, but teething doesn't cause a high fever (38°C or more) - if your baby has one, look for another cause.", "Suhu badan mungkin naik sedikit, tetapi tumbuh gigi tidak menyebabkan demam tinggi (38°C atau lebih) - jika bayi demam tinggi, mungkin ada punca lain.")}</li>
-<li>{x("A teething ring (cooled in the fridge, never the freezer), cuddles and play can help.", "Gelang gigitan (disejukkan dalam peti sejuk, bukan peti beku), pelukan dan bermain boleh membantu.")}</li>
-<li><strong>{x("Never tie anything around your baby's neck - including teething necklaces. It's a choking risk.", "Jangan ikat apa-apa di leher bayi - termasuk rantai tumbuh gigi. Ia boleh menyebabkan tercekik.")}</strong></li>
-<li>{x("Pain-relief gels for adults aren't suitable for babies - ask your pharmacist.", "Gel penahan sakit untuk orang dewasa tidak sesuai untuk bayi - tanya ahli farmasi.")}</li></ul></section>''')}
-{tabpanel("bh", "myths", babyhealth_myths(x))}
+{tabpanel("bh", "fever", bh_fever)}\n{tabpanel("bh", "cry", bh_cry)}\n{tabpanel("bh", "poo", bh_poo)}\n{tabpanel("bh", "rash", bh_rash)}\n{tabpanel("bh", "teeth", bh_teeth)}\n{tabpanel("bh", "myths", babyhealth_myths(x))}
 <p class="tool-links"><a class="btn ghost" href="illnesses.html">🤒 {x("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi")} →</a> <a class="btn ghost" href="newborn-care.html">🛁 {x("Newborn care", "Penjagaan bayi baru lahir")} →</a></p>
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM), ("NHS: fever in children", "https://www.nhs.uk/conditions/fever-in-children/"),
@@ -4304,6 +4347,24 @@ def p_safety(lang):
                body)
 
 
+def es_test(x):
+    """Early signs > Doing a test tab (short one-liners since 3 Dec 2026). Source: NHS doing a pregnancy test."""
+    return f'''<section class="card">
+{ico_list([
+    ("📅", "<strong>" + x("Most tests work from the first day of your missed period", "Kebanyakan ujian boleh digunakan mulai hari pertama haid lewat") + "</strong> - " + x("some very sensitive ones a few days earlier", "sesetengah ujian yang sangat sensitif beberapa hari lebih awal")),
+    ("🕐", x("Any time of the day - it doesn't have to be the first pee of the morning", "Bila-bila masa - tidak semestinya air kencing pertama pada waktu pagi")),
+    ("📦", x("Follow the box exactly - every brand is a little different. The result shows in a few minutes", "Ikut arahan pada kotak dengan tepat - setiap jenama sedikit berbeza. Keputusan keluar dalam beberapa minit")),
+    ("💊", x("The contraceptive pill doesn't stop a test from working", "Pil perancang tidak menjejaskan keputusan ujian")),
+])}
+<h2>{x("Reading the result", "Membaca keputusan")}</h2>
+{ico_list([
+    ("➕", x("Positive: almost certainly right", "Positif: hampir pasti betul")),
+    ("➖", x("Negative: less reliable, especially if you tested too early", "Negatif: kurang tepat, terutamanya jika ujian dibuat terlalu awal")),
+    ("🔁", x("Negative but still no period? Test again in a few days. Still negative and no period: see a doctor", "Negatif tetapi haid masih belum datang? Uji semula selepas beberapa hari. Masih negatif dan tiada haid: jumpa doktor")),
+])}
+<p class="small muted">{x("Test kits are sold at pharmacies. A klinik kesihatan can also confirm your pregnancy.", "Kit ujian dijual di farmasi. Klinik kesihatan juga boleh mengesahkan kehamilan anda.")}</p></section>'''
+
+
 def p_early(lang):
     x = tr(lang)
     signs = "".join(f'<li><span aria-hidden="true">{ico}</span> {esc(x(e, m))}</li>' for ico, e, m in t3.EARLY_SIGNS)
@@ -4331,22 +4392,21 @@ def p_early(lang):
 <aside class="box danger"><h2>{x("Might be pregnant? Go to hospital now, or call 999, if you have:", "Mungkin hamil? Pergi ke hospital sekarang, atau hubungi 999, jika anda mengalami:")}</h2>
 <ul><li>{x("Sudden, sharp and severe pain in your tummy", "Sakit perut yang mengejut, tajam dan teruk")}</li>
 <li>{x("Feeling very dizzy or fainting", "Rasa sangat pening atau pengsan")}</li></ul>
-<p>{x("See a doctor the same day if you have pain low down on one side of your tummy, bleeding or watery brown discharge, or pain at the tip of your shoulder. These can be signs of an ectopic pregnancy (a pregnancy outside the womb), which usually shows between weeks 4 and 12.",
-      "Jumpa doktor pada hari yang sama jika anda sakit di sebelah bahagian bawah perut, keluar darah atau lelehan perang yang cair, atau sakit di hujung bahu. Ini mungkin tanda kehamilan luar rahim (ektopik), yang biasanya berlaku antara minggu ke-4 hingga ke-12.")}</p></aside>
+<p><strong>{x("See a doctor the same day if you have:", "Jumpa doktor pada hari yang sama jika anda mengalami:")}</strong></p>
+<ul><li>{x("Pain low down on one side of your tummy", "Sakit di sebelah bahagian bawah perut")}</li>
+<li>{x("Bleeding, or watery brown discharge", "Keluar darah, atau lelehan perang yang cair")}</li>
+<li>{x("Pain at the tip of your shoulder", "Sakit di hujung bahu")}</li></ul>
+<p class="small">{x("These can be signs of an ectopic pregnancy (a pregnancy outside the womb), which usually shows between weeks 4 and 12.", "Ini mungkin tanda kehamilan luar rahim (ektopik), yang biasanya berlaku antara minggu ke-4 hingga ke-12.")}</p></aside>
 {tabs}
 {tabpanel("es", "signs", f'''<p class="dp-intro">{x("Signs usually start at around 4 to 6 weeks of pregnancy. Not everyone gets all of them - and some are also signs that your period is coming.", "Tanda-tanda biasanya bermula sekitar 4 hingga 6 minggu kehamilan. Tidak semua orang mengalami kesemuanya - dan sesetengahnya juga tanda haid akan datang.")}</p>
 <ul class="icon-list">{signs}</ul>''')}
-{tabpanel("es", "test", f'''<section class="card"><ul>
-<li><strong>{x("Most tests work from the first day of your missed period.", "Kebanyakan ujian boleh digunakan mulai hari pertama haid lewat.")}</strong> {x("Some very sensitive tests work a few days earlier.", "Sesetengah ujian yang sangat sensitif boleh digunakan beberapa hari lebih awal.")}</li>
-<li>{x("You can test at any time of the day - it doesn't have to be the first pee of the morning.", "Ujian boleh dibuat pada bila-bila masa - tidak semestinya air kencing pertama pada waktu pagi.")}</li>
-<li>{x("Follow the instructions on the box exactly - every brand is a little different. The result shows after a few minutes.", "Ikut arahan pada kotak dengan tepat - setiap jenama sedikit berbeza. Keputusan keluar selepas beberapa minit.")}</li>
-<li>{x("A positive result is almost certainly right. A negative result is less reliable, especially if you tested too early.", "Keputusan positif hampir pasti betul. Keputusan negatif kurang tepat, terutamanya jika ujian dibuat terlalu awal.")}</li>
-<li>{x("Negative but still no period? Wait a few days and test again. Still negative and no period: see a doctor.", "Negatif tetapi haid masih belum datang? Tunggu beberapa hari dan uji semula. Masih negatif dan tiada haid: jumpa doktor.")}</li>
-<li>{x("The contraceptive pill doesn't stop a test from working.", "Pil perancang tidak menjejaskan keputusan ujian.")}</li></ul>
-<p class="small muted">{x("Test kits are sold at pharmacies. A klinik kesihatan can also confirm your pregnancy.", "Kit ujian dijual di farmasi. Klinik kesihatan juga boleh mengesahkan kehamilan anda.")}</p></section>''')}
+{tabpanel("es", "test", es_test(x))}
 {tabpanel("es", "next", f'''<section class="card"><h2>{x("Register at a klinik before 12 weeks", "Daftar di klinik sebelum 12 minggu")}</h2>
-<p>{x("KKM asks every mum to come for her first antenatal check (booking) before 12 weeks of pregnancy. At the klinik kesihatan they check your health and blood, and give you your pink book (Rekod Kesihatan Ibu) - bring it to every visit.",
-      "KKM menggalakkan setiap ibu datang untuk pemeriksaan antenatal pertama (pendaftaran) sebelum 12 minggu kehamilan. Di klinik kesihatan, kesihatan dan darah anda akan diperiksa, dan anda akan diberi buku pink (Rekod Kesihatan Ibu) - bawa setiap kali lawatan.")}</p>
+{ico_list([
+    ("🗓️", x("KKM asks every mum to come for her first antenatal check (booking) before 12 weeks", "KKM menggalakkan setiap ibu datang untuk pemeriksaan antenatal pertama (pendaftaran) sebelum 12 minggu")),
+    ("🩺", x("At the klinik kesihatan they check your health and blood", "Di klinik kesihatan, kesihatan dan darah anda akan diperiksa")),
+    ("📕", x("You get your pink book (Rekod Kesihatan Ibu) - bring it to every visit", "Anda akan diberi buku pink (Rekod Kesihatan Ibu) - bawa setiap kali lawatan")),
+])}
 <p class="tool-links"><a class="btn" href="antenatal.html">🩺 {x("Your check-up dates", "Tarikh pemeriksaan anda")} →</a> <a class="btn ghost" href="index.html">📅 {x("Which week am I?", "Minggu ke berapa saya?")} →</a></p></section>
 <section class="card"><h2>{x("In the first weeks", "Pada minggu-minggu awal")}</h2>
 <p>{x("Morning sickness, tiredness and peeing more are normal. Our guides cover what to eat, what's normal and the warning signs.", "Alahan, letih dan kerap kencing adalah normal. Panduan kami merangkumi makanan, apa yang normal dan tanda bahaya.")}</p>
@@ -4532,6 +4592,159 @@ def p_newborn_care(lang):
                body)
 
 
+def il_hfmd(x):
+    """Illnesses > HFMD tab (short one-liners since 3 Dec 2026). Source: t3.HFMD_FAQ."""
+    return f'''<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2>
+{tl_list([
+    ("🤒", x("First", "Mula-mula"), x("Fever, feeling unwell and not wanting to eat", "Demam, rasa tidak sihat dan kurang selera makan")),
+    ("👄", x("A day or two later", "Sehari dua kemudian"), x("Mouth ulcers", "Ulser mulut")),
+    ("✨", x("7 to 10 days", "7 hingga 10 hari"), x("Usually heals by itself", "Biasanya sembuh sendiri")),
+])}
+{ico_list([
+    ("✋", x("Red spots on the palms, soles or between the fingers - may turn into blisters; sometimes on the knees, elbows and bottom. Usually not itchy", "Ruam merah pada tapak tangan, tapak kaki atau celah jari - mungkin menjadi lepuh; kadang-kadang juga pada lutut, siku dan punggung. Biasanya tidak gatal")),
+    ("👶", x("9 in 10 cases are children aged 5 and under", "9 daripada 10 kes melibatkan kanak-kanak berumur 5 tahun ke bawah")),
+])}</section>
+<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2>
+{ico_list([
+    ("💊", x("No medicine kills the virus, and there's no vaccine - treat the fever and sore mouth as your doctor advises", "Tiada ubat yang membunuh virus ini dan tiada vaksin - rawat demam dan sakit mulut seperti yang dinasihatkan doktor")),
+    ("🥤", "<strong>" + x("Keep them drinking - a sore mouth makes children refuse drinks, and they dry out quickly", "Pastikan anak terus minum - mulut yang sakit membuatkan anak enggan minum dan cepat kekurangan air") + "</strong>"),
+    ("🍲", x("Favourite foods and drinks, and plenty of rest", "Beri makanan dan minuman kegemaran, serta rehat yang cukup")),
+    ("🏠", x("Keep them home from taska, tadika or school, and tell them - children spread it for about a week after symptoms start", "Jangan hantar anak ke taska, tadika atau sekolah, dan maklumkan kepada mereka - anak boleh menjangkiti orang lain selama lebih kurang seminggu selepas bergejala")),
+])}
+<h2>{x("How it spreads", "Cara ia merebak")}</h2>
+{chip_row([x("Coughs and sneezes", "Batuk dan bersin"), x("Blister fluid", "Cecair lepuh"), x("Poo", "Najis"),
+           x("Shared cups, spoons and towels", "Berkongsi cawan, sudu dan tuala"), x("Door handles and other surfaces", "Pemegang pintu dan permukaan lain")])}
+{ico_list([
+    ("🧼", x("Wash hands with soap after nappy changes and after touching blisters", "Cuci tangan dengan sabun selepas menukar lampin dan menyentuh lepuh")),
+    ("🧸", x("Clean toys and floors", "Bersihkan mainan serta lantai")),
+])}</section>
+<aside class="box danger"><h2>{x("Take your child to hospital straight away if:", "Bawa anak ke hospital segera jika:")}</h2><ul>
+<li>{x("Fever above 38.5°C, or fever for more than 48 hours", "Demam melebihi 38.5°C, atau demam lebih 48 jam")}</li>
+<li>{x("Sudden jerks or startles when sleeping or waking - new, or more often", "Terkejut-terkejut semasa tidur atau bangun - baru berlaku, atau semakin kerap")}</li>
+<li>{x("Less active than usual, or looks weak and lethargic", "Kurang aktif daripada biasa, atau kelihatan lemah dan lesu")}</li>
+<li>{x("Vomits more than 2 times in 12 hours", "Muntah lebih 2 kali dalam 12 jam")}</li>
+<li>{x("Eating or drinking little, dry or light nappies, dark yellow pee, dry lips or a dry, whitish tongue", "Kurang makan atau minum, lampin kering atau ringan, air kencing kuning pekat, bibir kering atau lidah kering dan keputihan")}</li></ul>
+<p>{x("Rarely, one type of the virus (EV71) can inflame the brain or heart - that's why these signs matter.", "Dalam kes yang jarang, sejenis virus (EV71) boleh menyebabkan radang otak atau jantung - sebab itu tanda-tanda ini penting.")}</p></aside>'''
+
+
+def il_tummy(x):
+    """Illnesses > Diarrhoea & vomiting tab (short one-liners since 3 Dec 2026). Source: NHS diarrhoea and vomiting."""
+    return f'''<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2>
+{ico_list([
+    ("💧", "<strong>" + x("Fluids come first, so your child doesn't get dehydrated", "Air paling penting, supaya anak tidak kekurangan air (dehidrasi)") + "</strong>"),
+    ("🤱", x("Keep breastfeeding or bottle feeding - being sick? Smaller feeds, more often", "Teruskan menyusu badan atau botol - bayi muntah? Beri sedikit tetapi lebih kerap")),
+    ("🍼", x("Don't make formula weaker - use the usual strength", "Jangan cairkan susu formula - bancuh seperti biasa")),
+    ("🥄", x("On formula or solids? Small sips of water between feeds", "Minum susu formula atau makan makanan pejal? Beri air sedikit-sedikit antara susuan")),
+    ("🧂", x("ORS (oral rehydration salts) from a pharmacy or klinik replaces lost water and salts - mix exactly as the packet says", "ORS (garam rehidrasi oral) dari farmasi atau klinik menggantikan air dan garam yang hilang - bancuh tepat seperti arahan pada paket")),
+    ("🚫", x("No fruit juice or fizzy drinks - they can make diarrhoea worse", "Elakkan jus buah dan minuman berkarbonat - ia boleh memburukkan cirit-birit")),
+    ("💊", x("No medicine to stop diarrhoea for children", "Jangan beri kanak-kanak ubat untuk menghentikan cirit-birit")),
+])}
+<h2>{x("How long it lasts", "Berapa lama")}</h2>
+{tl_list([
+    ("🤢", x("1 or 2 days", "1 atau 2 hari"), x("Vomiting usually stops", "Muntah biasanya berhenti")),
+    ("🚽", x("5 to 7 days", "5 hingga 7 hari"), x("Diarrhoea usually stops", "Cirit-birit biasanya berhenti")),
+    ("🏫", x("2 days after the last bout", "2 hari selepas kali terakhir"), x("Back to taska - and keep washing hands with soap", "Boleh kembali ke taska - dan terus kerap cuci tangan dengan sabun")),
+])}</section>
+<aside class="box"><h2>{x("See a doctor today if:", "Jumpa doktor hari ini jika:")}</h2><ul>
+<li>{x("Your baby is under 1 year and you're worried", "Bayi bawah 1 tahun dan anda risau")}</li>
+<li>{x("Your child stops breastfeeding or bottle feeding", "Anak berhenti menyusu badan atau botol")}</li>
+<li>{x("Fewer wet nappies or other signs of dehydration", "Lampin basah berkurangan atau tanda-tanda kekurangan air yang lain")}</li>
+<li>{x("There's blood in the poo", "Ada darah dalam najis")}</li>
+<li>{x("Diarrhoea hasn't stopped after 7 days", "Cirit-birit tidak berhenti selepas 7 hari")}</li></ul></aside>'''
+
+
+def il_cough(x):
+    """Illnesses > Cough & cold tab (short one-liners since 3 Dec 2026). Sources: t3.COUGH_KKM, NHS cough."""
+    return f'''<aside class="box danger"><h2>{x("No cough or cold medicine for children under 2", "Tiada ubat batuk atau selesema untuk kanak-kanak bawah 2 tahun")}</h2>
+<p>{x("Cough and cold syrups can cause serious side effects in under-2s, including slowed breathing and death. KKM requires a warning on the label. That includes:", "Sirap batuk dan selesema boleh menyebabkan kesan sampingan serius pada kanak-kanak bawah 2 tahun, termasuk pernafasan perlahan dan kematian. KKM mewajibkan amaran pada label. Ini termasuk:")}</p>
+{chip_row([x("Antihistamines, e.g. chlorpheniramine", "Antihistamin, cth. chlorpheniramine"), x("Cough suppressants", "Penahan batuk"),
+           x("Decongestants, e.g. pseudoephedrine", "Dekongestan, cth. pseudoephedrine")])}</aside>
+<section class="card"><h2>{x("What helps", "Apa yang membantu")}</h2>
+{ico_list([
+    ("💧", x("Saline nose drops or spray (sodium chloride 0.9%) for a blocked nose", "Titisan atau semburan hidung salin (sodium chloride 0.9%) untuk hidung tersumbat")),
+    ("👃", x("A bulb syringe to gently suck mucus out of the nose", "Picagari bulb untuk menyedut hingus keluar dari hidung dengan lembut")),
+    ("🌫️", x("A cool-mist humidifier", "Alat pelembap udara (mist humidifier)")),
+    ("🤱", x("Plenty of fluids - keep breastfeeding", "Banyakkan minum - teruskan menyusu badan")),
+])}
+<p class="small muted">{x("Most coughs and colds are mild and get better on their own.", "Kebanyakan batuk dan selesema adalah ringan dan sembuh sendiri.")}</p></section>
+<aside class="box"><h2>{x("See a doctor if:", "Jumpa doktor jika:")}</h2><ul>
+<li>{x("Breathing is hard or noisy, or the skin between the ribs sucks in - go now", "Susah bernafas atau berbunyi, atau kulit di celah tulang rusuk tertarik ke dalam - pergi sekarang")}</li>
+<li>{x("Baby under 3 months with a fever", "Bayi bawah 3 bulan yang demam")}</li>
+<li>{x("A cough that lasts more than 3 weeks", "Batuk berlarutan lebih 3 minggu")}</li></ul></aside>'''
+
+
+def il_dengue(x):
+    """Illnesses > Dengue tab (short one-liners and chips since 3 Dec 2026). Sources: t3.DENGUE_KKM, t3.DENGUE_WHO."""
+    return f'''<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2>
+{chip_row([x("High fever", "Demam tinggi"), x("Bad headache", "Sakit kepala teruk"), x("Pain behind the eyes", "Sakit di belakang mata"),
+           x("Muscle and joint pain", "Sakit otot dan sendi"), x("Feeling sick or vomiting", "Loya atau muntah"), x("Swollen glands", "Kelenjar bengkak"), x("Rash", "Ruam")])}
+<p><strong>⚠️ {x("The dangerous stage often comes as the fever goes away - keep watching for the warning signs.", "Peringkat bahaya selalunya berlaku ketika demam mula kebah - terus perhatikan tanda amaran.")}</strong></p></section>
+<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2>
+{ico_list([
+    ("🛌", x("Rest, and check the temperature often", "Rehat secukupnya, dan kerap periksa suhu badan")),
+    ("🥥", x("Drink plenty: water, barley water, coconut water or ORS", "Banyakkan minum: air kosong, air barli, air kelapa atau ORS")),
+    ("💊", x("For fever, paracetamol only - as your doctor advises", "Untuk demam, paracetamol sahaja - seperti yang dinasihatkan doktor")),
+    ("🚫", "<strong>" + x("Never ibuprofen, aspirin or other anti-inflammatory painkillers - they raise the risk of bleeding", "Jangan beri ibuprofen, aspirin atau ubat tahan sakit anti-radang yang lain - ia meningkatkan risiko pendarahan") + "</strong>"),
+])}</section>
+<aside class="box danger"><h2>{x("Go to a klinik or hospital straight away if there is:", "Pergi ke klinik atau hospital segera jika:")}</h2><ul>
+<li>{x("Vomiting that won't stop, or tummy pain", "Muntah berterusan, atau sakit perut")}</li>
+<li>{x("Extreme tiredness or restlessness", "Terlalu letih atau gelisah")}</li>
+<li>{x("Bleeding from the nose or gums, or blood in vomit or poo", "Berdarah dari hidung atau gusi, atau darah dalam muntah atau najis")}</li>
+<li>{x("Fast or difficult breathing, or pale, cold skin", "Bernafas laju atau susah, atau kulit pucat dan sejuk")}</li></ul></aside>
+<section class="card"><h2>{x("Prevent it", "Cegah denggi")}</h2>
+{ico_list([
+    ("⏱️", x("10 minutes a week: find and empty standing water where Aedes mosquitoes breed", "10 minit seminggu: cari dan buang air bertakung tempat nyamuk Aedes membiak")),
+])}
+{chip_row([x("Pots", "Pasu"), x("Containers", "Bekas"), x("Roof gutters", "Longkang bumbung"), x("Old tyres", "Tayar lama")])}
+{ico_list([
+    ("🧴", x("Mosquito repellent suitable for your child's age", "Penghalau nyamuk yang sesuai dengan umur anak")),
+])}</section>'''
+
+
+def il_bronch(x):
+    """Illnesses > Bronchiolitis (RSV) tab (short one-liners and a timeline since 3 Dec 2026). Source: t4.BRONCH."""
+    return f'''<section class="card">
+{ico_list([
+    ("🦠", x("A chest infection caused by a virus, usually RSV", "Jangkitan dada yang disebabkan oleh virus, biasanya RSV")),
+    ("👶", x("Almost all children catch RSV before age 2", "Hampir semua kanak-kanak dijangkiti RSV sebelum umur 2 tahun")),
+    ("⚠️", x("Usually mild - but can be serious for babies under 6 months, babies born early, and children with heart or lung problems", "Biasanya ringan - tetapi boleh menjadi serius bagi bayi bawah 6 bulan, bayi pramatang, dan kanak-kanak yang ada masalah jantung atau paru-paru")),
+])}</section>
+<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2>
+{tl_list([
+    ("🤧", x("First", "Mula-mula"), x("Like a cold: sneezing, a runny or blocked nose, a slight fever", "Seperti selesema: bersin, hidung berair atau tersumbat, demam sedikit")),
+    ("😮‍💨", x("Then", "Kemudian"), x("Cough, faster breathing, wheezing or crackly breathing, feeding less, crankiness", "Batuk, bernafas lebih laju, nafas berbunyi (berdehit), kurang menyusu, mudah meragam")),
+    ("📅", x("Days 3 to 5", "Hari ke-3 hingga ke-5"), x("Usually the worst", "Biasanya paling teruk")),
+    ("✨", x("About 3 weeks", "Lebih kurang 3 minggu"), x("The cough usually clears", "Batuk biasanya pulih")),
+])}</section>
+<aside class="box danger"><h2>{x("Go to hospital now, or call 999, if:", "Pergi ke hospital sekarang, atau hubungi 999, jika:")}</h2><ul>
+<li>{x("Breathing is hard - grunting, the tummy sucking in under the ribs, or very fast breathing", "Susah bernafas - mendengus, perut tertarik ke dalam di bawah tulang rusuk, atau bernafas sangat laju")}</li>
+<li>{x("There are pauses in breathing", "Ada jeda (berhenti seketika) semasa bernafas")}</li>
+<li>{x("Lips, tongue or skin look blue or grey (on darker skin, check the palms, soles, lips, gums and inside the eyelids)", "Bibir, lidah atau kulit kelihatan biru atau kelabu (pada kulit gelap, periksa tapak tangan, tapak kaki, bibir, gusi dan bahagian dalam kelopak mata)")}</li>
+<li>{x("Your child is floppy, or won't wake up or stay awake", "Anak lembik, atau tidak dapat dikejutkan atau tidak dapat berjaga")}</li></ul></aside>
+<aside class="box"><h2>{x("See a doctor today if:", "Jumpa doktor hari ini jika:")}</h2><ul>
+<li>{x("The cold is getting worse", "Selesema semakin teruk")}</li>
+<li>{x("Feeding much less than normal, or a dry nappy for 12 hours or more", "Menyusu jauh kurang daripada biasa, atau lampin kering selama 12 jam atau lebih")}</li>
+<li>{x("Under 3 months with a temperature of 38°C or more, or older with 39°C or more", "Bawah 3 bulan dengan suhu 38°C atau lebih, atau lebih besar dengan suhu 39°C atau lebih")}</li>
+<li>{x("Very tired, irritable or not themselves", "Sangat letih, meragam atau tidak seperti biasa")}</li></ul></aside>
+<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2>
+{ico_list([
+    ("🩺", x("No specific medicine - it usually gets better on its own", "Tiada ubat khusus - ia biasanya sembuh sendiri")),
+    ("🧍", x("Keep your baby upright as much as possible when awake", "Pastikan bayi dalam kedudukan tegak seboleh-bolehnya ketika berjaga")),
+    ("🍼", x("Smaller feeds, more often", "Beri susu sedikit tetapi lebih kerap")),
+    ("🌙", x("Check on your baby regularly, including at night", "Kerap periksa keadaan bayi, termasuk pada waktu malam")),
+    ("💊", x("Distressed? Paracetamol from 2 months old, as your doctor or pharmacist advises. No aspirin", "Bayi tidak selesa? Paracetamol mulai umur 2 bulan, seperti yang dinasihatkan doktor atau ahli farmasi. Jangan beri aspirin")),
+    ("🚫", x("Don't bring a fever down by sponging with cold water or taking off all their clothes", "Jangan turunkan demam dengan mengelap air sejuk atau menanggalkan semua pakaian")),
+    ("🚭", x("No smoking near your child", "Jangan merokok berdekatan anak")),
+])}</section>
+<section class="card"><h2>{x("Prevent it", "Cegah bronkiolitis")}</h2>
+{ico_list([
+    ("🧼", x("Wash your hands and your child's hands often", "Kerap cuci tangan anda dan anak")),
+    ("🧸", x("Clean toys and surfaces", "Bersihkan mainan dan permukaan")),
+    ("🥄", x("Don't share cups or spoons", "Jangan berkongsi cawan atau sudu")),
+    ("🤧", x("Keep newborns away from anyone with a cold or flu", "Jauhkan bayi baru lahir daripada sesiapa yang selesema atau demam selesema")),
+])}</section>'''
+
+
 def p_illnesses(lang):
     x = tr(lang)
     urgent = _lis(x, [
@@ -4558,87 +4771,7 @@ def p_illnesses(lang):
 <p class="hint rb-hint">📘 {x("Going to the klinik or hospital? Bring your child's health record book.", "Ke klinik atau hospital? Bawa buku rekod kesihatan anak.")}
 <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 {tabs}
-{tabpanel("il", "hfmd", f'''<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2><ul>
-<li>{x("Usually starts with a fever, feeling unwell and not wanting to eat. Mouth ulcers follow a day or two later.", "Biasanya bermula dengan demam, rasa tidak sihat dan kurang selera makan. Ulser mulut muncul sehari dua kemudian.")}</li>
-<li>{x("Red spots on the palms, soles or between the fingers that may turn into blisters - sometimes on the knees, elbows and bottom too. The rash usually doesn't itch.", "Ruam merah pada tapak tangan, tapak kaki atau celah jari yang mungkin menjadi lepuh - kadang-kadang juga pada lutut, siku dan punggung. Ruam ini biasanya tidak gatal.")}</li>
-<li>{x("9 in 10 cases are children aged 5 and under. It usually heals by itself in 7 to 10 days.", "9 daripada 10 kes melibatkan kanak-kanak berumur 5 tahun ke bawah. Ia biasanya sembuh sendiri dalam 7 hingga 10 hari.")}</li></ul></section>
-<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2><ul>
-<li>{x("There's no medicine that kills the virus and no vaccine. Treatment is for the fever and the sore mouth - as your doctor advises.", "Tiada ubat yang membunuh virus ini dan tiada vaksin. Rawatan adalah untuk demam dan sakit mulut - seperti yang dinasihatkan doktor.")}</li>
-<li><strong>{x("Keep them drinking - a sore mouth makes children refuse drinks and they dry out quickly.", "Pastikan anak terus minum - mulut yang sakit membuatkan anak enggan minum dan cepat kekurangan air.")}</strong> {x("Offer favourite foods and drinks, and plenty of rest.", "Beri makanan dan minuman kegemaran, serta rehat yang cukup.")}</li>
-<li>{x("Keep your child home from taska, tadika or school, and tell them. Children spread it for about a week after symptoms start.", "Jangan hantar anak ke taska, tadika atau sekolah, dan maklumkan kepada mereka. Anak boleh menjangkiti orang lain selama lebih kurang seminggu selepas bergejala.")}</li>
-<li>{x("It spreads through coughs and sneezes, blister fluid, poo, shared cups, spoons and towels, and surfaces like door handles. Wash hands with soap after nappy changes and after touching blisters, and clean toys and floors.", "Ia merebak melalui batuk dan bersin, cecair lepuh, najis, berkongsi cawan, sudu dan tuala, serta permukaan seperti pemegang pintu. Cuci tangan dengan sabun selepas menukar lampin dan menyentuh lepuh, dan bersihkan mainan serta lantai.")}</li></ul></section>
-<aside class="box danger"><h2>{x("Take your child to hospital straight away if:", "Bawa anak ke hospital segera jika:")}</h2><ul>
-<li>{x("Fever above 38.5°C, or fever for more than 48 hours", "Demam melebihi 38.5°C, atau demam lebih 48 jam")}</li>
-<li>{x("Sudden jerks or startles when sleeping or waking - new, or more often", "Terkejut-terkejut semasa tidur atau bangun - baru berlaku, atau semakin kerap")}</li>
-<li>{x("Less active than usual, or looks weak and lethargic", "Kurang aktif daripada biasa, atau kelihatan lemah dan lesu")}</li>
-<li>{x("Vomits more than 2 times in 12 hours", "Muntah lebih 2 kali dalam 12 jam")}</li>
-<li>{x("Eating or drinking little, dry or light nappies, dark yellow pee, dry lips or a dry, whitish tongue", "Kurang makan atau minum, lampin kering atau ringan, air kencing kuning pekat, bibir kering atau lidah kering dan keputihan")}</li></ul>
-<p>{x("Rarely, one type of the virus (EV71) can inflame the brain or heart - that's why these signs matter.", "Dalam kes yang jarang, sejenis virus (EV71) boleh menyebabkan radang otak atau jantung - sebab itu tanda-tanda ini penting.")}</p></aside>''')}
-{tabpanel("il", "tummy", f'''<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2><ul>
-<li><strong>{x("The most important thing is fluids, so your child doesn't get dehydrated.", "Perkara paling penting ialah air, supaya anak tidak kekurangan air (dehidrasi).")}</strong></li>
-<li>{x("Keep breastfeeding or bottle feeding. If your baby is being sick, give smaller feeds more often.", "Teruskan menyusu badan atau botol. Jika bayi muntah, beri susu sedikit tetapi lebih kerap.")}</li>
-<li>{x("Don't make formula weaker - use the usual strength. Babies on formula or solids can have small sips of water between feeds.", "Jangan cairkan susu formula - bancuh seperti biasa. Bayi yang minum susu formula atau makan makanan pejal boleh diberi air sedikit-sedikit antara susuan.")}</li>
-<li>{x("Oral rehydration salts (ORS) from a pharmacy or klinik replace lost water and salts - mix exactly as the packet says.", "Garam rehidrasi oral (ORS) dari farmasi atau klinik menggantikan air dan garam yang hilang - bancuh tepat seperti arahan pada paket.")}</li>
-<li>{x("Avoid fruit juice and fizzy drinks - they can make diarrhoea worse. Don't give children medicine to stop diarrhoea.", "Elakkan jus buah dan minuman berkarbonat - ia boleh memburukkan cirit-birit. Jangan beri kanak-kanak ubat untuk menghentikan cirit-birit.")}</li>
-<li>{x("Diarrhoea usually stops within 5 to 7 days, vomiting within 1 or 2 days.", "Cirit-birit biasanya berhenti dalam 5 hingga 7 hari, muntah dalam 1 atau 2 hari.")}</li>
-<li>{x("Keep your child home from taska until 2 days after the last bout, and wash hands with soap often.", "Jangan hantar anak ke taska sehingga 2 hari selepas kali terakhir cirit-birit atau muntah, dan kerap cuci tangan dengan sabun.")}</li></ul></section>
-<aside class="box"><h2>{x("See a doctor today if:", "Jumpa doktor hari ini jika:")}</h2><ul>
-<li>{x("Your baby is under 1 year and you're worried", "Bayi bawah 1 tahun dan anda risau")}</li>
-<li>{x("Your child stops breastfeeding or bottle feeding", "Anak berhenti menyusu badan atau botol")}</li>
-<li>{x("Fewer wet nappies or other signs of dehydration", "Lampin basah berkurangan atau tanda-tanda kekurangan air yang lain")}</li>
-<li>{x("There's blood in the poo", "Ada darah dalam najis")}</li>
-<li>{x("Diarrhoea hasn't stopped after 7 days", "Cirit-birit tidak berhenti selepas 7 hari")}</li></ul></aside>''')}
-{tabpanel("il", "cough", f'''<aside class="box danger"><h2>{x("No cough or cold medicine for children under 2", "Tiada ubat batuk atau selesema untuk kanak-kanak bawah 2 tahun")}</h2>
-<p>{x("Cough and cold syrups (antihistamines such as chlorpheniramine, cough suppressants, decongestants such as pseudoephedrine) can cause serious side effects in under-2s, including slowed breathing and death. KKM requires a warning on the label.", "Sirap batuk dan selesema (antihistamin seperti chlorpheniramine, penahan batuk, dekongestan seperti pseudoephedrine) boleh menyebabkan kesan sampingan serius pada kanak-kanak bawah 2 tahun, termasuk pernafasan perlahan dan kematian. KKM mewajibkan amaran pada label.")}</p></aside>
-<section class="card"><h2>{x("What helps", "Apa yang membantu")}</h2><ul>
-<li>{x("Saline nose drops or spray (sodium chloride 0.9%) for a blocked nose", "Titisan atau semburan hidung salin (sodium chloride 0.9%) untuk hidung tersumbat")}</li>
-<li>{x("A bulb syringe to gently suck mucus out of the nose", "Picagari bulb untuk menyedut hingus keluar dari hidung dengan lembut")}</li>
-<li>{x("A cool-mist humidifier", "Alat pelembap udara (mist humidifier)")}</li>
-<li>{x("Plenty of fluids - keep breastfeeding", "Banyakkan minum - teruskan menyusu badan")}</li></ul>
-<p>{x("Most coughs and colds are mild and get better on their own.", "Kebanyakan batuk dan selesema adalah ringan dan sembuh sendiri.")}</p></section>
-<aside class="box"><h2>{x("See a doctor if:", "Jumpa doktor jika:")}</h2><ul>
-<li>{x("Breathing is hard or noisy, or the skin between the ribs sucks in - go now", "Susah bernafas atau berbunyi, atau kulit di celah tulang rusuk tertarik ke dalam - pergi sekarang")}</li>
-<li>{x("Baby under 3 months with a fever", "Bayi bawah 3 bulan yang demam")}</li>
-<li>{x("A cough that lasts more than 3 weeks", "Batuk berlarutan lebih 3 minggu")}</li></ul></aside>''')}
-{tabpanel("il", "dengue", f'''<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2>
-<p>{x("High fever, bad headache, pain behind the eyes, muscle and joint pain, feeling sick or vomiting, swollen glands and a rash.", "Demam tinggi, sakit kepala teruk, sakit di belakang mata, sakit otot dan sendi, loya atau muntah, kelenjar bengkak dan ruam.")}</p>
-<p><strong>{x("The dangerous stage often comes as the fever goes away - keep watching for the warning signs.", "Peringkat bahaya selalunya berlaku ketika demam mula kebah - terus perhatikan tanda amaran.")}</strong></p></section>
-<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2><ul>
-<li>{x("Rest, and check the temperature often.", "Rehat secukupnya, dan kerap periksa suhu badan.")}</li>
-<li>{x("Drink plenty: water, barley water, coconut water or ORS.", "Banyakkan minum: air kosong, air barli, air kelapa atau ORS.")}</li>
-<li>{x("For fever, use paracetamol only, as your doctor advises.", "Untuk demam, guna paracetamol sahaja, seperti yang dinasihatkan doktor.")}</li>
-<li><strong>{x("Never give ibuprofen, aspirin or other anti-inflammatory painkillers - they raise the risk of bleeding.", "Jangan beri ibuprofen, aspirin atau ubat tahan sakit anti-radang yang lain - ia meningkatkan risiko pendarahan.")}</strong></li></ul></section>
-<aside class="box danger"><h2>{x("Go to a klinik or hospital straight away if there is:", "Pergi ke klinik atau hospital segera jika:")}</h2><ul>
-<li>{x("Vomiting that won't stop, or tummy pain", "Muntah berterusan, atau sakit perut")}</li>
-<li>{x("Extreme tiredness or restlessness", "Terlalu letih atau gelisah")}</li>
-<li>{x("Bleeding from the nose or gums, or blood in vomit or poo", "Berdarah dari hidung atau gusi, atau darah dalam muntah atau najis")}</li>
-<li>{x("Fast or difficult breathing, or pale, cold skin", "Bernafas laju atau susah, atau kulit pucat dan sejuk")}</li></ul></aside>
-<section class="card"><h2>{x("Prevent it", "Cegah denggi")}</h2><p>{x("Spend 10 minutes a week finding and emptying standing water where Aedes mosquitoes breed - pots, containers, gutters, old tyres. Use mosquito repellent suitable for your child's age.",
-      "Luangkan 10 minit seminggu untuk mencari dan membuang air bertakung tempat nyamuk Aedes membiak - pasu, bekas, longkang bumbung, tayar lama. Guna penghalau nyamuk yang sesuai dengan umur anak.")}</p></section>''')}
-{tabpanel("il", "bronch", f'''<section class="card"><ul>
-<li>{x("Bronchiolitis is a chest infection caused by a virus, usually RSV. Almost all children catch RSV before age 2. It's usually mild, but can be serious for babies under 6 months, babies born early, and children with heart or lung problems.", "Bronkiolitis ialah jangkitan dada yang disebabkan oleh virus, biasanya RSV. Hampir semua kanak-kanak dijangkiti RSV sebelum umur 2 tahun. Ia biasanya ringan, tetapi boleh menjadi serius bagi bayi bawah 6 bulan, bayi pramatang, dan kanak-kanak yang ada masalah jantung atau paru-paru.")}</li></ul></section>
-<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2><ul>
-<li>{x("It starts like a cold: sneezing, a runny or blocked nose and a slight fever.", "Ia bermula seperti selesema: bersin, hidung berair atau tersumbat dan demam sedikit.")}</li>
-<li>{x("Then a cough, faster breathing, wheezing or crackly breathing, feeding less, and crankiness.", "Kemudian batuk, bernafas lebih laju, nafas berbunyi (berdehit), kurang menyusu, dan mudah meragam.")}</li>
-<li>{x("It's usually worst on days 3 to 5, and the cough usually clears in about 3 weeks.", "Biasanya paling teruk pada hari ke-3 hingga ke-5, dan batuk biasanya pulih dalam lebih kurang 3 minggu.")}</li></ul></section>
-<aside class="box danger"><h2>{x("Go to hospital now, or call 999, if:", "Pergi ke hospital sekarang, atau hubungi 999, jika:")}</h2><ul>
-<li>{x("Breathing is hard - grunting, the tummy sucking in under the ribs, or very fast breathing", "Susah bernafas - mendengus, perut tertarik ke dalam di bawah tulang rusuk, atau bernafas sangat laju")}</li>
-<li>{x("There are pauses in breathing", "Ada jeda (berhenti seketika) semasa bernafas")}</li>
-<li>{x("Lips, tongue or skin look blue or grey (on darker skin, check the palms, soles, lips, gums and inside the eyelids)", "Bibir, lidah atau kulit kelihatan biru atau kelabu (pada kulit gelap, periksa tapak tangan, tapak kaki, bibir, gusi dan bahagian dalam kelopak mata)")}</li>
-<li>{x("Your child is floppy, or won't wake up or stay awake", "Anak lembik, atau tidak dapat dikejutkan atau tidak dapat berjaga")}</li></ul></aside>
-<aside class="box"><h2>{x("See a doctor today if:", "Jumpa doktor hari ini jika:")}</h2><ul>
-<li>{x("The cold is getting worse", "Selesema semakin teruk")}</li>
-<li>{x("Feeding much less than normal, or a dry nappy for 12 hours or more", "Menyusu jauh kurang daripada biasa, atau lampin kering selama 12 jam atau lebih")}</li>
-<li>{x("Under 3 months with a temperature of 38°C or more, or older with 39°C or more", "Bawah 3 bulan dengan suhu 38°C atau lebih, atau lebih besar dengan suhu 39°C atau lebih")}</li>
-<li>{x("Very tired, irritable or not themselves", "Sangat letih, meragam atau tidak seperti biasa")}</li></ul></aside>
-<section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2><ul>
-<li>{x("There's no specific medicine - it usually gets better on its own.", "Tiada ubat khusus - ia biasanya sembuh sendiri.")}</li>
-<li>{x("Keep your baby upright as much as possible when awake, and give smaller feeds more often.", "Pastikan bayi dalam kedudukan tegak seboleh-bolehnya ketika berjaga, dan beri susu sedikit tetapi lebih kerap.")}</li>
-<li>{x("Check on your baby regularly, including at night.", "Kerap periksa keadaan bayi, termasuk pada waktu malam.")}</li>
-<li>{x("If your baby is distressed: paracetamol from 2 months old, as your doctor or pharmacist advises. No aspirin.", "Jika bayi tidak selesa: paracetamol mulai umur 2 bulan, seperti yang dinasihatkan doktor atau ahli farmasi. Jangan beri aspirin.")}</li>
-<li>{x("Don't try to bring a fever down by sponging with cold water or taking off all their clothes. No smoking near your child.", "Jangan cuba menurunkan demam dengan mengelap air sejuk atau menanggalkan semua pakaian. Jangan merokok berdekatan anak.")}</li></ul></section>
-<section class="card"><h2>{x("Prevent it", "Cegah bronkiolitis")}</h2><p>{x("Wash your hands and your child's hands often, clean toys and surfaces, don't share cups or spoons, and keep newborns away from anyone with a cold or flu.", "Kerap cuci tangan anda dan anak, bersihkan mainan dan permukaan, jangan berkongsi cawan atau sudu, dan jauhkan bayi baru lahir daripada sesiapa yang selesema atau demam selesema.")}</p></section>''')}
-{tabpanel("il", "myths", illness_myths(x))}
+{tabpanel("il", "hfmd", il_hfmd(x))}\n{tabpanel("il", "tummy", il_tummy(x))}\n{tabpanel("il", "cough", il_cough(x))}\n{tabpanel("il", "dengue", il_dengue(x))}\n{tabpanel("il", "bronch", il_bronch(x))}\n{tabpanel("il", "myths", illness_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("JKN Sarawak: HFMD", "JKN Sarawak: HFMD"), t3.HFMD_FAQ), (x("JKN Perlis: cough medicine", "JKN Perlis: ubat batuk"), t3.COUGH_KKM),
               (x("KKM: dengue care at home", "KKM: penjagaan denggi di rumah"), t3.DENGUE_KKM), ("WHO: dengue", t3.DENGUE_WHO),
@@ -4649,6 +4782,43 @@ def p_illnesses(lang):
                x("Hand, foot and mouth disease (HFMD), diarrhoea and vomiting, coughs and colds, dengue and bronchiolitis (RSV) in children - home care and when to go to hospital.",
                  "Penyakit tangan, kaki dan mulut (HFMD), cirit-birit dan muntah, batuk dan selesema, denggi serta bronkiolitis (RSV) kanak-kanak - penjagaan di rumah dan bila perlu ke hospital."),
                body)
+
+
+def bi_signs(x):
+    """Birth > Signs of labour tab (short one-liners since 3 Dec 2026). Sources: NHS signs of labour, t3.PCM."""
+    return f'''<section class="card">
+{ico_list([
+    ("💪", "<strong>" + x("Contractions", "Kontraksi") + "</strong> - " + x("your womb tightens, then relaxes. Like strong period pains, getting longer, stronger and closer together", "rahim mengeras, kemudian mengendur. Seperti senggugut yang kuat, semakin lama, semakin kuat dan semakin kerap")),
+    ("🔄", "<strong>" + x("Practice contractions (Braxton Hicks)", "Kontraksi latihan (Braxton Hicks)") + "</strong> - " + x("usually painless, short and irregular, and don't build up", "biasanya tidak sakit, singkat dan tidak tetap, serta tidak semakin kuat")),
+    ("🩷", "<strong>" + x("A 'show'", "Tanda lendir (show)") + "</strong> - " + x("a sticky, jelly-like pink mucus plug comes away. Labour may follow quickly or in a few days. Not everyone has one", "lendir pekat seperti jeli berwarna merah jambu keluar. Bersalin mungkin menyusul dengan cepat atau dalam beberapa hari. Tidak semua ibu mengalaminya")),
+    ("💧", "<strong>" + x("Waters breaking", "Air ketuban pecah") + "</strong> - " + x("a slow trickle or a sudden gush you can't control; the waters are clear and pale", "meleleh perlahan atau terpancut tanpa dapat dikawal; air ketuban jernih dan pucat")),
+    ("🩹", x("Waters broken? Use a pad (not a tampon) so staff can check the colour, and call your hospital", "Air ketuban pecah? Pakai tuala wanita (bukan tampon) supaya petugas boleh memeriksa warnanya, dan hubungi hospital")),
+    ("🦴", "<strong>" + x("Backache, and an urge to go to the toilet", "Sakit belakang, dan rasa hendak ke tandas") + "</strong> - " + x("your baby's head pressing down", "akibat tekanan kepala bayi")),
+])}</section>
+<section class="card"><h2>{x("When to go to hospital", "Bila perlu ke hospital")}</h2>
+{ico_list([
+    ("📞", x("Contractions regular, every 5 minutes or more often: call your hospital", "Kontraksi tetap, setiap 5 minit atau lebih kerap: hubungi hospital")),
+    ("🤔", x("Unsure or worried? Call any time", "Tidak pasti atau risau? Hubungi bila-bila masa")),
+    ("🏠", x("Early labour can take hours or even days - you may be advised to stay home until contractions are frequent", "Peringkat awal bersalin boleh mengambil masa berjam-jam atau berhari-hari - anda mungkin dinasihatkan tunggu di rumah sehingga kontraksi lebih kerap")),
+    ("📕", x("Bring your pink book (Rekod Kesihatan Ibu) and your hospital bag", "Bawa buku pink (Rekod Kesihatan Ibu) dan beg hospital anda")),
+])}
+<p class="tool-links"><a class="btn" href="labour.html">⏱️ {x("Contraction timer", "Pemasa kontraksi")} →</a> <a class="btn ghost" href="hospital-bag.html">👜 {x("Hospital bag", "Beg hospital")} →</a></p></section>'''
+
+
+def bi_stages(x):
+    """Birth > The 3 stages tab (timeline since 3 Dec 2026). Sources: t3.PCM, t4.NHS_LABOUR_STAGES."""
+    return f'''<section class="card">
+{tl_list([
+    ("1️⃣", x("Stage 1: the cervix opens", "Peringkat 1: pintu rahim terbuka"),
+     x("Until it's fully open (10 cm). Usually 8 to 24 hours for a first baby, 3 to 12 hours after that", "Sehingga terbuka penuh (10 cm). Biasanya 8 hingga 24 jam untuk anak sulung, 3 hingga 12 jam untuk anak seterusnya")
+     + '<br><span class="small muted">' + x("Early (latent) phase up to 4 cm; active labour from 4 cm. Moving around or changing position can help.", "Fasa awal (laten) sehingga 4 cm; fasa aktif bermula dari 4 cm. Bergerak atau menukar posisi boleh membantu.") + "</span>"),
+    ("2️⃣", x("Stage 2: your baby is born", "Peringkat 2: bayi dilahirkan"),
+     x("Usually within 1 hour of being fully open. Push when you feel the urge", "Biasanya dalam masa 1 jam selepas terbuka penuh. Teran apabila anda rasa hendak meneran")),
+    ("3️⃣", x("Stage 3: the placenta comes out", "Peringkat 3: uri dikeluarkan"),
+     x("Usually 15 to 30 minutes. An injection straight after the birth helps it come out and reduces bleeding", "Biasanya 15 hingga 30 minit. Suntikan sejurus selepas bayi lahir membantu uri keluar dan mengurangkan pendarahan")),
+])}</section>
+<p class="hint">📘 {x("After the birth, your baby gets their own health record book - their birth details and first jabs (BCG and hepatitis B) are written in it.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri - maklumat kelahiran dan suntikan pertama (BCG dan hepatitis B) dicatat di dalamnya.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>'''
 
 
 def p_birth(lang):
@@ -4671,33 +4841,20 @@ def p_birth(lang):
 <li>{x("A contraction lasts longer than 2 minutes, or you have 6 or more in 10 minutes", "Satu kontraksi berlarutan lebih 2 minit, atau 6 kali atau lebih dalam 10 minit")}</li></ul>
 <p><strong>{x("Baby coming now and a strong urge to push: call 999.", "Bayi akan keluar dan rasa sangat hendak meneran: hubungi 999.")}</strong></p></aside>
 {tabs}
-{tabpanel("bi", "signs", f'''<section class="card"><ul>
-<li><strong>{x("Contractions", "Kontraksi")}</strong> - {x("your womb tightens, then relaxes. They can feel like strong period pains, and get longer, stronger and closer together. Practice contractions (Braxton Hicks) are usually painless, short and irregular, and don't build up.", "rahim mengeras, kemudian mengendur. Rasanya seperti senggugut yang kuat, dan semakin lama, semakin kuat dan semakin kerap. Kontraksi latihan (Braxton Hicks) biasanya tidak sakit, singkat dan tidak tetap, serta tidak semakin kuat.")}</li>
-<li><strong>{x("A 'show'", "Tanda lendir (show)")}</strong> - {x("a sticky, jelly-like pink mucus plug comes away. Labour may follow quickly or in a few days. Not everyone has one.", "lendir pekat seperti jeli berwarna merah jambu keluar. Proses bersalin mungkin menyusul dengan cepat atau dalam beberapa hari. Tidak semua ibu mengalaminya.")}</li>
-<li><strong>{x("Waters breaking", "Air ketuban pecah")}</strong> - {x("a slow trickle or a sudden gush you can't control. The waters are clear and pale. Use a pad (not a tampon) so the staff can check the colour, and call your hospital.", "meleleh perlahan atau terpancut tanpa dapat dikawal. Air ketuban jernih dan pucat. Pakai tuala wanita (bukan tampon) supaya petugas boleh memeriksa warnanya, dan hubungi hospital.")}</li>
-<li><strong>{x("Backache, and an urge to go to the toilet", "Sakit belakang, dan rasa hendak ke tandas")}</strong> - {x("caused by your baby's head pressing down.", "akibat tekanan kepala bayi.")}</li></ul></section>
-<section class="card"><h2>{x("When to go to hospital", "Bila perlu ke hospital")}</h2>
-<p>{x("Call your hospital when contractions are regular and come every 5 minutes or more often - or any time you're unsure or worried. Early labour can take hours or even days, and you may be advised to stay at home until contractions are frequent.", "Hubungi hospital apabila kontraksi tetap dan datang setiap 5 minit atau lebih kerap - atau bila-bila masa anda tidak pasti atau risau. Peringkat awal bersalin boleh mengambil masa berjam-jam atau berhari-hari, dan anda mungkin dinasihatkan tunggu di rumah sehingga kontraksi lebih kerap.")}</p>
-<p>{x("Bring your pink book (Rekod Kesihatan Ibu) and your hospital bag.", "Bawa buku pink (Rekod Kesihatan Ibu) dan beg hospital anda.")}</p>
-<p class="tool-links"><a class="btn" href="labour.html">⏱️ {x("Contraction timer", "Pemasa kontraksi")} →</a> <a class="btn ghost" href="hospital-bag.html">👜 {x("Hospital bag", "Beg hospital")} →</a></p></section>''')}
-{tabpanel("bi", "stages", f'''<ol class="steps">
-<li><strong>{x("Stage 1: the cervix opens", "Peringkat 1: pintu rahim terbuka")}</strong><br>{x("From the start of labour until the cervix is fully open (10 cm). Usually 8 to 24 hours for a first baby, 3 to 12 hours after that. The early (latent) phase is up to 4 cm; active labour is from 4 cm. Moving around or changing position can help.", "Dari permulaan bersalin sehingga pintu rahim terbuka penuh (10 cm). Biasanya 8 hingga 24 jam untuk anak sulung, 3 hingga 12 jam untuk anak seterusnya. Fasa awal (laten) sehingga 4 cm; fasa aktif bermula dari 4 cm. Bergerak atau menukar posisi boleh membantu.")}</li>
-<li><strong>{x("Stage 2: your baby is born", "Peringkat 2: bayi dilahirkan")}</strong><br>{x("From fully open until your baby is born - usually within 1 hour. Push when you feel the urge.", "Dari pintu rahim terbuka penuh sehingga bayi lahir - biasanya dalam masa 1 jam. Teran apabila anda rasa hendak meneran.")}</li>
-<li><strong>{x("Stage 3: the placenta comes out", "Peringkat 3: uri dikeluarkan")}</strong><br>{x("Usually 15 to 30 minutes. Staff give you an injection straight after the birth to help the placenta come out and reduce bleeding.", "Biasanya 15 hingga 30 minit. Petugas akan memberi suntikan sejurus selepas bayi lahir untuk membantu uri keluar dan mengurangkan pendarahan.")}</li></ol>
-<p class="hint">📘 {x("After the birth, your baby gets their own health record book - their birth details and first jabs (BCG and hepatitis B) are written in it.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri - maklumat kelahiran dan suntikan pertama (BCG dan hepatitis B) dicatat di dalamnya.")}
-<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>''')}
-{tabpanel("bi", "pain", f'''<p class="dp-intro">{x("Not every hospital offers every method - ask at your antenatal visits what yours has.", "Tidak semua hospital menawarkan semua kaedah - tanya semasa lawatan antenatal apa yang ada di hospital pilihan anda.")}</p>
+{tabpanel("bi", "signs", bi_signs(x))}\n{tabpanel("bi", "stages", bi_stages(x))}\n{tabpanel("bi", "pain", f'''<p class="dp-intro">{x("Not every hospital offers every method - ask at your antenatal visits what yours has.", "Tidak semua hospital menawarkan semua kaedah - tanya semasa lawatan antenatal apa yang ada di hospital pilihan anda.")}</p>
 <ul class="price-list">
-<li><span><strong>{x("Epidural", "Epidural")}</strong> - {x("medicine through a thin tube in your lower back. Only given by an anaesthetist, so only in hospitals with one. Takes about 30-40 minutes to set up and work.", "ubat melalui tiub halus di bahagian bawah belakang. Hanya diberi oleh doktor bius, jadi hanya di hospital yang mempunyai doktor bius. Mengambil masa lebih kurang 30-40 minit untuk disediakan dan berkesan.")}</span><strong>{x("Most effective", "Paling berkesan")}</strong></li>
+<li><span><strong>{x("Epidural", "Epidural")}</strong> - {x("medicine through a thin tube in your lower back. Needs an anaesthetist - not every hospital has one. About 30-40 minutes to set up and work.", "ubat melalui tiub halus di bahagian bawah belakang. Perlu doktor bius - tidak semua hospital ada. Lebih kurang 30-40 minit untuk disediakan dan berkesan.")}</span><strong>{x("Most effective", "Paling berkesan")}</strong></li>
 <li><span><strong>{x("Patient-controlled painkiller (PCA)", "Ubat tahan sakit kawalan sendiri (PCA)")}</strong> - {x("you press a button for a dose through a drip.", "anda tekan butang untuk mendapatkan dos melalui titisan.")}</span><strong>{x("Effective", "Berkesan")}</strong></li>
 <li><span><strong>{x("Gas and air (Entonox)", "Gas (Entonox)")}</strong> - {x("half oxygen, half nitrous oxide, breathed in through a mouthpiece.", "separuh oksigen, separuh nitrus oksida, disedut melalui alat di mulut.")}</span><strong>{x("Fairly effective", "Agak berkesan")}</strong></li>
 <li><span><strong>{x("Pethidine injection", "Suntikan pethidine")}</strong> - {x("not given once the cervix is more than 6 cm open.", "tidak diberi apabila pintu rahim terbuka lebih 6 cm.")}</span><strong>{x("Fairly effective", "Agak berkesan")}</strong></li>
 <li><span><strong>{x("TENS, acupuncture, aromatherapy, massage", "TENS, akupunktur, aromaterapi, urutan")}</strong></span><strong>{x("Little evidence", "Kurang bukti")}</strong></li></ul>
 <section class="card"><h2>{x("Without medicine", "Tanpa ubat")}</h2><p>{x("Having someone with you, breathing exercises, a warm bath or shower, music and massage.", "Ditemani seseorang, senaman pernafasan, mandi air suam, muzik dan urutan.")}</p></section>
-<section class="card"><h2>{x("Epidural side effects", "Kesan sampingan epidural")}</h2><ul>
-<li>{x("Common: itching, numb legs, feeling sick or vomiting.", "Kerap: gatal, kaki kebas, loya atau muntah.")}</li>
-<li>{x("Rare: a big drop in blood pressure, or the epidural not working well.", "Jarang: tekanan darah turun dengan ketara, atau epidural kurang berkesan.")}</li>
-<li>{x("Very rare: fever, severe headache, nerve damage, infection or a blood clot in the back.", "Sangat jarang: demam, sakit kepala teruk, kecederaan saraf, jangkitan atau darah beku di bahagian belakang.")}</li></ul></section>''')}
+<section class="card"><h2>{x("Epidural side effects", "Kesan sampingan epidural")}</h2>
+{ico_list([
+    ("🟢", "<strong>" + x("Common", "Kerap") + "</strong>: " + x("itching, numb legs, feeling sick or vomiting", "gatal, kaki kebas, loya atau muntah")),
+    ("🟡", "<strong>" + x("Rare", "Jarang") + "</strong>: " + x("a big drop in blood pressure, or the epidural not working well", "tekanan darah turun dengan ketara, atau epidural kurang berkesan")),
+    ("🔴", "<strong>" + x("Very rare", "Sangat jarang") + "</strong>: " + x("fever, severe headache, nerve damage, infection or a blood clot in the back", "demam, sakit kepala teruk, kecederaan saraf, jangkitan atau darah beku di bahagian belakang")),
+])}</section>''')}
 {tabpanel("bi", "cs", f'''<section class="card"><p>{x("A caesarean can be planned - usually from 39 weeks - or done as an emergency if a vaginal birth is too risky. Common reasons:", "Pembedahan caesarean boleh dirancang - biasanya mulai 39 minggu - atau dibuat secara kecemasan jika bersalin biasa terlalu berisiko. Antara sebab biasa:")}</p><ul>
 <li>{x("Your baby is bottom or feet first (breech)", "Bayi songsang (punggung atau kaki di bawah)")}</li>
 <li>{x("A low-lying placenta (placenta praevia)", "Uri di bawah (placenta praevia)")}</li>
