@@ -747,6 +747,7 @@ html.pinned .chat-panel { right: 24px; }
 .pc-body .pc-table { margin: 0; box-shadow: none; background: var(--faint); border: 0; }
 .pc-table th, .pc-table td { padding: 7px 10px; }
 .pc-table th { text-transform: none; letter-spacing: 0; font-size: .78rem; }
+.pc-table th.num { white-space: normal; }
 .inc-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
 .inc-list li { margin: 0; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: var(--faint); color: var(--muted); }
 .inc-list li.yes { background: var(--accent-soft); color: var(--accent); font-weight: 600; }

@@ -168,7 +168,29 @@
       "note_en": "Public patient charges from HCTM's charge book (uploaded 2022): delivery fee plus RM50 ward and RM50 treatment a day; baby RM40 a day. Ask the hospital for today's rates.",
       "note_ms": "Caj pesakit awam daripada Buku Caj HCTM (dimuat naik 2022): caj bersalin serta RM50 wad dan RM50 rawatan sehari; bayi RM40 sehari. Tanya hospital untuk kadar terkini.",
       "source_url": "https://hctm.ukm.my/wp-content/uploads/2022/05/Buku-Caj-Perawatan-BPS-HCTM-PPUKM_edit.pdf",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "📘",
+          "Public patient charges from HCTM's charge book (uploaded 2022)",
+          "Caj pesakit awam daripada Buku Caj HCTM (dimuat naik 2022)"
+        ],
+        [
+          "🛏️",
+          "Delivery fee plus RM50 ward and RM50 treatment a day",
+          "Caj bersalin serta RM50 wad dan RM50 rawatan sehari"
+        ],
+        [
+          "👶",
+          "Baby: RM40 a day",
+          "Bayi: RM40 sehari"
+        ],
+        [
+          "❔",
+          "Ask the hospital for today's rates",
+          "Tanya hospital untuk kadar terkini"
+        ]
+      ]
     }
   ],
   "university_ask": [
@@ -206,7 +228,14 @@
       "note_en": "Starting price for a normal delivery.",
       "note_ms": "Harga permulaan untuk bersalin normal.",
       "source_url": "https://gleneagles.com.my/kota-kinabalu/packages-promotions/maternity-packages",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏷️",
+          "Starting price for a normal delivery",
+          "Harga permulaan untuk bersalin normal"
+        ]
+      ]
     },
     {
       "name": "Pantai Hospital Manjung",
@@ -219,7 +248,39 @@
       "note_en": "Includes baby's vitamin K, BCG and Hepatitis B, newborn screening and paediatrician check.",
       "note_ms": "Termasuk vitamin K, BCG dan Hepatitis B bayi, saringan bayi baru lahir dan pemeriksaan pakar kanak-kanak.",
       "source_url": "https://www.pantai.com.my/manjung/medical-specialties/maternity-care",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "h": [
+            "Included for baby",
+            "Termasuk untuk bayi"
+          ]
+        },
+        {
+          "chips": [
+            [
+              "Vitamin K",
+              "Vitamin K"
+            ],
+            [
+              "BCG",
+              "BCG"
+            ],
+            [
+              "Hepatitis B",
+              "Hepatitis B"
+            ],
+            [
+              "Newborn screening",
+              "Saringan bayi baru lahir"
+            ],
+            [
+              "Paediatrician check",
+              "Pemeriksaan pakar kanak-kanak"
+            ]
+          ]
+        }
+      ]
     },
     {
       "name": "Pantai Hospital Ayer Keroh",
@@ -233,7 +294,24 @@
       "note_en": "Includes O&G specialist's fee and labour room. Caesarean: elective, 3 days 2 nights. Cash-paying patients only.",
       "note_ms": "Termasuk yuran pakar O&G dan bilik bersalin. Caesarean: terancang, 3 hari 2 malam. Pesakit bayar tunai sahaja.",
       "source_url": "https://www.pantai.com.my/melaka/packages-promotions/maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "✅",
+          "Includes the O&G specialist's fee and labour room",
+          "Termasuk yuran pakar O&G dan bilik bersalin"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights",
+          "Caesarean: terancang, 3 hari 2 malam"
+        ],
+        [
+          "💵",
+          "Cash-paying patients only",
+          "Pesakit bayar tunai sahaja"
+        ]
+      ]
     },
     {
       "name": "KPJ Taiping Medical Centre",
@@ -246,7 +324,19 @@
       "note_en": "Includes O&G and paediatrician fees, and forceps or vacuum if needed. Epidural, induction and emergency caesarean cost extra.",
       "note_ms": "Termasuk yuran pakar O&G dan pakar kanak-kanak, serta forsep atau vakum jika perlu. Epidural, induksi dan caesarean kecemasan dikenakan caj tambahan.",
       "source_url": "https://kpjhealth.com.my/normal-delivery-package-1",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "✅",
+          "Includes O&G and paediatrician fees, and forceps or vacuum if needed",
+          "Termasuk yuran pakar O&G dan pakar kanak-kanak, serta forsep atau vakum jika perlu"
+        ],
+        [
+          "➕",
+          "Epidural, induction and emergency caesarean cost extra",
+          "Epidural, induksi dan caesarean kecemasan dikenakan caj tambahan"
+        ]
+      ]
     },
     {
       "name": "Hospital Pakar An-Nur, Bangi",
@@ -336,7 +426,24 @@
       "note_en": "Meals for you and one companion. Caesarean: elective, 3 days 2 nights. Self-paying patients only.",
       "note_ms": "Makanan untuk anda dan seorang peneman. Caesarean: terancang, 3 hari 2 malam. Pesakit bayar sendiri sahaja.",
       "source_url": "https://www.columbiaasia.com/malaysia/packages/batu-kawan/maternity-packages/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🍽️",
+          "Meals for you and one companion",
+          "Makanan untuk anda dan seorang peneman"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights",
+          "Caesarean: terancang, 3 hari 2 malam"
+        ],
+        [
+          "💳",
+          "Self-paying patients only",
+          "Pesakit bayar sendiri sahaja"
+        ]
+      ]
     },
     {
       "name": "Sunway Medical Centre Penang",
@@ -350,7 +457,24 @@
       "note_en": "Vacuum or forceps delivery RM4,888. Epidural add-on RM1,500. Self-paying patients only.",
       "note_ms": "Bersalin vakum atau forsep RM4,888. Tambahan epidural RM1,500. Pesakit bayar sendiri sahaja.",
       "source_url": "https://www.sunwaymedicalpenang.com.my/en/promotion/maternity-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🔧",
+          "Vacuum or forceps delivery: RM4,888",
+          "Bersalin vakum atau forsep: RM4,888"
+        ],
+        [
+          "💉",
+          "Epidural add-on: RM1,500",
+          "Tambahan epidural: RM1,500"
+        ],
+        [
+          "💳",
+          "Self-paying patients only",
+          "Pesakit bayar sendiri sahaja"
+        ]
+      ]
     },
     {
       "name": "Pantai Hospital Ampang",
@@ -363,7 +487,14 @@
       "note_en": "Same price after office hours and on public holidays.",
       "note_ms": "Harga sama selepas waktu pejabat dan pada cuti umum.",
       "source_url": "https://www.pantai.com.my/ampang/packages-promotions/maternity-package-normal-delivery-at-rm3-999",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🕐",
+          "Same price after office hours and on public holidays",
+          "Harga sama selepas waktu pejabat dan pada cuti umum"
+        ]
+      ]
     },
     {
       "name": "Bukit Tinggi Medical Centre, Klang",
@@ -376,7 +507,19 @@
       "note_en": "Includes O&G and paediatrician fees. Caesarean: elective, 3 days 2 nights, single room.",
       "note_ms": "Termasuk yuran pakar O&G dan pakar kanak-kanak. Caesarean: terancang, 3 hari 2 malam, bilik seorang.",
       "source_url": "https://bukittinggimedicalcentre.com/promotion/maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "✅",
+          "Includes O&G and paediatrician fees",
+          "Termasuk yuran pakar O&G dan pakar kanak-kanak"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights, single room",
+          "Caesarean: terancang, 3 hari 2 malam, bilik seorang"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Iskandar Puteri",
@@ -390,7 +533,14 @@
       "note_en": "Emergency delivery, epidural and vacuum/forceps are not included.",
       "note_ms": "Bersalin kecemasan, epidural dan vakum/forsep tidak termasuk.",
       "source_url": "https://www.columbiaasia.com/malaysia/iskandar-puteri/packages/delivery-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "➕",
+          "Not included: emergency delivery, epidural, vacuum/forceps",
+          "Tidak termasuk: bersalin kecemasan, epidural, vakum/forsep"
+        ]
+      ]
     },
     {
       "name": "Aurelius Hospital Alor Setar",
@@ -404,7 +554,14 @@
       "note_en": "Caesarean: elective, 3 days 2 nights.",
       "note_ms": "Caesarean: terancang, 3 hari 2 malam.",
       "source_url": "https://www.aureliushealth.com/alorsetar/promotion/luxternity-maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights",
+          "Caesarean: terancang, 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Klang",
@@ -418,7 +575,19 @@
       "note_en": "Includes paediatrician check and baby's routine blood tests and vaccines. Caesarean: elective, 3 days 2 nights.",
       "note_ms": "Termasuk pemeriksaan pakar kanak-kanak, ujian darah dan vaksin rutin bayi. Caesarean: terancang, 3 hari 2 malam.",
       "source_url": "https://www.columbiaasia.com/malaysia/klang/packages/delivery-packages/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "👶",
+          "Includes a paediatrician check, and baby's routine blood tests and vaccines",
+          "Termasuk pemeriksaan pakar kanak-kanak, ujian darah dan vaksin rutin bayi"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights",
+          "Caesarean: terancang, 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Seremban",
@@ -432,7 +601,19 @@
       "note_en": "Office hours on weekdays only - not after hours, weekends or public holidays. Caesarean: 3 days 2 nights.",
       "note_ms": "Waktu pejabat hari bekerja sahaja - bukan selepas waktu pejabat, hujung minggu atau cuti umum. Caesarean: 3 hari 2 malam.",
       "source_url": "https://www.columbiaasia.com/malaysia/seremban/packages/maternity-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🕐",
+          "Weekday office hours only - not after hours, weekends or public holidays",
+          "Waktu pejabat hari bekerja sahaja - bukan selepas waktu pejabat, hujung minggu atau cuti umum"
+        ],
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights",
+          "Caesarean: 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "KPJ Penang Specialist Hospital",
@@ -445,7 +626,63 @@
       "note_en": "Single room RM3,888. Delivery by an O&G specialist, maternity meals, paediatrician check and newborn hearing test.",
       "note_ms": "Bilik seorang RM3,888. Bersalin oleh pakar O&G, makanan bersalin, pemeriksaan pakar kanak-kanak dan ujian pendengaran bayi.",
       "source_url": "https://kpjhealth.com.my/maternity-packages-81",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM3,888"
+            ]
+          ]
+        },
+        {
+          "h": [
+            "Included",
+            "Termasuk"
+          ]
+        },
+        {
+          "chips": [
+            [
+              "Delivery by an O&G specialist",
+              "Bersalin oleh pakar O&G"
+            ],
+            [
+              "Maternity meals",
+              "Makanan bersalin"
+            ],
+            [
+              "Paediatrician check",
+              "Pemeriksaan pakar kanak-kanak"
+            ],
+            [
+              "Newborn hearing test",
+              "Ujian pendengaran bayi"
+            ]
+          ]
+        }
+      ]
     },
     {
       "name": "Gleneagles Hospital Johor",
@@ -459,7 +696,14 @@
       "note_en": "Starting price for the maternity package.",
       "note_ms": "Harga permulaan pakej bersalin.",
       "source_url": "https://gleneagles.com.my/johor/packages-promotions/maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏷️",
+          "Starting price for the maternity package",
+          "Harga permulaan pakej bersalin"
+        ]
+      ]
     },
     {
       "name": "Kensington Hospital Johor (KGSC), Iskandar Puteri",
@@ -472,7 +716,19 @@
       "note_en": "Caesarean: 3 days 2 nights, 2-bed room. Only with the hospital's participating doctors.",
       "note_ms": "Caesarean: 3 hari 2 malam, bilik 2 katil. Hanya dengan doktor yang menyertai pakej.",
       "source_url": "https://www.kgsc.com.my/mobile/delivery-packages",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights, 2-bed room",
+          "Caesarean: 3 hari 2 malam, bilik 2 katil"
+        ],
+        [
+          "🩺",
+          "Only with the hospital's participating doctors",
+          "Hanya dengan doktor yang menyertai pakej"
+        ]
+      ]
     },
     {
       "name": "KPJ Puteri Specialist Hospital, Johor Bahru",
@@ -486,7 +742,19 @@
       "note_en": "Caesarean: 3 days 2 nights in a single room, with obstetrician, anaesthetist and paediatrician fees and theatre charges.",
       "note_ms": "Caesarean: 3 hari 2 malam di bilik seorang, termasuk yuran pakar O&G, pakar bius dan pakar kanak-kanak serta caj dewan bedah.",
       "source_url": "https://kpjhealth.com.my/puteri-maternity-normal-delivery",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights in a single room",
+          "Caesarean: 3 hari 2 malam di bilik seorang"
+        ],
+        [
+          "✅",
+          "The caesarean includes obstetrician, anaesthetist and paediatrician fees and theatre charges",
+          "Caesarean termasuk yuran pakar O&G, pakar bius dan pakar kanak-kanak serta caj dewan bedah"
+        ]
+      ]
     },
     {
       "name": "KPJ Kuching Specialist Hospital",
@@ -500,7 +768,19 @@
       "note_en": "Includes labour room and O&G specialist fees. Epidural, vacuum or forceps, and an emergency caesarean cost extra.",
       "note_ms": "Termasuk bilik bersalin dan yuran pakar O&G. Epidural, vakum atau forsep, dan caesarean kecemasan dikenakan caj tambahan.",
       "source_url": "https://kpjhealth.com.my/kuching-maternity-package-normal-delivery",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "✅",
+          "Includes labour room and O&G specialist fees",
+          "Termasuk bilik bersalin dan yuran pakar O&G"
+        ],
+        [
+          "➕",
+          "Epidural, vacuum or forceps, and an emergency caesarean cost extra",
+          "Epidural, vakum atau forsep, dan caesarean kecemasan dikenakan caj tambahan"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Tebrau",
@@ -513,7 +793,40 @@
       "note_en": "Includes meals, newborn hearing screening, vaccines and nursery care. Caesarean: 3 days 2 nights.",
       "note_ms": "Termasuk makanan, saringan pendengaran, vaksin dan jagaan nurseri bayi. Caesarean: 3 hari 2 malam.",
       "source_url": "https://www.columbiaasia.com/malaysia/tebrau/packages/maternity-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "h": [
+            "Included",
+            "Termasuk"
+          ]
+        },
+        {
+          "chips": [
+            [
+              "Meals",
+              "Makanan"
+            ],
+            [
+              "Newborn hearing screening",
+              "Saringan pendengaran bayi"
+            ],
+            [
+              "Baby's vaccines",
+              "Vaksin bayi"
+            ],
+            [
+              "Nursery care",
+              "Jagaan nurseri bayi"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights",
+          "Caesarean: 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "KPJ Ampang Puteri Specialist Hospital",
@@ -527,7 +840,19 @@
       "note_en": "Maternity package with a home nursing visit and confinement meals. Ask which types of delivery it covers.",
       "note_ms": "Pakej bersalin dengan lawatan jururawat ke rumah dan makanan pantang. Tanya jenis bersalin yang dilindungi.",
       "source_url": "https://kpjhealth.com.my/3-days-2-nights-maternity-package-2026",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏠",
+          "Maternity package with a home nursing visit and confinement meals",
+          "Pakej bersalin dengan lawatan jururawat ke rumah dan makanan pantang"
+        ],
+        [
+          "❔",
+          "Ask which types of delivery it covers",
+          "Tanya jenis bersalin yang dilindungi"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Setapak",
@@ -541,7 +866,19 @@
       "note_en": "Single room RM4,999. For cash or card-paying patients.",
       "note_ms": "Bilik seorang RM4,999. Untuk pesakit bayar tunai atau kad.",
       "source_url": "https://www.columbiaasia.com/malaysia/setapak/packages/normal-delivery-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Single room: RM4,999",
+          "Bilik seorang: RM4,999"
+        ],
+        [
+          "💳",
+          "For cash or card-paying patients",
+          "Untuk pesakit bayar tunai atau kad"
+        ]
+      ]
     },
     {
       "name": "KPJ Sentosa KL Specialist Hospital",
@@ -555,7 +892,49 @@
       "note_en": "2-bed room RM3,588, single RM3,988. Caesarean (3 days 2 nights): RM7,288 / RM7,788 / RM8,588.",
       "note_ms": "Bilik 2 katil RM3,588, seorang RM3,988. Caesarean (3 hari 2 malam): RM7,288 / RM7,788 / RM8,588.",
       "source_url": "https://kpjhealth.com.my/maternity-package---normal-delivery-1",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM3,588"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM3,988"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Caesarean (3 days 2 nights): RM7,288 / RM7,788 / RM8,588",
+          "Caesarean (3 hari 2 malam): RM7,288 / RM7,788 / RM8,588"
+        ]
+      ]
     },
     {
       "name": "KPJ Tawakkal Specialist Hospital",
@@ -570,7 +949,49 @@
       "note_en": "2-bed room RM4,299, single RM4,399. Caesarean (3 days 2 nights): RM9,145 / RM9,245 / RM9,450.",
       "note_ms": "Bilik 2 katil RM4,299, seorang RM4,399. Caesarean (3 hari 2 malam): RM9,145 / RM9,245 / RM9,450.",
       "source_url": "https://kpjhealth.com.my/tawakkal-maternity-normal-delivery-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM4,299"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM4,399"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Caesarean (3 days 2 nights): RM9,145 / RM9,245 / RM9,450",
+          "Caesarean (3 hari 2 malam): RM9,145 / RM9,245 / RM9,450"
+        ]
+      ]
     },
     {
       "name": "Tung Shin Hospital",
@@ -585,7 +1006,54 @@
       "note_ms": "Bilik 2 katil RM3,588, seorang RM3,688. Caesarean terancang (3 hari 2 malam): RM7,399 / RM7,599 / RM7,788. Senarai harga dalam PDF di laman hospital.",
       "source_url": "https://tung-shin-hospital-web.s3.ap-southeast-1.amazonaws.com/Maternity_Package_A4_57bd5bd67e.pdf",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM3,588"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM3,688"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Elective caesarean (3 days 2 nights): RM7,399 / RM7,599 / RM7,788",
+          "Caesarean terancang (3 hari 2 malam): RM7,399 / RM7,599 / RM7,788"
+        ],
+        [
+          "📄",
+          "Price list is a PDF on the hospital's site",
+          "Senarai harga dalam PDF di laman hospital"
+        ]
+      ]
     },
     {
       "name": "KPJ Selangor Specialist Hospital, Shah Alam",
@@ -598,7 +1066,24 @@
       "note_en": "Elective caesarean: 3 days 2 nights. Emergency caesarean RM11,888. Free baby car seat.",
       "note_ms": "Caesarean terancang: 3 hari 2 malam. Caesarean kecemasan RM11,888. Kerusi kereta bayi percuma.",
       "source_url": "https://kpjhealth.com.my/maternity-package-87",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Elective caesarean: 3 days 2 nights",
+          "Caesarean terancang: 3 hari 2 malam"
+        ],
+        [
+          "🚨",
+          "Emergency caesarean: RM11,888",
+          "Caesarean kecemasan: RM11,888"
+        ],
+        [
+          "🚗",
+          "Free baby car seat",
+          "Kerusi kereta bayi percuma"
+        ]
+      ]
     },
     {
       "name": "KPJ Kuala Selangor Specialist Hospital",
@@ -612,7 +1097,14 @@
       "note_en": "Caesarean: 3 days 2 nights.",
       "note_ms": "Caesarean: 3 hari 2 malam.",
       "source_url": "https://kpjhealth.com.my/kualaselangor-maternity-normal-delivery-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights",
+          "Caesarean: 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "KPJ Klang Specialist Hospital",
@@ -627,7 +1119,48 @@
       "note_ms": "Bilik seorang RM3,880. Caesarean (3 hari 2 malam): RM8,300 bilik 2 katil, RM8,800 seorang. Harga dalam poster 2026 di laman hospital.",
       "source_url": "https://kpjhealth.com.my/delivery-package-kpj-klang-75",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal",
+              "Normal"
+            ],
+            [
+              "Caesarean (3 days 2 nights)",
+              "Caesarean (3 hari 2 malam)"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "2-bed",
+                "2 katil"
+              ],
+              "$from",
+              "RM8,300"
+            ],
+            [
+              [
+                "Single",
+                "Seorang"
+              ],
+              "RM3,880",
+              "RM8,800"
+            ]
+          ]
+        },
+        [
+          "📄",
+          "Prices are in the 2026 poster on the hospital page",
+          "Harga dalam poster 2026 di laman hospital"
+        ]
+      ]
     },
     {
       "name": "Assunta Hospital, Petaling Jaya",
@@ -640,7 +1173,14 @@
       "note_en": "Caesarean: 3 days 2 nights.",
       "note_ms": "Caesarean: 3 hari 2 malam.",
       "source_url": "https://assunta.com.my/product/maternity-packages/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights",
+          "Caesarean: 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "Kedah Medical Centre, Alor Setar",
@@ -653,7 +1193,24 @@
       "note_en": "Self-paying patients, office hours. You need at least one check-up with the hospital's O&G specialist after 28 weeks. Caesarean: elective.",
       "note_ms": "Pesakit bayar sendiri, waktu pejabat. Perlu sekurang-kurangnya satu pemeriksaan dengan pakar O&G hospital selepas 28 minggu. Caesarean: terancang.",
       "source_url": "https://kpjhealth.com.my/normal-delivery-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "💳",
+          "Self-paying patients, office hours",
+          "Pesakit bayar sendiri, waktu pejabat"
+        ],
+        [
+          "🩺",
+          "You need at least one check-up with the hospital's O&G specialist after 28 weeks",
+          "Perlu sekurang-kurangnya satu pemeriksaan dengan pakar O&G hospital selepas 28 minggu"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective",
+          "Caesarean: terancang"
+        ]
+      ]
     },
     {
       "name": "Pantai Hospital Sungai Petani",
@@ -667,7 +1224,56 @@
       "note_en": "2-bed room RM2,780, single RM2,980, VIP RM3,580. Elective caesarean (3 days 2 nights): RM7,788 - RM8,588.",
       "note_ms": "Bilik 2 katil RM2,780, seorang RM2,980, VIP RM3,580. Caesarean terancang (3 hari 2 malam): RM7,788 - RM8,588.",
       "source_url": "https://www.pantai.com.my/sungai-petani/general-facilities/maternity-ward",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM2,780"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM2,980"
+            ],
+            [
+              [
+                "VIP room",
+                "Bilik VIP"
+              ],
+              "RM3,580"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Elective caesarean (3 days 2 nights): RM7,788 - RM8,588",
+          "Caesarean terancang (3 hari 2 malam): RM7,788 - RM8,588"
+        ]
+      ]
     },
     {
       "name": "Pantai Hospital Laguna Merbok, Sungai Petani",
@@ -683,7 +1289,54 @@
       "note_ms": "Bilik 2 katil RM3,080, seorang RM3,280. Caesarean (3 hari 2 malam): RM7,788 / RM7,888 / RM7,988. Untuk pesakit bayar sendiri sahaja.",
       "source_url": "https://www.pantai.com.my/laguna-merbok/packages-promotions/normal-delivery-package",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM3,080"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM3,280"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Caesarean (3 days 2 nights): RM7,788 / RM7,888 / RM7,988",
+          "Caesarean (3 hari 2 malam): RM7,788 / RM7,888 / RM7,988"
+        ],
+        [
+          "💳",
+          "Self-paying patients only",
+          "Pesakit bayar sendiri sahaja"
+        ]
+      ]
     },
     {
       "name": "Loh Guan Lye Specialists Centre",
@@ -697,7 +1350,49 @@
       "note_ms": "Bilik berkembar RM3,588, seorang RM4,988. Bersalin normal sahaja - caesarean tidak termasuk.",
       "source_url": "https://www.lohguanlye.com/pack-maternity-package.php",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "General room",
+                "Bilik am"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "Twin room",
+                "Bilik berkembar"
+              ],
+              "RM3,588"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM4,988"
+            ]
+          ]
+        },
+        [
+          "⚠️",
+          "Normal delivery only - caesarean is not included",
+          "Bersalin normal sahaja - caesarean tidak termasuk"
+        ]
+      ]
     },
     {
       "name": "Gleneagles Hospital Penang",
@@ -712,7 +1407,47 @@
       "note_ms": "Bilik 2 katil RM3,688. Caesarean terancang: 3 hari 2 malam, bilik 2 katil. Pesakit bayar sendiri.",
       "source_url": "https://gleneagles.com.my/penang/packages-promotions/maternity-package-promo",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "6-bed room",
+                "Bilik 6 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM3,688"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Elective caesarean: 3 days 2 nights, 2-bed room",
+          "Caesarean terancang: 3 hari 2 malam, bilik 2 katil"
+        ],
+        [
+          "💳",
+          "Self-paying patients",
+          "Pesakit bayar sendiri"
+        ]
+      ]
     },
     {
       "name": "Sunway Medical Centre Ipoh",
@@ -726,7 +1461,29 @@
       "note_en": "Includes meals. Caesarean: 3 days 2 nights. Epidural add-on RM800. Self-paying patients.",
       "note_ms": "Termasuk makanan. Caesarean: 3 hari 2 malam. Tambahan epidural RM800. Pesakit bayar sendiri.",
       "source_url": "https://www.sunwaymedicalipoh.com.my/en/promotion/normal-delivery-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🍽️",
+          "Includes meals",
+          "Termasuk makanan"
+        ],
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights",
+          "Caesarean: 3 hari 2 malam"
+        ],
+        [
+          "💉",
+          "Epidural add-on: RM800",
+          "Tambahan epidural: RM800"
+        ],
+        [
+          "💳",
+          "Self-paying patients",
+          "Pesakit bayar sendiri"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Taiping",
@@ -739,7 +1496,19 @@
       "note_en": "Forceps or vacuum delivery: add RM500. Self-paying patients.",
       "note_ms": "Bersalin dengan forsep atau vakum: tambah RM500. Pesakit bayar sendiri.",
       "source_url": "https://www.columbiaasia.com/malaysia/taiping/packages/normal-delivery-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🔧",
+          "Forceps or vacuum delivery: add RM500",
+          "Bersalin dengan forsep atau vakum: tambah RM500"
+        ],
+        [
+          "💳",
+          "Self-paying patients",
+          "Pesakit bayar sendiri"
+        ]
+      ]
     },
     {
       "name": "Aurelius Hospital Pahang, Kuantan",
@@ -753,7 +1522,19 @@
       "note_en": "Elective caesarean: 3 days 2 nights. RM500 booking fee at least 2 months before delivery.",
       "note_ms": "Caesarean terancang: 3 hari 2 malam. Yuran tempahan RM500 sekurang-kurangnya 2 bulan sebelum bersalin.",
       "source_url": "https://www.aureliushealth.com/pahang/promotion/luxternity-maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Elective caesarean: 3 days 2 nights",
+          "Caesarean terancang: 3 hari 2 malam"
+        ],
+        [
+          "📅",
+          "RM500 booking fee, at least 2 months before delivery",
+          "Yuran tempahan RM500, sekurang-kurangnya 2 bulan sebelum bersalin"
+        ]
+      ]
     },
     {
       "name": "Aurelius Hospital Negeri Sembilan, Nilai",
@@ -767,7 +1548,19 @@
       "note_en": "Elective caesarean: 3 days 2 nights. RM500 booking fee at least 2 months before delivery.",
       "note_ms": "Caesarean terancang: 3 hari 2 malam. Yuran tempahan RM500 sekurang-kurangnya 2 bulan sebelum bersalin.",
       "source_url": "https://www.aureliushealth.com/negerisembilan/promotion/luxternity-maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Elective caesarean: 3 days 2 nights",
+          "Caesarean terancang: 3 hari 2 malam"
+        ],
+        [
+          "📅",
+          "RM500 booking fee, at least 2 months before delivery",
+          "Yuran tempahan RM500, sekurang-kurangnya 2 bulan sebelum bersalin"
+        ]
+      ]
     },
     {
       "name": "KPJ Sabah Specialist Hospital, Kota Kinabalu",
@@ -780,7 +1573,19 @@
       "note_en": "Caesarean: 3 days 2 nights, single room. You need at least 3 check-ups with the hospital's O&G specialist.",
       "note_ms": "Caesarean: 3 hari 2 malam, bilik seorang. Perlu sekurang-kurangnya 3 pemeriksaan dengan pakar O&G hospital.",
       "source_url": "https://kpjhealth.com.my/normal-delivery-maternity-package",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🛏️",
+          "Caesarean: 3 days 2 nights, single room",
+          "Caesarean: 3 hari 2 malam, bilik seorang"
+        ],
+        [
+          "🩺",
+          "You need at least 3 check-ups with the hospital's O&G specialist",
+          "Perlu sekurang-kurangnya 3 pemeriksaan dengan pakar O&G hospital"
+        ]
+      ]
     },
     {
       "name": "Jesselton Medical Centre, Kota Kinabalu",
@@ -830,7 +1635,54 @@
       "note_en": "2-bed room RM2,399, deluxe RM2,799. Caesarean (3 days 2 nights): RM5,200 / RM5,700 / RM6,200. Price for Malaysians.",
       "note_ms": "Bilik 2 katil RM2,399, deluxe RM2,799. Caesarean (3 hari 2 malam): RM5,200 / RM5,700 / RM6,200. Harga untuk warganegara.",
       "source_url": "https://pmck.com.my/health_package/maternity-package/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Room",
+              "Bilik"
+            ],
+            [
+              "Normal delivery",
+              "Bersalin normal"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "4-bed room",
+                "Bilik 4 katil"
+              ],
+              "$from"
+            ],
+            [
+              [
+                "2-bed room",
+                "Bilik 2 katil"
+              ],
+              "RM2,399"
+            ],
+            [
+              [
+                "Deluxe room",
+                "Bilik deluxe"
+              ],
+              "RM2,799"
+            ]
+          ]
+        },
+        [
+          "🛏️",
+          "Caesarean (3 days 2 nights): RM5,200 / RM5,700 / RM6,200",
+          "Caesarean (3 hari 2 malam): RM5,200 / RM5,700 / RM6,200"
+        ],
+        [
+          "🪪",
+          "Price for Malaysians",
+          "Harga untuk warganegara"
+        ]
+      ]
     }
   ],
   "private_ask": [

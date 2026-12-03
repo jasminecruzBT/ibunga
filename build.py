@@ -1471,7 +1471,7 @@ def p_delivery(lang):
         valid = (f' · {x("offer ends", "tawaran tamat")} {_dmy(h["valid_until"], lang)}' if h.get("valid_until") and not ended else "")
         body_ = (f'<div class="pc-rows"><div>{x("Normal delivery", "Bersalin normal")}<strong>{normal}</strong></div>'
                  f'<div>{x("Caesarean", "Caesarean")}<strong>{csec}</strong></div></div>'
-                 + (f'<p><strong>{esc(stay)}</strong></p>' if stay else "")
+                 + (ico_list([("🗓️", f'<strong>{esc(stay)}</strong>')]) if stay else "")
                  + pc_detail(x, h)
                  + (f'<p class="hosp-ended">{x("This offer may have ended - check the current price.", "Tawaran ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Hospital page", "Laman hospital")} ↗</a>'
@@ -1494,7 +1494,7 @@ def p_delivery(lang):
                  f'<div>{x("Forceps / vacuum", "Forsep / vakum")}<strong>{_rm(f_["forceps"])} / {_rm(f_["vacuum"])}</strong></div>'
                  f'<div>{x("Caesarean fee", "Caj caesarean")}<strong>{_rm(f_["csec"])}</strong></div>'
                  f'<div>{x("Normal, 2 days (mum)", "Normal, 2 hari (ibu)")}<strong>~{_rm(uni_min)}</strong></div></div>'
-                 f'<p>{esc(x(hctm["note_en"], hctm["note_ms"]))}</p>'
+                 + pc_detail(x, hctm) +
                  f'<p class="pc-actions"><a class="btn" href="{esc(hctm["source_url"])}" target="_blank" rel="noopener">{x("Charge book (PDF, p. 37-38)", "Buku Caj (PDF, ms 37-38)")} ↗</a>'
                  f'<span class="small muted">{x("checked", "disemak")} {_dmy(hctm["checked"], lang)}</span></p>')
     uni_cards = (pcard(x, x("University hospital", "Hospital universiti"), "🎓", hasa["name"], hasa["state"], x("standard ward", "wad biasa"),
@@ -2029,7 +2029,7 @@ def p_cost(lang):
                 + (f'<div>{x("Food", "Makanan")}<strong>{x("Halal", "Halal") if c["halal"] else x("Not halal", "Tidak halal")}</strong></div>' if c.get("halal") is not None else ""))
         body_ = (f'<div class="pc-rows">{rows}</div>'
                  f'<p class="small muted">{x("Included (✓ yes · ✗ no · ? ask the centre):", "Termasuk (✓ ya · ✗ tidak · ? tanya pusat):")}</p><ul class="inc-list">{incs}</ul>'
-                 + (f'<p>{esc(x(c.get("caveat_en", ""), c.get("caveat_ms", "")))}</p>' if c.get("caveat_en") else "")
+                 + pc_detail(x, c, note="caveat")
                  + (f'<p class="hosp-ended">{x("This promotion may have ended - check the current price.", "Promosi ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><button type="button" class="btn" data-compare="c{i}">+ {x("Add to comparison", "Tambah ke perbandingan")}</button>'
                    f'<a class="btn ghost" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre website", "Laman pusat")} ↗</a>'
@@ -3738,14 +3738,20 @@ def chip_row(items):
     return '<div class="chips-static">' + "".join(f'<span class="chip-static">{t}</span>' for t in items) + "</div>"
 
 
-def pc_detail(x, o, pre=""):
+def pc_detail(x, o, pre="", note="note"):
     """Directory-card details from site-data o[pre+'detail'] (3 Dec 2026: long fee notes -> one-liners + small fee tables);
-    falls back to the o[pre+'note_en'/'note_ms'] paragraph. Items: [icon, en, ms] (**bold** allowed), {"h": [en, ms]},
-    or {"head": [[en, ms], ...], "rows": [[[en, ms], cell, ...], ...]} where a cell is "text" or [en, ms]."""
+    falls back to the o[pre+note+'_en'/'_ms'] paragraph (empty if there is none). Items: [icon, en, ms] (**bold** allowed),
+    {"h": [en, ms]}, {"chips": [[en, ms], ...]}, or {"head": [[en, ms], ...], "rows": [[[en, ms], cell, ...], ...]}
+    where a cell is "text", [en, ms], or "$from" = the card's own normal-delivery price (so it never goes stale)."""
     items = o.get(pre + "detail")
     if not items:
-        return f'<p>{esc(x(o[pre + "note_en"], o[pre + "note_ms"]))}</p>'
-    tx = lambda v: esc(x(*v)) if isinstance(v, list) else esc(v)
+        en = o.get(pre + note + "_en")
+        return f'<p>{esc(x(en, o[pre + note + "_ms"]))}</p>' if en else ""
+
+    def tx(v):
+        if v == "$from":
+            return (x("from ", "dari ") if o.get("from") else "") + _rm(o["price_from_rm"])
+        return esc(x(*v)) if isinstance(v, list) else esc(v)
     out, run = [], []
 
     def flush():
@@ -3759,6 +3765,8 @@ def pc_detail(x, o, pre=""):
         flush()
         if "h" in it:
             out.append(f'<h3 class="pc-h">{tx(it["h"])}</h3>')
+        elif "chips" in it:
+            out.append(chip_row([tx(c) for c in it["chips"]]))
         else:
             head = "".join(f'<th{" class=\"num\"" if i else ""}>{tx(h)}</th>' for i, h in enumerate(it["head"]))
             rows = "".join("<tr>" + "".join(f'<td{" class=\"num\"" if i else ""}>{tx(c)}</td>' for i, c in enumerate(r)) + "</tr>"

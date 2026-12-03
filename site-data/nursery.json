@@ -60,7 +60,24 @@
       "note_ms": "Percuma tanpa sebarang bayaran, kata Kementerian Perpaduan Negara. Hanya 41 Taska Perpaduan di seluruh Malaysia pada 2026, jadi tempat terhad - tanya pejabat Jabatan Perpaduan terdekat.",
       "source_url": "https://www.perpaduan.gov.my/index.php/en/kalendar-aktiviti-program/general/program-santuni-murid-tabika-perpaduan-kembali-ke-tabika-perpaduan-sesi-tahun-2026",
       "checked": "2026-11-26",
-      "sector": "gov"
+      "sector": "gov",
+      "detail": [
+        [
+          "🆓",
+          "Free, with no fees (Ministry of National Unity)",
+          "Percuma tanpa sebarang bayaran (Kementerian Perpaduan Negara)"
+        ],
+        [
+          "📍",
+          "Only 41 Taska Perpaduan around Malaysia in 2026, so places are limited",
+          "Hanya 41 Taska Perpaduan di seluruh Malaysia pada 2026, jadi tempat terhad"
+        ],
+        [
+          "🏢",
+          "Ask your nearest Jabatan Perpaduan office",
+          "Tanya pejabat Jabatan Perpaduan terdekat"
+        ]
+      ]
     },
     {
       "id": "tabika-kemas",
@@ -121,7 +138,29 @@
       "note_ms": "Kelas prasekolah di sekolah rendah kerajaan, dengan makanan sihat. Keutamaan kepada keluarga berpendapatan rendah (B40) dan kawasan luar bandar. Mohon dalam talian melalui sistem e-Prasekolah KPM.",
       "source_url": "https://www.malaysia.gov.my/my/topics/pra-sekolah-kpm",
       "checked": "2026-11-26",
-      "sector": "gov"
+      "sector": "gov",
+      "detail": [
+        [
+          "🏫",
+          "Preschool classes in government primary schools",
+          "Kelas prasekolah di sekolah rendah kerajaan"
+        ],
+        [
+          "🍱",
+          "With healthy meals",
+          "Dengan makanan sihat"
+        ],
+        [
+          "⭐",
+          "Priority: low-income (B40) families and rural areas",
+          "Keutamaan: keluarga berpendapatan rendah (B40) dan kawasan luar bandar"
+        ],
+        [
+          "📝",
+          "Apply online through KPM's e-Prasekolah system",
+          "Mohon dalam talian melalui sistem e-Prasekolah KPM"
+        ]
+      ]
     },
     {
       "id": "brainybunch-play",

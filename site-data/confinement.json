@@ -91,7 +91,19 @@
       "source_url": "https://terraconfinement.com.my/deluxe/",
       "checked": "2026-11-26",
       "caveat_en": "Price depends on room type; postnatal massage is a separate service.",
-      "caveat_ms": "Harga ikut jenis bilik; urutan selepas bersalin ialah perkhidmatan berasingan."
+      "caveat_ms": "Harga ikut jenis bilik; urutan selepas bersalin ialah perkhidmatan berasingan.",
+      "detail": [
+        [
+          "🛏️",
+          "Price depends on room type",
+          "Harga ikut jenis bilik"
+        ],
+        [
+          "💆",
+          "Postnatal massage is a separate service",
+          "Urutan selepas bersalin ialah perkhidmatan berasingan"
+        ]
+      ]
     },
     {
       "name": "Sunway Sanctuary Postnatal Care",
@@ -113,7 +125,14 @@
       "source_url": "https://sunwaypostnatal.com.my/packages/",
       "checked": "2026-11-26",
       "caveat_en": "Only the cheapest room's price is published.",
-      "caveat_ms": "Hanya harga bilik termurah diterbitkan."
+      "caveat_ms": "Hanya harga bilik termurah diterbitkan.",
+      "detail": [
+        [
+          "🏷️",
+          "Only the cheapest room's price is published",
+          "Hanya harga bilik termurah diterbitkan"
+        ]
+      ]
     },
     {
       "name": "Roseville Confinement Villa & Spa",
@@ -136,7 +155,19 @@
       "checked": "2026-11-26",
       "caveat_en": "Promo price until 31 Dec 2026 (normally from RM24,000). Breastfeeding help and laundry cost extra.",
       "caveat_ms": "Harga promosi hingga 31 Dis 2026 (biasanya dari RM24,000). Bantuan penyusuan dan dobi dikenakan caj tambahan.",
-      "valid_until": "2026-12-31"
+      "valid_until": "2026-12-31",
+      "detail": [
+        [
+          "🏷️",
+          "Promo price until 31 Dec 2026 (normally from RM24,000)",
+          "Harga promosi hingga 31 Dis 2026 (biasanya dari RM24,000)"
+        ],
+        [
+          "➕",
+          "Breastfeeding help and laundry cost extra",
+          "Bantuan penyusuan dan dobi dikenakan caj tambahan"
+        ]
+      ]
     },
     {
       "name": "Orchid Villa Confinement Centre",
@@ -158,7 +189,19 @@
       "source_url": "https://orchid-villa.com/service/",
       "checked": "2026-11-26",
       "caveat_en": "Halal meals, Syariah-compliant. Night care for baby (10pm-7am) costs extra.",
-      "caveat_ms": "Makanan halal, patuh Syariah. Jagaan bayi waktu malam (10mlm-7pg) dikenakan caj tambahan."
+      "caveat_ms": "Makanan halal, patuh Syariah. Jagaan bayi waktu malam (10mlm-7pg) dikenakan caj tambahan.",
+      "detail": [
+        [
+          "🥘",
+          "Halal meals, Syariah-compliant",
+          "Makanan halal, patuh Syariah"
+        ],
+        [
+          "🌙",
+          "Night care for baby (10pm-7am) costs extra",
+          "Jagaan bayi waktu malam (10mlm-7pg) dikenakan caj tambahan"
+        ]
+      ]
     },
     {
       "name": "De Joy's Confinement",
@@ -180,7 +223,19 @@
       "source_url": "https://dejoys.com.my/confinement-stay",
       "checked": "2026-11-26",
       "caveat_en": "Menu includes pork. Massage and husband-stay details are still 'to be confirmed' on their site.",
-      "caveat_ms": "Menu termasuk babi. Butiran urutan dan suami tinggal masih 'akan disahkan' di laman mereka."
+      "caveat_ms": "Menu termasuk babi. Butiran urutan dan suami tinggal masih 'akan disahkan' di laman mereka.",
+      "detail": [
+        [
+          "🍖",
+          "Menu includes pork",
+          "Menu termasuk babi"
+        ],
+        [
+          "❔",
+          "Massage and husband-stay details are still 'to be confirmed' on their site",
+          "Butiran urutan dan suami tinggal masih 'akan disahkan' di laman mereka"
+        ]
+      ]
     },
     {
       "name": "San Lyra Postnatal Rejuvenation Centre",
@@ -202,7 +257,14 @@
       "source_url": "https://www.sanlyra.com/ourpackages",
       "checked": "2026-11-26",
       "caveat_en": "Starting prices - the final price depends on room, length of stay and treatments.",
-      "caveat_ms": "Harga permulaan - harga akhir bergantung pada bilik, tempoh dan rawatan."
+      "caveat_ms": "Harga permulaan - harga akhir bergantung pada bilik, tempoh dan rawatan.",
+      "detail": [
+        [
+          "🏷️",
+          "Starting prices - the final price depends on room, length of stay and treatments",
+          "Harga permulaan - harga akhir bergantung pada bilik, tempoh dan rawatan"
+        ]
+      ]
     },
     {
       "name": "Byond28 Confinement Care",
@@ -224,7 +286,14 @@
       "source_url": "https://byond28.com.my/",
       "checked": "2026-11-26",
       "caveat_en": "The stay length isn't stated next to the price - confirm it's 28 days.",
-      "caveat_ms": "Tempoh penginapan tidak dinyatakan bersama harga - sahkan sama ada 28 hari."
+      "caveat_ms": "Tempoh penginapan tidak dinyatakan bersama harga - sahkan sama ada 28 hari.",
+      "detail": [
+        [
+          "❔",
+          "The stay length isn't stated next to the price - confirm it's 28 days",
+          "Tempoh penginapan tidak dinyatakan bersama harga - sahkan sama ada 28 hari"
+        ]
+      ]
     },
     {
       "name": "Harvest Confinement Centre (Johor Bahru)",
@@ -246,7 +315,14 @@
       "source_url": "https://harvestconfinement.com.my/johor-bahru/",
       "checked": "2026-11-26",
       "caveat_en": "'From' price - the exact price is confirmed on WhatsApp.",
-      "caveat_ms": "Harga 'dari' - harga tepat disahkan melalui WhatsApp."
+      "caveat_ms": "Harga 'dari' - harga tepat disahkan melalui WhatsApp.",
+      "detail": [
+        [
+          "💬",
+          "'From' price - the exact price is confirmed on WhatsApp",
+          "Harga 'dari' - harga tepat disahkan melalui WhatsApp"
+        ]
+      ]
     },
     {
       "name": "Harvest Confinement Centre (Kulai & Senai)",
@@ -268,7 +344,14 @@
       "source_url": "https://harvestconfinement.com.my/kulai/",
       "checked": "2026-11-26",
       "caveat_en": "'From' price - the exact price is confirmed on WhatsApp.",
-      "caveat_ms": "Harga 'dari' - harga tepat disahkan melalui WhatsApp."
+      "caveat_ms": "Harga 'dari' - harga tepat disahkan melalui WhatsApp.",
+      "detail": [
+        [
+          "💬",
+          "'From' price - the exact price is confirmed on WhatsApp",
+          "Harga 'dari' - harga tepat disahkan melalui WhatsApp"
+        ]
+      ]
     },
     {
       "name": "Carnation Confinement Home",
@@ -290,7 +373,19 @@
       "source_url": "https://www.carnation-confinement.com/penang-confinement-center-packages.html",
       "checked": "2026-11-26",
       "caveat_en": "Stay length isn't stated on the price page - confirm it. Dad can stay overnight in every room except the cheapest.",
-      "caveat_ms": "Tempoh tidak dinyatakan di halaman harga - sahkan. Bapa boleh bermalam di semua bilik kecuali yang termurah."
+      "caveat_ms": "Tempoh tidak dinyatakan di halaman harga - sahkan. Bapa boleh bermalam di semua bilik kecuali yang termurah.",
+      "detail": [
+        [
+          "❔",
+          "Stay length isn't stated on the price page - confirm it",
+          "Tempoh tidak dinyatakan di halaman harga - sahkan"
+        ],
+        [
+          "👨",
+          "Dad can stay overnight in every room except the cheapest",
+          "Bapa boleh bermalam di semua bilik kecuali yang termurah"
+        ]
+      ]
     }
   ],
   "home_care": [
@@ -497,7 +592,24 @@
       "note_en": "Confinement lady at home from RM1,300 for 7 days. Also a confinement stay at a hotel from RM4,500 for 7 days. Ask about transport costs to your area.",
       "note_ms": "Penjaga pantang di rumah dari RM1,300 untuk 7 hari. Juga pantang di hotel dari RM4,500 untuk 7 hari. Tanya kos pengangkutan ke kawasan anda.",
       "source_url": "https://lavenderconfinementcare.com/services/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏠",
+          "Confinement lady at home: from RM1,300 for 7 days",
+          "Penjaga pantang di rumah: dari RM1,300 untuk 7 hari"
+        ],
+        [
+          "🏨",
+          "Also a confinement stay at a hotel: from RM4,500 for 7 days",
+          "Juga pantang di hotel: dari RM4,500 untuk 7 hari"
+        ],
+        [
+          "🚗",
+          "Ask about transport costs to your area",
+          "Tanya kos pengangkutan ke kawasan anda"
+        ]
+      ]
     }
   ],
   "centres_ask": [
