@@ -320,6 +320,50 @@ NHS_MMR = "https://www.nhs.uk/vaccinations/mmr-vaccine/"
 NHS_CHICKENPOX = "https://www.nhs.uk/conditions/chickenpox/"
 # NOT used: papaya-leaf juice for dengue platelets (trials mixed; no KKM statement found); cold drinks or ice cream cause
 #   coughs and colds (no official page addresses it directly); food rules during chickenpox.
+
+# --- Child safety 'Myths & facts' tab on safety.html (3 Dec 2026, owner: "do the same myths card for safety. do all").
+# All read 3 Dec 2026:
+# - Pregnancy, Birth and Baby (healthdirect, Australian Government) 'Car safety for babies' (last reviewed Sep 2023): never
+#   leave your baby or child unattended in a car - temperature can climb to dangerous levels, heatstroke, dehydration and
+#   organ damage "within minutes, even on cool days". NB the same page allows an under-1 on an adult's lap in the back of a
+#   taxi "if you have no choice" (Australian rule) - so no 'holding baby on your lap' row.
+PBB_CAR = "https://www.pregnancybirthbaby.org.au/parenting-and-family/family-safety/car-safety-for-babies"
+# - Better Health Channel (Victorian Government) 'Child safety in the car' (reviewed 3 Sep 2024): never leave a baby or child
+#   alone in a car, even in mild weather; dangerous to leave children unattended "even for a short time".
+BH_CAR = "https://www.betterhealth.vic.gov.au/health/healthyliving/child-safety-in-the-car"
+# - NHS SIDS (t4.SIDS, reviewed 25 Nov 2025): ok to fall asleep in a car seat while travelling, take the baby out as soon
+#   as you get to where you're going.
+# - NHS 'Baby and toddler safety' (reviewed 19 Feb 2026): car seats and bouncing cradles on the floor, not a table or
+#   worktop; babies can drown in 5 cm of water, often silent; stay the whole time even with an older sibling in the bath;
+#   a bath seat is not a safety device; empty the bath; button batteries cause severe internal burns if swallowed; magnets
+#   can stick together in the intestines; medicines (paracetamol, ibuprofen) the most common cause of hospital admissions
+#   for poisoning in under-5s - lock away or high up out of reach and sight; cleaning products high up; blind and curtain
+#   cords tied up out of reach.
+NHS_SAFETY = "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"
+# - NHS 'Burns and scalds' (reviewed 31 Mar 2026): cool running water 20 minutes, within 3 hours; remove clothing or
+#   jewellery near it but not anything stuck; cling film laid over, not wrapped; "do not put any creams, oils or butter";
+#   999/A&E if very large or deep, on face, genitals or bottom, or caused by acid/chemical or electricity.
+NHS_BURNS = "https://www.nhs.uk/conditions/burns-and-scalds/"
+# - NHS 'Nosebleed' (reviewed 5 Dec 2023): sit down, lean forward, head tilted forward, mouth open; pinch just above the
+#   nostrils 10-15 minutes; GP if it lasts longer than 10-15 minutes.
+NHS_NOSEBLEED = "https://www.nhs.uk/conditions/nosebleed/"
+# - NHS 'Poisoning' (reviewed 12 Jun 2025): 999/A&E if a child may have swallowed something harmful, or not sure; "do not try
+#   to make someone sick ... they could choke and stop breathing"; "do not give the person anything to eat or drink"; take
+#   the packaging to show doctors.
+NHS_POISONING = "https://www.nhs.uk/conditions/poisoning/"
+# - NHS 'How to stop a child from choking' (reviewed 28 Oct 2024): remove it only if you can see it; "Don't poke blindly or
+#   repeatedly with your fingers" - could push it further in.
+NHS_CHOKING = "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"
+# - NHS 'Head injury and concussion' (reviewed 29 May 2025): "you or your child do not need to stay awake if you're tired";
+#   an adult stays with them at least the first 24 hours; 999 if cannot stay awake or keep eyes open, fit, fell more than
+#   1 metre or 5 stairs, clear fluid from ears or nose, under 1 with a bruise, swelling or large cut on the head (and more);
+#   urgent advice (111) if being sick or dizzy.
+NHS_HEAD_INJURY = "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+# - JPJ Child Restraint System FAQ: compulsory for every child passenger under 12, under 36 kg and under 136 cm.
+JPJ_CRS = "https://www.jpj.gov.my/en/child-restraint-system-crs/"
+# NOT used: holding a baby on your lap in the car (no Malaysian page says it; the Australian govt page allows it in a taxi
+#   with no choice); toothpaste / kicap / ice on burns (current NHS page names only creams, oils and butter); a key or
+#   cold spoon on the neck for a nosebleed.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

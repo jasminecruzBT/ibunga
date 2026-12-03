@@ -3261,6 +3261,70 @@ def illness_myths(x):
 <p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever, cough syrup & more: baby health beliefs", "Demam, ubat batuk & lain-lain: kepercayaan kesihatan bayi")} →</a></p></section>"""
 
 
+def safety_myths(x):
+    """Child safety > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    Sources + quotes in content/topics4.py above NHS_BURNS."""
+    S = {
+        "pbbcar": (x("Pregnancy, Birth and Baby (Australian govt): car safety", "Pregnancy, Birth and Baby (kerajaan Australia): keselamatan dalam kereta"), t4.PBB_CAR),
+        "bhcar": (x("Better Health Channel (Victorian govt): children in cars", "Better Health Channel (kerajaan Victoria): kanak-kanak dalam kereta"), t4.BH_CAR),
+        "sids": (x("NHS: SIDS", "NHS: SIDS (sindrom kematian mengejut bayi)"), t4.SIDS),
+        "safe": (x("NHS: baby and toddler safety", "NHS: keselamatan bayi dan kanak-kanak kecil"), t4.NHS_SAFETY),
+        "burn": (x("NHS: burns and scalds", "NHS: melecur"), t4.NHS_BURNS),
+        "nose": (x("NHS: nosebleeds", "NHS: hidung berdarah"), t4.NHS_NOSEBLEED),
+        "poison": (x("NHS: poisoning", "NHS: keracunan"), t4.NHS_POISONING),
+        "choke": (x("NHS: choking", "NHS: tercekik"), t4.NHS_CHOKING),
+        "head": (x("NHS: head injury", "NHS: kecederaan kepala"), t4.NHS_HEAD_INJURY),
+        "jpj": ("JPJ", t4.JPJ_CRS),
+    }
+    rows = [
+        ("🚗", "no", x("'It's just a quick errand - baby will be fine waiting in the car'", "'Sekejap je - anak boleh tunggu dalam kereta'"),
+         x("Never leave your baby or child alone in a car, even for a few minutes. The temperature inside a car can climb to dangerous levels within minutes, even on a cool day, putting a child at risk of heatstroke, dehydration and organ damage. Take your child with you, every time.",
+           "Jangan sekali-kali tinggalkan bayi atau anak seorang diri dalam kereta, walaupun beberapa minit. Suhu di dalam kereta boleh naik ke tahap berbahaya dalam masa beberapa minit sahaja, walaupun cuaca tidak panas, dan anak berisiko mengalami strok haba, dehidrasi dan kerosakan organ. Bawa anak bersama anda, setiap kali."),
+         ["pbbcar", "bhcar"]),
+        ("💺", "no", x("'Let baby sleep on in the car seat once you're home'", "'Biarkan bayi terus tidur dalam kerusi kereta bila sampai di rumah'"),
+         x("It's fine for your baby to fall asleep in the car seat while you're driving, but take them out as soon as you arrive and lay them on their back in their own cot. And always put a car seat or bouncer on the floor, never on a table or counter - a wriggling baby can tip it over the edge.",
+           "Tidak mengapa jika bayi tertidur dalam kerusi kereta semasa dalam perjalanan, tetapi keluarkan dia sebaik sahaja sampai dan baringkan dia telentang di katilnya sendiri. Letak kerusi kereta atau kerusi buai (bouncer) di atas lantai sahaja, bukan di atas meja atau kabinet - bayi yang menggeliat boleh menyebabkannya terjatuh dari tepi."),
+         ["sids", "safe"]),
+        ("🛁", "no", x("'A bath seat, or an older brother or sister, can keep an eye on baby in the bath'", "'Kerusi mandi, atau abang dan kakak, boleh tengokkan bayi dalam tab mandi'"),
+         x("A bath seat isn't a safety device. Babies can drown in just 5 cm of water, and drowning is often silent - you may not hear any splashing or struggle. Stay with your baby the whole time, even if an older brother or sister is in the bath too, and empty the bath straight after.",
+           "Kerusi mandi bukan alat keselamatan. Bayi boleh lemas dalam air sedalam 5 cm sahaja, dan lemas selalunya berlaku tanpa bunyi - anda mungkin tidak dengar sebarang kocakan atau rontaan. Sentiasa bersama bayi sepanjang masa, walaupun abang atau kakaknya turut berada dalam tab mandi, dan kosongkan tab mandi sebaik sahaja selesai."),
+         ["safe"]),
+        ("🔥", "no", x("'Put oil or butter on a burn'", "'Sapu minyak atau mentega pada kulit yang melecur'"),
+         x("Don't put any creams, oils or butter on a burn or scald. Hold it under cool running water for 20 minutes, as soon as you can. Take off clothing or jewellery near the burn, but not anything stuck to the skin, then lay cling film over it loosely - don't wrap it round. Go to hospital or call 999 if the burn is large or deep, on the face, private parts or bottom, or caused by a chemical or electricity.",
+           "Jangan sapu sebarang krim, minyak atau mentega pada kulit yang melecur atau terkena air panas. Letakkan bahagian itu di bawah air paip sejuk yang mengalir selama 20 minit, secepat mungkin. Tanggalkan pakaian atau barang kemas berhampiran, tetapi bukan yang melekat pada kulit, kemudian tutup dengan plastik pembalut makanan secara longgar - jangan dililit. Pergi ke hospital atau hubungi 999 jika lecur itu besar atau dalam, di muka, kemaluan atau punggung, atau disebabkan bahan kimia atau elektrik."),
+         ["burn"]),
+        ("👃", "no", x("'Tilt the head back to stop a nosebleed'", "'Dongakkan kepala untuk hentikan hidung berdarah'"),
+         x("Sit your child down and have them lean forward, with their head tilted forward and mouth open. Pinch the nose just above the nostrils for 10 to 15 minutes. See a doctor if the bleeding goes on longer than that.",
+           "Dudukkan anak dan suruh dia condong ke hadapan, dengan kepala ditundukkan dan mulut terbuka. Picit hidungnya betul-betul di atas lubang hidung selama 10 hingga 15 minit. Jumpa doktor jika darah masih keluar selepas tempoh itu."),
+         ["nose"]),
+        ("🧪", "no", x("'Make them vomit, or give milk, after swallowing something harmful'", "'Paksa muntah, atau beri susu, bila anak tertelan bahan berbahaya'"),
+         x("Don't try to make your child sick - they could choke and stop breathing - and don't give them anything to eat or drink. Go to hospital or call 999 straight away, even if you're not sure it's harmful. Take the packet, bottle or medicine with you so the doctors can see what it was.",
+           "Jangan cuba memaksa anak muntah - dia boleh tercekik dan berhenti bernafas - dan jangan beri dia apa-apa untuk dimakan atau diminum. Pergi ke hospital atau hubungi 999 segera, walaupun anda tidak pasti bahan itu berbahaya. Bawa bungkusan, botol atau ubat itu bersama supaya doktor dapat melihat apa yang tertelan."),
+         ["poison"]),
+        ("🔋", "no", x("'A swallowed button battery or magnet will just come out in the poo'", "'Bateri butang atau magnet yang tertelan akan keluar sendiri bersama najis'"),
+         x("A swallowed button battery can cause severe burns inside the body, and small magnets can stick together inside a child's intestines. If you think your child has swallowed one, go to hospital straight away. Keep button batteries and magnetic toys with small pieces well away from small children.",
+           "Bateri butang yang tertelan boleh menyebabkan lecur teruk di dalam badan, dan magnet kecil boleh melekat antara satu sama lain di dalam usus anak. Jika anda rasa anak tertelan salah satunya, pergi ke hospital segera. Jauhkan bateri butang dan mainan magnet yang ada bahagian kecil daripada kanak-kanak."),
+         ["safe", "poison"]),
+        ("🤞", "no", x("'Hook a finger into baby's mouth to pull out what they're choking on'", "'Korek mulut bayi dengan jari untuk keluarkan benda yang menyebabkan tercekik'"),
+         x("Only take the object out if you can see it. Don't poke blindly, or again and again, with your fingers - you could push it further in and make it harder to get out. Use back blows and chest thrusts instead (see the Choking tab), and call 999 if it doesn't come out.",
+           "Keluarkan benda itu hanya jika anda dapat melihatnya. Jangan korek secara membuta tuli atau berulang kali dengan jari - anda mungkin menolaknya lebih ke dalam dan menyukarkannya untuk dikeluarkan. Sebaliknya, beri tepukan belakang dan tekanan dada (lihat tab Tercekik), dan hubungi 999 jika benda itu tidak keluar."),
+         ["choke"]),
+        ("🤕", "no", x("'Don't let a child sleep after a bump on the head'", "'Jangan biar anak tidur selepas kepalanya terhantuk'"),
+         x("Your child doesn't need to stay awake if they're tired - but an adult should stay with them for at least the first 24 hours. Call 999 if they can't stay awake or keep their eyes open, have a fit, fell from higher than 1 metre or 5 stairs, or have clear fluid coming from the ears or nose - or if a baby under 1 has a bruise, swelling or large cut on the head. See a doctor quickly if they're being sick or seem dizzy.",
+           "Anak tidak perlu dipaksa berjaga jika dia letih - tetapi orang dewasa perlu sentiasa bersamanya sekurang-kurangnya 24 jam pertama. Hubungi 999 jika dia tidak dapat berjaga atau membuka mata, sawan, jatuh dari tempat lebih tinggi daripada 1 meter atau 5 anak tangga, atau ada cecair jernih keluar dari telinga atau hidung - atau jika bayi bawah 1 tahun ada lebam, bengkak atau luka besar di kepala. Segera jumpa doktor jika dia muntah atau kelihatan pening."),
+         ["head"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Lock all medicines away, or keep them high up out of reach and sight - medicines are the most common cause of poisoning in children under 5. Keep cleaning products high up too, tie blind and curtain cords up out of reach, and use the car seat on every trip, however short.",
+           "Simpan semua ubat di tempat berkunci, atau di tempat tinggi yang tidak dapat dicapai dan dilihat anak - ubat ialah punca keracunan paling biasa dalam kalangan kanak-kanak bawah 5 tahun. Simpan bahan pencuci di tempat tinggi juga, ikat tali bidai dan langsir jauh dari capaian, dan guna kerusi keselamatan kereta dalam setiap perjalanan, walaupun dekat."),
+         ["safe", "jpj"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Safety beliefs: what doctors say", "Kepercayaan tentang keselamatan: apa kata doktor")}</h2>
+<p>{x("Some old habits can put a child in danger. Here's what doctors and safety experts say about the common ones, and why. Tap a source to read it yourself.", "Sesetengah kebiasaan lama boleh membahayakan anak. Ini kata doktor dan pakar keselamatan tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("In an emergency, call 999 first.", "Dalam kecemasan, hubungi 999 dahulu.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="#choke">🆘 {x("Choking first aid", "Pertolongan cemas tercekik")} →</a> <a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever fits, baby walkers & more", "Sawan demam, baby walker & lain-lain")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3658,6 +3722,7 @@ def p_safety(lang):
         ("car", "🚗", "Car seats", "Kerusi keselamatan kereta", x("The law since 2020", "Undang-undang sejak 2020"), "", "", False),
         ("home", "🏠", "At home", "Di rumah", x("Falls, burns, water", "Jatuh, melecur, air"), "", "", False),
         ("choke", "🆘", "Choking", "Tercekik", x("Baby under 1", "Bayi bawah 1 tahun"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to check?", "Apa yang anda mahu semak?"))
     body = f"""
 {page_head(x, "🛡️", "t-safety", x("Mum & kids", "Ibu & anak"), x("Child safety", "Keselamatan kanak-kanak"),
@@ -3687,9 +3752,11 @@ def p_safety(lang):
 <li>{x("Chest thrusts: turn your baby face up. Put 2 fingers in the middle of the chest, just below the nipple line, and give up to 5 sharp pushes.", "Tekanan dada: telentangkan bayi. Letak 2 jari di tengah dada, betul-betul di bawah garisan puting, dan beri sehingga 5 tekanan pantas.")}</li>
 <li>{x("Repeat. Call 999 if the object doesn't come out. If your baby becomes unresponsive, call 999 and start CPR.", "Ulang. Hubungi 999 jika benda itu tidak keluar. Jika bayi tidak memberi respons, hubungi 999 dan mulakan CPR.")}</li></ol>
 <p class="small muted">{x("A first aid course teaches you this hands-on - worth doing before your baby starts eating solids.", "Kursus pertolongan cemas mengajar cara ini secara praktikal - elok dihadiri sebelum bayi mula makan makanan pejal.")}</p></section>''')}
+{tabpanel("sf", "myths", safety_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [("JPJ", "https://www.jpj.gov.my/en/child-restraint-system-crs/"), ("KPWKM", "https://www.kpwkm.gov.my/uploads/content-downloads/file_20250105145431.pdf"),
-              ("NHS: baby safety", "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"), ("NHS: choking", "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/")])}
+              ("NHS: baby safety", "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"), ("NHS: choking", "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"),
+              (x("NHS: burns", "NHS: melecur"), t4.NHS_BURNS), (x("NHS: poisoning", "NHS: keracunan"), t4.NHS_POISONING), (x("NHS: head injury", "NHS: kecederaan kepala"), t4.NHS_HEAD_INJURY)])}
 """
     write_page(lang, "safety.html", x("Child car seat law Malaysia, home safety & choking", "Undang-undang kerusi keselamatan kanak-kanak, keselamatan rumah & tercekik"),
                x("Malaysia's child car seat rules (JPJ), never leaving a child in a car, baby-proofing your home, and first aid for a choking baby.",
