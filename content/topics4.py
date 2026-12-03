@@ -454,6 +454,26 @@ NHS_PND = "https://www.nhs.uk/mental-health/conditions/post-natal-depression/ove
 NHS_PSYCHOSIS = "https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/"
 # NOT used: meroyan as spirit disturbance (gangguan) - no official health page addresses that belief; the card describes
 #   the symptoms medically instead, without naming or judging the belief.
+
+# --- Fertility 'Myths & facts' card on fertility.html (3 Dec 2026, owner: "do all"). No tabs: section id="myths".
+# All NHS, read 3 Dec 2026:
+# - 'Trying to get pregnant' (reviewed 2 Jun 2026): 39 or under, sex without contraception every 2-3 days - likely pregnant
+#   within a year; more likely around ovulation, about 14 days before the next period; vitamins incl. vitamin D and folic
+#   acid, stop smoking, no alcohol, healthy diet, weight too low or too high can make it harder; MMR first; STI tests if
+#   needed; see a GP if you or your partner take prescribed/over-the-counter medicine or any herbal remedies; don't stop
+#   prescribed medicine before talking to the GP; GP may refer you and your partner for tests.
+NHS_TTC = "https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/"
+# - 'Periods and fertility in the menstrual cycle' (reviewed 5 Jan 2023): sperm can survive in the fallopian tubes up to 7 days.
+NHS_FERTILE_CYCLE = "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"
+# - 'Infertility' (reviewed 9 Aug 2023): more than 8 out of 10 couples (woman under 40) conceive naturally within a year with
+#   regular sex every 2 or 3 days; see a GP after a year; women 36 and over, or aware of a fertility problem, sooner.
+NHS_INFERTILITY = "https://www.nhs.uk/conditions/infertility/"
+# - 'Infertility: causes': causes in women and in men; common male cause poor-quality semen (low count, poor movement,
+#   abnormal shape); scrotal temperature linked to reduced semen quality "but it's uncertain whether wearing loose-fitting
+#   underwear improves fertility"; long-term/high-dose NSAIDs can make it harder to conceive; fertility declines with age.
+NHS_INF_CAUSES = "https://www.nhs.uk/conditions/infertility/causes/"
+# NOT used: lying with legs raised after sex; 'you can't get pregnant during your period' (not stated on the pages read);
+#   makjun / traditional fertility tonics by name.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

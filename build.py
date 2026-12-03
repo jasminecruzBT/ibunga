@@ -1084,8 +1084,10 @@ def p_fertility(lang):
 <li>{x("Track a few cycles: if yours vary a lot, the dates here will too.", "Catat beberapa kitaran: jika kitaran anda banyak berubah, tarikh di sini juga berubah.")}</li>
 <li>{x("See a doctor if you haven't conceived after a year of trying (or 6 months if you're 35 or older).", "Jumpa doktor jika belum hamil selepas setahun mencuba (atau 6 bulan jika berumur 35 tahun ke atas).")}</li>
 </ul></details>
+{fertility_myths(x)}
 {src_line(x, [("NHS: periods", "https://www.nhs.uk/conditions/periods/"), ("NHS: fertility in the menstrual cycle", "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/"),
-              ("NHS: heavy periods", "https://www.nhs.uk/conditions/heavy-periods/"), ("UHCW NHS fertility booklet", "https://www.uhcw.nhs.uk/clientfiles/files/IVF/patient%20info%20booklet%20(GEN-PI-000014V6).pdf")])}
+              ("NHS: heavy periods", "https://www.nhs.uk/conditions/heavy-periods/"), ("UHCW NHS fertility booklet", "https://www.uhcw.nhs.uk/clientfiles/files/IVF/patient%20info%20booklet%20(GEN-PI-000014V6).pdf"),
+              (x("NHS: trying to get pregnant", "NHS: cuba untuk hamil"), t4.NHS_TTC), (x("NHS: infertility", "NHS: masalah kesuburan"), t4.NHS_INFERTILITY)])}
 """
     write_page(lang, "fertility.html", x("Fertile days & ovulation calculator", "Kalkulator hari subur & ovulasi"),
                x("Free fertile days and ovulation calculator: find your most fertile days, likely ovulation and next period.",
@@ -3521,6 +3523,47 @@ def feelings_myths(x):
 <p>{x("Some beliefs stop mums getting help when they need it. Here's what doctors say, and why. Tap a source to read it yourself.", "Sesetengah kepercayaan menghalang ibu mendapatkan bantuan apabila perlu. Ini kata doktor, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("You don't have to cope alone. Talian HEAL 15555, your klinik kesihatan, or 999 in an emergency.", "Anda tidak perlu menghadapinya seorang diri. Talian HEAL 15555, klinik kesihatan, atau 999 jika kecemasan.")}</strong></p></section>"""
+
+
+def fertility_myths(x):
+    """Fertile days page > 'Myths & facts' card (3 Dec 2026, owner: 'do the same myths card for safety. do all').
+    The page has no tabs, so the card is a section with id="myths". Sources + quotes in content/topics4.py above NHS_TTC."""
+    S = {
+        "ttc": (x("NHS: trying to get pregnant", "NHS: cuba untuk hamil"), t4.NHS_TTC),
+        "cycle": (x("NHS: fertility in the menstrual cycle", "NHS: kesuburan dalam kitaran haid"), t4.NHS_FERTILE_CYCLE),
+        "inf": (x("NHS: infertility", "NHS: masalah kesuburan"), t4.NHS_INFERTILITY),
+        "causes": (x("NHS: causes of infertility", "NHS: punca masalah kesuburan"), t4.NHS_INF_CAUSES),
+    }
+    rows = [
+        ("🎯", "no", x("'Only have sex on the day you ovulate'", "'Bersama hanya pada hari ovulasi'"),
+         x("You're most likely to get pregnant around ovulation - usually about 14 days before your next period, depending on your cycle. But sperm can survive inside you for up to 7 days, so having sex every 2 to 3 days, as the NHS suggests, means you don't need to pinpoint the exact day.",
+           "Peluang hamil paling tinggi sekitar waktu ovulasi - biasanya lebih kurang 14 hari sebelum haid seterusnya, bergantung pada kitaran anda. Tetapi sperma boleh hidup di dalam badan sehingga 7 hari, jadi bersama setiap 2 hingga 3 hari, seperti yang disarankan NHS, bermakna anda tidak perlu meneka hari yang tepat."),
+         ["ttc", "cycle"]),
+        ("⏳", "no", x("'If you're not pregnant after a few months, something is wrong'", "'Kalau tak hamil selepas beberapa bulan, mesti ada masalah'"),
+         x("It can take a while. More than 8 in 10 couples, where the woman is under 40, get pregnant naturally within a year if they have sex every 2 or 3 days without contraception. See a doctor if it hasn't happened after a year - or sooner if you're 36 or older, or know of a possible fertility problem.",
+           "Ia boleh mengambil masa. Lebih daripada 8 dalam 10 pasangan, yang isterinya berumur bawah 40 tahun, hamil secara semula jadi dalam masa setahun jika bersama setiap 2 atau 3 hari tanpa perancang. Jumpa doktor jika belum hamil selepas setahun - atau lebih awal jika anda berumur 36 tahun ke atas, atau tahu ada kemungkinan masalah kesuburan."),
+         ["inf"]),
+        ("👫", "no", x("'If a couple can't conceive, it's the wife's problem'", "'Kalau susah dapat anak, masalahnya pada isteri'"),
+         x("Fertility problems can come from either partner. One common cause in men is poor-quality semen - too few sperm, or sperm that don't move or aren't shaped properly. That's why a doctor will usually test both of you.",
+           "Masalah kesuburan boleh datang daripada suami atau isteri. Salah satu punca biasa pada lelaki ialah kualiti air mani yang rendah - sperma terlalu sedikit, atau sperma yang tidak bergerak dengan baik atau bentuknya tidak normal. Sebab itu doktor biasanya akan memeriksa kedua-dua suami dan isteri."),
+         ["causes", "ttc"]),
+        ("🌿", "care", x("'Jamu and herbal remedies are safe to take while trying for a baby'", "'Jamu dan ubat herba selamat diambil semasa merancang kehamilan'"),
+         x("The NHS asks couples trying for a baby to talk to a doctor if either of them takes herbal remedies, as well as any prescribed or over-the-counter medicine. Don't stop a prescribed medicine on your own, though - talk to your doctor first about the safest option.",
+           "NHS menasihatkan pasangan yang merancang kehamilan supaya berjumpa doktor jika salah seorang daripada mereka mengambil ubat herba, serta apa-apa ubat preskripsi atau ubat yang dibeli sendiri. Namun, jangan berhenti mengambil ubat yang diberi doktor tanpa berbincang dahulu tentang pilihan paling selamat."),
+         ["ttc"]),
+        ("🩲", "info", x("'Tight underwear makes men infertile'", "'Seluar dalam ketat menyebabkan lelaki mandul'"),
+         x("A hotter scrotum is linked to lower-quality semen, but it's not certain that switching to loose-fitting underwear improves fertility. If you've been trying for a year, it's better for both of you to get checked.",
+           "Suhu skrotum yang lebih panas dikaitkan dengan kualiti air mani yang lebih rendah, tetapi belum pasti sama ada menukar kepada seluar dalam longgar dapat meningkatkan kesuburan. Jika sudah mencuba selama setahun, lebih baik kedua-dua suami dan isteri diperiksa."),
+         ["causes", "inf"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Take folic acid and vitamin D, stop smoking, avoid alcohol, eat a healthy diet and aim for a healthy weight - being very underweight or overweight can make it harder to get pregnant. Get your MMR (measles, mumps and rubella) vaccine first if you haven't had it, and get checked for infections passed on through sex if you think either of you might have one.",
+           "Ambil asid folik dan vitamin D, berhenti merokok, elakkan alkohol, makan makanan yang sihat dan cuba capai berat badan yang sihat - berat badan terlalu rendah atau terlalu tinggi boleh menyukarkan kehamilan. Ambil vaksin MMR (campak, beguk dan rubela) dahulu jika belum pernah, dan buat ujian jangkitan kelamin jika anda rasa salah seorang daripada anda mungkin dijangkiti."),
+         ["ttc"]),
+    ]
+    return f"""<section class="card" id="myths"><h2>🧐 {x("Fertility beliefs: what doctors say", "Kepercayaan tentang kesuburan: apa kata doktor")}</h2>
+<p>{x("Trying for a baby comes with a lot of advice. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Bila merancang kehamilan, banyak nasihat yang diterima. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Worried? See a doctor together - fertility checks are for both of you.", "Bimbang? Jumpa doktor bersama-sama - pemeriksaan kesuburan untuk suami dan isteri.")}</strong></p></section>"""
 
 
 def jaundice_remedies(x):
