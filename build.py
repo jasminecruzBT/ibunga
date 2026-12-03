@@ -2647,12 +2647,82 @@ def p_aqiqah(lang):
                body)
 
 
+def myklinik(x):
+    """'My klinik's number' card (3 Dec 2026): the name + number are saved on this phone only (localStorage tm_klinik) and
+    then shown as a one-tap call button on every page that has this card. 'Scan the klinik card' reads a photo of a
+    klinik / appointment card ON THE PHONE (app.js myKlinik(): Tesseract.js from jsDelivr, loaded only when used) and
+    offers the phone numbers and klinik names it finds; nothing is uploaded. Messages for app.js sit in data-* attributes."""
+    msgs = {
+        "dflt": ("my klinik", "klinik saya"),
+        "bad": ("Please type the full phone number, e.g. 03-1234 5678.", "Sila taip nombor telefon yang lengkap, cth. 03-1234 5678."),
+        "reading": ("Reading the card on your phone... The first time, this downloads a free reading tool (about 7 MB), so it can take a minute.",
+                    "Membaca kad dalam telefon anda... Kali pertama, alat pembaca percuma (lebih kurang 7 MB) perlu dimuat turun dahulu, jadi mungkin ambil masa seminit."),
+        "check": ("Found it - check the number, then tap Save.", "Jumpa - semak nombornya, kemudian tekan Simpan."),
+        "more": ("Found more than one - tap the right one, then Save:", "Jumpa lebih daripada satu - pilih yang betul, kemudian Simpan:"),
+        "none": ("Couldn't find a phone number. Try again in bright light with the card flat and filling the photo - or just type it.",
+                 "Tidak jumpa nombor telefon. Cuba lagi dalam cahaya terang dengan kad rata dan memenuhi gambar - atau taip sendiri."),
+        "fail": ("Couldn't read the photo (no internet?). Please type the number instead.", "Tidak dapat membaca gambar (tiada internet?). Sila taip nombornya."),
+        "saved": ("Saved on this phone.", "Disimpan dalam telefon ini."),
+        "removed": ("Removed from this phone.", "Dibuang dari telefon ini."),
+    }
+    data = "".join(f' data-{k}="{esc(x(en, ms))}"' for k, (en, ms) in msgs.items())
+    return f"""<section class="card myk"{data}>
+<h2>📞 {x("My klinik's number", "Nombor klinik saya")}</h2>
+<div class="myk-show" hidden><a class="btn myk-call" href="tel:999"><span aria-hidden="true">📞</span> {x("Call", "Hubungi")} <span class="myk-name"></span></a>
+<p class="small muted myk-line"><span class="myk-num"></span> · <button type="button" class="link-btn myk-edit">{x("Change", "Tukar")}</button></p></div>
+<form class="myk-form" autocomplete="off" novalidate>
+<p class="hint">{x("Save your klinik's number here so you can call in one tap. It stays on this phone only. Type it in - or take a photo of your klinik card or appointment card and we'll read the number for you.",
+                   "Simpan nombor klinik anda di sini supaya boleh menelefon dengan satu sentuhan. Ia disimpan dalam telefon ini sahaja. Taip sendiri - atau ambil gambar kad klinik atau kad temu janji dan kami akan bacakan nombornya.")}</p>
+<label class="field">{x("Klinik or hospital name", "Nama klinik atau hospital")}<input name="name" maxlength="80" placeholder="{esc(x("e.g. Klinik Kesihatan Taman Desa", "cth. Klinik Kesihatan Taman Desa"))}"></label>
+<label class="field">{x("Phone number", "Nombor telefon")}<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="03-1234 5678"></label>
+<div class="myk-row"><button class="btn" type="submit">{x("Save", "Simpan")}</button>
+<label class="btn ghost myk-scan"><span aria-hidden="true">📷</span> {x("Scan the klinik card", "Imbas kad klinik")}<input type="file" accept="image/*"></label>
+<button type="button" class="link-btn myk-del" hidden>{x("Remove", "Buang")}</button></div>
+<p class="myk-status small" aria-live="polite"></p><div class="myk-picks"></div>
+</form>
+<p class="small muted myk-foot">{x("Don't know the number?", "Tidak tahu nombornya?")} <a href="https://www.google.com/maps/search/klinik+kesihatan" target="_blank" rel="noopener">{x("Find a klinik near you", "Cari klinik berdekatan")} ↗</a> · {x("Emergency", "Kecemasan")}: <a href="tel:999">999</a></p>
+</section>"""
+
+
+def jaundice_remedies(x):
+    """'Jemur' and other home remedies for jaundice: what doctors say (sources in content/topics4.py, 3 Dec 2026)."""
+    rows = [
+        ("☀️", "no", x("'Jemur' - putting baby in the morning sun", "'Jemur' - meletakkan bayi di bawah matahari pagi"),
+         x("Not a treatment. The Ministry of Health warns that keeping a baby in the morning sun for long can harm them, and UK guidelines say sunlight shouldn't be used to treat jaundice. At home there's no way to measure how much light is enough - the yellow can keep rising while your baby gets hot or sunburnt. In hospital, a measured blue light does this job safely.",
+           "Bukan rawatan. Kementerian Kesihatan mengingatkan bahawa menjemur bayi di bawah matahari pagi secara berterusan boleh membahayakan bayi, dan garis panduan UK menyatakan cahaya matahari tidak patut digunakan untuk merawat kuning. Di rumah, tiada cara untuk mengukur berapa banyak cahaya yang cukup - kuning boleh terus naik sementara bayi kepanasan atau kulitnya terbakar. Di hospital, cahaya biru yang diukur melakukan tugas ini dengan selamat.")),
+        ("🌤️", "info", x("'But the morning sun has vitamin D?'", "'Tapi matahari pagi ada vitamin D?'"),
+         x("Sunlight helps the skin make vitamin D - but that's a different thing, and it doesn't clear jaundice. Babies under 6 months should be kept out of direct strong sunlight. If you're worried about vitamin D, ask your klinik.",
+           "Cahaya matahari membantu kulit menghasilkan vitamin D - tetapi itu perkara lain, dan ia tidak menghilangkan kuning. Bayi bawah 6 bulan patut dijauhkan daripada cahaya matahari terik secara langsung. Jika risau tentang vitamin D, tanya klinik.")),
+        ("💧", "no", x("Plain water or glucose water", "Air kosong atau air glukosa"),
+         x("Don't. Babies under 6 months need only milk. Water fills their small tummy so they drink less milk - and frequent milk feeds are what help clear the yellow.",
+           "Jangan. Bayi bawah 6 bulan hanya perlukan susu. Air memenuhkan perut kecilnya sehingga dia kurang menyusu - sedangkan susuan yang kerap itulah yang membantu kuning hilang.")),
+        ("🤱", "no", x("Stopping breastfeeding", "Berhenti menyusu badan"),
+         x("Keep breastfeeding, 8 to 12 times a day. Some breastfed babies stay a little yellow for longer - that's usually harmless, as long as mum isn't taking traditional medicines. Still get it checked if the yellow lasts more than 2 weeks (3 weeks if your baby was premature).",
+           "Teruskan menyusu badan, 8 hingga 12 kali sehari. Sesetengah bayi yang menyusu badan kekal kekuningan sedikit lebih lama - biasanya tidak berbahaya, selagi ibu tidak mengambil ubat tradisional. Tetap dapatkan pemeriksaan jika kuning berlarutan lebih 2 minggu (3 minggu jika bayi pramatang).")),
+        ("🌿", "no", x("Herbs and traditional medicines - for baby, or for a breastfeeding mum", "Herba dan ubat tradisional - untuk bayi, atau untuk ibu yang menyusu"),
+         x("Don't give any to your baby, and ask a doctor before taking any yourself while breastfeeding. UK guidelines say traditional Chinese medicine shouldn't be used to treat jaundice, and some Chinese herbs are on the Ministry of Health's avoid list for G6PD deficiency.",
+           "Jangan beri apa-apa kepada bayi, dan tanya doktor dahulu sebelum mengambilnya sendiri semasa menyusu. Garis panduan UK menyatakan ubat tradisional Cina tidak patut digunakan untuk merawat kuning, dan sesetengah herba Cina tersenarai oleh Kementerian Kesihatan sebagai perlu dielakkan bagi kekurangan G6PD.")),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Feed often and wake a sleepy baby for feeds. Check the colour every day in daylight by a window - and let the klinik measure it. Looking isn't enough: only a quick light check on the skin or a blood test shows how high it is.",
+           "Susukan dengan kerap dan kejutkan bayi yang mengantuk untuk menyusu. Periksa warna kulit setiap hari dalam cahaya siang dekat tingkap - dan biar klinik mengukurnya. Melihat sahaja tidak cukup: hanya pemeriksaan cahaya pada kulit atau ujian darah yang dapat menunjukkan tahapnya.")),
+    ]
+    chip = {"no": x("✗ Not advised", "✗ Tidak digalakkan"), "info": x("ℹ The facts", "ℹ Faktanya"), "yes": x("✓ Do this", "✓ Lakukan")}
+    items = "".join(f'<li class="pt-{v}"><span class="pt-ico" aria-hidden="true">{ico}</span><h3>{esc(t)} <span class="vd {v}">{chip[v]}</span></h3><p>{esc(b)}</p></li>'
+                    for ico, v, t, b in rows)
+    return f"""<section class="card"><h2>🏠 {x("'Jemur' and other home remedies", "'Jemur' dan petua lain di rumah")}</h2>
+<p>{x("Family will share lots of advice. Here's what doctors say about the common ones.", "Keluarga akan berkongsi banyak petua. Ini kata doktor tentang yang biasa didengar.")}</p>
+<ul class="petua">{items}</ul>
+<p class="petua-go"><strong>{x("Whatever you try at home, still take your baby to the klinik to have the yellow checked.", "Apa pun yang dicuba di rumah, tetap bawa bayi ke klinik untuk memeriksa kuningnya.")}</strong></p>
+{photo_fold(x, "photo")}</section>"""
+
+
 def jaundice_panel(x):
     """Newborn care > Jaundice & G6PD tab (was its own page, jaundice.html, until 3 Dec 2026)."""
     urgent = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.JAUNDICE_URGENT)
     avoid = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.G6PD_AVOID)
     return f"""<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
 <p>{x("Your risk is higher if an older child had severe jaundice - tell the nurse.", "Risiko lebih tinggi jika anak sebelum ini pernah kuning teruk - beritahu jururawat.")}</p></aside>
+{myklinik(x)}
 <section class="card"><h2>🔍 {x("How to check for jaundice", "Cara memeriksa kuning (jaundis)")}</h2><ul>
 <li>{x("Look for yellow in the whites of the eyes, on the skin - it usually starts on the face and head, then spreads - and under the tongue or inside the cheeks.", "Lihat warna kuning pada bahagian putih mata, pada kulit - biasanya bermula di muka dan kepala, kemudian merebak - dan di bawah lidah atau di bahagian dalam pipi.")}</li>
 <li>{x("Check in bright light, for example by a window. Pressing gently on the tip of the nose or the forehead can make the yellow easier to see.", "Periksa dalam cahaya terang, contohnya dekat tingkap. Menekan perlahan-lahan hujung hidung atau dahi bayi boleh memudahkan warna kuning dilihat.")}</li>
@@ -2660,10 +2730,7 @@ def jaundice_panel(x):
 <li>{x("Most newborn jaundice is harmless: it's usually most noticeable around day 3 and gone in about 2 weeks.", "Kebanyakan kuning pada bayi baru lahir tidak berbahaya: biasanya paling ketara sekitar hari ke-3 dan hilang dalam lebih kurang 2 minggu.")}</li>
 <li>{x("Feed often - around 8 to 12 times a day - and wake a sleepy baby for feeds. It helps the jaundice clear faster.", "Susukan dengan kerap - lebih kurang 8 hingga 12 kali sehari - dan kejutkan bayi yang mengantuk untuk menyusu. Ini membantu kuning hilang lebih cepat.")}</li></ul>
 {photo_fold(x, "jaundice")}</section>
-<section class="card"><h2>☀️ {x("Don't 'sun' your baby to treat jaundice", "Jangan 'jemur' bayi untuk merawat kuning")}</h2>
-<p>{x("The Ministry of Health warns that keeping a baby out in the morning sun can harm them. Jaundice that needs treatment is treated in hospital under a special blue light (phototherapy).",
-     "Kementerian Kesihatan mengingatkan bahawa mendedahkan bayi kepada cahaya matahari pagi secara berterusan boleh membahayakan bayi. Kuning yang perlu dirawat akan dirawat di hospital di bawah cahaya biru khas (fototerapi).")}</p>
-{photo_fold(x, "photo")}</section>
+{jaundice_remedies(x)}
 <section class="card"><h2>🧬 G6PD</h2>
 <p>{x("Every baby born in Malaysia is tested for G6PD deficiency using blood from the umbilical cord. It's lifelong but doesn't affect growth - your child just needs to avoid some things that can break down red blood cells:",
      "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat. Ia kekal seumur hidup tetapi tidak menjejaskan tumbesaran - anak hanya perlu mengelakkan beberapa perkara yang boleh memecahkan sel darah merah:")}</p>
@@ -2925,6 +2992,7 @@ def p_babyhealth(lang):
            x("Fever, crying, poo, rashes and teething - what's normal and what isn't.", "Demam, menangis, najis, ruam dan tumbuh gigi - apa yang normal dan apa yang tidak."))}
 <aside class="box danger"><h2>{x("Go to hospital now, or call 999, if your baby has:", "Pergi ke hospital sekarang, atau hubungi 999, jika bayi anda:")}</h2><ul>{urgent}</ul>
 <p>{x("Trust your instinct - if you feel something is seriously wrong, get help.", "Percayai naluri anda - jika anda rasa ada sesuatu yang tidak kena, dapatkan bantuan.")}</p></aside>
+{myklinik(x)}
 {tabs}
 {tabpanel("bh", "fever", f'''<section class="card"><ul>
 <li>{x("A high temperature is 38°C or more. Measure it under the armpit with a digital thermometer.", "Suhu tinggi ialah 38°C atau lebih. Ukur di bawah ketiak dengan termometer digital.")}</li>
@@ -3218,7 +3286,7 @@ def p_newborn_care(lang):
 <details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary><p>{x("Milia - blocked oil glands. They clear up in a few weeks without treatment. Don't squeeze them.", "Milia - kelenjar minyak tersumbat. Ia hilang sendiri dalam beberapa minggu tanpa rawatan. Jangan picit.")}</p>{photo_fold(x, "milia")}</details>
 <details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary><p>{x("Tiny clear or red spots on the head, neck, upper chest and skin folds, from blocked sweat glands. It goes by itself - keep your baby cool and don't dress them too warmly or tightly.", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit akibat kelenjar peluh tersumbat. Ia hilang sendiri - pastikan bayi sejuk dan jangan pakaikan baju terlalu tebal atau ketat.")}</p>{photo_fold(x, "heatclear", "heatred")}</details>
 <details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary><p>{x("Mild cradle cap: rub in a little olive or coconut oil to soften it, then wash with a mild baby shampoo. Don't use a knitted cap. If it spreads over the body, see a doctor.", "Kerak kepala ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya, kemudian cuci dengan syampu bayi yang lembut. Jangan pakaikan topi kait. Jika merebak ke badan, jumpa doktor.")}</p>{photo_fold(x, "cradle")}</details>
-<details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary><p>{x("Septic spots - a skin infection, often in the neck, armpits or lower back. See your klinik; if there are many spots or your baby has a fever, go the same day.", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah. Jumpa klinik; jika banyak bintik atau bayi demam, pergi pada hari yang sama.")}</p></details>
+<details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary><p>{x("Septic spots - a skin infection, often in the neck, armpits or lower back. See your klinik; if there are many spots or your baby has a fever, go the same day.", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah. Jumpa klinik; jika banyak bintik atau bayi demam, pergi pada hari yang sama.")}</p>{photo_fold(x, "septic")}</details>
 <details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary><p>{x("Oral thrush - a yeast infection (milk wipes off, thrush doesn't). Your klinik can give antifungal drops. Mum's nipples may need treatment too.", "Kulat mulut (oral thrush) - jangkitan yis (sisa susu boleh dilap, kulat tidak). Klinik boleh memberi ubat titis antikulat. Puting ibu mungkin perlu dirawat juga.")}</p>{photo_fold(x, "thrush")}</details>
 </div>
 <p class="tool-links"><a class="btn ghost" href="baby-health.html#rash">🧷 {x("Nappy rash", "Ruam lampin")} →</a> <a class="btn ghost" href="#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a></p>''')}
@@ -3313,7 +3381,8 @@ def p_newborn_care(lang):
               (x("MyHEALTH: jaundice", "MyHEALTH: kekuningan"), "http://www.myhealth.gov.my/kekuningan-pada-bayi-baru-lahir/"),
               (x("MyHEALTH: G6PD screening", "MyHEALTH: saringan G6PD"), "http://www.myhealth.gov.my/en/g6pd-screening-newborn/"),
               (x("MyHEALTH: G6PD deficiency", "MyHEALTH: kekurangan G6PD"), "http://myhealth.moh.gov.my/en/g6pd-deficiency-2/"),
-              ("NHS: jaundice in babies", t4.JAUNDICE_NHS)])}
+              ("NHS: jaundice in babies", t4.JAUNDICE_NHS), ("NICE: jaundice in newborn babies", t4.NICE_JAUNDICE),
+              ("NHS: sun safety", t4.NHS_SUN)])}
 <p class="small muted">{x("Photos: Wikimedia Commons and open-access medical journals (shown from Open-i, US National Library of Medicine), free licences - the photographer or authors and the licence are under each photo.", "Foto: Wikimedia Commons dan jurnal perubatan akses terbuka (dipaparkan dari Open-i, Perpustakaan Perubatan Kebangsaan Amerika Syarikat), lesen bebas - nama jurugambar atau penulis dan lesen ada di bawah setiap foto.")}</p>
 """
     write_page(lang, "newborn-care.html", x("Newborn care: cord, bathing, jaundice, rashes, is this normal? & safe sleep", "Penjagaan bayi baru lahir: tali pusat, mandi, kuning, ruam, normal atau tidak & tidur selamat"),
@@ -3574,8 +3643,8 @@ def p_privacy(lang):
        "Cadangan yang dihantar melalui borang kami dikumpul oleh Google Forms. Tinggalkan e-mel hanya jika mahu balasan, dan jangan kongsi butiran perubatan di sana.")}</p>
 {forum_privacy}
 <h2>{x("Other sites", "Laman lain")}</h2>
-<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Real photos on the newborn care page load from Wikimedia Commons and from Open-i (US National Library of Medicine), only when you open them. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
-       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Gambar sebenar di halaman penjagaan bayi dimuatkan dari Wikimedia Commons dan Open-i (Perpustakaan Perubatan Kebangsaan Amerika Syarikat), hanya apabila anda membukanya. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
+<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Real photos on the newborn care page load from Wikimedia Commons and from Open-i (US National Library of Medicine), only when you open them. If you save your klinik's name and number, they stay on this phone. 'Scan the klinik card' reads your photo on this phone - the photo is not uploaded or kept; the first time, the free reading tool (Tesseract.js, about 7 MB) downloads from jsDelivr. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
+       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Gambar sebenar di halaman penjagaan bayi dimuatkan dari Wikimedia Commons dan Open-i (Perpustakaan Perubatan Kebangsaan Amerika Syarikat), hanya apabila anda membukanya. Jika anda menyimpan nama dan nombor klinik, ia kekal dalam telefon ini. 'Imbas kad klinik' membaca gambar anda dalam telefon ini - gambar tidak dimuat naik atau disimpan; kali pertama, alat pembaca percuma (Tesseract.js, lebih kurang 7 MB) dimuat turun dari jsDelivr. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
 <h2>{x("Contact", "Hubungi")}</h2>
 <p>{x("Questions about privacy? Write to", "Soalan tentang privasi? Tulis kepada")} {email}.</p>
 """

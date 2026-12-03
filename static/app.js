@@ -2045,6 +2045,117 @@
     });
   }
 
+  // ---------- "My klinik's number" (.myk cards, 3 Dec 2026): name + number saved on this phone (tm_klinik) and shown as a
+  // one-tap call button. "Scan the klinik card" reads a photo ON THE PHONE with Tesseract.js (loaded from jsDelivr only
+  // when used) and offers the phone numbers / klinik names it finds. The photo is never uploaded or kept.
+  var tessP = null;
+  function loadTess() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (!tessP) tessP = new Promise(function (ok, bad) {
+      var sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+      sc.onload = function () { window.Tesseract ? ok(window.Tesseract) : bad(new Error("no Tesseract")); };
+      sc.onerror = function () { tessP = null; sc.remove(); bad(new Error("load")); };
+      document.head.appendChild(sc);
+    });
+    return tessP;
+  }
+  function shrinkPhoto(file) {  // phone photos are huge: max 1600 px reads faster and steadier
+    return new Promise(function (ok) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); ok(cv);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok(file); };
+      img.src = url;
+    });
+  }
+  function telDigits(t) {  // "+60 3-1234 5678" -> "0312345678"
+    var d = String(t || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+    return /^60/.test(d) ? "0" + d.slice(2) : d;
+  }
+  function telPretty(d) {
+    if (/^01/.test(d)) return d.slice(0, 3) + "-" + d.slice(3, 6) + " " + d.slice(6);
+    if (/^08/.test(d)) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 2) + "-" + d.slice(2, d.length - 4) + " " + d.slice(-4);
+  }
+  // Malaysian phone numbers and klinik names in the text the reader found (fax numbers go last)
+  function cardInfo(text) {
+    var tels = [], names = [];
+    String(text || "").split(/\n+/).forEach(function (line) {
+      var fax = /fa[kx]s?\b/i.test(line), tel = /\btel|phone|no\.? ?tel|talian/i.test(line);
+      (line.match(/(?:\+?6\s*0|0)[\s\-.()]*[\dOoIl|](?:[\s\-.()]*[\dOoIl|]){6,10}/g) || []).forEach(function (m) {
+        var d = telDigits(m.replace(/[Oo]/g, "0").replace(/[Il|]/g, "1"));
+        if (/^0\d{8,10}$/.test(d) && !tels.some(function (t) { return t.d === d; })) tels.push({ d: d, rank: fax ? 2 : tel ? 0 : 1 });
+      });
+      var n = line.replace(/[^A-Za-z0-9 &().,'\/-]/g, " ").replace(/\s+/g, " ").trim();
+      if (/\b(klinik|clinic|hospital|poliklinik|pusat kesihatan|kk)\b/i.test(n) && n.length >= 6 && n.length <= 70 && names.indexOf(n) < 0) {
+        if (n === n.toUpperCase()) n = n.toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }).replace(/\bKk\b/g, "KK");
+        names.push(n);
+      }
+    });
+    tels.sort(function (a, b) { return a.rank - b.rank; });
+    return { tels: tels.map(function (t) { return telPretty(t.d); }).slice(0, 4), names: names.slice(0, 3) };
+  }
+  function myKlinik() {
+    var cards = $$(".myk"); if (!cards.length) return;
+    function show() {
+      var k = get("tm_klinik", null), on = !!(k && k.tel);
+      cards.forEach(function (c) {
+        $(".myk-show", c).hidden = !on; $(".myk-form", c).hidden = on; $(".myk-del", c).hidden = !on;
+        if (!on) return;
+        $(".myk-call", c).href = "tel:" + telDigits(k.tel);
+        $(".myk-name", c).textContent = k.name || c.getAttribute("data-dflt");
+        $(".myk-num", c).textContent = k.tel;
+        $("input[name=name]", c).value = k.name || ""; $("input[name=tel]", c).value = k.tel;
+      });
+    }
+    cards.forEach(function (c) {
+      var form = $(".myk-form", c), st = $(".myk-status", c), picks = $(".myk-picks", c), file = $(".myk-scan input", c);
+      var nameIn = $("input[name=name]", c), telIn = $("input[name=tel]", c);
+      function msg(k) { st.textContent = k ? c.getAttribute("data-" + k) : ""; }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = telDigits(telIn.value);
+        if (!/^0\d{8,10}$/.test(d)) { msg("bad"); telIn.focus(); return; }
+        set("tm_klinik", { name: nameIn.value.trim().slice(0, 80), tel: telIn.value.trim() });
+        picks.innerHTML = ""; msg(""); show();
+        cards.forEach(function (o) { $(".myk-line", o).setAttribute("data-just", "1"); });
+      });
+      $(".myk-edit", c).addEventListener("click", function () { $(".myk-show", c).hidden = true; form.hidden = false; msg(""); telIn.focus(); });
+      $(".myk-del", c).addEventListener("click", function () {
+        try { localStorage.removeItem("tm_klinik"); } catch (e) { /* private mode */ }
+        nameIn.value = ""; telIn.value = ""; picks.innerHTML = ""; show(); msg("removed");
+      });
+      picks.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-v]"); if (!b) return;
+        (b.getAttribute("data-f") === "tel" ? telIn : nameIn).value = b.getAttribute("data-v");
+        $$('button[data-f="' + b.getAttribute("data-f") + '"]', picks).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      });
+      file.addEventListener("change", function () {
+        var f = file.files && file.files[0]; file.value = ""; if (!f) return;
+        picks.innerHTML = ""; msg("reading"); c.classList.add("myk-busy");
+        loadTess().then(function (T) { return shrinkPhoto(f).then(function (img) { return T.recognize(img, "eng"); }); })
+          .then(function (r) {
+            var info = cardInfo(r && r.data && r.data.text);
+            if (info.names.length && !nameIn.value.trim()) nameIn.value = info.names[0];
+            if (!info.tels.length) { msg("none"); return; }
+            telIn.value = info.tels[0];
+            msg(info.tels.length > 1 || info.names.length > 1 ? "more" : "check");
+            var btn = function (f2, v, on) { return '<button type="button" class="myk-pick" data-f="' + f2 + '" data-v="' + esc(v) + '" aria-pressed="' + on + '">' + (f2 === "tel" ? "📞 " : "🏥 ") + esc(v) + "</button>"; };
+            picks.innerHTML = (info.tels.length > 1 ? info.tels.map(function (t, i) { return btn("tel", t, i === 0); }).join("") : "") +
+              (info.names.length > 1 ? info.names.map(function (n) { return btn("name", n, n === nameIn.value); }).join("") : "");
+            telIn.focus();
+          })
+          .catch(function () { msg("fail"); })
+          .then(function () { c.classList.remove("myk-busy"); });
+      });
+    });
+    show();
+  }
+
   // ---------- arriving from the site search (?find=words): open the tab and fold-outs holding the words,
   // scroll there and flash it. The ?find= is then removed from the address bar.
   function findHit() {
@@ -2101,5 +2212,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik();
 })();

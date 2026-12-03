@@ -17,12 +17,16 @@ Rules (agreed with the owner):
   on 3 Dec 2026. Only CC BY - the site carries ads, so no "NC" (non-commercial) licences. Rejected 3 Dec 2026:
   PAMJ 2018 miliaria photo (the patient was a 70-year-old adult); every sticky-eye (blocked tear duct) photo found
   was CC BY-NC or an illustration - none used, the page keeps its own drawing.
+- Septic spots: the only commercial-use photo found is a SEVERE hospital case (J Neonatal Surg 2014, pus spots on neck +
+  armpit with a chest abscess; eyes blacked out by the journal); the caption says so. Milder photos (Indian Dermatol
+  Online J PMC10373823, Anais Bras Dermatol PMC4861557) are non-commercial licences - not used.
 """
 
 CC = {
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY": "https://creativecommons.org/share-your-work/cclicenses/",  # article says "Creative Commons Attribution License", no version
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -128,6 +132,12 @@ JOURNAL = {
                 "Biang peluh merah: bintil merah kecil pada lengan dan dada bayi baru lahir. (Bayi ini di hospital kerana penyakit lain.)",
                 "A newborn's arm and chest with small red bumps",
                 "Lengan dan dada bayi baru lahir dengan bintil merah kecil"),
+    "septic": ("202/4420425/PMC4420425_jns-3-2.f2.png", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4420425/",
+               "J Neonatal Surg 2014", 440, "Masoodi et al.", "CC BY",
+               "A severe case: many pus spots on the neck and armpit, and a red, swollen lump on the chest (an abscess). This baby needed hospital treatment. Most septic spots are fewer and smaller - but any need a klinik.",
+               "Kes yang teruk: banyak bintik bernanah di leher dan ketiak, serta bengkak merah di dada (abses). Bayi ini perlu dirawat di hospital. Kebanyakan bintik septik lebih sedikit dan lebih kecil - tetapi semuanya perlu dibawa ke klinik.",
+               "A newborn lying on a green sheet with red, pus-filled spots on the neck and armpit and a swollen red lump on the chest; the eyes are covered by a black bar",
+               "Bayi baru lahir di atas kain hijau dengan bintik merah bernanah di leher dan ketiak serta bengkak merah di dada; matanya ditutup dengan jalur hitam"),
     "toxicum": ("199/3918370/PMC3918370_ISRN.DERMATOLOGY2014-360590.010.png", "https://doi.org/10.1155/2014/360590",
                 "ISRN Dermatology 2014", 334, "Haveri & Inamadar", "CC BY 3.0",
                 "Erythema toxicum: red blotches on a newborn's chest and tummy, some with a small pale spot in the middle.",

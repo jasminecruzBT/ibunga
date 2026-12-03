@@ -57,3 +57,15 @@ NEWBORN_BODY = "https://111.wales.nhs.uk/LiveWell/Pregnancy/birthgettingtoknow/"
 AAP_SOUNDS = "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
 AAP_HICCUPS = "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/baby-burping-hiccups-and-spit-up.aspx"
 JAUNDICE_NHS = "https://www.nhs.uk/conditions/jaundice-in-babies/"
+# Jaundice home remedies card (3 Dec 2026):
+# - MyHEALTH "Kekuningan pada Bayi Baru Lahir" (reviewed 10 May 2024, Dato' Dr Jimmy Lee Kok Foo; read via web.archive.org
+#   because myhealth.gov.my did not resolve that day): "jangan dedahkan bayi anda pada cahaya matahari pagi secara
+#   terus-menerus kerana ini membahayakan bayi anda"; prolonged = over 14 days (term) / 21 days (premature); breast milk
+#   jaundice harmless "selagi ibu tidak mengambil ubat-ubatan tradisional"; G6PD avoid list includes "herba cina yang tertentu".
+# - NICE CG98 Jaundice in newborn babies under 28 days (last updated 31 Oct 2023): 1.4.7 "Do not use sunlight as treatment
+#   for hyperbilirubinaemia"; 1.10.1 do not use traditional Chinese medicine (or acupuncture, homeopathy) to treat it;
+#   1.4.15 do not give additional fluids to breastfed babies (during phototherapy); 1.2.6 do not rely on looking alone.
+# - NHS jaundice in babies (reviewed 24 Mar 2026): feed 8-12 times a day, wake sleepy babies.
+# - NHS sunscreen and sun safety (reviewed 24 Mar 2026): babies under 6 months kept out of direct strong sunlight.
+NICE_JAUNDICE = "https://www.nice.org.uk/guidance/cg98/chapter/Recommendations"
+NHS_SUN = "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/"
