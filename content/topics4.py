@@ -1,0 +1,52 @@
+"""Newborn 'is this normal?', safe sleep and bronchiolitis - added 3 Dec 2026.
+
+Every fact below was read by me on these pages on 3 Dec 2026:
+- NHS tongue-tie (reviewed 20 Mar 2024): shorter/tighter skin, heart-shaped tongue; feeding signs (latching, long/frequent
+  feeds, dribbling, clicking, small amounts, weight); sore nipples; speak to midwife/GP; snip usually without anaesthetic
+  in young babies; most feed better quickly.
+- NHS birthmarks (reviewed 28 Apr 2023): salmon patches fade by 2 on forehead/eyelids; strawberry marks grow 6-12 months,
+  gone by 7; blue-grey spots: lower back, bottom, arms, legs, look like bruises, most common on brown/black skin, no
+  treatment, usually gone by 4, not a sign of illness, should be recorded on the medical record; see GP if near eye/nose/
+  mouth, bigger/darker/lumpier, sore, 6+ cafe-au-lait spots, large mole. (NHS photos are Science Photo Library / Alamy -
+  NOT reusable; the site uses its own drawings, content/illus.py.)
+- NHS umbilical hernia: many babies born with one; pea-size to ~2 cm; muscles round the cord don't close properly;
+  usually painless; usually gone by 5; treatment only if very big or doesn't go; see GP if painful, hard, doesn't move,
+  getting bigger; 999 signs (bad tummy pain, being sick, more swollen and colour change, can't fart/poo); complications
+  very rare in children.
+- NHS bronchiolitis (reviewed 19 Feb 2026): cold-like start; cough, fast/noisy breathing, feeding less, irritable;
+  worst days 3-5, cough ~3 weeks; 999 and urgent lists; paracetamol from 2 months (ibuprofen from 3 months - NOT
+  repeated on the site because the dengue tab says never ibuprofen); upright, smaller feeds more often, check at night,
+  no smoking, don't sponge with cold water or strip, no aspirin; prevention; RSV - almost all children get it before 2;
+  higher risk under 6 months, premature, heart/lung conditions. (NHS RSV vaccine in pregnancy NOT used - UK programme.)
+- NHS SIDS: back to sleep, feet-to-foot, own cot in your room for at least 6 months, firm flat mattress, nothing that
+  could cover face/head (pillows, duvets, bumpers, loose blankets, soft toys, pods, nests), breastfeed, vaccinations;
+  no sofa/armchair sleep, no smoking, no bed-sharing if premature/<2.5 kg or a parent smokes/drank/drowsy medicine,
+  not too hot (feel chest/back of neck; cool hands/feet normal; remove hats indoors), not long in car seats;
+  slings: face visible, chin off chest, never feed in the sling (T.I.C.K.S.); 999 list. (UK room 16-20C NOT used.)
+- NHS 'is my baby getting enough milk?': weight loss in first 3-4 days normal, then steady gain; from day 4 at least 2
+  soft yellow poos a day; from day 5 at least 6 heavy wet nappies per 24 h (2-3 in first 48 h); 2-4 tablespoons of
+  water in a dry nappy to feel 'wet'; swallowing, comes off by themselves, content, softer breasts.
+- NHS baby height and weight: most babies at or above birthweight by 3 weeks.
+- West Yorkshire Healthier Together (NHS) 'My baby has a sticky eye': white/yellow discharge common while tear ducts
+  develop, usually open within the first year; clean with cooled boiled water, from the corner by the nose outwards,
+  fresh cotton wool per wipe and eye, wash hands; massage side of nose near inner corner; contact doctor today if red
+  whites/around eyes or swelling; A&E if eye can't open from swelling; still sticky at 12 months -> GP, eye specialist.
+- NHS 111 Wales 'Getting to know your newborn': swollen breasts oozing milk (boys and girls); swollen genitals look in
+  proportion in a few weeks; girls may bleed a bit or have white cloudy discharge; caused by mum's hormones; tell your
+  midwife, health visitor or GP if you notice bleeding or discharge.
+- AAP HealthyChildren 'How your newborn behaves': grunts, squeaks, sighs, sneezes and hiccups are normal newborn sounds.
+- AAP HealthyChildren 'Burping, hiccups & spit-up': most babies hiccup; bothers parents more than baby; during a feed
+  change position, burp, help relax, resume when gone; feed before very hungry.
+- KKM Perinatal Care Manual (already on the page, PCM in topics3): washing baby's eyes with breast milk is harmful.
+"""
+
+TONGUE_TIE = "https://www.nhs.uk/conditions/tongue-tie/"
+BIRTHMARKS = "https://www.nhs.uk/conditions/birthmarks/"
+HERNIA = "https://www.nhs.uk/conditions/umbilical-hernia/"
+BRONCH = "https://www.nhs.uk/conditions/bronchiolitis/"
+SIDS = "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/"
+ENOUGH_MILK = "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/"
+STICKY_EYE = "https://wyhealthiertogether.nhs.uk/parentscarers/my-baby-under-3-months/my-baby-has-sticky-eye"
+NEWBORN_BODY = "https://111.wales.nhs.uk/LiveWell/Pregnancy/birthgettingtoknow/"
+AAP_SOUNDS = "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
+AAP_HICCUPS = "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/baby-burping-hiccups-and-spit-up.aspx"

@@ -1238,3 +1238,18 @@ label.field > .field-hint { order: 2; flex: 1 0 100%; display: block; font-weigh
 .ref-note { display: block; margin: 8px 0 14px; }
 .menu-grp > ul summary.mi { font-weight: 400; font-size: .93rem; padding-left: 22px; }
 .menu-grp > ul summary.mi[aria-current="page"] { font-weight: 600; }
+
+/* drawn illustrations (content/illus.py) - follow light / dark mode */
+.ill { display: block; width: 100%; max-width: 340px; height: auto; margin: 12px auto 2px; }
+.ill .ln { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ill .ln.faint, .ill .faint { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+.ill .white { fill: #fff; } .ill .soft { fill: var(--faint); } .ill .skin { fill: #e9b993; }
+.ill .iris { fill: #6b4a3a; } .ill .pupil { fill: #1f1a1e; } .ill .goo { fill: #f1cf5b; }
+.ill .lips { fill: #e7a3b3; } .ill .mouth { fill: #7a2e3e; } .ill .tongue { fill: #ef8ea0; }
+.ill .spot { fill: #5f7396; opacity: .5; } .ill .drop { fill: #5b9bd5; } .ill .bag { fill: var(--brand-soft); }
+.ill .rose { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; } .ill .rosef { fill: var(--brand); }
+.ill .lead { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ill text { font: 600 12px "Plus Jakarta Sans", system-ui, sans-serif; fill: var(--muted); }
+.ill-cap { text-align: center; font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
+.acc ul { margin-top: 6px; }
+.ill .bump { fill: #f3cdb0; }
