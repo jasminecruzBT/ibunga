@@ -2047,8 +2047,18 @@
     window.addEventListener("hashchange", go); go();
   }
 
+  // ---------- "See real photos" folds: the photo address sits in data-src and is only set when the fold is opened,
+  // so nothing loads from Wikimedia until then (Chrome otherwise fetches lazy images inside a closed <details>).
+  function photoFolds() {
+    function load(d) {
+      if (!d.open) return;
+      d.querySelectorAll("img[data-src]").forEach(function (i) { i.src = i.getAttribute("data-src"); i.removeAttribute("data-src"); });
+    }
+    document.querySelectorAll(".photo-fold").forEach(function (d) { d.addEventListener("toggle", function () { load(d); }); load(d); });
+  }
+
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds();
 })();

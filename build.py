@@ -22,6 +22,7 @@ from content import topics2 as t2
 from content import topics3 as t3
 from content import topics4 as t4
 from content import illus
+from content import photos as ph
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site")
@@ -64,11 +65,11 @@ NAV = [
     ("budget.html", "Baby's first-year budget", "Anggaran belanja tahun pertama bayi", "🧾", "t-budget"),
     ("#new", "New mum", "Ibu baharu", "👶", ""),
     # ordered by what a new mum is most likely to need first: daily baby care and feeding, pantang,
-    # first-week jaundice, vaccines, her own recovery and feelings, then the day-7 / 60-day / paperwork items
+    # vaccines, her own recovery and feelings, then the day-7 / 60-day / paperwork items. Jaundice & G6PD is a tab
+    # of newborn care since 3 Dec 2026 (jaundice.html is a redirect page).
     ("newborn-care.html", "Caring for your newborn", "Penjagaan bayi baru lahir", "🛁", "t-ncare"),
     ("breastmilk.html", "Breastfeeding guide", "Panduan penyusuan", "🤱", "t-milk"),
     ("pantang.html", "Pantang planner", "Perancang pantang", "🍲", "t-pantang"),
-    ("jaundice.html", "Jaundice & G6PD", "Kuning (jaundis) & G6PD", "🟡", "t-jaun"),
     ("vaccines.html", "Vaccination dates", "Jadual imunisasi", "💉", "t-vax"),
     ("recovery.html", "Recovering after birth", "Pemulihan selepas bersalin", "🌷", "t-recover"),
     ("feelings.html", "How are you feeling?", "Kesihatan emosi ibu", "💛", "t-mind"),
@@ -633,7 +634,7 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "aqiqah": ("aqiqah.html", "Aqiqah and cukur jambul are sunnah on the 7th day (or the 14th or 21st). Enter baby's birth date to see the dates.",
                "Aqiqah dan cukur jambul sunat pada hari ketujuh (atau ke-14 atau ke-21). Masukkan tarikh lahir bayi untuk melihat tarikhnya.",
                "See aqiqah dates", "Lihat tarikh aqiqah"),
-    "jaundice": ("jaundice.html", "Yellow skin in the first 24 hours, a baby who is very yellow, drowsy or not feeding well, or pale stools need a klinik straight away. Don't 'sun' your baby - KKM says it can harm them.",
+    "jaundice": ("newborn-care.html#jaundice", "Yellow skin in the first 24 hours, a baby who is very yellow, drowsy or not feeding well, or pale stools need a klinik straight away. Don't 'sun' your baby - KKM says it can harm them.",
                  "Kulit kuning dalam 24 jam pertama, bayi sangat kuning, lemah atau tidak mahu menyusu, atau najis pucat perlu ke klinik segera. Jangan 'jemur' bayi - KKM menyatakan ia boleh membahayakan.",
                  "Jaundice & G6PD guide", "Panduan kuning & G6PD"),
     "growth": ("growth.html", "Check your baby's weight and length on the WHO chart (0-2 years), see milestones by month and how much sleep babies need.",
@@ -1642,7 +1643,6 @@ def p_home(lang):
         "budget.html": ("Add up baby's first year", "Kira kos tahun pertama bayi"),
         "feelings.html": ("Private postnatal depression check", "Semakan kemurungan selepas bersalin"),
         "aqiqah.html": ("7th, 14th & 21st day dates", "Tarikh hari ke-7, 14 & 21"),
-        "jaundice.html": ("Warning signs & what to avoid", "Tanda bahaya & apa perlu dielak"),
         "growth.html": ("WHO chart, milestones & sleep", "Carta WHO, perkembangan & tidur"),
         "solids.html": ("Starting food at 6 months", "Mula makanan pada 6 bulan"),
         "baby-log.html": ("Tap to log feeds, nappies & sleep", "Rekod susuan, lampin & tidur"),
@@ -1653,7 +1653,7 @@ def p_home(lang):
         "early-signs.html": ("When to test & what to do next", "Bila buat ujian & langkah seterusnya"),
         "birth.html": ("When to go, stages & pain relief", "Bila ke hospital, peringkat & ubat sakit"),
         "aid.html": ("STR, SARA, tax relief & state aid", "STR, SARA, cukai & bantuan negeri"),
-        "newborn-care.html": ("Cord, bath, BCG & rashes", "Tali pusat, mandi, BCG & ruam"),
+        "newborn-care.html": ("Cord, jaundice, rashes & is it normal?", "Tali pusat, kuning, ruam & normal atau tidak"),
         "illnesses.html": ("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi"),
     })
     stages, cur_stage = [], None
@@ -2429,6 +2429,26 @@ def src_line(x, items):
             + f'. {x("General information only - follow your doctor or klinik.", "Maklumat umum sahaja - ikut nasihat doktor atau klinik anda.")}</p>')
 
 
+def photo_fold(x, *keys):
+    """Closed 'Lihat gambar sebenar' fold with free-licence Wikimedia Commons photos (content/photos.py), each credited
+    (author, licence link, file page). The address is in data-src; app.js photoFolds() sets src only when the fold
+    is opened, so nothing loads from Wikimedia before that (the privacy page says so)."""
+    figs = []
+    for k in keys:
+        p = ph.get(k)
+        lic = (f'<a href="{p["licurl"]}" target="_blank" rel="noopener license">{p["lic"]}</a>' if p["licurl"]
+               else x("public domain", "domain awam"))
+        figs.append(
+            f'<figure class="photo"><img data-src="{esc(p["src"])}" width="500" height="{p["h"]}" decoding="async" '
+            f'alt="{esc(x(*p["alt"]))}"><figcaption>{esc(x(*p["cap"]))}'
+            f'<span class="ph-credit">{x("Photo", "Foto")}: {esc(p["author"])} · {lic} · '
+            f'<a href="{esc(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>')
+    label = x("See real photos" if len(keys) > 1 else "See a real photo", "Lihat gambar sebenar")
+    return (f'<details class="photo-fold"><summary><span aria-hidden="true">📷</span> {label}</summary>'
+            f'<div class="photo-grid">{"".join(figs)}</div>'
+            f'<p class="small muted ph-note">{x("Every baby looks a little different. Not sure? Ask your klinik.", "Setiap bayi kelihatan sedikit berbeza. Ragu-ragu? Tanya klinik.")}</p></details>')
+
+
 def p_antenatal(lang):
     x = tr(lang)
     items = [[k, a, b, ico, x(en, ms), x(te, tm), ln] for k, a, b, ico, en, ms, te, tm, ln in tp.ANTENATAL]
@@ -2626,32 +2646,46 @@ def p_aqiqah(lang):
                body)
 
 
-def p_jaundice(lang):
-    x = tr(lang)
+def jaundice_panel(x):
+    """Newborn care > Jaundice & G6PD tab (was its own page, jaundice.html, until 3 Dec 2026)."""
     urgent = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.JAUNDICE_URGENT)
     avoid = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.G6PD_AVOID)
-    body = f"""
-{page_head(x, "🟡", "t-jaun", x("New mum", "Ibu baharu"), x("Jaundice (kuning) & G6PD", "Kuning (jaundis) & G6PD"),
-           x("What's normal, when to go back to the klinik, and what to avoid if your baby has G6PD deficiency.", "Apa yang normal, bila perlu ke klinik semula, dan apa yang perlu dielak jika bayi kekurangan G6PD."))}
-<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
+    return f"""<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
 <p>{x("Your risk is higher if an older child had severe jaundice - tell the nurse.", "Risiko lebih tinggi jika anak sebelum ini pernah kuning teruk - beritahu jururawat.")}</p></aside>
+<section class="card"><h2>🔍 {x("How to check for jaundice", "Cara memeriksa kuning")}</h2><ul>
+<li>{x("Look for yellow in the whites of the eyes, on the skin - it usually starts on the face and head, then spreads - and under the tongue or inside the cheeks.", "Lihat warna kuning pada bahagian putih mata, pada kulit - biasanya bermula di muka dan kepala, kemudian merebak - dan di bawah lidah atau di bahagian dalam pipi.")}</li>
+<li>{x("Check in bright light, for example by a window. Pressing gently on the tip of the nose or the forehead can make the yellow easier to see.", "Periksa dalam cahaya terang, contohnya dekat tingkap. Menekan perlahan-lahan hujung hidung atau dahi bayi boleh memudahkan warna kuning dilihat.")}</li>
+<li>{x("Yellow is harder to see on brown skin - so check the eyes and mouth too.", "Warna kuning lebih sukar dilihat pada kulit sawo matang - jadi periksa juga mata dan mulut.")}</li>
+<li>{x("Most newborn jaundice is harmless: it's usually most noticeable around day 3 and gone in about 2 weeks.", "Kebanyakan kuning pada bayi baru lahir tidak berbahaya: biasanya paling ketara sekitar hari ke-3 dan hilang dalam lebih kurang 2 minggu.")}</li>
+<li>{x("Feed often - around 8 to 12 times a day - and wake a sleepy baby for feeds. It helps the jaundice clear faster.", "Susukan dengan kerap - lebih kurang 8 hingga 12 kali sehari - dan kejutkan bayi yang mengantuk untuk menyusu. Ini membantu kuning hilang lebih cepat.")}</li></ul>
+{photo_fold(x, "jaundice")}</section>
 <section class="card"><h2>☀️ {x("Don't 'sun' your baby to treat jaundice", "Jangan 'jemur' bayi untuk merawat kuning")}</h2>
 <p>{x("The Ministry of Health warns that keeping a baby out in the morning sun can harm them. Jaundice that needs treatment is treated in hospital under a special blue light (phototherapy).",
-     "Kementerian Kesihatan mengingatkan bahawa mendedahkan bayi kepada cahaya matahari pagi secara berterusan boleh membahayakan bayi. Kuning yang perlu dirawat akan dirawat di hospital di bawah cahaya biru khas (fototerapi).")}</p></section>
+     "Kementerian Kesihatan mengingatkan bahawa mendedahkan bayi kepada cahaya matahari pagi secara berterusan boleh membahayakan bayi. Kuning yang perlu dirawat akan dirawat di hospital di bawah cahaya biru khas (fototerapi).")}</p>
+{photo_fold(x, "photo")}</section>
 <section class="card"><h2>🧬 G6PD</h2>
 <p>{x("Every baby born in Malaysia is tested for G6PD deficiency using blood from the umbilical cord. It's lifelong but doesn't affect growth - your child just needs to avoid some things that can break down red blood cells:",
      "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat. Ia kekal seumur hidup tetapi tidak menjejaskan tumbesaran - anak hanya perlu mengelakkan beberapa perkara yang boleh memecahkan sel darah merah:")}</p>
 <ul>{avoid}</ul>
-<p>{x("Keep breastfeeding - but if you're breastfeeding, avoid these things too, as small amounts can pass into breast milk.", "Teruskan menyusu - tetapi jika anda menyusu, elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu.")}</p></section>
-{ad("in_content", x)}
-{src_line(x, [(x("MyHEALTH: jaundice", "MyHEALTH: kekuningan"), "http://www.myhealth.gov.my/kekuningan-pada-bayi-baru-lahir/"),
-              (x("MyHEALTH: G6PD screening", "MyHEALTH: saringan G6PD"), "http://www.myhealth.gov.my/en/g6pd-screening-newborn/"),
-              (x("MyHEALTH: G6PD deficiency", "MyHEALTH: kekurangan G6PD"), "http://myhealth.moh.gov.my/en/g6pd-deficiency-2/")])}
+<p>{x("Keep breastfeeding - but if you're breastfeeding, avoid these things too, as small amounts can pass into breast milk.", "Teruskan menyusu - tetapi jika anda menyusu, elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu.")}</p></section>"""
+
+
+def p_jaundice_redirect(lang):
+    """jaundice.html moved into newborn-care.html#jaundice (3 Dec 2026). The old address stays as a tiny page that sends
+    visitors on (old links, bookmarks, Google): instant meta refresh (Google treats it like a permanent redirect) +
+    canonical to the new page. Not added to WRITTEN, so it's not in the sitemap or the site search."""
+    x = tr(lang)
+    to = "newborn-care.html#jaundice"
+    canon = f'<link rel="canonical" href="{config.BASE_URL}/{lang}/newborn-care.html">' if config.BASE_URL else ""
+    page = f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(x("Jaundice & G6PD", "Kuning (jaundis) & G6PD"))} | {esc(config.SITE_NAME)}</title>{canon}
+<meta http-equiv="refresh" content="0; url={to}"><link rel="icon" href="{ICON}">
+<script>location.replace({json.dumps(to)})</script></head>
+<body><p><a href="{to}">{esc(x("This page has moved: Newborn care → Jaundice & G6PD", "Halaman ini telah berpindah: Penjagaan bayi baru lahir → Kuning & G6PD"))}</a></p></body></html>
 """
-    write_page(lang, "jaundice.html", x("Newborn jaundice (kuning) & G6PD in Malaysia", "Kuning (jaundis) bayi & G6PD"),
-               x("Newborn jaundice: warning signs that need a klinik straight away, why sunbathing isn't a treatment, and what babies with G6PD deficiency must avoid - from KKM's MyHEALTH.",
-                 "Kuning pada bayi baru lahir: tanda bahaya yang perlu ke klinik segera, mengapa menjemur bayi bukan rawatan, dan apa yang perlu dielak oleh bayi kekurangan G6PD - daripada MyHEALTH KKM."),
-               body)
+    with open(os.path.join(OUT, lang, "jaundice.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
 
 
 def p_growth(lang):
@@ -2911,7 +2945,7 @@ def p_babyhealth(lang):
 <li><strong>{x("Pale, white or clay-coloured poo, or dark yellow or brown pee: see your klinik straight away.", "Najis pucat, putih atau seperti tanah liat, atau air kencing kuning pekat atau perang: jumpa klinik segera.")}</strong>
 {x("It can be a sign of a liver problem (biliary atresia) - KKM says babies with it need to see a surgeon before 2 months of age. Take a photo or keep a nappy to show the doctor.", "Ia mungkin tanda masalah hati (atresia biliari) - KKM menyatakan bayi dengan masalah ini perlu berjumpa pakar bedah sebelum umur 2 bulan. Ambil gambar atau simpan lampin untuk ditunjukkan kepada doktor.")}</li>
 <li>{x("Green vomit, blood in poo, or fewer wet nappies than usual: see a doctor today.", "Muntah hijau, darah dalam najis, atau lampin basah kurang daripada biasa: jumpa doktor hari ini.")}</li></ul>
-<p class="tool-links"><a class="btn ghost" href="jaundice.html">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a> <a class="btn ghost" href="baby-log.html">📝 {x("Count nappies", "Kira lampin")} →</a></p></section>''')}
+<p class="tool-links"><a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a> <a class="btn ghost" href="baby-log.html">📝 {x("Count nappies", "Kira lampin")} →</a></p></section>''')}
 {tabpanel("bh", "rash", f'''<section class="card"><ul>
 <li>{x("Change nappies often, and clean the skin with warm water after each wee or poo.", "Tukar lampin dengan kerap, dan bersihkan kulit dengan air suam setiap kali bayi kencing atau membuang air besar.")}</li>
 <li>{x("Protect the skin with a barrier cream containing zinc oxide.", "Lindungi kulit dengan krim pelindung yang mengandungi zink oksida.")}</li>
@@ -3111,6 +3145,7 @@ def p_newborn_care(lang):
         ("Looks dehydrated or has fewer wet nappies", "Kelihatan kekurangan air atau lampin basah berkurangan"),
         ("Isn't putting on weight", "Berat badan tidak naik"),
         ("The cord keeps bleeding, more than a few spots", "Tali pusat terus berdarah, lebih daripada beberapa titik"),
+        ("Turns yellow (jaundice) in the first 24 hours, or the yellow is getting worse quickly", "Kulit atau mata menjadi kuning dalam 24 jam pertama, atau kuning semakin teruk dengan cepat"),
     ])
     good = _lis(x, [
         ("Breastfeeding only (no water or other food) and feeding often", "Menyusu badan sahaja (tanpa air atau makanan lain) dan menyusu dengan kerap"),
@@ -3136,6 +3171,7 @@ def p_newborn_care(lang):
         ("cord", "🪢", "Cord care", "Tali pusat", x("Falls off in 1-2 weeks", "Tanggal dalam 1-2 minggu"), "", "", False),
         ("bath", "🛁", "Bathing", "Mandi", x("Not in the first 6 hours", "Bukan dalam 6 jam pertama"), "", "", False),
         ("bcg", "💉", "BCG jab", "Suntikan BCG", x("Blister is normal", "Lepuh adalah normal"), "", "", False),
+        ("jaundice", "🟡", "Jaundice & G6PD", "Kuning & G6PD", x("Usually gone in 2 weeks", "Biasanya hilang dalam 2 minggu"), "", "", False),
         ("skin", "🌸", "Skin & rashes", "Kulit & ruam", x("Most are harmless", "Kebanyakan normal"), "", "", False),
         ("spit", "🍼", "Spit-up & burping", "Gumoh & sendawa", x("Normal if thriving", "Normal jika membesar baik"), "", "", False),
         ("trad", "🏡", "Traditions", "Amalan tradisi", x("What KKM says", "Apa kata KKM"), "", "", False),
@@ -3144,7 +3180,7 @@ def p_newborn_care(lang):
     ], hash_ok=True, prompt=x("What do you need help with?", "Apa yang anda perlukan?"))
     body = f"""
 {page_head(x, "🛁", "t-ncare", x("New mum", "Ibu baharu"), x("Caring for your newborn", "Penjagaan bayi baru lahir"),
-           x("The cord, bath time, the BCG jab, rashes, spit-up, everyday worries and safe sleep - what's normal and what isn't.", "Tali pusat, mandi, suntikan BCG, ruam, gumoh, kebimbangan harian dan tidur selamat - apa yang normal dan apa yang tidak."))}
+           x("The cord, bath time, the BCG jab, jaundice, rashes, spit-up, everyday worries and safe sleep - what's normal and what isn't.", "Tali pusat, mandi, suntikan BCG, kuning, ruam, gumoh, kebimbangan harian dan tidur selamat - apa yang normal dan apa yang tidak."))}
 <aside class="box danger"><h2>{x("Take your baby to hospital if they:", "Bawa bayi ke hospital jika bayi:")}</h2><ul>{hosp}</ul>
 <p><a href="baby-health.html">{x("More danger signs", "Tanda bahaya lain")} →</a> · {x("Emergency: call 999.", "Kecemasan: hubungi 999.")}</p></aside>
 {tabs}
@@ -3156,7 +3192,8 @@ def p_newborn_care(lang):
 <li>{x("Damp or smelly? Clean it with the alcohol swabs the hospital gave you when you went home.", "Lembap atau berbau? Bersihkan dengan kapas alkohol yang diberi oleh hospital semasa anda pulang.")}</li>
 <li>{x("A spot of blood on the nappy when it falls off is normal.", "Setitik darah pada lampin ketika ia tanggal adalah normal.")}</li>
 <li><strong>{x("See a doctor if you see pus or redness, your baby cries when you touch it, or bleeding is more than spots or lasts more than a few days.", "Jumpa doktor jika ada nanah atau kemerahan, bayi menangis apabila disentuh, atau pendarahan lebih daripada beberapa titik atau berlarutan beberapa hari.")}</strong></li>
-<li><strong>{x("Never put ash or 'celak mata' on the stump.", "Jangan letak abu atau celak mata pada tunggul tali pusat.")}</strong></li></ul></section>''')}
+<li><strong>{x("Never put ash or 'celak mata' on the stump.", "Jangan letak abu atau celak mata pada tunggul tali pusat.")}</strong></li></ul>
+{photo_fold(x, "cord")}</section>''')}
 {tabpanel("nc", "bath", f'''<section class="card"><ul>
 <li>{x("KKM: don't bath your baby in the first 6 hours after birth - keep them warm with skin-to-skin contact.", "KKM: jangan mandikan bayi dalam 6 jam pertama selepas lahir - pastikan bayi kekal hangat melalui sentuhan kulit ke kulit.")}</li>
 <li>{x("You don't need to bath your baby every day. On other days, wash the face, neck, hands and bottom (top and tail).", "Bayi tidak perlu dimandikan setiap hari. Pada hari lain, cukup lap muka, leher, tangan dan punggung.")}</li>
@@ -3165,23 +3202,25 @@ def p_newborn_care(lang):
 <li>{x("Eyes: wipe from the nose outwards with cotton wool dipped in warm water - a fresh piece for each eye. Never put cotton buds inside the ears.", "Mata: lap dari arah hidung ke luar dengan kapas yang dicelup air suam - guna kapas baharu untuk setiap mata. Jangan masukkan putik kapas ke dalam telinga.")}</li>
 <li>{x("Not straight after a feed, or when your baby is hungry or tired.", "Elakkan sejurus selepas menyusu, atau ketika bayi lapar atau letih.")}</li>
 <li><strong>{x("Never leave your baby alone in the bath, even for a second.", "Jangan tinggalkan bayi seorang diri semasa mandi, walaupun sesaat.")}</strong></li>
-<li>{x("Jaundiced (kuning) baby: don't bath them in herbal water - see our jaundice page.", "Bayi kuning: jangan mandikan dengan air herba - lihat halaman kuning kami.")} <a href="jaundice.html">→</a></li></ul></section>''')}
+<li>{x("Jaundiced (kuning) baby: don't bath them in herbal water - see the Jaundice & G6PD tab.", "Bayi kuning: jangan mandikan dengan air herba - lihat bahagian Kuning & G6PD.")} <a href="#jaundice">→</a></li></ul></section>''')}
 {tabpanel("nc", "bcg", f'''<section class="card"><ul>
 <li>{x("Every newborn gets the BCG jab (against tuberculosis, TB) soon after birth - usually on day 2 or just before going home. The first hepatitis B jab is also given at birth.", "Setiap bayi baru lahir diberi suntikan BCG (untuk mencegah tibi, TB) sejurus selepas lahir - biasanya pada hari ke-2 atau sebelum pulang. Suntikan pertama hepatitis B juga diberi semasa lahir.")}</li>
 <li>{x("A small raised bump appears straight away. After about 2 weeks it turns into a blister or small sore.", "Bonjolan kecil timbul serta-merta. Selepas lebih kurang 2 minggu, ia menjadi lepuh atau luka kecil.")}</li>
 <li>{x("It then scabs over and can take a few weeks or months to heal, leaving a small flat scar. This is normal.", "Kemudian ia berkeruping dan mengambil masa beberapa minggu atau bulan untuk sembuh, meninggalkan parut kecil yang rata. Ini normal.")}</li>
 <li>{x("Leave it uncovered. If it oozes, you can use a dry dressing until a scab forms - but not a plaster.", "Biarkan terbuka. Jika ia berair, boleh tutup dengan kain kasa kering sehingga berkeruping - tetapi jangan guna plaster.")}</li>
 <li>{x("Worried it looks infected? See your klinik.", "Risau ia dijangkiti? Jumpa klinik.")}</li></ul>
+{photo_fold(x, "bcg")}
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Your baby's vaccine dates", "Tarikh vaksin bayi")} →</a></p></section>''')}
+{tabpanel("nc", "jaundice", jaundice_panel(x))}
 {tabpanel("nc", "skin", f'''<div class="acc-list">
 <details class="acc"><summary>🔴 {x("Red blotches with tiny yellow-white spots", "Tompok merah dengan bintik kecil putih-kuning")}</summary><p>{x("Erythema toxicum - the most common newborn rash (40-70% of babies). Usually appears on day 2 or 3 and goes away by itself in a few days. No treatment needed.", "Eritema toksikum - ruam bayi baru lahir yang paling biasa (40-70% bayi). Biasanya muncul pada hari ke-2 atau ke-3 dan hilang sendiri dalam beberapa hari. Tidak perlu rawatan.")}</p></details>
-<details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary><p>{x("Milia - blocked oil glands. They clear up in a few weeks without treatment. Don't squeeze them.", "Milia - kelenjar minyak tersumbat. Ia hilang sendiri dalam beberapa minggu tanpa rawatan. Jangan picit.")}</p></details>
+<details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary><p>{x("Milia - blocked oil glands. They clear up in a few weeks without treatment. Don't squeeze them.", "Milia - kelenjar minyak tersumbat. Ia hilang sendiri dalam beberapa minggu tanpa rawatan. Jangan picit.")}</p>{photo_fold(x, "milia")}</details>
 <details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary><p>{x("Tiny clear or red spots on the head, neck, upper chest and skin folds, from blocked sweat glands. It goes by itself - keep your baby cool and don't dress them too warmly or tightly.", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit akibat kelenjar peluh tersumbat. Ia hilang sendiri - pastikan bayi sejuk dan jangan pakaikan baju terlalu tebal atau ketat.")}</p></details>
-<details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary><p>{x("Mild cradle cap: rub in a little olive or coconut oil to soften it, then wash with a mild baby shampoo. Don't use a knitted cap. If it spreads over the body, see a doctor.", "Kerak kepala ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya, kemudian cuci dengan syampu bayi yang lembut. Jangan pakaikan topi kait. Jika merebak ke badan, jumpa doktor.")}</p></details>
+<details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary><p>{x("Mild cradle cap: rub in a little olive or coconut oil to soften it, then wash with a mild baby shampoo. Don't use a knitted cap. If it spreads over the body, see a doctor.", "Kerak kepala ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya, kemudian cuci dengan syampu bayi yang lembut. Jangan pakaikan topi kait. Jika merebak ke badan, jumpa doktor.")}</p>{photo_fold(x, "cradle")}</details>
 <details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary><p>{x("Septic spots - a skin infection, often in the neck, armpits or lower back. See your klinik; if there are many spots or your baby has a fever, go the same day.", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah. Jumpa klinik; jika banyak bintik atau bayi demam, pergi pada hari yang sama.")}</p></details>
-<details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary><p>{x("Oral thrush - a yeast infection (milk wipes off, thrush doesn't). Your klinik can give antifungal drops. Mum's nipples may need treatment too.", "Kulat mulut (oral thrush) - jangkitan yis (sisa susu boleh dilap, kulat tidak). Klinik boleh memberi ubat titis antikulat. Puting ibu mungkin perlu dirawat juga.")}</p></details>
+<details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary><p>{x("Oral thrush - a yeast infection (milk wipes off, thrush doesn't). Your klinik can give antifungal drops. Mum's nipples may need treatment too.", "Kulat mulut (oral thrush) - jangkitan yis (sisa susu boleh dilap, kulat tidak). Klinik boleh memberi ubat titis antikulat. Puting ibu mungkin perlu dirawat juga.")}</p>{photo_fold(x, "thrush")}</details>
 </div>
-<p class="tool-links"><a class="btn ghost" href="baby-health.html#rash">🧷 {x("Nappy rash", "Ruam lampin")} →</a> <a class="btn ghost" href="jaundice.html">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a></p>''')}
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#rash">🧷 {x("Nappy rash", "Ruam lampin")} →</a> <a class="btn ghost" href="#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a></p>''')}
 {tabpanel("nc", "spit", f'''<section class="card"><p>{x("Bringing up small amounts of milk during or just after a feed is very common. If your baby is otherwise happy, well and growing, it's normal - it starts in the first weeks and usually stops by 1 year.", "Gumoh (memuntahkan sedikit susu semasa atau sejurus selepas menyusu) sangat biasa. Jika bayi ceria, sihat dan membesar dengan baik, ia normal - bermula pada minggu-minggu awal dan biasanya berhenti menjelang umur 1 tahun.")}</p>
 <h2>{x("What helps", "Apa yang membantu")}</h2><ul>
 <li>{x("Don't overfeed - especially with a bottle.", "Jangan beri susu berlebihan - terutamanya dengan botol.")}</li>
@@ -3209,6 +3248,7 @@ def p_newborn_care(lang):
 <ul><li>{x("The skin joining the tongue to the floor of the mouth is shorter or tighter than usual. Often it causes no problems at all.", "Kulit yang menyambung lidah ke lantai mulut lebih pendek atau lebih ketat daripada biasa. Selalunya ia tidak menimbulkan sebarang masalah.")}</li>
 <li>{x("But it can make feeding hard: trouble latching or staying on, very long or very frequent feeds, dribbling, clicking sounds, taking only a little milk, or slow weight gain. Mum may have sore nipples or painful, swollen breasts.", "Tetapi ia boleh menyukarkan penyusuan: susah melekap atau mudah terlepas, menyusu terlalu lama atau terlalu kerap, banyak meleleh, bunyi 'klik', hanya minum sedikit, atau berat badan lambat naik. Puting ibu mungkin sakit, atau payudara sakit dan bengkak.")}</li>
 <li>{x("Feeding problems? See your klinik or a breastfeeding counsellor. If it's needed, a quick procedure to snip the skin can be done - in young babies usually without anaesthetic - and most babies feed better soon after.", "Ada masalah menyusu? Jumpa klinik atau kaunselor penyusuan. Jika perlu, prosedur ringkas untuk memotong kulit itu boleh dilakukan - pada bayi kecil biasanya tanpa bius - dan kebanyakan bayi dapat menyusu dengan lebih baik tidak lama kemudian.")}</li></ul>
+{photo_fold(x, "tongue")}
 <p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a></p></details>
 <details class="acc"><summary>🔵 {x("Blue-grey spots and other birthmarks", "Tompok biru-kelabu dan tanda lahir lain")}</summary>
 {illus.blue_spots(x)}<p class="ill-cap">{x("Blue-grey spots on the lower back and bottom - harmless, not bruises.", "Tompok biru-kelabu di belakang bawah dan punggung - tidak berbahaya, bukan lebam.")}</p>
@@ -3216,13 +3256,15 @@ def p_newborn_care(lang):
 <li>{x("Ask for them to be written in your baby's health record, so no one mistakes them for bruises.", "Minta doktor atau jururawat mencatatnya dalam buku rekod kesihatan bayi supaya tidak disangka lebam.")}</li>
 <li>{x("Flat pink or red patches on the eyelids, forehead or back of the neck are very common. On the forehead and eyelids they usually fade by age 2.", "Tompok rata merah jambu atau merah pada kelopak mata, dahi atau belakang leher sangat biasa. Yang di dahi dan kelopak mata biasanya pudar menjelang umur 2 tahun.")}</li>
 <li>{x("Raised red lumps (strawberry marks) appear soon after birth, grow for 6 to 12 months, then shrink and usually disappear by age 7.", "Bonjolan merah yang timbul (tanda strawberi) muncul tidak lama selepas lahir, membesar selama 6 hingga 12 bulan, kemudian mengecut dan biasanya hilang menjelang umur 7 tahun.")}</li>
-<li><strong>{x("See a doctor if a birthmark is near the eye, nose or mouth, gets bigger, darker or lumpier, is sore, or your baby has 6 or more light-brown patches.", "Jumpa doktor jika tanda lahir berada dekat mata, hidung atau mulut, semakin besar, gelap atau berbonjol, terasa sakit, atau bayi ada 6 atau lebih tompok perang muda.")}</strong></li></ul></details>
+<li><strong>{x("See a doctor if a birthmark is near the eye, nose or mouth, gets bigger, darker or lumpier, is sore, or your baby has 6 or more light-brown patches.", "Jumpa doktor jika tanda lahir berada dekat mata, hidung atau mulut, semakin besar, gelap atau berbonjol, terasa sakit, atau bayi ada 6 atau lebih tompok perang muda.")}</strong></li></ul>
+{photo_fold(x, "bluegrey", "salmon", "straw1", "straw2")}</details>
 <details class="acc"><summary>⭕ {x("A bulge at the belly button", "Pusat terjojol (hernia pusat)")}</summary>
 {illus.belly_bulge(x)}<p class="ill-cap">{x("A soft bulge at the belly button - usually painless.", "Bonjolan lembut di pusat - biasanya tidak sakit.")}</p>
 <ul><li>{x("Many babies are born with a soft swelling at the belly button, from pea-sized up to about 2 cm. It happens when the muscles around the cord don't close fully after birth.", "Ramai bayi dilahirkan dengan bonjolan lembut di pusat, dari sebesar kacang hingga lebih kurang 2 cm. Ia berlaku apabila otot di sekeliling tali pusat tidak tertutup sepenuhnya selepas lahir.")}</li>
 <li>{x("It's usually painless and goes away by itself, usually by age 5. Treatment is only needed if it's very big or doesn't go away. Problems are very rare in children.", "Ia biasanya tidak sakit dan hilang sendiri, biasanya menjelang umur 5 tahun. Rawatan hanya perlu jika ia sangat besar atau tidak hilang. Komplikasi sangat jarang berlaku pada kanak-kanak.")}</li>
 <li>{x("See a doctor to have it checked, and if the lump becomes painful or hard, doesn't move, or keeps getting bigger.", "Jumpa doktor untuk pemeriksaan, dan jika bonjolan menjadi sakit atau keras, tidak bergerak, atau terus membesar.")}</li>
-<li><strong>{x("Go to hospital straight away if there's bad tummy pain, your baby keeps vomiting, or the lump is more swollen than usual and changes colour.", "Pergi ke hospital segera jika ada sakit perut yang teruk, bayi muntah berterusan, atau bonjolan lebih bengkak daripada biasa dan berubah warna.")}</strong></li></ul></details>
+<li><strong>{x("Go to hospital straight away if there's bad tummy pain, your baby keeps vomiting, or the lump is more swollen than usual and changes colour.", "Pergi ke hospital segera jika ada sakit perut yang teruk, bayi muntah berterusan, atau bonjolan lebih bengkak daripada biasa dan berubah warna.")}</strong></li></ul>
+{photo_fold(x, "hernia")}</details>
 <details class="acc"><summary>⚖️ {x("Weight loss in the first days - is my baby getting enough milk?", "Berat turun pada hari-hari awal - cukupkah susu bayi?")}</summary>
 {illus.nappies(x)}<p class="ill-cap">{x("From day 5: at least 6 heavy, wet nappies and 2 soft yellow poos every day.", "Mulai hari ke-5: sekurang-kurangnya 6 lampin basah yang berat dan 2 kali najis kuning lembut setiap hari.")}</p>
 <ul><li>{x("It's normal for babies to lose some weight in the first 3 to 4 days. After that they should gain steadily, and most are back to their birth weight by 3 weeks.", "Berat bayi turun sedikit pada 3 hingga 4 hari pertama adalah normal. Selepas itu berat sepatutnya naik secara berterusan, dan kebanyakan bayi kembali ke berat lahir menjelang 3 minggu.")}</li>
@@ -3266,11 +3308,16 @@ def p_newborn_care(lang):
               ("NHS: BCG vaccine", "https://www.nhs.uk/vaccinations/bcg-vaccine-for-tuberculosis-tb/"),
               ("NHS: sticky eye", t4.STICKY_EYE), ("NHS: tongue-tie", t4.TONGUE_TIE), ("NHS: birthmarks", t4.BIRTHMARKS),
               ("NHS: umbilical hernia", t4.HERNIA), ("NHS: enough milk", t4.ENOUGH_MILK), ("NHS 111 Wales: your newborn", t4.NEWBORN_BODY),
-              ("AAP: newborn sounds", t4.AAP_SOUNDS), ("AAP: hiccups", t4.AAP_HICCUPS), ("NHS: SIDS", t4.SIDS)])}
+              ("AAP: newborn sounds", t4.AAP_SOUNDS), ("AAP: hiccups", t4.AAP_HICCUPS), ("NHS: SIDS", t4.SIDS),
+              (x("MyHEALTH: jaundice", "MyHEALTH: kekuningan"), "http://www.myhealth.gov.my/kekuningan-pada-bayi-baru-lahir/"),
+              (x("MyHEALTH: G6PD screening", "MyHEALTH: saringan G6PD"), "http://www.myhealth.gov.my/en/g6pd-screening-newborn/"),
+              (x("MyHEALTH: G6PD deficiency", "MyHEALTH: kekurangan G6PD"), "http://myhealth.moh.gov.my/en/g6pd-deficiency-2/"),
+              ("NHS: jaundice in babies", t4.JAUNDICE_NHS)])}
+<p class="small muted">{x("Photos: Wikimedia Commons, free licences - the photographer and licence are under each photo.", "Foto: Wikimedia Commons, lesen bebas - nama jurugambar dan lesen ada di bawah setiap foto.")}</p>
 """
-    write_page(lang, "newborn-care.html", x("Newborn care: cord, bathing, rashes, is this normal? & safe sleep", "Penjagaan bayi baru lahir: tali pusat, mandi, ruam, normal atau tidak & tidur selamat"),
-               x("How to look after your newborn's cord stump, bathing, the BCG blister, common rashes and spit-up, sticky eyes, tongue-tie, blue-grey birthmarks, a belly-button bulge, first-week weight loss, safe sleep - and the KKM list of harmful traditional practices.",
-                 "Cara menjaga tali pusat, mandi, lepuh BCG, ruam biasa dan gumoh, mata bertahi, lidah terikat, tompok biru-kelabu, pusat terjojol, berat turun minggu pertama, tidur selamat - dan senarai amalan tradisi yang memudaratkan menurut KKM."),
+    write_page(lang, "newborn-care.html", x("Newborn care: cord, bathing, jaundice, rashes, is this normal? & safe sleep", "Penjagaan bayi baru lahir: tali pusat, mandi, kuning, ruam, normal atau tidak & tidur selamat"),
+               x("How to look after your newborn's cord stump, bathing, the BCG blister, jaundice (kuning) and G6PD, common rashes and spit-up, sticky eyes, tongue-tie, blue-grey birthmarks, a belly-button bulge, first-week weight loss, safe sleep - and the KKM list of harmful traditional practices.",
+                 "Cara menjaga tali pusat, mandi, lepuh BCG, kuning dan G6PD, ruam biasa dan gumoh, mata bertahi, lidah terikat, tompok biru-kelabu, pusat terjojol, berat turun minggu pertama, tidur selamat - dan senarai amalan tradisi yang memudaratkan menurut KKM."),
                body)
 
 
@@ -3526,8 +3573,8 @@ def p_privacy(lang):
        "Cadangan yang dihantar melalui borang kami dikumpul oleh Google Forms. Tinggalkan e-mel hanya jika mahu balasan, dan jangan kongsi butiran perubatan di sana.")}</p>
 {forum_privacy}
 <h2>{x("Other sites", "Laman lain")}</h2>
-<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
-       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
+<p>{x("This site's font loads from Google Fonts. Product pictures on the prices page load from Shopee's image servers. Real photos on the newborn care page load from Wikimedia Commons, only when you open them. Links to Google Maps, Shopee and government sites follow those sites' own privacy policies.",
+       "Fon laman ini dimuatkan dari Google Fonts. Gambar produk di halaman harga dimuatkan dari pelayan gambar Shopee. Gambar sebenar di halaman penjagaan bayi dimuatkan dari Wikimedia Commons, hanya apabila anda membukanya. Pautan ke Google Maps, Shopee dan laman kerajaan tertakluk kepada dasar privasi laman tersebut.")}</p>
 <h2>{x("Contact", "Hubungi")}</h2>
 <p>{x("Questions about privacy? Write to", "Soalan tentang privasi? Tulis kepada")} {email}.</p>
 """
@@ -3668,7 +3715,7 @@ def main():
         p_budget(lang)
         p_feelings(lang)
         p_aqiqah(lang)
-        p_jaundice(lang)
+        p_jaundice_redirect(lang)
         p_growth(lang)
         p_solids(lang)
         p_babylog(lang)

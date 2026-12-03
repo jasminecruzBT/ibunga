@@ -38,6 +38,12 @@ Every fact below was read by me on these pages on 3 Dec 2026:
 - AAP HealthyChildren 'Burping, hiccups & spit-up': most babies hiccup; bothers parents more than baby; during a feed
   change position, burp, help relax, resume when gone; feed before very hungry.
 - KKM Perinatal Care Manual (already on the page, PCM in topics3): washing baby's eyes with breast milk is harmful.
+- NHS 'Jaundice in babies' (reviewed 24 Mar 2026, read 3 Dec 2026) - used in the newborn-care #jaundice tab: yellow in
+  the whites of the eyes, on the skin (usually starts on the face and head, then spreads), under the tongue or inside
+  the cheeks; easier to see in bright light; pressing gently on the tip of the nose or forehead helps; harder to see on
+  black or brown skin; most noticeable around day 3, usually gone in about 2 weeks; feed often, around 8-12 times a day,
+  wake a sleepy baby for feeds; phototherapy is the usual treatment, most babies need about 48 hours.
+  (jaundice.html was merged into newborn-care.html#jaundice on 3 Dec 2026 - the old address is now a redirect page.)
 """
 
 TONGUE_TIE = "https://www.nhs.uk/conditions/tongue-tie/"
@@ -50,3 +56,4 @@ STICKY_EYE = "https://wyhealthiertogether.nhs.uk/parentscarers/my-baby-under-3-m
 NEWBORN_BODY = "https://111.wales.nhs.uk/LiveWell/Pregnancy/birthgettingtoknow/"
 AAP_SOUNDS = "https://www.healthychildren.org/English/ages-stages/baby/Pages/How-Your-Newborn-Behaves.aspx"
 AAP_HICCUPS = "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/baby-burping-hiccups-and-spit-up.aspx"
+JAUNDICE_NHS = "https://www.nhs.uk/conditions/jaundice-in-babies/"
