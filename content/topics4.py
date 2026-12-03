@@ -296,6 +296,30 @@ NHS_NAPPY_RASH = "https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/"
 NHS_MMR = "https://www.nhs.uk/vaccinations/mmr-vaccine/"
 # NOT used: amber teething necklaces (no official page read today; the Teething tab already says never tie anything round
 #   the neck); bawang merah / leaves on the head for fever; fever patches; vaccines with a mild cold (NHS page 404).
+
+# --- Illnesses 'Myths & facts' tab on illnesses.html (3 Dec 2026, owner: "do the same myths card for illnesses").
+# All read 3 Dec 2026:
+# - WHO 'Dengue and severe dengue' fact sheet (t3.DENGUE_WHO): no specific treatment; pain managed with paracetamol;
+#   NSAIDs such as ibuprofen and aspirin avoided (bleeding risk); "Individuals who are infected for the second time are at
+#   greater risk of severe dengue"; severe symptoms "often come after the fever has gone away" - severe abdominal pain,
+#   persistent vomiting, rapid breathing, bleeding gums or nose, fatigue, restlessness, blood in vomit or stool, very
+#   thirsty, pale and cold skin; rest; remove breeding sites. KKM dengue home-care leaflet (t3.DENGUE_KKM) as already
+#   summarised on the Dengue tab (read 26 Nov 2026).
+# - JKN Sarawak (KKM) HFMD FAQ (t3.HFMD_FAQ): Q7 no medicine kills the virus, treatment for fever and mouth pain only,
+#   keep drinking, heals in 7-10 days; Q11 can get HFMD again - many enteroviruses; Q13 no medicine or vaccine prevents
+#   it; Q14 soap and water after toilet/nappies/blisters, don't share towels, spoons, cups; clean toys/floors/toilets with
+#   chlorine solution or soap and water; Q15 hand rubs with 75% ethanol (and 0.5% chlorhexidine in 70% isopropanol) do
+#   NOT kill EV71 - washing with soap and water is effective.
+# - NHS 'Diarrhoea and vomiting' (NHS_DV above): do not give children under 12 medicine to stop diarrhoea (loperamide);
+#   eat when you feel able to - may help to avoid fatty or spicy food; carry on breast or bottle feeding; no fruit juice
+#   or fizzy drinks; ORS. NHS 'Antibiotics' (NHS_ANTIBIOTICS above): don't work for viral infections.
+# - NHS 'Chickenpox' (reviewed 31 Jan 2025): bathe in cool water and pat the skin dry (do not rub); cut nails, socks on
+#   hands at night; scratching can cause scarring; no ibuprofen unless a doctor says - may cause serious skin infections;
+#   stay off school/nursery until all spots have scabbed, usually 5 days after they appeared; keep away from newborns and
+#   anyone pregnant.
+NHS_CHICKENPOX = "https://www.nhs.uk/conditions/chickenpox/"
+# NOT used: papaya-leaf juice for dengue platelets (trials mixed; no KKM statement found); cold drinks or ice cream cause
+#   coughs and colds (no official page addresses it directly); food rules during chickenpox.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

@@ -3201,6 +3201,66 @@ def babyhealth_myths(x):
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Vaccination dates", "Tarikh vaksinasi")} →</a> <a class="btn ghost" href="newborn-care.html#myths">🛁 {x("Newborn beliefs", "Kepercayaan tentang bayi baru lahir")} →</a> <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice remedies", "Petua kuning bayi")} →</a></p></section>"""
 
 
+def illness_myths(x):
+    """Illnesses > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for illnesses').
+    Sources + quotes in content/topics4.py above NHS_CHICKENPOX."""
+    S = {
+        "who": (x("WHO: dengue", "WHO: denggi"), t3.DENGUE_WHO),
+        "kkmd": (x("KKM: dengue care at home (PDF)", "KKM: penjagaan denggi di rumah (PDF)"), t3.DENGUE_KKM),
+        "hfmd": (x("JKN Sarawak (KKM): HFMD questions", "JKN Sarawak (KKM): soalan lazim HFMD"), t3.HFMD_FAQ),
+        "abx": (x("NHS: antibiotics", "NHS: antibiotik"), t4.NHS_ANTIBIOTICS),
+        "dv": (x("NHS: diarrhoea and vomiting", "NHS: cirit-birit dan muntah"), t4.NHS_DV),
+        "pox": (x("NHS: chickenpox", "NHS: cacar air"), t4.NHS_CHICKENPOX),
+    }
+    rows = [
+        ("🦟", "no", x("'The fever's gone, so the dengue is over'", "'Demam dah kebah, maknanya denggi dah sembuh'"),
+         x("The serious stage of dengue often comes just as the fever goes away. Keep watching closely for the warning signs: vomiting that won't stop, tummy pain, bleeding from the nose or gums, blood in vomit or poo, extreme tiredness or restlessness, fast breathing, or pale, cold skin. Go to a klinik or hospital straight away if you see any.",
+           "Peringkat serius denggi selalunya berlaku ketika demam mula kebah. Terus perhatikan tanda amaran: muntah berterusan, sakit perut, berdarah dari hidung atau gusi, darah dalam muntah atau najis, terlalu letih atau gelisah, bernafas laju, atau kulit pucat dan sejuk. Pergi ke klinik atau hospital segera jika ada mana-mana tanda ini."),
+         ["who", "kkmd"]),
+        ("💊", "no", x("'Any fever medicine will do for dengue'", "'Apa-apa ubat demam pun boleh untuk denggi'"),
+         x("Use paracetamol only, as your doctor advises. Ibuprofen, aspirin and other anti-inflammatory painkillers can raise the risk of bleeding in dengue. There's no specific medicine that cures dengue - rest, plenty of fluids and close watching are what help.",
+           "Guna parasetamol sahaja, seperti yang dinasihatkan doktor. Ibuprofen, aspirin dan ubat tahan sakit anti-radang yang lain boleh meningkatkan risiko pendarahan dalam denggi. Tiada ubat khusus yang menyembuhkan denggi - rehat, banyakkan minum dan pemantauan rapi yang membantu."),
+         ["who", "kkmd"]),
+        ("🔁", "no", x("'You can only get dengue once'", "'Denggi hanya kena sekali seumur hidup'"),
+         x("Your child can get dengue more than once - and a second infection carries a greater risk of severe dengue. So keep protecting them from mosquito bites even if they've had it before, and empty any standing water where Aedes mosquitoes breed.",
+           "Anak boleh dijangkiti denggi lebih daripada sekali - dan jangkitan kali kedua membawa risiko denggi teruk yang lebih tinggi. Jadi teruskan melindunginya daripada gigitan nyamuk walaupun dia pernah dijangkiti, dan buang air bertakung tempat nyamuk Aedes membiak."),
+         ["who"]),
+        ("🧴", "no", x("'Hand sanitiser is enough to stop HFMD spreading'", "'Cecair pembasmi kuman tangan sudah cukup untuk elak HFMD'"),
+         x("JKN Sarawak (KKM) says hand sanitisers with 75% alcohol don't kill EV71, the HFMD virus that can cause serious illness. Wash hands with soap and clean water - especially after nappy changes, the toilet and touching blisters - and clean toys, floors and toilets with a chlorine (bleach) solution or soap and water.",
+           "JKN Sarawak (KKM) menyatakan cecair pembasmi kuman tangan yang mengandungi 75% alkohol tidak membunuh EV71, iaitu virus HFMD yang boleh menyebabkan penyakit serius. Cuci tangan dengan sabun dan air bersih - terutamanya selepas menukar lampin, ke tandas dan menyentuh lepuh - dan bersihkan mainan, lantai dan tandas dengan larutan klorin atau sabun dan air."),
+         ["hfmd"]),
+        ("✋", "no", x("'Once you've had HFMD, you can't catch it again'", "'Sekali kena HFMD, takkan kena lagi'"),
+         x("Your child can catch HFMD again, because it's caused by several different viruses. There's no vaccine or medicine to prevent it, so hand washing and not sharing cups, spoons or towels still matter.",
+           "Anak boleh dijangkiti HFMD sekali lagi kerana ia disebabkan oleh beberapa jenis virus yang berbeza. Tiada vaksin atau ubat untuk mencegahnya, jadi mencuci tangan dan tidak berkongsi cawan, sudu atau tuala tetap penting."),
+         ["hfmd"]),
+        ("💉", "no", x("'Antibiotics will cure HFMD'", "'Antibiotik boleh sembuhkan HFMD'"),
+         x("No medicine kills the HFMD virus, and antibiotics don't work on viruses. Treatment is only for the fever and the sore mouth, as your doctor advises. What matters most is keeping your child drinking - offer their favourite foods and drinks. It usually heals by itself in 7 to 10 days.",
+           "Tiada ubat yang membunuh virus HFMD, dan antibiotik tidak berkesan terhadap virus. Rawatan hanya untuk demam dan sakit mulut, seperti yang dinasihatkan doktor. Yang paling penting ialah memastikan anak terus minum - beri makanan dan minuman kegemarannya. Ia biasanya sembuh sendiri dalam 7 hingga 10 hari."),
+         ["hfmd", "abx"]),
+        ("🚫", "no", x("'Give medicine to stop the diarrhoea'", "'Beri ubat untuk hentikan cirit-birit'"),
+         x("Don't give children under 12 medicine to stop diarrhoea. It usually stops by itself within 5 to 7 days. What matters is fluids: keep breastfeeding or bottle feeding, and use oral rehydration salts (ORS) from a pharmacy or klinik, mixed exactly as the packet says.",
+           "Jangan beri kanak-kanak bawah 12 tahun ubat untuk menghentikan cirit-birit. Ia biasanya berhenti sendiri dalam 5 hingga 7 hari. Yang penting ialah cecair: teruskan menyusu badan atau botol, dan guna garam rehidrasi oral (ORS) dari farmasi atau klinik, dibancuh tepat seperti arahan pada paket."),
+         ["dv"]),
+        ("🍚", "no", x("'Don't let a child with diarrhoea eat - rest the tummy'", "'Jangan bagi makan bila cirit-birit - rehatkan perut'"),
+         x("Let your child eat when they feel able to - it may help to avoid fatty or spicy food for now. Babies should carry on with breast or bottle feeds. Avoid fruit juice and fizzy drinks, which can make diarrhoea worse.",
+           "Biarkan anak makan apabila dia rasa mampu - mungkin lebih baik elakkan makanan berlemak atau pedas buat sementara. Bayi perlu terus menyusu badan atau botol. Elakkan jus buah dan minuman bergas kerana ia boleh memburukkan cirit-birit."),
+         ["dv"]),
+        ("🛁", "no", x("'No bathing when you have chickenpox (cacar air)'", "'Jangan mandi bila kena cacar air'"),
+         x("A bath in cool water can ease the itch - pat the skin dry, don't rub. Cut your child's nails and put socks on their hands at night, because scratching can leave scars. Don't give ibuprofen unless a doctor tells you to - it may cause serious skin infections. Keep them home until every spot has scabbed over, usually about 5 days, and away from newborns and anyone pregnant.",
+           "Mandi dengan air sejuk boleh melegakan gatal - tepuk kulit hingga kering, jangan gosok. Potong kuku anak dan sarungkan stoking di tangannya pada waktu malam, kerana menggaru boleh meninggalkan parut. Jangan beri ibuprofen kecuali disuruh doktor - ia boleh menyebabkan jangkitan kulit yang serius. Biarkan anak di rumah sehingga semua bintik sudah berkeruping, biasanya lebih kurang 5 hari, dan jauhkan dia daripada bayi baru lahir dan ibu hamil."),
+         ["pox"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("In every illness, fluids come first - watch for dry nappies, dark pee and crying without tears. Wash hands with soap and water, don't share cups or spoons, and keep your child home from taska while they're unwell. Give only the medicine your doctor or pharmacist advises, and check the danger signs at the top of this page.",
+           "Dalam setiap penyakit, cecair paling utama - perhatikan lampin kering, air kencing pekat dan menangis tanpa air mata. Cuci tangan dengan sabun dan air, jangan berkongsi cawan atau sudu, dan jangan hantar anak ke taska ketika dia tidak sihat. Beri ubat yang dinasihatkan oleh doktor atau ahli farmasi sahaja, dan semak tanda bahaya di bahagian atas halaman ini."),
+         ["hfmd", "dv"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Illness beliefs: what doctors say", "Kepercayaan tentang penyakit: apa kata doktor")}</h2>
+<p>{x("When a child is sick, everyone has advice. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Apabila anak sakit, semua orang ada nasihat. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure? Ask your klinik or pharmacist before trying a remedy.", "Tidak pasti? Tanya klinik atau ahli farmasi sebelum mencuba sesuatu petua.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🩺 {x("Fever, cough syrup & more: baby health beliefs", "Demam, ubat batuk & lain-lain: kepercayaan kesihatan bayi")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -3939,6 +3999,7 @@ def p_illnesses(lang):
         ("cough", "🤧", "Cough & cold", "Batuk & selesema", x("No cough syrup under 2", "Tiada ubat batuk bawah 2 tahun"), "", "", False),
         ("dengue", "🦟", "Dengue", "Denggi", x("Paracetamol only", "Paracetamol sahaja"), "", "", False),
         ("bronch", "🫁", "Bronchiolitis (RSV)", "Bronkiolitis (RSV)", x("Babies most at risk", "Bayi paling berisiko"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("Which illness?", "Penyakit apa?"))
     body = f"""
 {page_head(x, "🤒", "t-ill", x("Mum & kids", "Ibu & anak"), x("Common childhood illnesses", "Penyakit biasa kanak-kanak"),
@@ -4028,11 +4089,12 @@ def p_illnesses(lang):
 <li>{x("If your baby is distressed: paracetamol from 2 months old, as your doctor or pharmacist advises. No aspirin.", "Jika bayi tidak selesa: paracetamol mulai umur 2 bulan, seperti yang dinasihatkan doktor atau ahli farmasi. Jangan beri aspirin.")}</li>
 <li>{x("Don't try to bring a fever down by sponging with cold water or taking off all their clothes. No smoking near your child.", "Jangan cuba menurunkan demam dengan mengelap air sejuk atau menanggalkan semua pakaian. Jangan merokok berdekatan anak.")}</li></ul></section>
 <section class="card"><h2>{x("Prevent it", "Cegah bronkiolitis")}</h2><p>{x("Wash your hands and your child's hands often, clean toys and surfaces, don't share cups or spoons, and keep newborns away from anyone with a cold or flu.", "Kerap cuci tangan anda dan anak, bersihkan mainan dan permukaan, jangan berkongsi cawan atau sudu, dan jauhkan bayi baru lahir daripada sesiapa yang selesema atau demam selesema.")}</p></section>''')}
+{tabpanel("il", "myths", illness_myths(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("JKN Sarawak: HFMD", "JKN Sarawak: HFMD"), t3.HFMD_FAQ), (x("JKN Perlis: cough medicine", "JKN Perlis: ubat batuk"), t3.COUGH_KKM),
               (x("KKM: dengue care at home", "KKM: penjagaan denggi di rumah"), t3.DENGUE_KKM), ("WHO: dengue", t3.DENGUE_WHO),
               ("NHS: diarrhoea and vomiting", "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"), ("NHS: cough", "https://www.nhs.uk/symptoms/cough/"),
-              ("NHS: bronchiolitis", t4.BRONCH)])}
+              ("NHS: bronchiolitis", t4.BRONCH), (x("NHS: chickenpox", "NHS: cacar air"), t4.NHS_CHICKENPOX)])}
 """
     write_page(lang, "illnesses.html", x("HFMD, diarrhoea, cough, dengue & bronchiolitis in children: care & danger signs", "HFMD, cirit-birit, batuk, denggi & bronkiolitis kanak-kanak: penjagaan & tanda bahaya"),
                x("Hand, foot and mouth disease (HFMD), diarrhoea and vomiting, coughs and colds, dengue and bronchiolitis (RSV) in children - home care and when to go to hospital.",
