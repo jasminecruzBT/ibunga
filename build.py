@@ -11,6 +11,7 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
 from urllib.parse import quote_plus
 
@@ -1471,7 +1472,7 @@ def p_delivery(lang):
         body_ = (f'<div class="pc-rows"><div>{x("Normal delivery", "Bersalin normal")}<strong>{normal}</strong></div>'
                  f'<div>{x("Caesarean", "Caesarean")}<strong>{csec}</strong></div></div>'
                  + (f'<p><strong>{esc(stay)}</strong></p>' if stay else "")
-                 + f'<p>{esc(x(h["note_en"], h["note_ms"]))}</p>'
+                 + pc_detail(x, h)
                  + (f'<p class="hosp-ended">{x("This offer may have ended - check the current price.", "Tawaran ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Hospital page", "Laman hospital")} ↗</a>'
                    f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}{valid}</span></p>')
@@ -1485,7 +1486,7 @@ def p_delivery(lang):
     hasa_body = (f'<div class="pc-rows"><div>{x("Normal - standard ward", "Normal - wad biasa")}<strong>{_rm(hasa["standard_normal_rm"])}</strong></div>'
                  f'<div>{x("Normal - Executive", "Normal - Executive")}<strong>{_rm(hasa["exec_normal_rm"])}</strong></div>'
                  f'<div>{x("Caesarean - Executive", "Caesarean - Executive")}<strong>{_rm(hasa["exec_csec_rm"])}</strong></div></div>'
-                 f'<p>{esc(x(hasa["standard_note_en"], hasa["standard_note_ms"]))}</p><p>{esc(x(hasa["exec_note_en"], hasa["exec_note_ms"]))}</p>'
+                 + pc_detail(x, hasa, "standard_") + pc_detail(x, hasa, "exec_") +
                  f'<p class="pc-actions"><a class="btn" href="{esc(hasa["source_url"])}" target="_blank" rel="noopener">{x("Standard price", "Harga biasa")} ↗</a>'
                  f'<a class="btn ghost" href="{esc(hasa["exec_url"])}" target="_blank" rel="noopener">HASA Executive ↗</a>'
                  f'<span class="small muted">{x("checked", "disemak")} {_dmy(hasa["checked"], lang)}</span></p>')
@@ -2057,7 +2058,7 @@ def p_cost(lang):
                  f'<div>{x("For", "Untuk")}<strong>{per} {x("days", "hari")}</strong></div>'
                  + ("" if per == 28 else f'<div>{x("28 days", "28 hari")}<strong>{_rm(h["p28_rm"])}</strong></div>' if h.get("p28_rm")
                     else f'<div>{x("28 days at this rate", "28 hari pada kadar ini")}<strong>~{_rm(round(h["price_from_rm"] * 28 / per))}</strong></div>') + '</div>'
-                 f'<p>{esc(x(h["note_en"], h["note_ms"]))}</p>'
+                 + pc_detail(x, h) +
                  f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Their website", "Laman web mereka")} ↗</a>'
                  f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}</span></p>')
         home_cards.append(pcard(x, x("Pantang carer at home", "Penjaga pantang di rumah"), "👩‍🍼", x(h["name"], h.get("name_ms", h["name"])), x(h["area_en"], h["area_ms"]),
@@ -2330,7 +2331,7 @@ def p_nursery(lang):
         rows = (f'<div>{x("Monthly", "Sebulan")}<strong>{esc(nu_fee(o))}</strong></div>'
                 f'<div>{x("Registration", "Pendaftaran")}<strong>{x("Free", "Percuma") if o["reg"] == 0 else (_rm(o["reg"]) if o["reg"] else x("Ask", "Tanya"))}</strong></div>'
                 f'<div>{x("Ages", "Umur")}<strong>{esc(o["ages"])} {x("years", "tahun")}</strong></div>')
-        body_ = (f'<div class="pc-rows">{rows}</div><p>{esc(x(o["note_en"], o["note_ms"]))}</p>'
+        body_ = (f'<div class="pc-rows">{rows}</div>' + pc_detail(x, o) +
                  f'<p class="pc-actions"><button type="button" class="btn" data-nu-add="{esc(o["id"])}">+ {x("Add to comparison", "Tambah ke perbandingan")}</button>'
                  f'<a class="btn ghost" href="{esc(o["source_url"])}" target="_blank" rel="noopener">{x("Official page", "Laman rasmi")} ↗</a>'
                  + (f'<a class="btn ghost" href="{esc(o["apply_url"])}" target="_blank" rel="noopener">{x("Apply", "Mohon")} ↗</a>' if o.get("apply_url") else "")
@@ -2352,7 +2353,7 @@ def p_nursery(lang):
     help_cards = []
     for h in NUD.get("help", []):
         loc = x("All over Malaysia", "Seluruh Malaysia") if h["state"] == "*" else h["state"]
-        hb = (f'<p>{esc(x(h["note_en"], h["note_ms"]))}</p>'
+        hb = (pc_detail(x, h) +
               f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Official page", "Laman rasmi")} ↗</a>'
               f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}</span></p>')
         help_cards.append(pcard(x, x("Help with fees", "Bantuan yuran"), h["icon"], x(h["name_en"], h["name_ms"]), loc,
@@ -3735,6 +3736,36 @@ def tl_list(rows):
 def chip_row(items):
     """Small pill tags (.chips-static) for short lists of things."""
     return '<div class="chips-static">' + "".join(f'<span class="chip-static">{t}</span>' for t in items) + "</div>"
+
+
+def pc_detail(x, o, pre=""):
+    """Directory-card details from site-data o[pre+'detail'] (3 Dec 2026: long fee notes -> one-liners + small fee tables);
+    falls back to the o[pre+'note_en'/'note_ms'] paragraph. Items: [icon, en, ms] (**bold** allowed), {"h": [en, ms]},
+    or {"head": [[en, ms], ...], "rows": [[[en, ms], cell, ...], ...]} where a cell is "text" or [en, ms]."""
+    items = o.get(pre + "detail")
+    if not items:
+        return f'<p>{esc(x(o[pre + "note_en"], o[pre + "note_ms"]))}</p>'
+    tx = lambda v: esc(x(*v)) if isinstance(v, list) else esc(v)
+    out, run = [], []
+
+    def flush():
+        if run:
+            out.append(ico_list(run[:]))
+            run.clear()
+    for it in items:
+        if isinstance(it, list):
+            run.append((it[0], re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(x(it[1], it[2])))))
+            continue
+        flush()
+        if "h" in it:
+            out.append(f'<h3 class="pc-h">{tx(it["h"])}</h3>')
+        else:
+            head = "".join(f'<th{" class=\"num\"" if i else ""}>{tx(h)}</th>' for i, h in enumerate(it["head"]))
+            rows = "".join("<tr>" + "".join(f'<td{" class=\"num\"" if i else ""}>{tx(c)}</td>' for i, c in enumerate(r)) + "</tr>"
+                           for r in it["rows"])
+            out.append(f'<div class="table-wrap pc-table"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+    flush()
+    return "".join(out)
 
 
 def nc_skin(x):

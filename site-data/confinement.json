@@ -303,7 +303,39 @@
       "note_en": "Live-in pantang carer: herbal baths, pantang cooking, sauna, tungku and binder for mum; baby bath and massage; housework and laundry. A second package is from RM1,900 per 7 days. Transport is extra.",
       "note_ms": "Penjaga pantang tinggal bersama: mandian herba, masakan pantang, sauna, tungku dan bengkung untuk ibu; mandi dan urut bayi; kemas rumah dan cuci pakaian. Pakej kedua dari RM1,900 untuk 7 hari. Caj pengangkutan tidak termasuk.",
       "source_url": "https://mamiconfinementcare.com/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏠",
+          "Live-in pantang carer",
+          "Penjaga pantang tinggal bersama"
+        ],
+        [
+          "🤱",
+          "Mum: herbal baths, pantang cooking, sauna, tungku and binder",
+          "Ibu: mandian herba, masakan pantang, sauna, tungku dan bengkung"
+        ],
+        [
+          "👶",
+          "Baby: bath and massage",
+          "Bayi: mandi dan urut"
+        ],
+        [
+          "🧺",
+          "Housework and laundry",
+          "Kemas rumah dan cuci pakaian"
+        ],
+        [
+          "🏷️",
+          "A second package: from RM1,900 per 7 days",
+          "Pakej kedua: dari RM1,900 untuk 7 hari"
+        ],
+        [
+          "🚗",
+          "Transport is extra",
+          "Caj pengangkutan tidak termasuk"
+        ]
+      ]
     },
     {
       "name": "Suraya Mothercare - half day, comes to you",
@@ -316,7 +348,74 @@
       "source_url": "https://surayamothercare.com/confinement-packages/",
       "checked": "2026-11-26",
       "auto_check": false,
-      "name_ms": "Suraya Mothercare - separuh hari, datang ke rumah"
+      "name_ms": "Suraya Mothercare - separuh hari, datang ke rumah",
+      "detail": [
+        [
+          "🕐",
+          "Comes to your home for half a day",
+          "Datang ke rumah anda separuh hari"
+        ],
+        [
+          "🍲",
+          "Cooks pantang lunch and dinner",
+          "Memasak makanan pantang (makan tengah hari dan malam)"
+        ],
+        [
+          "🤱",
+          "Mum: herbal baths, massage and bertungku",
+          "Ibu: mandian herba, urutan dan bertungku"
+        ],
+        [
+          "👶",
+          "Baby: bath and urut",
+          "Bayi: mandi dan urut"
+        ],
+        {
+          "head": [
+            [
+              "28 days",
+              "28 hari"
+            ],
+            [
+              "Price",
+              "Harga"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Half day: Kedah, Perlis, Melaka, Johor",
+                "Separuh hari: Kedah, Perlis, Melaka, Johor"
+              ],
+              "RM4,600"
+            ],
+            [
+              [
+                "Half day: Penang, Pahang, Negeri Sembilan",
+                "Separuh hari: P. Pinang, Pahang, Negeri Sembilan"
+              ],
+              "RM4,700"
+            ],
+            [
+              [
+                "Full day (about 8 hours): Johor",
+                "Sehari penuh (lebih kurang 8 jam): Johor"
+              ],
+              "RM5,800"
+            ]
+          ]
+        },
+        [
+          "📅",
+          "Shorter packages from 7 days (RM1,400 in Kedah)",
+          "Pakej lebih pendek dari 7 hari (RM1,400 di Kedah)"
+        ],
+        [
+          "📄",
+          "2026 price list (PDF) for each state on their website",
+          "Senarai harga 2026 (PDF) bagi setiap negeri di laman web mereka"
+        ]
+      ]
     },
     {
       "name": "Suraya Mothercare - live-in",
@@ -330,7 +429,64 @@
       "source_url": "https://surayamothercare.com/wp-content/uploads/2026/04/STAY-IN_MALAYSIA_2026.pdf",
       "checked": "2026-11-26",
       "auto_check": false,
-      "name_ms": "Suraya Mothercare - tinggal bersama"
+      "name_ms": "Suraya Mothercare - tinggal bersama",
+      "detail": [
+        [
+          "🏠",
+          "Stays at your home",
+          "Tinggal di rumah anda"
+        ],
+        [
+          "🍲",
+          "Pantang cooking, 3 meals a day",
+          "Masakan pantang, 3 kali sehari"
+        ],
+        [
+          "🤱",
+          "Mum: herbal baths, massage and bertungku",
+          "Ibu: mandian herba, urutan dan bertungku"
+        ],
+        [
+          "👶",
+          "Baby: bath and urut",
+          "Bayi: mandi dan urut"
+        ],
+        [
+          "🧺",
+          "Basic cleaning, and laundry for mum and baby",
+          "Kemas rumah asas, serta cucian pakaian ibu dan bayi"
+        ],
+        {
+          "head": [
+            [
+              "Days",
+              "Hari"
+            ],
+            [
+              "Price (2026 list)",
+              "Harga (senarai 2026)"
+            ]
+          ],
+          "rows": [
+            [
+              "7",
+              "RM1,900"
+            ],
+            [
+              "14",
+              "RM2,900"
+            ],
+            [
+              "28",
+              "RM5,900"
+            ],
+            [
+              "44",
+              "RM7,900"
+            ]
+          ]
+        }
+      ]
     },
     {
       "name": "Lavender Confinement Care",

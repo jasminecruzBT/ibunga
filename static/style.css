@@ -742,6 +742,11 @@ html.pinned .chat-panel { right: 24px; }
 .pc-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .pc-rows > div { background: var(--faint); border-radius: 12px; padding: 8px 10px; }
 .pc-rows strong { display: block; font-size: 1.05rem; }
+.pc-body .care-list { margin: 0; gap: 6px; }
+.pc-body .pc-h { margin: 6px 0 0; font-size: .9rem; }
+.pc-body .pc-table { margin: 0; box-shadow: none; background: var(--faint); border: 0; }
+.pc-table th, .pc-table td { padding: 7px 10px; }
+.pc-table th { text-transform: none; letter-spacing: 0; font-size: .78rem; }
 .inc-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
 .inc-list li { margin: 0; font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: var(--faint); color: var(--muted); }
 .inc-list li.yes { background: var(--accent-soft); color: var(--accent); font-weight: 600; }

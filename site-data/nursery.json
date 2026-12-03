@@ -19,7 +19,29 @@
       "source_url": "https://www.perpaduan.gov.my/index.php/en/kalendar-aktiviti-program/general/program-santuni-murid-tabika-perpaduan-kembali-ke-tabika-perpaduan-sesi-tahun-2026",
       "apply_url": "https://www.malaysia.gov.my/my/digital-services/pendaftaran-kanak-kanak-tabika-perpaduan",
       "checked": "2026-11-26",
-      "sector": "gov"
+      "sector": "gov",
+      "detail": [
+        [
+          "🆓",
+          "Free, with no fees (Ministry of National Unity)",
+          "Percuma tanpa sebarang bayaran (Kementerian Perpaduan Negara)"
+        ],
+        [
+          "📍",
+          "1,781 Tabika Perpaduan around Malaysia in 2026",
+          "1,781 Tabika Perpaduan di seluruh Malaysia pada 2026"
+        ],
+        [
+          "⭐",
+          "Priority: ages 5-6 who live, or whose parents work, within 10 km",
+          "Keutamaan: umur 5-6 tahun yang tinggal, atau ibu bapa bekerja, dalam lingkungan 10 km"
+        ],
+        [
+          "👕",
+          "Uniform and insurance follow JPNIN's rules - ask your Tabika",
+          "Uniform dan insurans ikut peraturan JPNIN - tanya Tabika anda"
+        ]
+      ]
     },
     {
       "id": "taska-perpaduan",
@@ -57,7 +79,29 @@
       "note_ms": "Yuran pendaftaran RM10 (untuk insurans anak) serta sumbangan ibu bapa RM10-25 yang ditetapkan oleh jawatankuasa setiap Tabika. Dalam perbandingan kami kira RM25 sebulan supaya selamat - tanya Tabika berapa kerap ia dibayar. Maksimum 30 kanak-kanak; keutamaan kepada umur 6 tahun.",
       "source_url": "https://www.kemas.gov.my/soalan-lazim/",
       "checked": "2026-11-26",
-      "sector": "gov"
+      "sector": "gov",
+      "detail": [
+        [
+          "📝",
+          "RM10 registration (covers your child's insurance)",
+          "Yuran pendaftaran RM10 (untuk insurans anak)"
+        ],
+        [
+          "🤝",
+          "Parents' contribution RM10-25, set by each Tabika's committee",
+          "Sumbangan ibu bapa RM10-25, ditetapkan oleh jawatankuasa setiap Tabika"
+        ],
+        [
+          "🧮",
+          "The comparison counts RM25 a month to be safe - ask your Tabika how often it's paid",
+          "Dalam perbandingan kami kira RM25 sebulan supaya selamat - tanya Tabika berapa kerap ia dibayar"
+        ],
+        [
+          "👧",
+          "Up to 30 children; priority for 6-year-olds",
+          "Maksimum 30 kanak-kanak; keutamaan kepada umur 6 tahun"
+        ]
+      ]
     },
     {
       "id": "prasekolah-kpm",
@@ -98,7 +142,76 @@
       "note_en": "2027 fees for ages 2-3. Monthly fee depends on the session and the campus type (A or B): half day 8am-12pm RM480/500, 8am-3pm RM680/800, full day 7am-7pm RM780/900. Plus RM200 enrolment (once), a yearly registration fee of RM1,550 (age 2) or RM1,950 (age 3), and RM280 for activities. In the comparison we count the cheapest half day plus enrolment and registration for age 2 - ask your campus for its exact fee.",
       "note_ms": "Yuran 2027 untuk umur 2-3 tahun. Yuran bulanan bergantung pada sesi dan jenis kampus (A atau B): separuh hari 8am-12pm RM480/500, 8am-3pm RM680/800, sehari penuh 7am-7pm RM780/900. Tambah RM200 kemasukan (sekali), yuran pendaftaran tahunan RM1,550 (umur 2) atau RM1,950 (umur 3), dan RM280 aktiviti. Dalam perbandingan kami kira separuh hari paling murah serta kemasukan dan pendaftaran umur 2 - tanya kampus anda untuk yuran tepat.",
       "source_url": "https://www.brainybunch.com/register/fee-structure",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "📅",
+          "2027 fees, ages 2-3",
+          "Yuran 2027, umur 2-3 tahun"
+        ],
+        {
+          "head": [
+            [
+              "Monthly fee",
+              "Yuran bulanan"
+            ],
+            [
+              "Campus A",
+              "Kampus A"
+            ],
+            [
+              "Campus B",
+              "Kampus B"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Half day 8am-12pm",
+                "Separuh hari 8am-12pm"
+              ],
+              "RM480",
+              "RM500"
+            ],
+            [
+              [
+                "8am-3pm",
+                "8am-3pm"
+              ],
+              "RM680",
+              "RM800"
+            ],
+            [
+              [
+                "Full day 7am-7pm",
+                "Sehari penuh 7am-7pm"
+              ],
+              "RM780",
+              "RM900"
+            ]
+          ]
+        },
+        [
+          "🎒",
+          "Plus RM200 enrolment (once)",
+          "Tambah RM200 kemasukan (sekali)"
+        ],
+        [
+          "📝",
+          "Yearly registration: RM1,550 (age 2) or RM1,950 (age 3)",
+          "Pendaftaran tahunan: RM1,550 (umur 2) atau RM1,950 (umur 3)"
+        ],
+        [
+          "🎨",
+          "RM280 for activities",
+          "RM280 untuk aktiviti"
+        ],
+        [
+          "🧮",
+          "The comparison counts the cheapest half day plus enrolment and registration for age 2 - ask your campus for its exact fee",
+          "Dalam perbandingan kami kira separuh hari paling murah serta kemasukan dan pendaftaran umur 2 - tanya kampus anda untuk yuran tepat"
+        ]
+      ]
     },
     {
       "id": "brainybunch-pre",
@@ -119,7 +232,76 @@
       "note_en": "2027 fees for ages 4-6 (Islamic Montessori). Monthly fee depends on the session and the campus type (A or B): half day 8am-12pm RM430/450, 8am-3pm RM630/750, full day 7am-7pm RM730/850. Plus RM200 enrolment (once), a yearly registration fee of RM1,950, and RM400 for activities. In the comparison we count the cheapest half day plus enrolment and registration - ask your campus for its exact fee.",
       "note_ms": "Yuran 2027 untuk umur 4-6 tahun (Montessori Islam). Yuran bulanan bergantung pada sesi dan jenis kampus (A atau B): separuh hari 8am-12pm RM430/450, 8am-3pm RM630/750, sehari penuh 7am-7pm RM730/850. Tambah RM200 kemasukan (sekali), yuran pendaftaran tahunan RM1,950, dan RM400 aktiviti. Dalam perbandingan kami kira separuh hari paling murah serta kemasukan dan pendaftaran - tanya kampus anda untuk yuran tepat.",
       "source_url": "https://www.brainybunch.com/register/fee-structure",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "📅",
+          "2027 fees, ages 4-6 (Islamic Montessori)",
+          "Yuran 2027, umur 4-6 tahun (Montessori Islam)"
+        ],
+        {
+          "head": [
+            [
+              "Monthly fee",
+              "Yuran bulanan"
+            ],
+            [
+              "Campus A",
+              "Kampus A"
+            ],
+            [
+              "Campus B",
+              "Kampus B"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Half day 8am-12pm",
+                "Separuh hari 8am-12pm"
+              ],
+              "RM430",
+              "RM450"
+            ],
+            [
+              [
+                "8am-3pm",
+                "8am-3pm"
+              ],
+              "RM630",
+              "RM750"
+            ],
+            [
+              [
+                "Full day 7am-7pm",
+                "Sehari penuh 7am-7pm"
+              ],
+              "RM730",
+              "RM850"
+            ]
+          ]
+        },
+        [
+          "🎒",
+          "Plus RM200 enrolment (once)",
+          "Tambah RM200 kemasukan (sekali)"
+        ],
+        [
+          "📝",
+          "Yearly registration: RM1,950",
+          "Pendaftaran tahunan: RM1,950"
+        ],
+        [
+          "🎨",
+          "RM400 for activities",
+          "RM400 untuk aktiviti"
+        ],
+        [
+          "🧮",
+          "The comparison counts the cheapest half day plus enrolment and registration - ask your campus for its exact fee",
+          "Dalam perbandingan kami kira separuh hari paling murah serta kemasukan dan pendaftaran - tanya kampus anda untuk yuran tepat"
+        ]
+      ]
     }
   ],
   "gov_ask": [
@@ -145,7 +327,58 @@
       "note_en": "For children under 4 at a JKM-registered taska (not Taska Komuniti). Your household income divided by the number of people in your household must be RM800 a month or less in towns, or RM500 or less in rural areas. The taska applies for you at the district welfare (JKM) office, in the first 2 months of the year - ask your taska. If the fee is under RM180, the subsidy covers the actual fee.",
       "note_ms": "Untuk kanak-kanak bawah 4 tahun di TASKA berdaftar dengan JKM (bukan TASKA Komuniti). Pendapatan isi rumah dibahagi dengan bilangan ahli isi rumah mestilah RM800 sebulan atau kurang di bandar, atau RM500 atau kurang di luar bandar. TASKA memohon bagi pihak anda di pejabat JKM daerah, dalam 2 bulan pertama setiap tahun - tanya TASKA anda. Jika yuran kurang daripada RM180, subsidi mengikut yuran sebenar.",
       "source_url": "https://www.jkm.gov.my/main/article/permohonan-subsidi-yuran-pengasuhan",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "👶",
+          "Children under 4 at a JKM-registered taska (not Taska Komuniti)",
+          "Kanak-kanak bawah 4 tahun di TASKA berdaftar dengan JKM (bukan TASKA Komuniti)"
+        ],
+        {
+          "head": [
+            [
+              "Household income ÷ people in it",
+              "Pendapatan isi rumah ÷ bilangan ahli"
+            ],
+            [
+              "A month",
+              "Sebulan"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Towns",
+                "Bandar"
+              ],
+              [
+                "RM800 or less",
+                "RM800 atau kurang"
+              ]
+            ],
+            [
+              [
+                "Rural areas",
+                "Luar bandar"
+              ],
+              [
+                "RM500 or less",
+                "RM500 atau kurang"
+              ]
+            ]
+          ]
+        },
+        [
+          "🏢",
+          "The taska applies for you at the district welfare (JKM) office, in the first 2 months of the year - ask your taska",
+          "TASKA memohon bagi pihak anda di pejabat JKM daerah, dalam 2 bulan pertama setiap tahun - tanya TASKA anda"
+        ],
+        [
+          "💰",
+          "Fee under RM180? The subsidy covers the actual fee",
+          "Yuran kurang daripada RM180? Subsidi mengikut yuran sebenar"
+        ]
+      ]
     },
     {
       "id": "jpa",
@@ -160,7 +393,29 @@
       "note_en": "For children under 4 at a taska at a government workplace. You and your spouse's income together must be RM7,000 a month or less. Your department pays the taska directly; you pay anything above RM180. Apply through your department's HR (Pekeliling Perkhidmatan Bil. 1 Tahun 2023).",
       "note_ms": "Untuk anak bawah 4 tahun di TASKA tempat kerja sektor awam. Pendapatan anda dan pasangan tidak melebihi RM7,000 sebulan. Agensi membayar terus kepada TASKA; anda menanggung baki melebihi RM180. Mohon melalui bahagian sumber manusia agensi anda (Pekeliling Perkhidmatan Bil. 1 Tahun 2023).",
       "source_url": "https://docs.jpa.gov.my/docs/pp/2023/pp012023.pdf",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "👶",
+          "Children under 4 at a taska at a government workplace",
+          "Anak bawah 4 tahun di TASKA tempat kerja sektor awam"
+        ],
+        [
+          "🧮",
+          "You and your spouse together earn RM7,000 a month or less",
+          "Pendapatan anda dan pasangan tidak melebihi RM7,000 sebulan"
+        ],
+        [
+          "🏛️",
+          "Your department pays the taska directly; you pay anything above RM180",
+          "Agensi membayar terus kepada TASKA; anda menanggung baki melebihi RM180"
+        ],
+        [
+          "📝",
+          "Apply through your department's HR (Pekeliling Perkhidmatan Bil. 1 Tahun 2023)",
+          "Mohon melalui bahagian sumber manusia agensi anda (Pekeliling Perkhidmatan Bil. 1 Tahun 2023)"
+        ]
+      ]
     },
     {
       "id": "tax",
@@ -175,7 +430,29 @@
       "note_en": "Fees you pay to a registered taska or tadika for a child aged 6 and below can be claimed - up to RM3,000 a year in total, not per child (Year of Assessment 2025). Only the parent who paid can claim. Keep your receipts.",
       "note_ms": "Yuran yang anda bayar kepada TASKA atau TADIKA berdaftar untuk anak berumur 6 tahun ke bawah boleh dituntut - sehingga RM3,000 setahun keseluruhannya, bukan bagi setiap anak (Tahun Taksiran 2025). Hanya ibu atau bapa yang membayar boleh menuntut. Simpan resit anda.",
       "source_url": "https://www.hasil.gov.my/en/individu/pelepasan-cukai/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🧾",
+          "Fees paid to a registered taska or tadika, for a child aged 6 and below",
+          "Yuran kepada TASKA atau TADIKA berdaftar, untuk anak berumur 6 tahun ke bawah"
+        ],
+        [
+          "💰",
+          "Up to RM3,000 a year in total - not per child (Year of Assessment 2025)",
+          "Sehingga RM3,000 setahun keseluruhannya - bukan bagi setiap anak (Tahun Taksiran 2025)"
+        ],
+        [
+          "🙋",
+          "Only the parent who paid can claim",
+          "Hanya ibu atau bapa yang membayar boleh menuntut"
+        ],
+        [
+          "📁",
+          "Keep your receipts",
+          "Simpan resit anda"
+        ]
+      ]
     },
     {
       "id": "tunas",
@@ -190,7 +467,34 @@
       "note_en": "Selangor state aid, paid straight to the tadika. The tadika must be registered with KPM, JAIS, Perpaduan or KEMAS. Your child must be born or living in Selangor, and you must be a registered voter in Selangor. Apply on YAWAS's Tunas website.",
       "note_ms": "Bantuan Kerajaan Negeri Selangor, dibayar terus kepada tadika. Tadika mesti berdaftar dengan KPM, JAIS, Perpaduan atau KEMAS. Anak lahir atau bermastautin di Selangor, dan anda pengundi berdaftar di Selangor. Mohon di laman Tunas YAWAS.",
       "source_url": "https://tunas.yawas.com.my/syarat.php",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏫",
+          "Selangor state aid, paid straight to the tadika",
+          "Bantuan Kerajaan Negeri Selangor, dibayar terus kepada tadika"
+        ],
+        [
+          "📋",
+          "Tadika registered with KPM, JAIS, Perpaduan or KEMAS",
+          "Tadika berdaftar dengan KPM, JAIS, Perpaduan atau KEMAS"
+        ],
+        [
+          "👶",
+          "Your child born or living in Selangor",
+          "Anak lahir atau bermastautin di Selangor"
+        ],
+        [
+          "🗳️",
+          "You're a registered voter in Selangor",
+          "Anda pengundi berdaftar di Selangor"
+        ],
+        [
+          "📝",
+          "Apply on YAWAS's Tunas website",
+          "Mohon di laman Tunas YAWAS"
+        ]
+      ]
     },
     {
       "id": "asuhpintar",
@@ -205,7 +509,39 @@
       "note_en": "Selangor state aid, paid straight to a JKM-registered taska or nursery. Both parents working and registered voters; born and living in Selangor (or living there legally for 5 years); up to 2 children. Apply by the 15th for that month. Their page still shows 2024 dates - check it's open before you apply.",
       "note_ms": "Bantuan Kerajaan Negeri Selangor, dibayar terus kepada TASKA atau nurseri berdaftar JKM. Kedua-dua ibu bapa bekerja dan pengundi berdaftar; lahir dan menetap di Selangor (atau menetap secara sah 5 tahun); maksimum 2 anak. Mohon sebelum 15 haribulan untuk bulan itu. Laman mereka masih menunjukkan tarikh 2024 - semak sama ada masih dibuka sebelum memohon.",
       "source_url": "https://asuhpintar.yawas.com.my/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏫",
+          "Selangor state aid, paid straight to a JKM-registered taska or nursery",
+          "Bantuan Kerajaan Negeri Selangor, dibayar terus kepada TASKA atau nurseri berdaftar JKM"
+        ],
+        [
+          "👫",
+          "Both parents working and registered voters",
+          "Kedua-dua ibu bapa bekerja dan pengundi berdaftar"
+        ],
+        [
+          "📍",
+          "Born and living in Selangor (or living there legally for 5 years)",
+          "Lahir dan menetap di Selangor (atau menetap secara sah 5 tahun)"
+        ],
+        [
+          "👶",
+          "Up to 2 children",
+          "Maksimum 2 anak"
+        ],
+        [
+          "📅",
+          "Apply by the 15th for that month",
+          "Mohon sebelum 15 haribulan untuk bulan itu"
+        ],
+        [
+          "⚠️",
+          "Their page still shows 2024 dates - check it's open before you apply",
+          "Laman mereka masih menunjukkan tarikh 2024 - semak sama ada masih dibuka sebelum memohon"
+        ]
+      ]
     },
     {
       "id": "sarawak",
@@ -220,7 +556,34 @@
       "note_en": "From 2026 the Sarawak government subsidises monthly fees at registered private taska and tadika in Sarawak, especially for families with more than one child enrolled. Apply through your taska or tadika - applications sent straight to the ministry aren't accepted. The amount isn't on the ministry's page. Questions: 082-374700 ext. 125 or subsidiyuran@sarawak.gov.my.",
       "note_ms": "Mulai 2026 Kerajaan Sarawak memberi subsidi yuran bulanan di TASKA dan TADIKA swasta berdaftar di Sarawak, terutama bagi ibu bapa yang mempunyai lebih seorang anak berdaftar. Mohon melalui TASKA atau TADIKA anda - permohonan terus ke Kementerian tidak diterima. Jumlah tidak dinyatakan di laman Kementerian. Pertanyaan: 082-374700 samb. 125 atau subsidiyuran@sarawak.gov.my.",
       "source_url": "https://kpwk.sarawak.gov.my/web/subpage/webpage_view/111",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        [
+          "🏫",
+          "From 2026: a subsidy on monthly fees at registered private taska and tadika in Sarawak",
+          "Mulai 2026: subsidi yuran bulanan di TASKA dan TADIKA swasta berdaftar di Sarawak"
+        ],
+        [
+          "👧",
+          "Especially for families with more than one child enrolled",
+          "Terutama bagi ibu bapa yang mempunyai lebih seorang anak berdaftar"
+        ],
+        [
+          "📝",
+          "Apply through your taska or tadika - applications sent straight to the ministry aren't accepted",
+          "Mohon melalui TASKA atau TADIKA anda - permohonan terus ke Kementerian tidak diterima"
+        ],
+        [
+          "❔",
+          "The amount isn't on the ministry's page",
+          "Jumlah tidak dinyatakan di laman Kementerian"
+        ],
+        [
+          "📞",
+          "Questions: 082-374700 ext. 125 or subsidiyuran@sarawak.gov.my",
+          "Pertanyaan: 082-374700 samb. 125 atau subsidiyuran@sarawak.gov.my"
+        ]
+      ]
     }
   ]
 }

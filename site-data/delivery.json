@@ -94,7 +94,63 @@
       "exec_note_en": "HASA Executive (private wing): single room, specialist's fees included. Normal 2 days 1 night; elective caesarean 4 days 3 nights. Malaysians only, at least 2 visits with an Executive consultant, full deposit at 36 weeks.",
       "exec_note_ms": "HASA Executive (sayap swasta): bilik seorang, termasuk yuran pakar. Normal 2 hari 1 malam; caesarean terancang 4 hari 3 malam. Warganegara sahaja, sekurang-kurangnya 2 lawatan dengan pakar Executive, deposit penuh pada minggu ke-36.",
       "exec_url": "https://hasafpp.uitm.edu.my/",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "standard_detail": [
+        {
+          "h": [
+            "Standard ward",
+            "Wad biasa"
+          ]
+        },
+        [
+          "🛏️",
+          "Normal delivery, 2 days 1 night, not first class",
+          "Bersalin normal, 2 hari 1 malam, bukan kelas pertama"
+        ],
+        [
+          "✅",
+          "Includes bed, food, treatment, standard medicine and baby's injections",
+          "Termasuk katil, makanan, rawatan, ubat standard dan suntikan bayi"
+        ],
+        [
+          "➕",
+          "Epidural, vacuum and forceps cost extra",
+          "Epidural, vakum dan forsep dikenakan caj tambahan"
+        ]
+      ],
+      "exec_detail": [
+        {
+          "h": [
+            "HASA Executive (private wing)",
+            "HASA Executive (sayap swasta)"
+          ]
+        },
+        [
+          "⭐",
+          "Single room, specialist's fees included",
+          "Bilik seorang, termasuk yuran pakar"
+        ],
+        [
+          "🛏️",
+          "Normal 2 days 1 night · elective caesarean 4 days 3 nights",
+          "Normal 2 hari 1 malam · caesarean terancang 4 hari 3 malam"
+        ],
+        [
+          "🪪",
+          "Malaysians only",
+          "Warganegara sahaja"
+        ],
+        [
+          "🩺",
+          "At least 2 visits with an Executive consultant",
+          "Sekurang-kurangnya 2 lawatan dengan pakar Executive"
+        ],
+        [
+          "💳",
+          "Full deposit at 36 weeks",
+          "Deposit penuh pada minggu ke-36"
+        ]
+      ]
     },
     {
       "name": "Hospital Canselor Tuanku Muhriz (HCTM, formerly HUKM), Cheras",
@@ -205,7 +261,67 @@
       "note_en": "RM3,899 after office hours or on public holidays; single room RM3,399 / RM3,999. Elective caesarean from RM12,000 (3 days 2 nights), emergency from RM16,000. Vacuum or forceps cancels the package. Malaysians only.",
       "note_ms": "RM3,899 selepas waktu pejabat atau cuti umum; bilik seorang RM3,399 / RM3,999. Caesarean terancang dari RM12,000 (3 hari 2 malam), kecemasan dari RM16,000. Vakum atau forsep membatalkan pakej. Warganegara sahaja.",
       "source_url": "https://annurspecialisthospital.migh.com.my/maternity-package.html",
-      "checked": "2026-11-26"
+      "checked": "2026-11-26",
+      "detail": [
+        {
+          "head": [
+            [
+              "Package",
+              "Pakej"
+            ],
+            [
+              "Price",
+              "Harga"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Normal, after office hours or public holiday",
+                "Normal, selepas waktu pejabat atau cuti umum"
+              ],
+              "RM3,899"
+            ],
+            [
+              [
+                "Single room",
+                "Bilik seorang"
+              ],
+              "RM3,399 / RM3,999"
+            ],
+            [
+              [
+                "Elective caesarean (3 days 2 nights)",
+                "Caesarean terancang (3 hari 2 malam)"
+              ],
+              [
+                "from RM12,000",
+                "dari RM12,000"
+              ]
+            ],
+            [
+              [
+                "Emergency caesarean",
+                "Caesarean kecemasan"
+              ],
+              [
+                "from RM16,000",
+                "dari RM16,000"
+              ]
+            ]
+          ]
+        },
+        [
+          "⚠️",
+          "Vacuum or forceps cancels the package",
+          "Vakum atau forsep membatalkan pakej"
+        ],
+        [
+          "🪪",
+          "Malaysians only",
+          "Warganegara sahaja"
+        ]
+      ]
     },
     {
       "name": "Columbia Asia Hospital Batu Kawan",
@@ -678,7 +794,29 @@
       "note_ms": "Yuran doktor TIDAK termasuk. Selepas waktu pejabat atau cuti umum tambah RM600 (normal) atau RM1,800 (caesarean). Untuk pesakit pakar O&G hospital ini (sekurang-kurangnya 3 lawatan). Caesarean: terancang, 3 hari 2 malam.",
       "source_url": "https://jmc.my/assets/packages/files/Maternity_Package2025.pdf",
       "checked": "2026-11-26",
-      "auto_check": false
+      "auto_check": false,
+      "detail": [
+        [
+          "⚠️",
+          "**Doctor's fee NOT included**",
+          "**Yuran doktor TIDAK termasuk**"
+        ],
+        [
+          "🕐",
+          "After office hours or public holidays: add RM600 (normal) or RM1,800 (caesarean)",
+          "Selepas waktu pejabat atau cuti umum: tambah RM600 (normal) atau RM1,800 (caesarean)"
+        ],
+        [
+          "🩺",
+          "For patients of the hospital's own O&G specialists (at least 3 visits)",
+          "Untuk pesakit pakar O&G hospital ini (sekurang-kurangnya 3 lawatan)"
+        ],
+        [
+          "🛏️",
+          "Caesarean: elective, 3 days 2 nights",
+          "Caesarean: terancang, 3 hari 2 malam"
+        ]
+      ]
     },
     {
       "name": "Putra Medical Centre, Alor Setar",
