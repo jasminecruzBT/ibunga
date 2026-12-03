@@ -1333,6 +1333,7 @@ body.srch-open { overflow: hidden; }
 .vd.no { background: var(--warn-bg); color: var(--warn-ink); box-shadow: inset 0 0 0 1px var(--warn-line); }
 .vd.yes { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .vd.info { background: var(--brand-soft); color: var(--brand); }
+.vd.care { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .petua-go { margin: 4px 0 0; }
 /* "My klinik's number" card + card scan (3 Dec 2026) */
 .myk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

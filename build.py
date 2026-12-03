@@ -569,8 +569,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "week": ("index.html", "Enter your due date (or the first day of your last period - the first day of red bleeding, not spotting) on the home page and I'll show your week.",
              "Masukkan tarikh jangkaan bersalin (atau hari pertama haid terakhir - hari pertama darah merah mengalir, bukan tompok) di halaman utama untuk melihat minggu anda.",
              "Open the week calculator", "Buka kalkulator minggu"),
-    "pantang": ("pantang.html", "The pantang planner gives you a dated timeline for Malay (44 days), Chinese (30) or Indian (40) traditions, plus safety tips.",
-                "Perancang pantang memberi jadual bertarikh untuk tradisi Melayu (44 hari), Cina (30) atau India (40), serta tip keselamatan.",
+    "pantang": ("pantang.html", "The pantang planner gives you a dated timeline for Malay (44 days), Chinese (30) or Indian (40) traditions, safety tips, and what doctors say about common pantang rules (water, food, bathing, bertungku, jamu).",
+                "Perancang pantang memberi jadual bertarikh untuk tradisi Melayu (44 hari), Cina (30) atau India (40), tip keselamatan, dan kata doktor tentang pantang larang biasa (minum air, makanan, mandi, bertungku, jamu).",
                 "Open pantang planner", "Buka perancang pantang"),
     "cost": ("confinement-cost.html", "Confinement nannies are about RM5,000-9,000 for 28 days; mid-range centres about RM12,000-18,000. You can compare your quotes per day here.",
              "Pengasuh berpantang lebih kurang RM5,000-9,000 untuk 28 hari; pusat pertengahan lebih kurang RM12,000-18,000. Anda boleh banding sebut harga sehari di sini.",
@@ -1840,8 +1840,9 @@ def p_pantang(lang):
              x("A dated timeline for before and after the birth.", "Jadual bertarikh sebelum dan selepas bersalin."))}
 {tabbar(x, "pt", [("plan", "📅", "My timeline", "Jadual saya", x("44 · 30 · 40 days", "44 · 30 · 40 hari"), "dates for before and after", "tarikh sebelum & selepas", False),
                     ("trad", "🌙", "Traditions", "Tradisi", x("Malay · Chinese · Indian", "Melayu · Cina · India"), "", "", False),
+                    ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
                     ("help", "🏠", "Help at home", "Bantuan di rumah", x("Carers & meals", "Penjaga & makanan"), "", "", False)],
-                prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))}
+                hash_ok=True, prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))}
 <div class="dpanel" role="tabpanel" id="tp-pt-plan" aria-labelledby="tb-pt-plan" data-group="pt" data-tab="plan">
 <section class="card" id="pantang-tool">
   <p class="field-label">{x("Your tradition", "Tradisi anda")}</p>
@@ -1880,8 +1881,10 @@ def p_pantang(lang):
 </div>
 <div class="dpanel" role="tabpanel" id="tp-pt-trad" aria-labelledby="tb-pt-trad" data-group="pt" data-tab="trad">
 <section><h2>{x("Pantang traditions in Malaysia", "Tradisi berpantang di Malaysia")} {tip(x("Every family is different - these are common practices, not rules.", "Setiap keluarga berbeza - ini amalan biasa, bukan peraturan."), x)}</h2>
-<div class="trad-grid">{cards}</div></section>
+<div class="trad-grid">{cards}</div>
+<p class="tool-links"><a class="btn ghost" href="#myths">🧐 {x("Common pantang rules: what doctors say", "Pantang larang biasa: apa kata doktor")} →</a></p></section>
 </div>
+{tabpanel("pt", "myths", pantang_myths(x))}
 <div class="dpanel" role="tabpanel" id="tp-pt-help" aria-labelledby="tb-pt-help" data-group="pt" data-tab="help">
 <section><h2>{x("Help at home after the birth", "Bantuan di rumah selepas bersalin")} {tip(x("Links open HappyPreggie, a Malaysian directory of pregnancy and confinement providers. Most list 'contact for price' - ask for a written quote, and compare it in our confinement cost tool.", "Pautan membuka HappyPreggie, direktori penyedia khidmat kehamilan dan berpantang di Malaysia. Kebanyakannya 'hubungi untuk harga' - minta sebut harga bertulis, dan bandingkan dalam alat kos berpantang kami."), x)}</h2>
 <div class="help-grid">
@@ -2774,6 +2777,74 @@ def p_klinik(lang):
                body)
 
 
+def petua_items(x, S, rows):
+    """<li>s for a 'petua' list: each common belief, a verdict chip, why (plain words) and its own source links.
+    S = {key: (label, url)}; rows = [(icon, verdict, title, why, [source keys])]; verdict = no / care / info / yes."""
+    chip = {"no": x("✗ Not advised", "✗ Tidak digalakkan"), "care": x("⚠ With care", "⚠ Dengan berhati-hati"),
+            "info": x("ℹ The facts", "ℹ Faktanya"), "yes": x("✓ Do this", "✓ Lakukan")}
+    def srcs(keys):
+        return (f'<p class="pt-src">{x("Source", "Sumber")}: '
+                + " · ".join(f'<a href="{esc(S[k][1])}" target="_blank" rel="noopener">{esc(S[k][0])}</a>' for k in keys) + "</p>")
+    return "".join(f'<li class="pt-{v}"><span class="pt-ico" aria-hidden="true">{ico}</span><h3>{esc(t)} <span class="vd {v}">{chip[v]}</span></h3><p>{esc(b)}</p>{srcs(keys)}</li>'
+                   for ico, v, t, b, keys in rows)
+
+
+def pantang_myths(x):
+    """Pantang > 'Myths & facts' tab (3 Dec 2026, owner: 'yes, pantang next' after the jaundice myths card).
+    Sources + quotes in content/topics4.py above FFL_CONFINEMENT."""
+    S = {
+        "pcm": (x("KKM perinatal care manual", "Manual penjagaan perinatal KKM"), t3.PCM),
+        "ffl": (x("Singapore govt (KK Hospital doctors)", "Kerajaan Singapura (doktor KK Hospital)"), t4.FFL_CONFINEMENT),
+        "diet": (x("NHS: breastfeeding and diet", "NHS: penyusuan dan pemakanan"), t4.NHS_BF_DIET),
+        "dvt": (x("NHS: blood clots (DVT)", "NHS: darah beku (DVT)"), t4.NHS_DVT),
+        "npra": (x("NPRA product search", "Carian produk NPRA"), t4.NPRA_SEARCH),
+        "mygov": (x("MyGovernment: mum's health after birth", "MyGovernment: kesihatan ibu selepas bersalin"), t4.MYGOV_POSTNATAL),
+    }
+    rows = [
+        ("💧", "no", x("'Don't drink much water - you'll swell up'", "'Jangan banyak minum air - nanti badan bengkak'"),
+         x("KKM's perinatal care manual lists cutting down on drinks during pantang as harmful. Drink when you're thirsty, and keep a drink beside you when you breastfeed. The swelling from pregnancy goes by itself: in the weeks after the birth your kidneys make more urine to get rid of the extra fluid. Not drinking enough also makes a blood clot more likely.",
+           "Manual penjagaan perinatal KKM menyenaraikan amalan mengurangkan minum semasa berpantang sebagai memudaratkan. Minumlah apabila dahaga, dan letakkan air di sebelah anda ketika menyusu. Bengkak semasa hamil akan surut sendiri: pada minggu-minggu selepas bersalin, buah pinggang menghasilkan lebih banyak air kencing untuk membuang lebihan cecair. Kurang minum juga menambah risiko darah beku."),
+         ["pcm", "ffl", "diet", "dvt"]),
+        ("🥦", "no", x("'Avoid vegetables, fruit, eggs, chicken and seafood'", "'Elak sayur, buah, telur, ayam dan makanan laut'"),
+         x("KKM lists cutting these out during pantang as harmful. After the birth your body needs more, not less - to replace the blood you lost and to make milk. Eat a variety: fruit and vegetables every day, protein such as fish, eggs, chicken and beans, and fibre, which helps with the constipation many mums get after a birth. Keep your family's warm dishes if you like - just don't cut out whole kinds of food.",
+           "KKM menyenaraikan amalan mengelak makanan ini semasa berpantang sebagai memudaratkan. Selepas bersalin, badan memerlukan lebih banyak zat, bukan kurang - untuk menggantikan darah yang hilang dan untuk menghasilkan susu. Makanlah pelbagai jenis makanan: buah dan sayur setiap hari, protein seperti ikan, telur, ayam dan kekacang, serta serat yang membantu masalah sembelit yang biasa dialami ibu selepas bersalin. Masakan panas keluarga boleh diteruskan - cuma jangan tinggalkan terus mana-mana jenis makanan."),
+         ["pcm", "diet", "ffl"]),
+        ("🚿", "no", x("'No bathing or washing your hair - wind will get in'", "'Jangan mandi atau basuh rambut - nanti masuk angin'"),
+         x("Doctors say there's no basis for this. Bathing regularly keeps you clean and comfortable, and lowers the chance of skin and wound infections. The Malay habit of bathing in warm water is a good one.",
+           "Doktor menyatakan dakwaan ini tiada asas. Mandi dengan kerap memastikan badan bersih dan selesa, serta mengurangkan risiko jangkitan kulit dan luka. Amalan orang Melayu mandi dengan air suam adalah amalan yang baik."),
+         ["ffl"]),
+        ("🛏️", "no", x("'Stay in bed - don't move about for 44 days'", "'Berbaring sahaja - jangan banyak bergerak selama 44 hari'"),
+         x("Rest, yes - but not lying still all day. For 6 weeks after having a baby, the risk of a blood clot in the leg (DVT) is higher. Staying active, walking regularly and drinking plenty all help prevent it, so get up and walk around the house a little several times a day. A painful, swollen leg needs a hospital straight away.",
+           "Berehat memang perlu - tetapi bukan berbaring tanpa bergerak sepanjang hari. Selama 6 minggu selepas bersalin, risiko darah beku di kaki (DVT) lebih tinggi. Kekal aktif, kerap berjalan dan minum air secukupnya membantu mencegahnya, jadi bangun dan berjalan sedikit di dalam rumah beberapa kali sehari. Kaki yang bengkak dan sakit perlu ke hospital segera."),
+         ["dvt"]),
+        ("🌬️", "no", x("'No fan or air-con - keep the windows shut'", "'Jangan pasang kipas atau penghawa dingin - tutup tingkap'"),
+         x("Doctors say there's no harm in a fan or air-con if it keeps you and your baby comfortable. In our hot, humid weather it can even help prevent heat rash.",
+           "Doktor menyatakan tiada salahnya memasang kipas atau penghawa dingin jika ia membuatkan anda dan bayi selesa. Dalam cuaca panas dan lembap kita, ia malah boleh membantu mencegah ruam panas."),
+         ["ffl"]),
+        ("🔥", "care", x("Bertungku, salai, urut and bengkung", "Bertungku, salai, urut dan bengkung"),
+         x("Never proven scientifically, though some mums may find them helpful. If you do them, keep them gentle: too much heat burns, and hard massage or a very tight binder can injure you. After a caesarean, wait about a month so the wound can heal - and ask your doctor first.",
+           "Belum pernah dibuktikan secara saintifik, walaupun sesetengah ibu mungkin rasa ia membantu. Jika mahu melakukannya, buat secara sederhana: haba yang berlebihan boleh melecurkan kulit, dan urutan yang kuat atau bengkung yang terlalu ketat boleh mencederakan. Selepas pembedahan caesarean, tunggu lebih kurang sebulan supaya luka sembuh - dan tanya doktor dahulu."),
+         ["ffl"]),
+        ("🌿", "care", x("Jamu, air akar kayu, herbal tonics - and rice wine in cooking", "Jamu, air akar kayu, tonik herba - dan wain beras dalam masakan"),
+         x("Benefit not proven - ask your doctor first, especially while breastfeeding. Herbs and alcohol can pass into breast milk and may make a newborn's jaundice worse. If you buy a product, check it's registered with the Ministry of Health's drug regulator: search its name or MAL number on NPRA's product search.",
+           "Manfaatnya belum terbukti - tanya doktor dahulu, terutamanya semasa menyusu. Herba dan alkohol boleh masuk ke dalam susu ibu dan boleh memburukkan kuning bayi baru lahir. Jika membeli produk, pastikan ia berdaftar dengan pihak kawal selia ubat KKM: cari nama atau nombor MAL produk itu di carian produk NPRA."),
+         ["pcm", "ffl", "npra"]),
+        ("📖", "no", x("'Don't read or cry - it will ruin your eyes'", "'Jangan membaca atau menangis - nanti mata rosak'"),
+         x("Doctors say there's no science behind this. Crying in the first days is common too: many mums get the 'baby blues', which usually pass within about two weeks. If you still feel low after that, talk to your doctor - postnatal depression is common and treatable.",
+           "Doktor menyatakan tiada asas saintifik. Menangis pada hari-hari awal juga perkara biasa: ramai ibu mengalami 'baby blues', yang biasanya hilang dalam lebih kurang dua minggu. Jika masih berasa sedih selepas itu, berbincanglah dengan doktor - kemurungan selepas bersalin adalah biasa dan boleh dirawat."),
+         ["ffl"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Eat a variety of food, drink when you're thirsty, rest when your baby sleeps, take short walks, and let family help with the housework. Klinik nurses visit new mums at home after the birth, and you should have your own check-up at the klinik about a month after.",
+           "Makan pelbagai jenis makanan, minum apabila dahaga, berehat ketika bayi tidur, berjalan sekejap-sekejap, dan biarkan keluarga membantu kerja rumah. Jururawat klinik akan melawat ibu di rumah selepas bersalin, dan ibu perlu menjalani pemeriksaan sendiri di klinik kesihatan sebulan selepas bersalin."),
+         ["diet", "mygov"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Pantang rules: what doctors say", "Pantang larang: apa kata doktor")}</h2>
+<p>{x("Family will share lots of pantang rules. Many are fine to keep - here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Keluarga akan berkongsi banyak pantang larang. Banyak yang boleh diteruskan - ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Keep the traditions that comfort you - just not the ones that cut out water, food, washing or moving.", "Teruskan tradisi yang membuatkan anda selesa - cuma bukan yang menghalang minum, makan, mandi atau bergerak.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice home remedies", "Petua kuning bayi")} →</a></p></section>"""
+
+
 def jaundice_remedies(x):
     """'Jemur' and other home remedies for jaundice: what doctors say, each with its own source links
     (sources in content/topics4.py, 3 Dec 2026; goat's milk, herbal bath, honey and chuen lin added the same day)."""
@@ -2822,12 +2893,7 @@ def jaundice_remedies(x):
            "Susukan dengan kerap dan kejutkan bayi yang mengantuk untuk menyusu. Periksa warna kulit setiap hari dalam cahaya siang dekat tingkap - dan biar klinik mengukurnya. Melihat sahaja tidak cukup: hanya pemeriksaan cahaya pada kulit atau ujian darah yang dapat menunjukkan tahapnya."),
          ["nhs", "nice"]),
     ]
-    chip = {"no": x("✗ Not advised", "✗ Tidak digalakkan"), "info": x("ℹ The facts", "ℹ Faktanya"), "yes": x("✓ Do this", "✓ Lakukan")}
-    def srcs(keys):
-        return (f'<p class="pt-src">{x("Source", "Sumber")}: '
-                + " · ".join(f'<a href="{esc(S[k][1])}" target="_blank" rel="noopener">{esc(S[k][0])}</a>' for k in keys) + "</p>")
-    items = "".join(f'<li class="pt-{v}"><span class="pt-ico" aria-hidden="true">{ico}</span><h3>{esc(t)} <span class="vd {v}">{chip[v]}</span></h3><p>{esc(b)}</p>{srcs(keys)}</li>'
-                    for ico, v, t, b, keys in rows)
+    items = petua_items(x, S, rows)
     return f"""<section class="card"><h2>🏠 {x("'Jemur' and other home remedies", "'Jemur' dan petua lain di rumah")}</h2>
 <p>{x("Family will share lots of advice. Here's what doctors say about the common ones, and why. Tap a source to read it yourself.", "Keluarga akan berkongsi banyak petua. Ini kata doktor tentang yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{items}</ul>

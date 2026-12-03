@@ -91,6 +91,33 @@ NHS_DRINKS = "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-ba
 NHS_HONEY = "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
 NIH_BERBERINE = "https://www.nccih.nih.gov/health/in-the-news-berberine"
 CHUENLIN_1990 = "https://pubmed.ncbi.nlm.nih.gov/2223915/"
+# Pantang 'Myths & facts' tab (3 Dec 2026, owner: "Yes, pantang next"). All read on 3 Dec 2026:
+# - Families for Life (Singapore Ministry of Social and Family Development) 'Confinement Practices and Myths', by
+#   Drs Tan Thiam Chye, Tan Kim Teng, Tan Heng Hao, Tee Chee Seng John, KK Women's and Children's Hospital (from 'The New
+#   Art and Science of Pregnancy and Childbirth', 2008): no bathing / ginger-water hair wash - "no basis", bathing
+#   "reduces the incidence of skin and wound infections"; Malay warm-water bath good for hygiene, encouraged; plain water -
+#   "adequate fluid consumption is advised especially if the mother is breastfeeding", kidneys make more urine in the
+#   weeks after birth to remove the fluid gained in pregnancy; fan/air-con - no harm if comfortable, may help prevent heat
+#   rash; liver/meat only - nutritional demands high (blood loss, breastfeeding), well-balanced diet; wine/sesame
+#   oil/herbs - moderation, alcohol and herbs pass into breast milk and may worsen newborn jaundice; reading/crying -
+#   "no scientific logic"; baby blues ~2 weeks; Malay tuku/urut/barut/salai/air akar kayu - never proven scientifically,
+#   possible benefit, moderation "to prevent burns and injuries", after a caesarean delay a month for the wound.
+# - KKM Perinatal Care Manual (t3.PCM) Table 5.12: harmful = mum cutting down drinks, or vegetables, fruit, chicken, eggs,
+#   seafood in pantang; benefit unproven = herbs and jamu for mum.
+# - NHS 'Breastfeeding and diet' (reviewed 15 May 2026): no special diet; 5 portions fruit and veg; fibre helps the
+#   constipation some women get after a baby; protein (beans, fish, eggs, lean meat); drink plenty of fluids, keep a drink
+#   beside you when you breastfeed.
+# - NHS 'DVT' (reviewed 30 Apr 2026): risk higher if pregnant or had a baby in the previous 6 weeks; stay active, walk
+#   regularly, drink plenty of fluids (DVT more likely if dehydrated).
+# - MyGovernment 'Kesihatan Ibu Selepas Bersalin': nurses visit at home after the birth; mum's own klinik check-up a
+#   month after.
+# - NPRA QUEST3+ product search (name / registration number).
+# NOT used (no official source found): cold water / ice drinks, 'no sex for 44 days', bertungku burn case reports.
+FFL_CONFINEMENT = "https://familiesforlife.sg/pages/fflparticle/Pregnancy-Confinement-Practices-Myths"
+NHS_BF_DIET = "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/diet/"
+NHS_DVT = "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"
+NPRA_SEARCH = "https://quest3plus.bpfk.gov.my/pmo2/index.php"
+MYGOV_POSTNATAL = "https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-selepas-bersalin/kesihatan-ibu-selepas-bersalin"
 # Child health record book (klinik.html, 3 Dec 2026): MyGovernment "Child Health Record Book" (updated 16 Mar 2026,
 # reference: Ministry of Health Malaysia) - every baby born in Malaysia gets one; MOH's official record of growth,
 # development and immunisation from birth to 6 years; bring it to every klinik/hospital visit (government or private);
