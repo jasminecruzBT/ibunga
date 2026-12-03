@@ -168,6 +168,55 @@ KKM_DIET_KIDS = ("https://hq.moh.gov.my/nutrition/wp-content/uploads/2026/09/"
                  "4.-NOTA-POKET-PANDUAN-DIET-MALAYSIA-UNTUK-KANAK-KANAK-DAN-REMAJA-2026.pdf")
 NHS_FIRST_FOODS = "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/"
 NHS_ALLERGY = "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/"
+
+# --- Pregnancy 'Myths & facts' tab on healthy-pregnancy.html (3 Dec 2026, owner: "do the same myths card for pregnancy").
+# All read 3 Dec 2026. myhealth.gov.my + infosihat.gov.my did not resolve (DNS) and web.archive.org was offline, so no
+# MyHEALTH page could be re-read; Malaysian facts come from KKM's Tdap statement + the site's KKM notes in topics.py.
+# - Families for Life (Singapore govt) 'Debunking 5 Common Pregnancy Food Myths', by KK Women's and Children's Hospital
+#   O&G doctors (Assoc Prof Tan Thiam Chye, Dr Janice Tung): eating for two -> unnecessary weight gain, focus on quality;
+#   light-coloured food (bird's nest, tofu, soya) for a fair baby - skin colour is genetic, no clinical evidence for bird's
+#   nest, avoiding food groups may miss nutrients; papaya, pineapple, 'cooling' grass jelly / green bananas - "no
+#   documented cases of miscarriage from eating these fruits and food", if worried swap for another fruit; herbs and
+#   tonics for a more intelligent baby - "no medical and scientific evidence". (Its caffeine line says avoid completely;
+#   NHS says limit to 200 mg - NOT used, conflicting.)
+FFL_PREG_FOOD_MYTHS = "https://familiesforlife.sg/pages/FFLPArticle/Pregnancy-Food-Myths"
+# - HealthHub (Singapore Ministry of Health) 'Myths about pregnancy' (reviewed 16 Nov 2021): flying not harmful in a
+#   healthy pregnancy, airport scanners not significant; sex will not physically harm the baby (amniotic sac + thick
+#   muscular uterine walls), not advisable with threat of miscarriage/preterm labour or unexplained bleeding, baby not
+#   protected from STIs; seafood gives protein, iron, zinc, omega-3 for brain + eye development, avoid high-mercury fish;
+#   bump shape / baby's position don't tell the sex - only an ultrasound scan; no need to eat for two - extra 300 kcal/day
+#   from 2nd trimester, 450 kcal from 3rd (example 300 kcal snack: 2 slices wholemeal bread, 1 hard-boiled egg, 1 serving
+#   low-fat milk); over-eating raises risk of gestational diabetes + high blood pressure; cravings - exact cause unknown,
+#   maybe hormonal; giving in to high-calorie cravings too often -> excess weight gain; 3 main meals + 2-3 small snacks;
+#   first-trimester miscarriages most commonly due to chromosome abnormalities.
+HH_PREG_MYTHS = "https://healthhub.sg/live-healthy/myths-about-pregnancy"
+# - HealthXchange (SingHealth), Singapore General Hospital '4 Pregnancy Food Myths Debunked': tofu/soya for fairer babies -
+#   "Skin colour is genetic, and no food can change a child's genetic makeup."
+SGH_PREG_FOOD_MYTHS = "https://www.healthxchange.sg/pregnancy/during-pregnancy/pregnancy-food-myths-debunked"
+# - NHS 'Have a healthy diet in pregnancy' (reviewed 21 Apr 2023): no need to "eat for 2" even with twins or triplets;
+#   folic acid supplement; 2 portions of fish a week, 1 oily; no more than 2 oily portions; avoid shark, swordfish, marlin.
+NHS_PREG_DIET = "https://www.nhs.uk/pregnancy/keeping-well/have-a-healthy-diet/"
+# - NHS 'Foods to avoid in pregnancy' (reviewed 15 Jun 2026): cooked shellfish incl. prawns, crab, squid OK; avoid raw fish
+#   and raw shellfish, swordfish, shark, marlin; oily fish max 2 portions a week (pollutants incl. mercury).
+NHS_PREG_AVOID = "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+# - NHS 'Exercise in pregnancy' (reviewed 24 Sep 2026): exercise is safe for you and your baby; may reduce risk of
+#   gestational diabetes and pre-eclampsia; 150 min moderate activity a week (talk but not sing; walking, swimming, yoga);
+#   don't start new vigorous activity like running; no sports with a risk of falling or bumping the tummy; later
+#   pregnancy avoid lying flat on your back for more than a few minutes.
+NHS_PREG_EXERCISE = "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+# - NHS 'Vaccinations in pregnancy' (reviewed 18 Jan 2023): inactivated flu vaccine and whooping cough vaccine recommended
+#   in pregnancy; antibodies pass to the baby until their own vaccine; live vaccines such as MMR usually wait until after
+#   the birth.
+NHS_PREG_VACCINES = "https://www.nhs.uk/pregnancy/keeping-well/vaccinations/"
+# - KKM Tdap press statement (already cited on antenatal.html; dates in topics.py notes: free at KKM clinics from
+#   26 May 2025, one dose at 28-32 weeks in every pregnancy).
+KKM_TDAP = "https://www.moh.gov.my/images/kenyataan-media/2023/KENYATAAN_MEDIA_KKM_28_OGOS_2023_-_VAKSIN_TDAP_UNTUK_IBU_HAMIL.pdf"
+# - NHS 'Sex in pregnancy' (nhs.uk/pregnancy/keeping-well/sex/) now 301-redirects to Tommy's (UK pregnancy charity):
+#   safe unless your doctor or midwife says not; sex will not hurt the baby; may be advised to avoid penetrative sex with a
+#   low-lying placenta, waters broken, several miscarriages; get bleeding checked first; condom if STI risk.
+TOMMYS_PREG_SEX = "https://www.tommys.org/pregnancy-information/im-pregnant/sex-pregnancy"
+# NOT used (no official page found 3 Dec 2026): raising arms wraps the cord round the neck; durian 'heaty' causes
+#   miscarriage (SingHealth durian page has no pregnancy advice); coconut water for a 'clean' baby; urut / lenggang perut.
 HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
 HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
 NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"

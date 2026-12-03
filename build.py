@@ -2522,6 +2522,7 @@ def p_healthy(lang):
         for n, se, sm, me, mm, le, lm, u, c in tp.AIRLINES)
     tabs = tabbar(x, "hp", [
         ("food", "🥗", "Food", "Makanan", x("Eat & avoid", "Makan & elak"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
         ("fast", "🌙", "Fasting", "Puasa", x("Ramadan", "Ramadan"), "pregnant & breastfeeding", "hamil & menyusu", False),
         ("fly", "✈️", "Flying", "Terbang", x("Airline rules", "Peraturan"), "by week", "ikut minggu", False),
     ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
@@ -2531,7 +2532,9 @@ def p_healthy(lang):
 {tabs}
 {tabpanel("hp", "food", f'''<section class="card"><h2>✅ {x("Do", "Amalkan")}</h2><ul>{do}</ul></section>
 <section class="card"><h2>🚫 {x("Avoid or limit", "Elakkan atau hadkan")}</h2><ul>{avoid}</ul></section>
+<p class="tool-links"><a class="btn ghost" href="#myths">🧐 {x("Pineapple, eating for two and other beliefs", "Nanas, makan untuk dua orang dan kepercayaan lain")} →</a></p>
 {src_line(x, [("MyHEALTH", "http://www.myhealth.gov.my/pemakanan-semasa-mengandung/"), (x("MyHEALTH cravings", "MyHEALTH mengidam"), "http://www.myhealth.gov.my/mengidam-semasa-mengandung/")])}''')}
+{tabpanel("hp", "myths", pregnancy_myths(x))}
 {tabpanel("hp", "fast", f'''<section class="card"><h2>🩺 {x("Your health", "Kesihatan anda")}</h2>
 <p>{x("Talk to your doctor before you fast - especially if you have diabetes, anaemia or another health problem. Between iftar and sahur, drink enough plain water.",
      "Berbincang dengan doktor sebelum berpuasa - terutama jika anda menghidap diabetes, anemia atau masalah kesihatan lain. Antara berbuka dan sahur, minum air kosong secukupnya.")}</p>
@@ -2979,6 +2982,78 @@ def solids_myths(x):
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("Not sure about a food? Ask your klinik at your baby's next check-up.", "Tidak pasti tentang sesuatu makanan? Tanya klinik semasa pemeriksaan bayi yang seterusnya.")}</strong></p>
 <p class="tool-links"><a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a></p></section>"""
+
+
+def pregnancy_myths(x):
+    """Healthy pregnancy > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for pregnancy').
+    Sources + quotes in content/topics4.py above FFL_PREG_FOOD_MYTHS."""
+    S = {
+        "kkh": (x("Singapore govt (KK Hospital doctors): food myths", "Kerajaan Singapura (doktor KK Hospital): mitos makanan"), t4.FFL_PREG_FOOD_MYTHS),
+        "hh": (x("HealthHub Singapore: pregnancy myths", "HealthHub Singapura: mitos kehamilan"), t4.HH_PREG_MYTHS),
+        "sgh": (x("Singapore General Hospital: food myths", "Hospital Besar Singapura: mitos makanan"), t4.SGH_PREG_FOOD_MYTHS),
+        "diet": (x("NHS: healthy diet in pregnancy", "NHS: pemakanan sihat semasa hamil"), t4.NHS_PREG_DIET),
+        "avoid": (x("NHS: foods to avoid in pregnancy", "NHS: makanan yang perlu dielak semasa hamil"), t4.NHS_PREG_AVOID),
+        "ex": (x("NHS: exercise in pregnancy", "NHS: senaman semasa hamil"), t4.NHS_PREG_EXERCISE),
+        "vax": (x("NHS: vaccines in pregnancy", "NHS: vaksin semasa hamil"), t4.NHS_PREG_VACCINES),
+        "tdap": (x("KKM: Tdap vaccine for pregnant mums (PDF)", "KKM: vaksin Tdap untuk ibu hamil (PDF)"), t4.KKM_TDAP),
+        "sex": (x("Tommy's (NHS's page on sex in pregnancy)", "Tommy's (laman NHS tentang seks semasa hamil)"), t4.TOMMYS_PREG_SEX),
+        "npra": (x("NPRA product search", "Carian produk NPRA"), t4.NPRA_SEARCH),
+    }
+    rows = [
+        ("🍍", "info", x("'Pineapple, papaya or \"cooling\" food can cause a miscarriage'", "'Nanas, betik atau makanan \"sejuk\" boleh menyebabkan keguguran'"),
+         x("KK Hospital doctors say there are no recorded cases of miscarriage from eating these fruits. Most miscarriages in the first 3 months happen because of a problem with the baby's chromosomes. If you're still worried, eat other fruit instead so you still get the vitamins and fibre.",
+           "Doktor KK Hospital menyatakan tiada kes keguguran yang direkodkan akibat memakan buah-buahan ini. Kebanyakan keguguran dalam 3 bulan pertama berlaku kerana masalah kromosom bayi. Jika masih bimbang, makan buah lain sebagai ganti supaya anda tetap mendapat vitamin dan serat."),
+         ["kkh", "hh"]),
+        ("🍽️", "no", x("'You're eating for two now'", "'Sekarang kena makan untuk dua orang'"),
+         x("You'll probably feel hungrier, but you don't need to eat for two - even with twins. You need only a little extra: Singapore's HealthHub puts it at about 300 calories a day from the 4th month and 450 from the 7th. For example, 2 slices of wholemeal bread, a boiled egg and a glass of low-fat milk come to about 300. Eating too much raises the risk of diabetes in pregnancy and high blood pressure.",
+           "Anda mungkin lebih lapar, tetapi tidak perlu makan untuk dua orang - walaupun mengandung kembar. Anda hanya perlu sedikit tambahan: HealthHub Singapura menganggarkan kira-kira 300 kalori sehari mulai bulan ke-4 dan 450 kalori mulai bulan ke-7. Contohnya, 2 keping roti mil penuh, sebiji telur rebus dan segelas susu rendah lemak berjumlah kira-kira 300 kalori. Makan berlebihan menambah risiko diabetes semasa hamil dan tekanan darah tinggi."),
+         ["diet", "hh", "kkh"]),
+        ("🥛", "info", x("'Drink soya milk and eat tofu or bird's nest for a fair baby'", "'Minum susu soya, makan tauhu atau sarang burung supaya bayi putih'"),
+         x("Skin colour is in the genes - no food can change it, and there's no clinical evidence that bird's nest lightens skin. Avoiding dark-coloured food may mean you miss nutrients you and your baby need.",
+           "Warna kulit ditentukan oleh genetik - tiada makanan yang boleh mengubahnya, dan tiada bukti klinikal bahawa sarang burung mencerahkan kulit. Mengelak makanan berwarna gelap boleh menyebabkan anda terlepas nutrien yang diperlukan oleh anda dan bayi."),
+         ["kkh", "sgh"]),
+        ("🦐", "no", x("'Avoid fish and seafood'", "'Elak ikan dan makanan laut'"),
+         x("Fish and seafood give you protein, iron and zinc, and oily fish has omega-3 for your baby's brain and eyes. Aim for 2 portions of fish a week, including 1 oily fish such as sardines or salmon (no more than 2 oily portions a week). Cooked prawns, crab and squid are fine. Avoid shark, swordfish and marlin, which are high in mercury, and raw fish or shellfish.",
+           "Ikan dan makanan laut membekalkan protein, zat besi dan zink, dan ikan berminyak mengandungi omega-3 untuk otak dan mata bayi. Cuba makan 2 hidangan ikan seminggu, termasuk 1 ikan berminyak seperti sardin atau salmon (tidak lebih 2 hidangan ikan berminyak seminggu). Udang, ketam dan sotong yang dimasak tidak mengapa. Elak ikan yu, ikan todak dan ikan marlin yang tinggi merkuri, serta ikan atau kerang-kerangan mentah."),
+         ["hh", "diet", "avoid"]),
+        ("💑", "info", x("'Sex can hurt the baby'", "'Hubungan seks boleh mencederakan bayi'"),
+         x("Sex won't hurt your baby - they're protected by the fluid-filled sac and the thick walls of the womb. Your doctor may tell you to avoid it if you've had bleeding, have a low-lying placenta, your waters have broken, or there's a risk of miscarriage or early labour. Use a condom if there's any chance of a sexually transmitted infection - the baby isn't protected from those.",
+           "Hubungan seks tidak mencederakan bayi - dia dilindungi oleh kantung air ketuban dan dinding rahim yang tebal. Doktor mungkin menasihatkan anda mengelaknya jika anda pernah berdarah, uri terletak di bawah, air ketuban sudah pecah, atau ada risiko keguguran atau bersalin awal. Gunakan kondom jika ada kemungkinan jangkitan kelamin - bayi tidak terlindung daripadanya."),
+         ["hh", "sex"]),
+        ("🚶", "no", x("'Rest as much as you can - exercise is bad for the baby'", "'Banyakkan berehat - bersenam tidak elok untuk bayi'"),
+         x("Exercise is safe for you and your baby, and may lower the risk of diabetes in pregnancy and pre-eclampsia. Aim for 150 minutes of moderate activity a week, such as walking, swimming or yoga - you should still be able to talk while you do it. Don't start a new hard sport like running, avoid anything where you could fall or be hit in the tummy, and in later pregnancy don't lie flat on your back for more than a few minutes.",
+           "Bersenam selamat untuk anda dan bayi, dan boleh mengurangkan risiko diabetes semasa hamil dan preeklampsia. Sasarkan 150 minit aktiviti sederhana seminggu, seperti berjalan, berenang atau yoga - anda masih boleh bercakap semasa melakukannya. Jangan mula sukan berat yang baharu seperti berlari, elak aktiviti yang boleh menyebabkan anda jatuh atau perut terhentak, dan pada bulan-bulan akhir jangan berbaring terlentang lebih daripada beberapa minit."),
+         ["ex"]),
+        ("💉", "no", x("'Vaccines aren't safe in pregnancy'", "'Vaksin tidak selamat semasa hamil'"),
+         x("KKM gives the Tdap (whooping cough) vaccine free at its klinik at 28 to 32 weeks, in every pregnancy. Your antibodies pass to your baby and protect them until their own first vaccine at 2 months. The NHS also recommends the flu vaccine in pregnancy. Vaccines with a live virus, such as MMR, usually wait until after the birth. Ask your klinik which ones you need.",
+           "KKM memberi vaksin Tdap (batuk kokol) secara percuma di klinik kesihatan pada 28 hingga 32 minggu, pada setiap kehamilan. Antibodi anda dipindahkan kepada bayi dan melindunginya sehingga vaksin pertamanya pada umur 2 bulan. NHS juga mengesyorkan vaksin influenza semasa hamil. Vaksin yang mengandungi virus hidup, seperti MMR, biasanya ditangguhkan sehingga selepas bersalin. Tanya klinik vaksin mana yang anda perlukan."),
+         ["tdap", "vax"]),
+        ("🌿", "care", x("'Herbal tonics make the baby smarter'", "'Tonik herba menjadikan bayi lebih pandai'"),
+         x("KK Hospital doctors say there's no medical or scientific evidence for this. Ask your doctor before taking any herbal product or jamu. If you buy one, check it's registered with the Ministry of Health's drug regulator: search its name or MAL number on NPRA's product search.",
+           "Doktor KK Hospital menyatakan tiada bukti perubatan atau saintifik untuk dakwaan ini. Tanya doktor sebelum mengambil sebarang produk herba atau jamu. Jika membelinya, pastikan ia berdaftar dengan pihak kawal selia ubat KKM: cari nama atau nombor MAL produk itu di carian produk NPRA."),
+         ["kkh", "npra"]),
+        ("😋", "info", x("'If you don't get what you crave, the baby will suffer'", "'Kalau idaman tak dipenuhi, bayi akan terjejas'"),
+         x("No one knows exactly what causes cravings - they may be linked to pregnancy hormones. Going without what you crave won't harm your baby, but giving in to high-calorie cravings too often can make you gain too much weight. Regular meals - 3 main meals with 2 or 3 small snacks - help keep cravings down.",
+           "Punca sebenar mengidam belum diketahui - mungkin berkait dengan hormon kehamilan. Tidak mendapat makanan yang diidam tidak memudaratkan bayi, tetapi terlalu kerap menurut idaman makanan berkalori tinggi boleh menyebabkan berat badan naik berlebihan. Makan secara berjadual - 3 hidangan utama dengan 2 atau 3 snek kecil - membantu mengurangkan rasa mengidam."),
+         ["hh"]),
+        ("🤰", "info", x("'The shape of your bump tells you if it's a boy or a girl'", "'Bentuk perut menunjukkan bayi lelaki atau perempuan'"),
+         x("Neither the shape of your bump nor your baby's position in the womb tells you their sex. Only an ultrasound scan can.",
+           "Bentuk perut atau kedudukan bayi dalam rahim tidak menunjukkan jantina bayi. Hanya imbasan ultrabunyi yang boleh memastikannya."),
+         ["hh"]),
+        ("✈️", "info", x("'Flying is dangerous in pregnancy'", "'Menaiki kapal terbang berbahaya semasa hamil'"),
+         x("In a healthy pregnancy, flying doesn't harm your baby, and airport scanners aren't strong enough to cause harm. Airlines have their own rules late in pregnancy - see the Flying tab. Ask your doctor first if you have complications or are expecting twins.",
+           "Dalam kehamilan yang sihat, menaiki kapal terbang tidak memudaratkan bayi, dan mesin pengimbas di lapangan terbang tidak cukup kuat untuk mendatangkan bahaya. Syarikat penerbangan ada peraturan sendiri pada bulan-bulan akhir kehamilan - lihat tab Terbang. Tanya doktor dahulu jika ada komplikasi atau mengandung kembar."),
+         ["hh"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Eat a variety of food every day, and take the folic acid and iron your klinik gives you. Keep active, go to every check-up and bring your pink book. If you're unsure about a food or a tonic, ask your klinik.",
+           "Makan pelbagai jenis makanan setiap hari, dan ambil asid folik dan zat besi yang diberi oleh klinik. Kekal aktif, hadiri setiap pemeriksaan dan bawa buku pink anda. Jika tidak pasti tentang sesuatu makanan atau tonik, tanya klinik."),
+         ["diet", "ex"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Pregnancy beliefs: what doctors say", "Kepercayaan semasa hamil: apa kata doktor")}</h2>
+<p>{x("Everyone has advice for a pregnant mum. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat untuk ibu hamil. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Not sure about something? Ask at your next klinik check-up.", "Tidak pasti tentang sesuatu? Tanya semasa pemeriksaan klinik yang seterusnya.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="pregnancy-body.html">🤔 {x("Is this symptom normal?", "Normalkah simptom ini?")} →</a> <a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules", "Pantang larang")} →</a> <a class="btn ghost" href="breastmilk.html#myths">🤱 {x("Breastfeeding beliefs", "Kepercayaan tentang penyusuan")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):
