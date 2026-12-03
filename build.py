@@ -2479,6 +2479,8 @@ def p_antenatal(lang):
   <div id="ante-result" aria-live="polite"></div>
   <p class="hint">{x("How often: once a month until 28 weeks, every 2 weeks from 28 to 35 weeks, then every week from 36 weeks. Tick each one when it's done - saved on this phone.",
                      "Kekerapan: sebulan sekali sehingga 28 minggu, setiap 2 minggu dari 28 hingga 35 minggu, kemudian setiap minggu dari 36 minggu. Tandakan setiap satu apabila selesai - disimpan dalam telefon ini.")}</p>
+  <p class="hint">📘 {x("After the birth, your baby gets their own health record book, with check-ups from birth to 6 years.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri, dengan jadual pemeriksaan dari lahir hingga 6 tahun.")}
+  <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
 {danger(x)}
 {ad("in_content", x)}
@@ -2895,6 +2897,8 @@ def p_solids(lang):
   <div id="sol-result" aria-live="polite"></div>
 </section>
 <section class="card"><h2>📋 {x("The basics (KKM)", "Asas (KKM)")}</h2><ul>{rules}</ul></section>
+<p class="hint">📘 {x("Your baby's health record book has a feeding guide too (pages 18-20).", "Buku rekod kesihatan bayi juga ada panduan pemakanan (muka surat 18-20).")}
+<a href="klinik.html#record-book">{x("About the record book", "Tentang buku rekod")} →</a></p>
 <p class="tool-links"><a class="btn ghost" href="prices.html#grp-food">🥣 {x("Baby food prices", "Harga makanan bayi")} →</a> <a class="btn ghost" href="growth.html">📈 {x("Baby's growth", "Tumbesaran bayi")} →</a></p>
 {ad("in_content", x)}
 {src_line(x, [(x("KKM infant feeding guideline", "Garis panduan pemakanan bayi KKM"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/GP_Baby_Book-1.pdf"),
@@ -3024,7 +3028,9 @@ def p_recovery(lang):
 {tabpanel("rc", "visits", f'''<section class="card"><h2>{x("Your postnatal care", "Penjagaan selepas bersalin anda")}</h2>
 <p>{x("A nurse from the klinik kesihatan visits you at home regularly after you give birth. You also need a check-up at the klinik kesihatan one month after the birth.", "Jururawat klinik kesihatan akan membuat lawatan ke rumah secara berkala selepas anda bersalin. Anda juga perlu membuat pemeriksaan di klinik kesihatan sebulan selepas bersalin.")}</p>
 <p>{x("At the visits they check your bleeding, your blood pressure, your wound and stitches, breastfeeding and how you're feeling - and look at your baby too.", "Semasa lawatan, mereka memeriksa darah nifas, tekanan darah, luka dan jahitan, penyusuan dan perasaan anda - serta bayi anda.")}</p>
-<p>{x("Tell them about anything that worries you - even if it seems small.", "Beritahu mereka apa sahaja yang membimbangkan anda - walaupun nampak kecil.")}</p></section>''')}
+<p>{x("Tell them about anything that worries you - even if it seems small.", "Beritahu mereka apa sahaja yang membimbangkan anda - walaupun nampak kecil.")}</p>
+<p class="hint">📘 {x("Bring your baby's health record book to klinik visits.", "Bawa buku rekod kesihatan bayi setiap kali ke klinik.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p></section>''')}
 {tabpanel("rc", "family", f'''<section class="card"><h2>{x("You can get pregnant before your first period", "Anda boleh hamil sebelum haid pertama")}</h2>
 <p>{x("KKM says mums can become pregnant again even before their first period, and breastfeeding is not a reliable form of birth control. Get advice on family planning within one month of the birth at your klinik.", "KKM menyatakan ibu boleh hamil semula walaupun sebelum haid pertama, dan penyusuan susu ibu bukan cara mencegah kehamilan yang boleh dipercayai. Dapatkan nasihat perancang keluarga dalam masa sebulan selepas bersalin di klinik.")}</p>
 <p>{x("Sex can start again once the bleeding has stopped and any stitches have healed - usually 4 to 6 weeks after the birth.", "Hubungan suami isteri boleh disambung semula selepas darah nifas berhenti dan jahitan sembuh - biasanya 4 hingga 6 minggu selepas bersalin.")}</p></section>
@@ -3494,6 +3500,8 @@ def p_illnesses(lang):
            x("HFMD, tummy bugs, coughs, dengue and bronchiolitis - home care and when to go to hospital.", "HFMD, cirit-birit, batuk, denggi dan bronkiolitis - penjagaan di rumah dan bila perlu ke hospital."))}
 <aside class="box danger"><h2>{x("Go to hospital now, or call 999, if your child:", "Pergi ke hospital sekarang, atau hubungi 999, jika anak anda:")}</h2><ul>{urgent}</ul>
 <p>{x("Baby under 3 months with a temperature of 38°C or more: go now too.", "Bayi bawah 3 bulan dengan suhu 38°C atau lebih: pergi sekarang juga.")} <a href="baby-health.html#fever">{x("Fever guide", "Panduan demam")} →</a></p></aside>
+<p class="hint rb-hint">📘 {x("Going to the klinik or hospital? Bring your child's health record book.", "Ke klinik atau hospital? Bawa buku rekod kesihatan anak.")}
+<a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 {tabs}
 {tabpanel("il", "hfmd", f'''<section class="card"><h2>{x("Signs", "Tanda-tanda")}</h2><ul>
 <li>{x("Usually starts with a fever, feeling unwell and not wanting to eat. Mouth ulcers follow a day or two later.", "Biasanya bermula dengan demam, rasa tidak sihat dan kurang selera makan. Ulser mulut muncul sehari dua kemudian.")}</li>
