@@ -3897,10 +3897,22 @@ def nc_sleep(x):
 <li>{x("Suddenly turns pale, blue or grey", "Tiba-tiba menjadi pucat, biru atau kelabu")}</li></ul></aside>'''
 
 
-def jaundice_panel(x):
-    """Newborn care > Jaundice & G6PD tab (was its own page, jaundice.html, until 3 Dec 2026)."""
-    urgent = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.JAUNDICE_URGENT)
+def g6pd_panel(x):
+    """Newborn care > G6PD tab (its own tab since 3 Dec 2026 - it sat too far down under the jaundice remedies)."""
     avoid = ico_list([(i, esc(x(e, m))) for i, (e, m) in zip(["🧷", "🫘", "💊", "🌿"], tp.G6PD_AVOID)])
+    return f"""<section class="card"><h2>🧬 G6PD</h2>
+{ico_list([
+    ("🩸", x("Every baby born in Malaysia is tested for G6PD deficiency, using blood from the umbilical cord", "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat")),
+    ("♾️", x("It's lifelong, but doesn't affect growth", "Ia kekal seumur hidup, tetapi tidak menjejaskan tumbesaran")),
+])}
+<h2>{x("Avoid - these can break down red blood cells", "Elakkan - boleh memecahkan sel darah merah")}</h2>
+{avoid}
+{ico_list([("🤱", x("Breastfeeding? Keep going - but avoid these too, as small amounts can pass into breast milk", "Menyusu? Teruskan - tetapi elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu"))])}</section>"""
+
+
+def jaundice_panel(x):
+    """Newborn care > Jaundice tab (was its own page, jaundice.html, until 3 Dec 2026). G6PD has its own tab: g6pd_panel."""
+    urgent = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.JAUNDICE_URGENT)
     return f"""<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
 <p>{x("Your risk is higher if an older child had severe jaundice - tell the nurse.", "Risiko lebih tinggi jika anak sebelum ini pernah kuning teruk - beritahu jururawat.")}</p></aside>
 {myklinik(x)}
@@ -3923,15 +3935,7 @@ def jaundice_panel(x):
     ("🍼", x("Feed often - around 8 to 12 times a day - and wake a sleepy baby for feeds. It helps the yellow clear faster", "Susukan dengan kerap - lebih kurang 8 hingga 12 kali sehari - dan kejutkan bayi yang mengantuk untuk menyusu. Ini membantu kuning hilang lebih cepat")),
 ])}
 {photo_fold(x, "jaundice")}</section>
-{jaundice_remedies(x)}
-<section class="card"><h2>🧬 G6PD</h2>
-{ico_list([
-    ("🩸", x("Every baby born in Malaysia is tested for G6PD deficiency, using blood from the umbilical cord", "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat")),
-    ("♾️", x("It's lifelong, but doesn't affect growth", "Ia kekal seumur hidup, tetapi tidak menjejaskan tumbesaran")),
-])}
-<h2>{x("Avoid - these can break down red blood cells", "Elakkan - boleh memecahkan sel darah merah")}</h2>
-{avoid}
-{ico_list([("🤱", x("Breastfeeding? Keep going - but avoid these too, as small amounts can pass into breast milk", "Menyusu? Teruskan - tetapi elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu"))])}</section>"""
+{jaundice_remedies(x)}"""
 
 
 def p_jaundice_redirect(lang):
@@ -4437,7 +4441,8 @@ def p_newborn_care(lang):
         ("cord", "🪢", "Cord care", "Tali pusat", x("Falls off in 1-2 weeks", "Tanggal dalam 1-2 minggu"), "", "", False),
         ("bath", "🛁", "Bathing", "Mandi", x("Not in the first 6 hours", "Bukan dalam 6 jam pertama"), "", "", False),
         ("bcg", "💉", "BCG jab", "Suntikan BCG", x("Blister is normal", "Lepuh adalah normal"), "", "", False),
-        ("jaundice", "🟡", "Jaundice & G6PD", "Kuning & G6PD", x("Usually gone in 2 weeks", "Biasanya hilang dalam 2 minggu"), "", "", False),
+        ("jaundice", "🟡", "Jaundice", "Kuning (jaundis)", x("Usually gone in 2 weeks", "Biasanya hilang dalam 2 minggu"), "", "", False),
+        ("g6pd", "🧬", "G6PD", "G6PD", x("Tested at birth", "Diuji semasa lahir"), "", "", False),
         ("skin", "🌸", "Skin & rashes", "Kulit & ruam", x("Most are harmless", "Kebanyakan normal"), "", "", False),
         ("spit", "🍼", "Spit-up & burping", "Gumoh & sendawa", x("Normal if thriving", "Normal jika membesar baik"), "", "", False),
         ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
@@ -4484,7 +4489,7 @@ def p_newborn_care(lang):
 <li><span class="tl-ico" aria-hidden="true">👂</span><div><span class="when">{x("Ears", "Telinga")}</span>{x("No cotton buds inside", "Jangan masukkan putik kapas")}</div></li>
 </ol>
 <p><strong>🚫 {x("Never leave your baby alone in the bath, even for a second.", "Jangan tinggalkan bayi seorang diri semasa mandi, walaupun sesaat.")}</strong></p>
-<p class="small muted">🟡 {x("Jaundiced (kuning) baby? No herbal baths.", "Bayi kuning? Jangan mandikan dengan air herba.")} <a href="#jaundice">{x("Jaundice & G6PD", "Kuning & G6PD")} →</a></p></section>''')}
+<p class="small muted">🟡 {x("Jaundiced (kuning) baby? No herbal baths.", "Bayi kuning? Jangan mandikan dengan air herba.")} <a href="#jaundice">{x("Jaundice", "Kuning")} →</a></p></section>''')}
 {tabpanel("nc", "bcg", f'''<section class="card"><h2>{x("What you'll see", "Apa yang akan anda lihat")}</h2>
 <ol class="timeline tl2">
 <li><span class="tl-ico" aria-hidden="true">💉</span><div><span class="when">{x("Before going home", "Sebelum pulang")}</span>{x("BCG jab (against TB), plus the first hepatitis B jab", "Suntikan BCG (cegah tibi) dan suntikan pertama hepatitis B")}</div></li>
@@ -4501,6 +4506,7 @@ def p_newborn_care(lang):
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Your baby's vaccine dates", "Tarikh vaksin bayi")} →</a>
 <a class="btn ghost" href="klinik.html#record-book">📘 {x("Baby's record book", "Buku rekod bayi")} →</a></p></section>''')}
 {tabpanel("nc", "jaundice", jaundice_panel(x))}
+{tabpanel("nc", "g6pd", g6pd_panel(x))}
 {tabpanel("nc", "skin", nc_skin(x))}
 {tabpanel("nc", "spit", nc_spit(x))}
 {tabpanel("nc", "myths", newborn_myths(x))}
