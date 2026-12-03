@@ -506,6 +506,10 @@ html.pinned .chat-panel { right: 24px; }
 .care-list li { display: flex; gap: 12px; align-items: center; margin: 0; }
 .card > .chips-static { margin: 8px 0 12px; }
 .card > h2 + .timeline { margin-top: 6px; }
+.acc > .care-list, .acc > .timeline { padding-left: 16px; padding-right: 16px; }
+.acc > h3 { margin: 14px 0 6px; font-size: .95rem; }
+.acc > .chips-static { margin: 4px 0 10px; }
+.card > h2 ~ .care-list + h2, .card > .care-list + h2 { margin-top: 16px; }
 .trad-grid { display: grid; gap: 10px; }
 .trad-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
 .trad-card h3 { margin: 8px 0 6px; font-size: .98rem; }

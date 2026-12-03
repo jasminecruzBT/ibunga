@@ -3667,26 +3667,271 @@ def jaundice_remedies(x):
 {photo_fold(x, "photo")}</section>"""
 
 
+def ico_list(rows):
+    """Short one-line tips, each with a rounded icon square (.care-list). rows = [(icon, html), ...].
+    Newborn care declutter, 3 Dec 2026 (owner: 'make this not look cluttered with words')."""
+    return '<ul class="care-list">' + "".join(
+        f'<li><span class="tl-ico" aria-hidden="true">{i}</span><span>{t}</span></li>' for i, t in rows) + "</ul>"
+
+
+def tl_list(rows):
+    """Icon timeline (.timeline.tl2). rows = [(icon, when, html), ...]."""
+    return '<ol class="timeline tl2">' + "".join(
+        f'<li><span class="tl-ico" aria-hidden="true">{i}</span><div><span class="when">{w}</span>{t}</div></li>'
+        for i, w, t in rows) + "</ol>"
+
+
+def chip_row(items):
+    """Small pill tags (.chips-static) for short lists of things."""
+    return '<div class="chips-static">' + "".join(f'<span class="chip-static">{t}</span>' for t in items) + "</div>"
+
+
+def nc_skin(x):
+    """Newborn care > Skin & rashes tab (short one-liners since 3 Dec 2026)."""
+    return f'''<div class="acc-list">
+<details class="acc"><summary>🔴 {x("Red blotches with tiny yellow-white spots", "Tompok merah dengan bintik kecil putih-kuning")}</summary>
+{ico_list([
+    ("🏷️", x("Erythema toxicum - the most common newborn rash (40-70% of babies)", "Eritema toksikum - ruam bayi baru lahir yang paling biasa (40-70% bayi)")),
+    ("📅", x("Appears on day 2 or 3, gone by itself in a few days", "Muncul pada hari ke-2 atau ke-3, hilang sendiri dalam beberapa hari")),
+    ("✅", x("No treatment needed", "Tidak perlu rawatan")),
+])}{photo_fold(x, "toxicum")}</details>
+<details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary>
+{ico_list([
+    ("🏷️", x("Milia - blocked oil glands", "Milia - kelenjar minyak tersumbat")),
+    ("📅", x("Clear up by themselves in a few weeks", "Hilang sendiri dalam beberapa minggu")),
+    ("🚫", x("Don't squeeze them", "Jangan picit")),
+])}{photo_fold(x, "milia")}</details>
+<details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary>
+{ico_list([
+    ("🏷️", x("Tiny clear or red spots on the head, neck, upper chest and skin folds - blocked sweat glands", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit - kelenjar peluh tersumbat")),
+    ("✅", x("Goes by itself", "Hilang sendiri")),
+    ("🌬️", x("Keep baby cool - clothes not too warm or tight", "Pastikan bayi sejuk - baju jangan terlalu tebal atau ketat")),
+])}{photo_fold(x, "heatclear", "heatred")}</details>
+<details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary>
+{ico_list([
+    ("🫒", x("Mild: rub in a little olive or coconut oil to soften it", "Ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya")),
+    ("🧴", x("Then wash with a mild baby shampoo", "Kemudian cuci dengan syampu bayi yang lembut")),
+    ("🧶", x("No knitted cap", "Jangan pakaikan topi kait")),
+    ("🩺", x("Spreads over the body? See a doctor", "Merebak ke badan? Jumpa doktor")),
+])}{photo_fold(x, "cradle")}</details>
+<details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary>
+{ico_list([
+    ("🏷️", x("Septic spots - a skin infection, often on the neck, armpits or lower back", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah")),
+    ("🏥", x("See your klinik", "Jumpa klinik")),
+    ("🚩", "<strong>" + x("Many spots, or a fever? Go the same day", "Banyak bintik, atau bayi demam? Pergi pada hari yang sama") + "</strong>"),
+])}{photo_fold(x, "septic")}</details>
+<details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary>
+{ico_list([
+    ("🏷️", x("Oral thrush - a yeast infection. Milk wipes off; thrush doesn't", "Kulat mulut (oral thrush) - jangkitan yis. Sisa susu boleh dilap; kulat tidak")),
+    ("💧", x("Your klinik can give antifungal drops", "Klinik boleh memberi ubat titis antikulat")),
+    ("🤱", x("Mum's nipples may need treatment too", "Puting ibu mungkin perlu dirawat juga")),
+])}{photo_fold(x, "thrush")}</details>
+</div>
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#rash">🧷 {x("Nappy rash", "Ruam lampin")} →</a> <a class="btn ghost" href="#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a></p>'''
+
+
+def nc_spit(x):
+    """Newborn care > Spit-up & burping tab (short one-liners since 3 Dec 2026)."""
+    return f'''<section class="card"><p>{x("Bringing up a little milk during or just after a feed is very common. Happy, well and growing? It's normal.", "Gumoh (memuntahkan sedikit susu semasa atau sejurus selepas menyusu) sangat biasa. Bayi ceria, sihat dan membesar dengan baik? Ia normal.")}</p>
+{tl_list([
+    ("🍼", x("First weeks", "Minggu-minggu awal"), x("It starts", "Ia bermula")),
+    ("🎂", x("By 1 year", "Menjelang umur 1 tahun"), x("It usually stops", "Biasanya berhenti")),
+])}
+<h2>{x("What helps", "Apa yang membantu")}</h2>
+{ico_list([
+    ("🥛", x("Don't overfeed - especially with a bottle", "Jangan beri susu berlebihan - terutamanya dengan botol")),
+    ("🫧", x("Burp your baby after feeds", "Sendawakan bayi selepas menyusu")),
+    ("🧍", x("Hold upright for 30 to 60 minutes after a feed", "Pegang bayi tegak 30 hingga 60 minit selepas menyusu")),
+    ("🧷", x("Nothing pressing on the tummy - check the nappy isn't tight when baby sits up", "Tiada tekanan pada perut - pastikan lampin tidak ketat ketika bayi duduk")),
+])}
+<p class="small muted">{x("Not getting better, or any of the hospital signs above? See a doctor.", "Tidak bertambah baik, atau ada tanda yang perlu ke hospital di atas? Jumpa doktor.")}</p></section>'''
+
+
+def nc_normal(x):
+    """Newborn care > 'Is this normal?' tab (short one-liners, timelines and chips since 3 Dec 2026).
+    Sources: t4.STICKY_EYE, TONGUE_TIE, BIRTHMARKS, HERNIA, ENOUGH_MILK, NEWBORN_BODY, AAP_SOUNDS, AAP_HICCUPS, t3.PCM."""
+    see_dr = x("See a doctor if", "Jumpa doktor jika")
+    return f'''<p class="dp-intro">{x("Lots of things that worry new parents are normal. Tap one to see what's normal - and when to see a doctor.", "Banyak perkara yang merisaukan ibu bapa baharu sebenarnya normal. Tekan satu untuk melihat apa yang normal - dan bila perlu jumpa doktor.")}</p>
+<div class="acc-list">
+<details class="acc"><summary>👁️ {x("Sticky or watery eyes", "Mata bertahi atau berair")}</summary>
+{illus.eye_wipe(x)}<p class="ill-cap">{x("Wipe from the nose outwards - a fresh piece of cotton wool each time.", "Lap dari arah hidung ke luar - guna kapas baharu setiap kali.")}</p>
+{ico_list([
+    ("🌱", x("Very common - the tear ducts are still developing", "Sangat biasa - saluran air mata bayi masih berkembang")),
+    ("🟡", x("A little white or yellow sticky discharge in one or both eyes; the lashes may stick together", "Sedikit tahi mata putih atau kuning di sebelah atau kedua-dua mata; bulu mata mungkin melekat")),
+    ("📅", x("Usually clears up by itself within the first year", "Biasanya pulih sendiri dalam tahun pertama")),
+])}
+<h3>{x("Cleaning", "Cara membersihkan")}</h3>
+{ico_list([
+    ("💧", x("Cotton wool and cooled boiled water", "Kapas dan air masak yang telah disejukkan")),
+    ("↗️", x("From the corner by the nose outwards - a fresh piece for each wipe and each eye", "Dari sudut dekat hidung ke luar - kapas baharu untuk setiap lapan dan setiap mata")),
+    ("🧼", x("Wash your hands before and after", "Cuci tangan sebelum dan selepas")),
+    ("👆", x("Gently massaging the side of the nose, by the inner corner of the eye, a few times a day may help", "Urut perlahan-lahan tepi hidung berhampiran sudut dalam mata beberapa kali sehari - mungkin membantu")),
+    ("🚫", x("Not with breast milk - KKM lists this as harmful", "Jangan guna susu ibu - KKM menyenaraikannya sebagai amalan yang memudaratkan")),
+])}
+<h3>{see_dr}</h3>
+{ico_list([
+    ("🩺", "<strong>" + x("Same day: the white of the eye or around it is red, or the eyelid is swollen", "Hari yang sama: bahagian putih mata atau sekitarnya merah, atau kelopak mata bengkak") + "</strong>"),
+    ("🏥", "<strong>" + x("Hospital: the eye is too swollen to open", "Hospital: mata terlalu bengkak sehingga tidak boleh dibuka") + "</strong>"),
+    ("📅", x("Still sticky at 12 months? Your doctor may refer your baby to an eye specialist", "Masih bertahi pada umur 12 bulan? Doktor mungkin merujuk bayi kepada pakar mata")),
+])}</details>
+<details class="acc"><summary>👅 {x("Tongue-tie", "Lidah terikat (tali lidah pendek)")}</summary>
+{illus.tongue_tie(x)}<p class="ill-cap">{x("A short, tight band of skin under the tongue; the tip may look heart-shaped.", "Tali lidah yang pendek dan ketat di bawah lidah; hujung lidah mungkin kelihatan berbentuk hati.")}</p>
+{ico_list([
+    ("👅", x("The skin under the tongue is shorter or tighter than usual - often no problem at all", "Kulit di bawah lidah lebih pendek atau lebih ketat daripada biasa - selalunya tiada masalah langsung")),
+])}
+<h3>{x("Signs it's making feeding hard", "Tanda ia menyukarkan penyusuan")}</h3>
+{chip_row([x("Hard to latch or stay on", "Susah melekap atau mudah terlepas"), x("Very long or very frequent feeds", "Menyusu terlalu lama atau terlalu kerap"),
+           x("Dribbling", "Banyak meleleh"), x("Clicking sounds", "Bunyi 'klik'"), x("Takes only a little milk", "Minum sedikit sahaja"),
+           x("Slow weight gain", "Berat lambat naik"), x("Mum: sore nipples", "Ibu: puting sakit"), x("Mum: painful, swollen breasts", "Ibu: payudara sakit dan bengkak")])}
+<h3>{x("What to do", "Apa perlu dibuat")}</h3>
+{ico_list([
+    ("🏥", x("See your klinik or a breastfeeding counsellor", "Jumpa klinik atau kaunselor penyusuan")),
+    ("✂️", x("If needed: a quick procedure to snip the skin - in young babies usually without anaesthetic", "Jika perlu: prosedur ringkas untuk memotong kulit itu - pada bayi kecil biasanya tanpa bius")),
+    ("🍼", x("Most babies feed better soon after", "Kebanyakan bayi menyusu dengan lebih baik tidak lama kemudian")),
+])}
+{photo_fold(x, "tongue")}
+<p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a></p></details>
+<details class="acc"><summary>🔵 {x("Blue-grey spots and other birthmarks", "Tompok biru-kelabu dan tanda lahir lain")}</summary>
+{illus.blue_spots(x)}<p class="ill-cap">{x("Blue-grey spots on the lower back and bottom - harmless, not bruises.", "Tompok biru-kelabu di belakang bawah dan punggung - tidak berbahaya, bukan lebam.")}</p>
+{ico_list([
+    ("🔵", x("<strong>Blue-grey patches</strong> - lower back, bottom, arms or legs; they can look like bruises", "<strong>Tompok biru-kelabu</strong> - belakang bawah, punggung, lengan atau kaki; boleh kelihatan seperti lebam")),
+    ("✨", x("There from birth, most common on brown or darker skin. Not a sign of illness, no treatment - usually fade by age 4", "Ada sejak lahir, paling biasa pada kulit sawo matang atau lebih gelap. Bukan tanda penyakit, tidak perlu rawatan - biasanya pudar menjelang umur 4 tahun")),
+    ("📘", x("Ask for them to be written in your <a href=klinik.html#record-book>baby's health record book</a>, so no one mistakes them for bruises", "Minta dicatat dalam <a href=klinik.html#record-book>buku rekod kesihatan bayi</a> supaya tidak disangka lebam")),
+    ("🩷", x("<strong>Flat pink or red patches</strong> on the eyelids, forehead or back of the neck - very common; on the forehead and eyelids they usually fade by age 2", "<strong>Tompok rata merah jambu atau merah</strong> pada kelopak mata, dahi atau belakang leher - sangat biasa; yang di dahi dan kelopak mata biasanya pudar menjelang umur 2 tahun")),
+    ("🍓", x("<strong>Strawberry marks</strong> (raised red lumps) - appear soon after birth, grow for 6 to 12 months, then shrink; usually gone by age 7", "<strong>Tanda strawberi</strong> (bonjolan merah yang timbul) - muncul tidak lama selepas lahir, membesar 6 hingga 12 bulan, kemudian mengecut; biasanya hilang menjelang umur 7 tahun")),
+])}
+<h3>{x("See a doctor if a birthmark", "Jumpa doktor jika tanda lahir")}</h3>
+{ico_list([
+    ("👀", x("Is near the eye, nose or mouth", "Berada dekat mata, hidung atau mulut")),
+    ("📈", x("Gets bigger, darker or lumpier", "Semakin besar, gelap atau berbonjol")),
+    ("😣", x("Is sore", "Terasa sakit")),
+    ("🟤", x("Or your baby has 6 or more light-brown patches", "Atau bayi ada 6 atau lebih tompok perang muda")),
+])}
+{photo_fold(x, "bluegrey", "salmon", "straw1", "straw2")}</details>
+<details class="acc"><summary>⭕ {x("A bulge at the belly button", "Pusat terjojol (hernia pusat)")}</summary>
+{illus.belly_bulge(x)}<p class="ill-cap">{x("A soft bulge at the belly button - usually painless.", "Bonjolan lembut di pusat - biasanya tidak sakit.")}</p>
+{ico_list([
+    ("⭕", x("A soft swelling, from pea-sized up to about 2 cm - the muscles around the cord didn't close fully after birth", "Bonjolan lembut, dari sebesar kacang hingga lebih kurang 2 cm - otot di sekeliling tali pusat tidak tertutup sepenuhnya selepas lahir")),
+    ("✨", x("Usually painless and goes away by itself, usually by age 5", "Biasanya tidak sakit dan hilang sendiri, biasanya menjelang umur 5 tahun")),
+    ("🩹", x("Treatment only if it's very big or doesn't go away. Problems are very rare in children", "Rawatan hanya jika ia sangat besar atau tidak hilang. Komplikasi sangat jarang pada kanak-kanak")),
+    ("🩺", x("Have it checked by a doctor", "Minta doktor memeriksanya")),
+])}
+<h3>{x("See a doctor again if", "Jumpa doktor semula jika")}</h3>
+{ico_list([
+    ("✋", x("The lump becomes painful or hard, doesn't move, or keeps getting bigger", "Bonjolan menjadi sakit atau keras, tidak bergerak, atau terus membesar")),
+    ("🏥", "<strong>" + x("Hospital straight away: bad tummy pain, your baby keeps vomiting, or the lump is more swollen than usual and changes colour", "Hospital segera: sakit perut yang teruk, bayi muntah berterusan, atau bonjolan lebih bengkak daripada biasa dan berubah warna") + "</strong>"),
+])}
+{photo_fold(x, "hernia")}</details>
+<details class="acc"><summary>⚖️ {x("Weight loss in the first days - is my baby getting enough milk?", "Berat turun pada hari-hari awal - cukupkah susu bayi?")}</summary>
+{illus.nappies(x)}<p class="ill-cap">{x("From day 5: at least 6 heavy, wet nappies and 2 soft yellow poos every day.", "Mulai hari ke-5: sekurang-kurangnya 6 lampin basah yang berat dan 2 kali najis kuning lembut setiap hari.")}</p>
+{tl_list([
+    ("💧", x("First 48 hours", "48 jam pertama"), x("Only 2 or 3 wet nappies - normal", "Hanya 2 atau 3 lampin basah - normal")),
+    ("⚖️", x("First 3 to 4 days", "3 hingga 4 hari pertama"), x("Losing some weight - normal", "Berat turun sedikit - normal")),
+    ("💩", x("From day 4", "Mulai hari ke-4"), x("At least 2 soft, yellow poos a day", "Sekurang-kurangnya 2 kali najis kuning yang lembut sehari")),
+    ("💦", x("From day 5", "Mulai hari ke-5"), x("At least 6 heavy, wet nappies every 24 hours", "Sekurang-kurangnya 6 lampin basah yang berat setiap 24 jam")),
+    ("📈", x("By 3 weeks", "Menjelang 3 minggu"), x("Gaining steadily - most are back to their birth weight", "Berat naik secara berterusan - kebanyakan bayi kembali ke berat lahir")),
+])}
+{ico_list([
+    ("🥄", x("Disposable nappies? Pour 2 to 4 tablespoons of water into a clean one to feel what 'heavy and wet' is like", "Lampin pakai buang? Tuang 2 hingga 4 sudu besar air ke dalam lampin bersih untuk merasa berat lampin yang 'basah'")),
+])}
+<h3>{x("Other good signs", "Tanda baik lain")}</h3>
+{chip_row([x("You hear and see swallowing", "Dengar dan nampak bayi menelan"), x("Comes off the breast by themselves", "Bayi melepaskan payudara sendiri"),
+           x("Content after most feeds", "Puas selepas kebanyakan susuan"), x("Your breasts feel softer after", "Payudara lebih lembut selepas itu")])}
+<h3>{x("When to get help", "Bila perlu bantuan")}</h3>
+{ico_list([
+    ("🩺", "<strong>" + x("Fewer wet or dirty nappies, or not feeding well? Ask your klinik to weigh your baby and watch a feed", "Lampin basah atau najis kurang, atau bayi tidak menyusu dengan baik? Minta klinik menimbang bayi dan melihat cara bayi menyusu") + "</strong>"),
+    ("🏥", "<strong>" + x("Floppy or very sleepy: go to hospital", "Lembik atau sangat mengantuk: pergi ke hospital") + "</strong>"),
+])}
+<p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a> <a class="btn ghost" href="growth.html">📈 {x("Growth chart", "Carta tumbesaran")} →</a></p></details>
+<details class="acc"><summary>🩷 {x("Swollen breasts, or a little blood from the vagina", "Payudara bengkak, atau sedikit darah dari faraj")}</summary>
+{ico_list([
+    ("🩷", x("Breasts a little swollen, maybe oozing a little milk - in boys and girls", "Payudara sedikit bengkak, mungkin keluar sedikit susu - pada bayi lelaki dan perempuan")),
+    ("🔸", x("The genitals may look swollen too - normal within a few weeks", "Kemaluan juga mungkin kelihatan bengkak - kembali normal dalam beberapa minggu")),
+    ("🩸", x("Girls: sometimes a little blood or a white, cloudy discharge from the vagina in the first days", "Bayi perempuan: kadang-kadang sedikit darah atau lendir putih keruh dari faraj pada hari-hari awal")),
+    ("🧬", x("Why: mum's hormones passed to the baby before birth - it's normal. Mention it at your klinik check-up", "Sebabnya: hormon ibu mengalir kepada bayi sebelum lahir - ia normal. Maklumkan semasa pemeriksaan di klinik")),
+])}</details>
+<details class="acc"><summary>🤧 {x("Hiccups and sneezing", "Tersedu dan bersin")}</summary>
+{ico_list([
+    ("🔊", x("Grunts, squeaks, sighs, sneezes and hiccups - all normal", "Mendengus, merengek, mengeluh, bersin dan tersedu - semuanya normal")),
+    ("😌", x("Hiccups usually bother parents more than the baby", "Sedu biasanya lebih merisaukan ibu bapa berbanding bayi")),
+    ("🔄", x("Hiccups during a feed? Change position, burp or calm your baby - carry on when they stop", "Tersedu semasa menyusu? Ubah kedudukan, sendawakan atau tenangkan bayi - sambung menyusu apabila sedu berhenti")),
+    ("🍼", x("Often? Feed when your baby is calm, before they get very hungry", "Kerap? Susukan ketika bayi tenang, sebelum terlalu lapar")),
+    ("🚩", "<strong>" + x("Sneezing with a fever, breathing trouble or poor feeding is different - see the hospital signs at the top", "Bersin disertai demam, susah bernafas atau kurang menyusu adalah berbeza - lihat tanda perlu ke hospital di bahagian atas") + "</strong>"),
+])}</details>
+</div>'''
+
+
+def nc_sleep(x):
+    """Newborn care > Safe sleep tab (short one-liners and chips since 3 Dec 2026). Source: t4.SIDS."""
+    return f'''<section class="card"><p>{x("Sudden infant death syndrome (SIDS) is rare, and most likely in the first 6 months. These steps lower the risk - follow them for every sleep, day and night.", "Sindrom kematian mengejut bayi (SIDS) jarang berlaku, dan paling mungkin dalam 6 bulan pertama. Langkah-langkah ini mengurangkan risikonya - ikutinya setiap kali bayi tidur, siang dan malam.")}</p>
+{illus.safe_cot(x)}<p class="ill-cap">{x("On the back, feet at the foot of the cot, nothing else in the cot - next to your bed.", "Telentang, kaki di hujung bawah katil, tiada apa-apa lagi dalam katil - di sebelah katil anda.")}</p></section>
+<section class="card"><h2>✅ {x("Do", "Lakukan")}</h2>
+{ico_list([
+    ("🛌", x("Always on their back, feet at the bottom of the cot", "Sentiasa telentang, kaki di hujung bawah katil")),
+    ("🛏️", x("Their own cot, in your room, for at least the first 6 months", "Katil bayi sendiri, di bilik anda, sekurang-kurangnya 6 bulan pertama")),
+    ("🧱", x("A firm, flat mattress - nothing that could cover the face or head", "Tilam yang pejal dan rata - tiada apa-apa yang boleh menutup muka atau kepala")),
+])}
+{chip_row(["🚫 " + x("Pillows", "Bantal"), "🚫 " + x("Thick blankets", "Selimut tebal"), "🚫 " + x("Bumpers", "Bumper"),
+           "🚫 " + x("Soft toys", "Patung lembut"), "🚫 " + x("Baby nests or pods", "Baby nest atau pod")])}
+{ico_list([
+    ("🤱", x("Breastfeed if you can, and keep vaccinations up to date", "Menyusu badan jika boleh, dan lengkapkan vaksinasi mengikut jadual") + ' <a href="vaccines.html">→</a>'),
+    ("🌡️", x("Not too hot: feel the chest or back of the neck - hot or sweaty? Take off a layer", "Jangan terlalu panas: rasa dada atau belakang leher - panas atau berpeluh? Tanggalkan satu lapisan")),
+    ("🧦", x("Cool hands and feet are normal. No hat indoors", "Tangan dan kaki sejuk adalah normal. Jangan pakai topi di dalam rumah")),
+])}</section>
+<section class="card"><h2>⛔ {x("Don't", "Jangan")}</h2>
+{ico_list([
+    ("🛋️", "<strong>" + x("Never fall asleep with your baby on a sofa or armchair", "Jangan sekali-kali tertidur bersama bayi di atas sofa atau kerusi") + "</strong>"),
+    ("🚭", x("No smoking in pregnancy or anywhere near your baby", "Jangan merokok semasa hamil atau berdekatan bayi")),
+    ("🛏️", x("Don't share a bed with your baby if:", "Jangan tidur sekatil dengan bayi jika:")),
+])}
+{chip_row([x("Born before 37 weeks", "Lahir sebelum 37 minggu"), x("Under 2.5 kg at birth", "Kurang 2.5 kg semasa lahir"),
+           x("You or your partner smoke", "Anda atau pasangan merokok"), x("You've drunk alcohol", "Minum alkohol"),
+           x("You've taken medicine that makes you drowsy", "Ambil ubat yang menyebabkan mengantuk")])}
+{ico_list([
+    ("🚗", x("Don't leave your baby sleeping in a car seat after the journey", "Jangan biarkan bayi terus tidur di kerusi kereta selepas tiba di destinasi")),
+    ("🎒", x("Sling: face in view, chin off the chest - take baby out to feed", "Anduh (sling): muka bayi sentiasa kelihatan, dagu tidak menyentuh dada - keluarkan bayi untuk disusukan")),
+])}</section>
+<aside class="box danger"><h2>{x("Call 999 if your baby:", "Hubungi 999 jika bayi:")}</h2><ul>
+<li>{x("Stops breathing, or is struggling to breathe", "Berhenti bernafas, atau susah bernafas")}</li>
+<li>{x("Won't wake up, or is floppy", "Tidak dapat dikejutkan, atau lembik")}</li>
+<li>{x("Suddenly turns pale, blue or grey", "Tiba-tiba menjadi pucat, biru atau kelabu")}</li></ul></aside>'''
+
+
 def jaundice_panel(x):
     """Newborn care > Jaundice & G6PD tab (was its own page, jaundice.html, until 3 Dec 2026)."""
     urgent = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.JAUNDICE_URGENT)
-    avoid = "".join(f"<li>{esc(x(e, m))}</li>" for e, m in tp.G6PD_AVOID)
+    avoid = ico_list([(i, esc(x(e, m))) for i, (e, m) in zip(["🧷", "🫘", "💊", "🌿"], tp.G6PD_AVOID)])
     return f"""<aside class="box danger"><h2>{x("Take your baby to a klinik or hospital straight away if:", "Bawa bayi ke klinik atau hospital segera jika:")}</h2><ul>{urgent}</ul>
 <p>{x("Your risk is higher if an older child had severe jaundice - tell the nurse.", "Risiko lebih tinggi jika anak sebelum ini pernah kuning teruk - beritahu jururawat.")}</p></aside>
 {myklinik(x)}
-<section class="card"><h2>🔍 {x("How to check for jaundice", "Cara memeriksa kuning (jaundis)")}</h2><ul>
-<li>{x("Look for yellow in the whites of the eyes, on the skin - it usually starts on the face and head, then spreads - and under the tongue or inside the cheeks.", "Lihat warna kuning pada bahagian putih mata, pada kulit - biasanya bermula di muka dan kepala, kemudian merebak - dan di bawah lidah atau di bahagian dalam pipi.")}</li>
-<li>{x("Check in bright light, for example by a window. Pressing gently on the tip of the nose or the forehead can make the yellow easier to see.", "Periksa dalam cahaya terang, contohnya dekat tingkap. Menekan perlahan-lahan hujung hidung atau dahi bayi boleh memudahkan warna kuning dilihat.")}</li>
-<li>{x("Yellow is harder to see on brown skin - so check the eyes and mouth too.", "Warna kuning lebih sukar dilihat pada kulit sawo matang - jadi periksa juga mata dan mulut.")}</li>
-<li>{x("Most newborn jaundice is harmless: it's usually most noticeable around day 3 and gone in about 2 weeks.", "Kebanyakan kuning pada bayi baru lahir tidak berbahaya: biasanya paling ketara sekitar hari ke-3 dan hilang dalam lebih kurang 2 minggu.")}</li>
-<li>{x("Feed often - around 8 to 12 times a day - and wake a sleepy baby for feeds. It helps the jaundice clear faster.", "Susukan dengan kerap - lebih kurang 8 hingga 12 kali sehari - dan kejutkan bayi yang mengantuk untuk menyusu. Ini membantu kuning hilang lebih cepat.")}</li></ul>
+<section class="card"><h2>{x("What's normal", "Apa yang normal")}</h2>
+{tl_list([
+    ("📅", x("Around day 3", "Sekitar hari ke-3"), x("Usually most noticeable", "Biasanya paling ketara")),
+    ("✨", x("About 2 weeks", "Lebih kurang 2 minggu"), x("Usually gone - most newborn jaundice is harmless", "Biasanya hilang - kebanyakan kuning bayi baru lahir tidak berbahaya")),
+])}
+<h2>🔍 {x("How to check", "Cara memeriksa")}</h2>
+{ico_list([
+    ("👁️", x("The whites of the eyes", "Bahagian putih mata")),
+    ("🙂", x("The skin - it usually starts on the face and head, then spreads", "Kulit - biasanya bermula di muka dan kepala, kemudian merebak")),
+    ("👄", x("Under the tongue or inside the cheeks", "Bawah lidah atau bahagian dalam pipi")),
+    ("🪟", x("Check in bright light, for example by a window", "Periksa dalam cahaya terang, contohnya dekat tingkap")),
+    ("👆", x("Press gently on the tip of the nose or the forehead - the yellow shows more easily", "Tekan perlahan-lahan hujung hidung atau dahi - warna kuning lebih mudah dilihat")),
+    ("🤎", x("Brown skin? Yellow is harder to see - check the eyes and mouth too", "Kulit sawo matang? Kuning lebih sukar dilihat - periksa juga mata dan mulut")),
+])}
+<h2>{x("What helps", "Apa yang membantu")}</h2>
+{ico_list([
+    ("🍼", x("Feed often - around 8 to 12 times a day - and wake a sleepy baby for feeds. It helps the yellow clear faster", "Susukan dengan kerap - lebih kurang 8 hingga 12 kali sehari - dan kejutkan bayi yang mengantuk untuk menyusu. Ini membantu kuning hilang lebih cepat")),
+])}
 {photo_fold(x, "jaundice")}</section>
 {jaundice_remedies(x)}
 <section class="card"><h2>🧬 G6PD</h2>
-<p>{x("Every baby born in Malaysia is tested for G6PD deficiency using blood from the umbilical cord. It's lifelong but doesn't affect growth - your child just needs to avoid some things that can break down red blood cells:",
-     "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat. Ia kekal seumur hidup tetapi tidak menjejaskan tumbesaran - anak hanya perlu mengelakkan beberapa perkara yang boleh memecahkan sel darah merah:")}</p>
-<ul>{avoid}</ul>
-<p>{x("Keep breastfeeding - but if you're breastfeeding, avoid these things too, as small amounts can pass into breast milk.", "Teruskan menyusu - tetapi jika anda menyusu, elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu.")}</p></section>"""
+{ico_list([
+    ("🩸", x("Every baby born in Malaysia is tested for G6PD deficiency, using blood from the umbilical cord", "Setiap bayi yang lahir di Malaysia diuji untuk kekurangan G6PD menggunakan darah tali pusat")),
+    ("♾️", x("It's lifelong, but doesn't affect growth", "Ia kekal seumur hidup, tetapi tidak menjejaskan tumbesaran")),
+])}
+<h2>{x("Avoid - these can break down red blood cells", "Elakkan - boleh memecahkan sel darah merah")}</h2>
+{avoid}
+{ico_list([("🤱", x("Breastfeeding? Keep going - but avoid these too, as small amounts can pass into breast milk", "Menyusu? Teruskan - tetapi elakkan juga perkara ini kerana sedikit boleh masuk ke dalam susu ibu"))])}</section>"""
 
 
 def p_jaundice_redirect(lang):
@@ -4256,92 +4501,11 @@ def p_newborn_care(lang):
 <p class="tool-links"><a class="btn ghost" href="vaccines.html">💉 {x("Your baby's vaccine dates", "Tarikh vaksin bayi")} →</a>
 <a class="btn ghost" href="klinik.html#record-book">📘 {x("Baby's record book", "Buku rekod bayi")} →</a></p></section>''')}
 {tabpanel("nc", "jaundice", jaundice_panel(x))}
-{tabpanel("nc", "skin", f'''<div class="acc-list">
-<details class="acc"><summary>🔴 {x("Red blotches with tiny yellow-white spots", "Tompok merah dengan bintik kecil putih-kuning")}</summary><p>{x("Erythema toxicum - the most common newborn rash (40-70% of babies). Usually appears on day 2 or 3 and goes away by itself in a few days. No treatment needed.", "Eritema toksikum - ruam bayi baru lahir yang paling biasa (40-70% bayi). Biasanya muncul pada hari ke-2 atau ke-3 dan hilang sendiri dalam beberapa hari. Tidak perlu rawatan.")}</p>{photo_fold(x, "toxicum")}</details>
-<details class="acc"><summary>⚪ {x("Tiny white spots on the nose and chin", "Bintik putih halus pada hidung dan dagu")}</summary><p>{x("Milia - blocked oil glands. They clear up in a few weeks without treatment. Don't squeeze them.", "Milia - kelenjar minyak tersumbat. Ia hilang sendiri dalam beberapa minggu tanpa rawatan. Jangan picit.")}</p>{photo_fold(x, "milia")}</details>
-<details class="acc"><summary>💦 {x("Heat rash (biang peluh)", "Biang peluh (ruam panas)")}</summary><p>{x("Tiny clear or red spots on the head, neck, upper chest and skin folds, from blocked sweat glands. It goes by itself - keep your baby cool and don't dress them too warmly or tightly.", "Bintik halus jernih atau merah pada kepala, leher, dada dan lipatan kulit akibat kelenjar peluh tersumbat. Ia hilang sendiri - pastikan bayi sejuk dan jangan pakaikan baju terlalu tebal atau ketat.")}</p>{photo_fold(x, "heatclear", "heatred")}</details>
-<details class="acc"><summary>🧴 {x("Greasy yellow scales on the scalp (cradle cap)", "Sisik kuning berminyak di kulit kepala (kerak kepala)")}</summary><p>{x("Mild cradle cap: rub in a little olive or coconut oil to soften it, then wash with a mild baby shampoo. Don't use a knitted cap. If it spreads over the body, see a doctor.", "Kerak kepala ringan: sapu sedikit minyak zaitun atau minyak kelapa untuk melembutkannya, kemudian cuci dengan syampu bayi yang lembut. Jangan pakaikan topi kait. Jika merebak ke badan, jumpa doktor.")}</p>{photo_fold(x, "cradle")}</details>
-<details class="acc sym-urgent"><summary>🟡 {x("Pus spots with a red ring", "Bintik bernanah dengan lingkaran merah")}</summary><p>{x("Septic spots - a skin infection, often in the neck, armpits or lower back. See your klinik; if there are many spots or your baby has a fever, go the same day.", "Bintik septik - jangkitan kulit, selalunya di leher, ketiak atau belakang bawah. Jumpa klinik; jika banyak bintik atau bayi demam, pergi pada hari yang sama.")}</p>{photo_fold(x, "septic")}</details>
-<details class="acc sym-urgent"><summary>👅 {x("White patches in the mouth that don't wipe off", "Tompok putih dalam mulut yang tidak hilang apabila dilap")}</summary><p>{x("Oral thrush - a yeast infection (milk wipes off, thrush doesn't). Your klinik can give antifungal drops. Mum's nipples may need treatment too.", "Kulat mulut (oral thrush) - jangkitan yis (sisa susu boleh dilap, kulat tidak). Klinik boleh memberi ubat titis antikulat. Puting ibu mungkin perlu dirawat juga.")}</p>{photo_fold(x, "thrush")}</details>
-</div>
-<p class="tool-links"><a class="btn ghost" href="baby-health.html#rash">🧷 {x("Nappy rash", "Ruam lampin")} →</a> <a class="btn ghost" href="#jaundice">🟡 {x("Jaundice (kuning)", "Kuning (jaundis)")} →</a></p>''')}
-{tabpanel("nc", "spit", f'''<section class="card"><p>{x("Bringing up small amounts of milk during or just after a feed is very common. If your baby is otherwise happy, well and growing, it's normal - it starts in the first weeks and usually stops by 1 year.", "Gumoh (memuntahkan sedikit susu semasa atau sejurus selepas menyusu) sangat biasa. Jika bayi ceria, sihat dan membesar dengan baik, ia normal - bermula pada minggu-minggu awal dan biasanya berhenti menjelang umur 1 tahun.")}</p>
-<h2>{x("What helps", "Apa yang membantu")}</h2><ul>
-<li>{x("Don't overfeed - especially with a bottle.", "Jangan beri susu berlebihan - terutamanya dengan botol.")}</li>
-<li>{x("Burp your baby after feeds.", "Sendawakan bayi selepas menyusu.")}</li>
-<li>{x("Hold your baby upright for 30 to 60 minutes after a feed.", "Pegang bayi dalam keadaan tegak selama 30 hingga 60 minit selepas menyusu.")}</li>
-<li>{x("Avoid pressure on the tummy - check the nappy isn't tight when your baby sits up.", "Elakkan tekanan pada perut - pastikan lampin tidak ketat ketika bayi duduk.")}</li></ul>
-<p class="small muted">{x("Not getting better, or any of the hospital signs above? See a doctor.", "Tidak bertambah baik, atau ada tanda yang perlu ke hospital di atas? Jumpa doktor.")}</p></section>''')}
+{tabpanel("nc", "skin", nc_skin(x))}
+{tabpanel("nc", "spit", nc_spit(x))}
 {tabpanel("nc", "myths", newborn_myths(x))}
-{tabpanel("nc", "normal", f'''<p class="dp-intro">{x("Lots of things that worry new parents are normal. Tap each one to see what's normal - and when to see a doctor.", "Banyak perkara yang merisaukan ibu bapa baharu sebenarnya normal. Tekan setiap satu untuk melihat apa yang normal - dan bila perlu jumpa doktor.")}</p>
-<div class="acc-list">
-<details class="acc"><summary>👁️ {x("Sticky or watery eyes", "Mata bertahi atau berair")}</summary>
-{illus.eye_wipe(x)}<p class="ill-cap">{x("Wipe from the nose outwards - a fresh piece of cotton wool each time.", "Lap dari arah hidung ke luar - guna kapas baharu setiap kali.")}</p>
-<ul><li>{x("Very common while the tear ducts are still developing: a little white or yellow sticky discharge in the corner of one or both eyes, sometimes sticking the lashes together. It usually clears up by itself within the first year.", "Sangat biasa kerana saluran air mata bayi masih berkembang: sedikit tahi mata putih atau kuning di sudut sebelah atau kedua-dua mata, kadang-kadang sampai bulu mata melekat. Biasanya pulih sendiri dalam tahun pertama.")}</li>
-<li>{x("Clean with cotton wool and cooled boiled water. Wipe from the corner by the nose outwards, using a fresh piece for each wipe and each eye. Wash your hands before and after.", "Bersihkan dengan kapas dan air masak yang telah disejukkan. Lap dari sudut dekat hidung ke arah luar, guna kapas baharu untuk setiap lapan dan setiap mata. Cuci tangan sebelum dan selepas.")}</li>
-<li>{x("Gently massaging the side of the nose, near the inner corner of the eye, a few times a day may help.", "Urut perlahan-lahan tepi hidung berhampiran sudut dalam mata beberapa kali sehari - ini mungkin membantu.")}</li>
-<li>{x("Don't wash your baby's eyes with breast milk - KKM lists this as harmful.", "Jangan cuci mata bayi dengan susu ibu - KKM menyenaraikannya sebagai amalan yang memudaratkan.")}</li>
-<li><strong>{x("See a doctor the same day if the white of the eye or the area around it is red, or the eyelid is swollen. Go to hospital if the eye is too swollen to open.", "Jumpa doktor pada hari yang sama jika bahagian putih mata atau sekitarnya merah, atau kelopak mata bengkak. Pergi ke hospital jika mata terlalu bengkak sehingga tidak boleh dibuka.")}</strong></li>
-<li>{x("Still sticky at 12 months? Your doctor may refer your baby to an eye specialist.", "Masih bertahi pada umur 12 bulan? Doktor mungkin merujuk bayi kepada pakar mata.")}</li></ul></details>
-<details class="acc"><summary>👅 {x("Tongue-tie", "Lidah terikat (tali lidah pendek)")}</summary>
-{illus.tongue_tie(x)}<p class="ill-cap">{x("A short, tight band of skin under the tongue; the tip may look heart-shaped.", "Tali lidah yang pendek dan ketat di bawah lidah; hujung lidah mungkin kelihatan berbentuk hati.")}</p>
-<ul><li>{x("The skin joining the tongue to the floor of the mouth is shorter or tighter than usual. Often it causes no problems at all.", "Kulit yang menyambung lidah ke lantai mulut lebih pendek atau lebih ketat daripada biasa. Selalunya ia tidak menimbulkan sebarang masalah.")}</li>
-<li>{x("But it can make feeding hard: trouble latching or staying on, very long or very frequent feeds, dribbling, clicking sounds, taking only a little milk, or slow weight gain. Mum may have sore nipples or painful, swollen breasts.", "Tetapi ia boleh menyukarkan penyusuan: susah melekap atau mudah terlepas, menyusu terlalu lama atau terlalu kerap, banyak meleleh, bunyi 'klik', hanya minum sedikit, atau berat badan lambat naik. Puting ibu mungkin sakit, atau payudara sakit dan bengkak.")}</li>
-<li>{x("Feeding problems? See your klinik or a breastfeeding counsellor. If it's needed, a quick procedure to snip the skin can be done - in young babies usually without anaesthetic - and most babies feed better soon after.", "Ada masalah menyusu? Jumpa klinik atau kaunselor penyusuan. Jika perlu, prosedur ringkas untuk memotong kulit itu boleh dilakukan - pada bayi kecil biasanya tanpa bius - dan kebanyakan bayi dapat menyusu dengan lebih baik tidak lama kemudian.")}</li></ul>
-{photo_fold(x, "tongue")}
-<p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a></p></details>
-<details class="acc"><summary>🔵 {x("Blue-grey spots and other birthmarks", "Tompok biru-kelabu dan tanda lahir lain")}</summary>
-{illus.blue_spots(x)}<p class="ill-cap">{x("Blue-grey spots on the lower back and bottom - harmless, not bruises.", "Tompok biru-kelabu di belakang bawah dan punggung - tidak berbahaya, bukan lebam.")}</p>
-<ul><li>{x("Blue-grey patches, often on the lower back, bottom, arms or legs, can look like bruises. They're there from birth and are most common in babies with brown or darker skin. They need no treatment, usually fade by age 4, and are not a sign of illness.", "Tompok biru-kelabu, selalunya di belakang bawah, punggung, lengan atau kaki, boleh kelihatan seperti lebam. Ia ada sejak lahir dan paling biasa pada bayi berkulit sawo matang atau lebih gelap. Ia tidak perlu dirawat, biasanya pudar menjelang umur 4 tahun, dan bukan tanda penyakit.")}</li>
-<li>{x("Ask for them to be written in your <a href=klinik.html#record-book>baby's health record book</a>, so no one mistakes them for bruises.", "Minta doktor atau jururawat mencatatnya dalam <a href=klinik.html#record-book>buku rekod kesihatan bayi</a> supaya tidak disangka lebam.")}</li>
-<li>{x("Flat pink or red patches on the eyelids, forehead or back of the neck are very common. On the forehead and eyelids they usually fade by age 2.", "Tompok rata merah jambu atau merah pada kelopak mata, dahi atau belakang leher sangat biasa. Yang di dahi dan kelopak mata biasanya pudar menjelang umur 2 tahun.")}</li>
-<li>{x("Raised red lumps (strawberry marks) appear soon after birth, grow for 6 to 12 months, then shrink and usually disappear by age 7.", "Bonjolan merah yang timbul (tanda strawberi) muncul tidak lama selepas lahir, membesar selama 6 hingga 12 bulan, kemudian mengecut dan biasanya hilang menjelang umur 7 tahun.")}</li>
-<li><strong>{x("See a doctor if a birthmark is near the eye, nose or mouth, gets bigger, darker or lumpier, is sore, or your baby has 6 or more light-brown patches.", "Jumpa doktor jika tanda lahir berada dekat mata, hidung atau mulut, semakin besar, gelap atau berbonjol, terasa sakit, atau bayi ada 6 atau lebih tompok perang muda.")}</strong></li></ul>
-{photo_fold(x, "bluegrey", "salmon", "straw1", "straw2")}</details>
-<details class="acc"><summary>⭕ {x("A bulge at the belly button", "Pusat terjojol (hernia pusat)")}</summary>
-{illus.belly_bulge(x)}<p class="ill-cap">{x("A soft bulge at the belly button - usually painless.", "Bonjolan lembut di pusat - biasanya tidak sakit.")}</p>
-<ul><li>{x("Many babies are born with a soft swelling at the belly button, from pea-sized up to about 2 cm. It happens when the muscles around the cord don't close fully after birth.", "Ramai bayi dilahirkan dengan bonjolan lembut di pusat, dari sebesar kacang hingga lebih kurang 2 cm. Ia berlaku apabila otot di sekeliling tali pusat tidak tertutup sepenuhnya selepas lahir.")}</li>
-<li>{x("It's usually painless and goes away by itself, usually by age 5. Treatment is only needed if it's very big or doesn't go away. Problems are very rare in children.", "Ia biasanya tidak sakit dan hilang sendiri, biasanya menjelang umur 5 tahun. Rawatan hanya perlu jika ia sangat besar atau tidak hilang. Komplikasi sangat jarang berlaku pada kanak-kanak.")}</li>
-<li>{x("See a doctor to have it checked, and if the lump becomes painful or hard, doesn't move, or keeps getting bigger.", "Jumpa doktor untuk pemeriksaan, dan jika bonjolan menjadi sakit atau keras, tidak bergerak, atau terus membesar.")}</li>
-<li><strong>{x("Go to hospital straight away if there's bad tummy pain, your baby keeps vomiting, or the lump is more swollen than usual and changes colour.", "Pergi ke hospital segera jika ada sakit perut yang teruk, bayi muntah berterusan, atau bonjolan lebih bengkak daripada biasa dan berubah warna.")}</strong></li></ul>
-{photo_fold(x, "hernia")}</details>
-<details class="acc"><summary>⚖️ {x("Weight loss in the first days - is my baby getting enough milk?", "Berat turun pada hari-hari awal - cukupkah susu bayi?")}</summary>
-{illus.nappies(x)}<p class="ill-cap">{x("From day 5: at least 6 heavy, wet nappies and 2 soft yellow poos every day.", "Mulai hari ke-5: sekurang-kurangnya 6 lampin basah yang berat dan 2 kali najis kuning lembut setiap hari.")}</p>
-<ul><li>{x("It's normal for babies to lose some weight in the first 3 to 4 days. After that they should gain steadily, and most are back to their birth weight by 3 weeks.", "Berat bayi turun sedikit pada 3 hingga 4 hari pertama adalah normal. Selepas itu berat sepatutnya naik secara berterusan, dan kebanyakan bayi kembali ke berat lahir menjelang 3 minggu.")}</li>
-<li>{x("In the first 48 hours, only 2 or 3 wet nappies is normal. From day 4: at least 2 soft, yellow poos a day. From day 5: at least 6 heavy, wet nappies every 24 hours.", "Dalam 48 jam pertama, hanya 2 atau 3 lampin basah adalah normal. Mulai hari ke-4: sekurang-kurangnya 2 kali najis kuning yang lembut sehari. Mulai hari ke-5: sekurang-kurangnya 6 lampin basah yang berat setiap 24 jam.")}</li>
-<li>{x("Hard to tell with disposable nappies? Pour 2 to 4 tablespoons of water into a clean nappy to feel what 'heavy and wet' is like.", "Sukar dikesan pada lampin pakai buang? Tuang 2 hingga 4 sudu besar air ke dalam lampin bersih untuk merasa berat lampin yang 'basah'.")}</li>
-<li>{x("Other good signs: you can hear and see your baby swallowing, they come off the breast by themselves, seem content after most feeds, and your breasts feel softer afterwards.", "Tanda baik lain: anda boleh dengar dan lihat bayi menelan, bayi melepaskan payudara sendiri, kelihatan puas selepas kebanyakan susuan, dan payudara terasa lebih lembut selepas itu.")}</li>
-<li><strong>{x("Fewer wet or dirty nappies than this, or not feeding well? Ask your klinik to weigh your baby and watch a feed. Floppy or very sleepy: go to hospital.", "Lampin basah atau najis kurang daripada ini, atau bayi tidak menyusu dengan baik? Minta klinik menimbang bayi dan melihat cara bayi menyusu. Lembik atau sangat mengantuk: pergi ke hospital.")}</strong></li></ul>
-<p class="tool-links"><a class="btn ghost" href="breastmilk.html">🤱 {x("Breastfeeding guide", "Panduan penyusuan")} →</a> <a class="btn ghost" href="growth.html">📈 {x("Growth chart", "Carta tumbesaran")} →</a></p></details>
-<details class="acc"><summary>🩷 {x("Swollen breasts, or a little blood from the vagina", "Payudara bengkak, atau sedikit darah dari faraj")}</summary>
-<ul><li>{x("A newborn's breasts are often a little swollen and may ooze a little milk - in boys and girls.", "Payudara bayi baru lahir selalunya sedikit bengkak dan mungkin mengeluarkan sedikit susu - pada bayi lelaki dan perempuan.")}</li>
-<li>{x("The genitals may look swollen too; they look normal within a few weeks.", "Kemaluan bayi juga mungkin kelihatan bengkak; ia kembali normal dalam beberapa minggu.")}</li>
-<li>{x("Baby girls sometimes bleed a little or have a white, cloudy discharge from the vagina in the first days.", "Bayi perempuan kadang-kadang mengeluarkan sedikit darah atau lendir putih keruh dari faraj pada hari-hari awal.")}</li>
-<li>{x("All this comes from mum's hormones passing to the baby before birth - it's normal. Mention it at your klinik check-up.", "Semua ini berpunca daripada hormon ibu yang mengalir kepada bayi sebelum lahir - ia normal. Maklumkan semasa pemeriksaan di klinik.")}</li></ul></details>
-<details class="acc"><summary>🤧 {x("Hiccups and sneezing", "Tersedu dan bersin")}</summary>
-<ul><li>{x("Newborns make lots of noises - grunts, squeaks, sighs, sneezes and hiccups. These are normal.", "Bayi baru lahir banyak berbunyi - mendengus, merengek, mengeluh, bersin dan tersedu. Semua ini normal.")}</li>
-<li>{x("Hiccups usually bother parents more than the baby. If they start during a feed, change position, burp your baby or help them relax, and carry on feeding when they stop.", "Sedu biasanya lebih merisaukan ibu bapa berbanding bayi. Jika bayi tersedu semasa menyusu, ubah kedudukan, sendawakan bayi atau tenangkan bayi, dan sambung menyusu apabila sedu berhenti.")}</li>
-<li>{x("Frequent hiccups during feeds? Try feeding when your baby is calm, before they get very hungry.", "Kerap tersedu semasa menyusu? Cuba susukan bayi ketika bayi tenang, sebelum terlalu lapar.")}</li>
-<li>{x("Sneezing with a fever, breathing trouble or poor feeding is different - see the hospital signs at the top of this page.", "Bersin disertai demam, susah bernafas atau kurang menyusu adalah berbeza - lihat tanda perlu ke hospital di bahagian atas halaman ini.")}</li></ul></details>
-</div>''')}
-{tabpanel("nc", "sleep", f'''<section class="card"><p>{x("Sudden infant death syndrome (SIDS) is rare, but these steps lower the risk. It's most likely in the first 6 months. Follow them for every sleep, day and night.", "Sindrom kematian mengejut bayi (SIDS) jarang berlaku, tetapi langkah-langkah ini mengurangkan risikonya. Ia paling mungkin berlaku dalam 6 bulan pertama. Ikutinya setiap kali bayi tidur, siang dan malam.")}</p>
-{illus.safe_cot(x)}<p class="ill-cap">{x("On the back, feet at the foot of the cot, nothing else in the cot - next to your bed.", "Telentang, kaki di hujung bawah katil, tiada apa-apa lagi dalam katil - di sebelah katil anda.")}</p></section>
-<section class="card"><h2>✅ {x("Do", "Lakukan")}</h2><ul>
-<li>{x("Always put your baby on their back to sleep, with their feet at the bottom of the cot.", "Sentiasa tidurkan bayi secara telentang, dengan kaki di hujung bawah katil.")}</li>
-<li>{x("Use their own cot or crib, in the same room as you, for at least the first 6 months.", "Guna katil bayi sendiri, di dalam bilik yang sama dengan anda, sekurang-kurangnya untuk 6 bulan pertama.")}</li>
-<li>{x("A firm, flat mattress, and nothing in the cot that could cover the face or head: no pillows, thick blankets, bumpers, soft toys, baby nests or pods.", "Tilam yang pejal dan rata, dan tiada apa-apa dalam katil yang boleh menutup muka atau kepala: tiada bantal, selimut tebal, bumper, patung lembut, baby nest atau pod.")}</li>
-<li>{x("Breastfeed if you can, and keep your baby's vaccinations up to date.", "Menyusu badan jika boleh, dan lengkapkan vaksinasi bayi mengikut jadual.")} <a href="vaccines.html">→</a></li>
-<li>{x("Not too hot: feel your baby's chest or the back of the neck, and take off a layer if it's hot or sweaty. Cool hands and feet are normal. No hat indoors.", "Jangan terlalu panas: rasa dada atau belakang leher bayi, dan tanggalkan satu lapisan jika panas atau berpeluh. Tangan dan kaki yang sejuk adalah normal. Jangan pakaikan topi di dalam rumah.")}</li></ul></section>
-<section class="card"><h2>⛔ {x("Don't", "Jangan")}</h2><ul>
-<li><strong>{x("Never fall asleep with your baby on a sofa or armchair.", "Jangan sekali-kali tertidur bersama bayi di atas sofa atau kerusi.")}</strong></li>
-<li>{x("No smoking in pregnancy or anywhere near your baby.", "Jangan merokok semasa hamil atau berdekatan bayi.")}</li>
-<li>{x("Don't share a bed if your baby was born before 37 weeks or under 2.5 kg, or if you or your partner smoke, have drunk alcohol, or taken medicine that makes you drowsy.", "Jangan tidur sekatil dengan bayi jika bayi lahir sebelum 37 minggu atau kurang daripada 2.5 kg, atau jika anda atau pasangan merokok, minum alkohol, atau mengambil ubat yang menyebabkan mengantuk.")}</li>
-<li>{x("Don't leave your baby sleeping in a car seat after the journey.", "Jangan biarkan bayi terus tidur di kerusi kereta selepas tiba di destinasi.")}</li>
-<li>{x("Using a sling? Keep your baby's face in view and chin off the chest - and take them out to feed.", "Guna anduh (sling)? Pastikan muka bayi sentiasa kelihatan dan dagu tidak menyentuh dada - dan keluarkan bayi untuk disusukan.")}</li></ul></section>
-<aside class="box danger"><h2>{x("Call 999 if your baby:", "Hubungi 999 jika bayi:")}</h2><ul>
-<li>{x("Stops breathing, or is struggling to breathe", "Berhenti bernafas, atau susah bernafas")}</li>
-<li>{x("Won't wake up, or is floppy", "Tidak dapat dikejutkan, atau lembik")}</li>
-<li>{x("Suddenly turns pale, blue or grey", "Tiba-tiba menjadi pucat, biru atau kelabu")}</li></ul></aside>''')}
+{tabpanel("nc", "normal", nc_normal(x))}
+{tabpanel("nc", "sleep", nc_sleep(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t3.PCM),
               ("NHS: washing your baby", "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"),
