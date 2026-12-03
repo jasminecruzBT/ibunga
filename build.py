@@ -3822,8 +3822,9 @@ if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')==
             f.write(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
 
 
-# about-the-site pages stay out of search: 'Tentang kami' lists every source, so it matched 'vaksin' and more (3 Dec 2026)
-NO_SEARCH = {"about.html", "privacy.html", "feedback.html", "forum.html"}
+# about-the-site pages stay out of search: 'Tentang kami' lists every source, so it matched 'vaksin' and more (3 Dec 2026).
+# The home page too (owner, same day): its cards only point to other pages, so it matched almost every word.
+NO_SEARCH = {"index.html", "about.html", "privacy.html", "feedback.html", "forum.html"}
 
 
 def search_index():
