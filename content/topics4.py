@@ -118,6 +118,27 @@ NHS_BF_DIET = "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfe
 NHS_DVT = "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"
 NPRA_SEARCH = "https://quest3plus.bpfk.gov.my/pmo2/index.php"
 MYGOV_POSTNATAL = "https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-selepas-bersalin/kesihatan-ibu-selepas-bersalin"
+# Breastfeeding 'Myths & facts' tab (3 Dec 2026, owner: "do the same myths card for breastfeeding"). All read 3 Dec 2026:
+# - HSE Ireland 'Breastfeeding: common myths' (reviewed 11 Nov 2025): almost all women can produce enough milk, size and
+#   shape of breasts or nipples does not matter; colostrum small amounts perfect for a newborn's tummy; supply and demand,
+#   early and frequent feeding + skin-to-skin; breastfeeding should not hurt - positioning/attachment, get help; does not
+#   make breasts sag (pregnancy hormones stretch ligaments, ageing; well-fitting bra helps); don't stop with an infection -
+#   antibodies pass into milk and stop baby becoming ill; very few medicines can't be taken, most appear in very small
+#   amounts, ask GP/pharmacist; WHO: exclusive to 6 months, continue with solids to 2 years and beyond; 1-2 year olds get
+#   up to 35-40% of energy from breastfeeding, fatty acids, vitamin A, calcium.
+# - HSE Ireland 'Your first breast milk - colostrum': antibodies, prevents infection, laxative effect for first poo, small
+#   amount is normal, every drop has great benefits.
+# - KKM Perinatal Care Manual (t3.PCM) Table 5.12: throwing away colostrum = harmful.
+# - NHS 'Drinks and cups' (NHS_DRINKS): fully breastfed babies need no water until solids; may breastfeed more in hot weather.
+# - NHS 'Breastfeeding and diet' (NHS_BF_DIET): no special diet; drink plenty, drink beside you when feeding.
+# - NHS 'Sex and contraception after birth' (reviewed 7 Feb 2024): can get pregnant 3 weeks after the birth even if
+#   breastfeeding and no period; LAM only while exclusively breastfeeding + baby under 6 months + no periods; stops when
+#   baby over 6 months, periods return (even light spotting), breastfeeding less often; expressing may make it less effective.
+# NOT read: KKM/JKN Pahang breastfeeding flipchart (hq.moh.gov.my/nutrition ... FLIPCHART-PSI-JKNP-2021-1.pdf) - a PDF
+#   download, owner not asked yet. It reportedly also busts 'mum must drink milk to make milk' and 'babies need water'.
+HSE_BF_MYTHS = "https://www.hse.ie/babies-children/breastfeeding/a-good-start/common-myths/"
+HSE_COLOSTRUM = "https://www2.hse.ie/babies-children/breastfeeding/a-good-start/your-first-breast-milk-or-colostrum/"
+NHS_CONTRACEPTION = "https://www.nhs.uk/baby/support-and-services/sex-and-contraception-after-birth/"
 # Child health record book (klinik.html, 3 Dec 2026): MyGovernment "Child Health Record Book" (updated 16 Mar 2026,
 # reference: Ministry of Health Malaysia) - every baby born in Malaysia gets one; MOH's official record of growth,
 # development and immunisation from birth to 6 years; bring it to every klinik/hospital visit (government or private);

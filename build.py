@@ -1205,6 +1205,7 @@ def p_breastmilk(lang):
     tabs = tabbar(x, "bf", [
         ("start", "🤱", "Getting started", "Mula menyusu", x("Latch & enough milk", "Pelekapan & susu cukup"), "", "", False),
         ("problems", "🩹", "Common problems", "Masalah biasa", x("Sore nipples, mastitis", "Puting luka, mastitis"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
         ("pump", "🍼", "Pumping & bottles", "Pam & botol", x("Expressing, sterilising", "Memerah, mensteril"), "", "", False),
         ("work", "💼", "Back to work", "Kembali bekerja", x("Keep breastfeeding", "Teruskan menyusu"), "", "", False),
         ("store", "🧊", "Storing milk", "Simpan susu", x("How long it keeps", "Berapa lama tahan"), "", "", False),
@@ -1237,6 +1238,7 @@ def p_breastmilk(lang):
 <p>{x("Feed often, express just enough to feel comfortable, and use cold and warm compresses.", "Susukan dengan kerap, perah sekadar untuk rasa selesa, dan gunakan tuaman sejuk dan suam.")}</p></section>
 <section class="card"><h2>{x("Mastitis", "Mastitis (radang payudara)")}</h2>
 <p>{x("A breast that's hot, red and tender, and feeling like you have the flu. Keep the milk flowing - if feeding is too painful, express that side. See a doctor if you feel worse, or aren't better within 12-24 hours. If an abscess forms, keep feeding from the other breast.", "Payudara panas, merah dan sakit, serta rasa seperti demam selsema. Pastikan susu terus keluar - jika menyusu terlalu sakit, perah susu di sebelah itu. Jumpa doktor jika semakin teruk, atau tidak pulih dalam 12-24 jam. Jika ada abses, teruskan menyusu dari payudara sebelah lagi.")}</p></section>''')}
+{tabpanel("bf", "myths", breastfeeding_myths(x))}
 {tabpanel("bf", "pump", f'''<section class="card"><h2>{x("Expressing by hand", "Memerah dengan tangan")}</h2><ol>
 <li>{x("Get comfortable somewhere warm and quiet.", "Duduk dengan selesa di tempat yang hangat dan tenang.")}</li>
 <li>{x("Cup your breast in a C-shape with your thumb and finger, 2-3 cm back from the nipple.", "Pegang payudara dalam bentuk C dengan ibu jari dan jari, 2-3 cm dari puting.")}</li>
@@ -2843,6 +2845,70 @@ def pantang_myths(x):
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("Keep the traditions that comfort you - just not the ones that cut out water, food, washing or moving.", "Teruskan tradisi yang membuatkan anda selesa - cuma bukan yang menghalang minum, makan, mandi atau bergerak.")}</strong></p>
 <p class="tool-links"><a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice home remedies", "Petua kuning bayi")} →</a></p></section>"""
+
+
+def breastfeeding_myths(x):
+    """Breastfeeding > 'Myths & facts' tab (3 Dec 2026, owner: 'do the same myths card for breastfeeding').
+    Sources + quotes in content/topics4.py above HSE_BF_MYTHS."""
+    S = {
+        "pcm": (x("KKM perinatal care manual", "Manual penjagaan perinatal KKM"), t3.PCM),
+        "col": (x("HSE Ireland: colostrum", "HSE Ireland: kolostrum"), t4.HSE_COLOSTRUM),
+        "hse": (x("HSE Ireland: breastfeeding myths", "HSE Ireland: mitos penyusuan"), t4.HSE_BF_MYTHS),
+        "drinks": (x("NHS: drinks for babies", "NHS: minuman bayi"), t4.NHS_DRINKS),
+        "diet": (x("NHS: breastfeeding and diet", "NHS: penyusuan dan pemakanan"), t4.NHS_BF_DIET),
+        "sex": (x("NHS: contraception after birth", "NHS: kontrasepsi selepas bersalin"), t4.NHS_CONTRACEPTION),
+    }
+    rows = [
+        ("🟡", "no", x("'Throw away the first yellow milk - it's stale'", "'Buang susu pertama yang kuning - itu susu basi'"),
+         x("KKM's perinatal care manual lists throwing away this first milk (colostrum) as harmful. It isn't stale or dirty - it's full of antibodies that protect your baby from infections, and it helps them pass their first poo. Only a little comes at first, and that's normal: every drop counts.",
+           "Manual penjagaan perinatal KKM menyenaraikan amalan membuang susu pertama ini (kolostrum) sebagai memudaratkan. Ia bukan susu basi atau kotor - ia penuh dengan antibodi yang melindungi bayi daripada jangkitan, dan membantu bayi membuang najis pertamanya. Hanya sedikit yang keluar pada awalnya, dan itu normal: setiap titis amat berharga."),
+         ["pcm", "col"]),
+        ("🤱", "no", x("'Small breasts, or only a few drops at first, means not enough milk'", "'Payudara kecil, atau susu sikit pada awalnya, tandanya susu tak cukup'"),
+         x("Almost all mums can make enough milk - the size and shape of your breasts or nipples doesn't matter. A newborn's tummy is tiny, so the small amount of colostrum is just right. Milk works on supply and demand: the more your baby feeds, the more you make. Feeding early and often, with lots of skin-to-skin, builds your supply.",
+           "Hampir semua ibu mampu menghasilkan susu yang cukup - saiz dan bentuk payudara atau puting tidak penting. Perut bayi baru lahir sangat kecil, jadi kolostrum yang sedikit itu sudah memadai. Susu dihasilkan mengikut permintaan: semakin kerap bayi menyusu, semakin banyak susu yang terhasil. Menyusu awal dan kerap, serta banyak sentuhan kulit ke kulit, membantu bekalan susu bertambah."),
+         ["hse"]),
+        ("💧", "no", x("'Give baby a little water when it's hot'", "'Beri bayi sedikit air bila cuaca panas'"),
+         x("A fully breastfed baby needs no water until they start solid food. In hot weather your baby may just want to feed more often. Water fills a small tummy and leaves less room for milk.",
+           "Bayi yang menyusu badan sepenuhnya tidak memerlukan air sehingga mula makan makanan pejal. Dalam cuaca panas, bayi mungkin cuma mahu menyusu lebih kerap. Air memenuhkan perut kecilnya dan mengurangkan ruang untuk susu."),
+         ["drinks"]),
+        ("🥛", "info", x("'Drink milk or special drinks to make more milk'", "'Minum susu atau minuman khas untuk tambah susu'"),
+         x("You don't need a special diet or special drinks to breastfeed - just eat a variety of foods and drink when you're thirsty, with a drink beside you while you feed. What really makes more milk is feeding more often.",
+           "Ibu tidak memerlukan diet khas atau minuman khas untuk menyusu - cukup makan pelbagai jenis makanan dan minum apabila dahaga, dengan air di sebelah ketika menyusu. Yang benar-benar menambah susu ialah menyusu dengan lebih kerap."),
+         ["diet", "hse"]),
+        ("🤒", "no", x("'Stop breastfeeding when you're sick'", "'Berhenti menyusu bila ibu sakit'"),
+         x("Not true for most infections, such as a cold. Your body passes antibodies to the infection into your milk, which helps stop your baby getting ill. With mastitis, keep the milk flowing too. Ask your doctor if you're unsure.",
+           "Tidak benar bagi kebanyakan jangkitan, seperti selsema. Badan ibu menghantar antibodi terhadap jangkitan itu ke dalam susu, dan ini membantu bayi daripada jatuh sakit. Jika ada mastitis pun, pastikan susu terus keluar. Tanya doktor jika tidak pasti."),
+         ["hse"]),
+        ("💊", "no", x("'You can't take any medicine while breastfeeding'", "'Tak boleh makan ubat langsung semasa menyusu'"),
+         x("Very few medicines aren't safe while breastfeeding, and most pass into milk only in very small amounts. Always tell the doctor or pharmacist that you're breastfeeding, so they can choose one that's safe.",
+           "Sangat sedikit ubat yang tidak selamat semasa menyusu, dan kebanyakan ubat hanya masuk ke dalam susu dalam jumlah yang sangat kecil. Sentiasa beritahu doktor atau ahli farmasi bahawa anda sedang menyusu, supaya mereka boleh memilih ubat yang selamat."),
+         ["hse"]),
+        ("😣", "no", x("'Breastfeeding is supposed to hurt'", "'Memang biasa sakit bila menyusu'"),
+         x("Breastfeeding shouldn't hurt. Pain usually means your baby isn't positioned or latched well - get help from your klinik nurse as soon as you can.",
+           "Menyusu sepatutnya tidak sakit. Rasa sakit biasanya tanda kedudukan atau pelekapan bayi kurang betul - dapatkan bantuan jururawat klinik secepat mungkin."),
+         ["hse"]),
+        ("👙", "no", x("'Breastfeeding makes your breasts sag'", "'Menyusu buat payudara kendur'"),
+         x("Breastfeeding doesn't make breasts sag. Pregnancy hormones stretch the ligaments that support your breasts, and ageing plays a part too. A well-fitting bra during pregnancy and breastfeeding helps.",
+           "Menyusu tidak menyebabkan payudara kendur. Hormon semasa hamil meregangkan ligamen yang menyokong payudara, dan faktor usia juga memainkan peranan. Memakai coli yang sesuai semasa hamil dan menyusu dapat membantu."),
+         ["hse"]),
+        ("🗓️", "no", x("'Stop at 6 months - after that the milk has no goodness'", "'Berhenti pada 6 bulan - lepas itu susu tiada khasiat'"),
+         x("Breast milk only for the first 6 months, then keep breastfeeding alongside food up to 2 years or beyond - that's the advice from KKM and the WHO. Between 1 and 2 years old, breast milk can still give your child up to 35-40% of their energy, plus healthy fats, vitamin A and calcium.",
+           "Susu ibu sahaja untuk 6 bulan pertama, kemudian teruskan menyusu bersama makanan sehingga 2 tahun atau lebih - itulah saranan KKM dan WHO. Antara umur 1 hingga 2 tahun, susu ibu masih boleh memberi sehingga 35-40% tenaga anak, serta lemak yang baik, vitamin A dan kalsium."),
+         ["hse"]),
+        ("🚫", "care", x("'You can't get pregnant while breastfeeding'", "'Tak boleh mengandung selagi menyusu'"),
+         x("You can get pregnant from 3 weeks after the birth, even if you're breastfeeding and your period hasn't come back. Breastfeeding only works as birth control while all three are true: your baby has breast milk only, is under 6 months old, and your period hasn't returned (even spotting counts). It stops working if your baby feeds less often, and expressing may make it less reliable. Ask your klinik about family planning.",
+           "Anda boleh mengandung seawal 3 minggu selepas bersalin, walaupun sedang menyusu dan belum datang haid. Menyusu hanya berkesan sebagai pencegah kehamilan jika ketiga-tiga perkara ini benar: bayi minum susu ibu sahaja, berumur bawah 6 bulan, dan haid belum kembali (sedikit darah pun dikira). Ia tidak lagi berkesan jika bayi menyusu kurang kerap, dan memerah susu mungkin menjadikannya kurang berkesan. Tanya klinik tentang perancangan keluarga."),
+         ["sex"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Feed early and often - whenever your baby shows hunger cues - with lots of skin-to-skin. Get help with the latch early. Eat a variety of foods and drink when you're thirsty. Your klinik nurse can help with any breastfeeding problem.",
+           "Susukan awal dan kerap - setiap kali bayi menunjukkan tanda lapar - dengan banyak sentuhan kulit ke kulit. Dapatkan bantuan tentang pelekapan seawal mungkin. Makan pelbagai jenis makanan dan minum apabila dahaga. Jururawat klinik boleh membantu apa-apa masalah penyusuan."),
+         ["hse", "diet"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Breastfeeding beliefs: what doctors say", "Kepercayaan tentang penyusuan: apa kata doktor")}</h2>
+<p>{x("Everyone has breastfeeding advice. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat tentang penyusuan. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("Worried about your milk or how your baby is feeding? Talk to your klinik nurse - don't wait.", "Risau tentang susu atau cara bayi menyusu? Berbincang dengan jururawat klinik - jangan tunggu lama.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="pantang.html#myths">🍲 {x("Pantang rules: what doctors say", "Pantang larang: apa kata doktor")} →</a> <a class="btn ghost" href="newborn-care.html#jaundice">🟡 {x("Jaundice home remedies", "Petua kuning bayi")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):
