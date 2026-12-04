@@ -7,6 +7,21 @@ Keep wording general - no medical advice, always "ask your doctor/clinic".
 
 # week: (emoji, size_en, size_ms, length, weight,
 #        baby_en, baby_ms, mum_en, mum_ms, todo_en, todo_ms)
+# There is no papaya emoji (🍈 is a melon - owner, 4 Dec: "this is not papaya"), so papaya weeks use this small
+# drawing of a papaya cut in half: green skin, orange flesh, black seeds. Sized 1em so it sits where an emoji would.
+_P = 'translate(32 33) scale({s}) translate(-32 -33)'
+_PATH = 'M32 5C40 5 46 16 48 30C50 46 44 59 32 59C20 59 14 46 16 30C18 16 24 5 32 5Z'
+PAPAYA = ('<svg class="fruit-svg" viewBox="0 0 64 64" width="1em" height="1em" aria-hidden="true"><g transform="rotate(-30 32 32)">'
+          '<rect x="30.4" y="1" width="3.2" height="6" rx="1.4" fill="#6d4c41"/>'
+          f'<path d="{_PATH}" fill="#689f38"/>'
+          f'<path d="{_PATH}" fill="#fbc02d" transform="{_P.format(s=.9)}"/>'
+          f'<path d="{_PATH}" fill="#ff7a3d" transform="{_P.format(s=.84)}"/>'
+          '<ellipse cx="32" cy="37" rx="7.5" ry="14" fill="#e8562a"/>'
+          + "".join(f'<circle cx="{x}" cy="{y}" r="2.1" fill="#2b2118"/>' for x, y in
+                    ((32, 26), (29, 30), (35, 30), (28.5, 35), (32, 34), (35.5, 35), (28.5, 40), (32, 39), (35.5, 40),
+                     (29.5, 45), (34.5, 45), (32, 48.5)))
+          + '</g></svg>')
+
 W = {
 4: ("🌱", "a poppy seed", "sebiji biji popi", "about 1 mm", "",
     "Your baby is a tiny ball of cells that has just settled into the lining of your womb. The placenta (uri) is starting to form.",
@@ -134,7 +149,7 @@ W = {
     "Gerakan bayi semakin kuat dan mudah dirasai.",
     "List the baby items you really need. Borrow or buy pre-loved where you can - but a car seat should be new or from someone you trust.",
     "Senaraikan barang bayi yang betul-betul perlu. Pinjam atau beli terpakai jika boleh - tetapi kerusi keselamatan kereta sebaiknya baharu atau daripada orang yang anda percayai."),
-22: ("🍈", "a papaya", "sebiji betik", "about 27.8 cm", "about 430 g",
+22: (PAPAYA, "a papaya", "sebiji betik", "about 27.8 cm", "about 430 g",
     "Fine hair called lanugo covers the body, and the senses are developing fast.",
     "Bulu halus yang dipanggil lanugo menutupi badan, dan deria berkembang dengan pesat.",
     "Backache is common as your bump grows - mind your posture.",
@@ -204,7 +219,7 @@ W = {
     "Sedikit kolostrum (susu awal) mungkin keluar - itu normal.",
     "Wash newborn clothes and swaddles with a gentle detergent.",
     "Basuh pakaian dan kain bedung bayi dengan sabun yang lembut."),
-32: ("🍈", "a large papaya", "sebiji betik besar", "about 42.4 cm", "about 1.7 kg",
+32: (PAPAYA, "a large papaya", "sebiji betik besar", "about 42.4 cm", "about 1.7 kg",
     "Your baby is practising breathing movements. Many babies turn head-down between now and 36 weeks.",
     "Bayi sedang berlatih pergerakan bernafas. Ramai bayi berpusing kepala ke bawah antara minggu ini hingga minggu ke-36.",
     "You may need the toilet more often again.",

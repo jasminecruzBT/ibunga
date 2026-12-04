@@ -1438,12 +1438,14 @@ dialog.sure::backdrop { background: rgba(20, 12, 18, .5); }
 .checklist .fit-link { order: 3; flex-basis: 100%; margin: -4px 0 0; padding: 0 0 10px 32px; font-size: .8rem; font-weight: 600; text-decoration: none; }
 
 /* ---------- home redesign (4 Dec 2026, owner picked 1-6 + a-c from research/home-ui-proposal-2026-12-04.html) */
-:root { --st-before: #ede5fb; --st-before-ink: #5b3fa8; --st-preg: #fde4ec; --st-preg-ink: #a52a54; --st-new: #d9f2ee; --st-new-ink: #1d6b61;
-  --st-kids: #fff0bf; --st-kids-ink: #7a5600; --today: linear-gradient(150deg, #b8325e 0%, #d93f72 55%, #ee8fae 100%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-before: #2f2647; --st-before-ink: #cdbdf5; --st-preg: #43202f; --st-preg-ink: #f7a8c2;
-  --st-new: #183330; --st-new-ink: #8fd9cc; --st-kids: #3d3416; --st-kids-ink: #f3d47a; --today: linear-gradient(150deg, #5e1a33 0%, #87284b 55%, #a93f67 100%); } }
-:root[data-theme="dark"] { --st-before: #2f2647; --st-before-ink: #cdbdf5; --st-preg: #43202f; --st-preg-ink: #f7a8c2;
-  --st-new: #183330; --st-new-ink: #8fd9cc; --st-kids: #3d3416; --st-kids-ink: #f3d47a; --today: linear-gradient(150deg, #5e1a33 0%, #87284b 55%, #a93f67 100%); }
+/* one colour for every life stage - all pink (owner, 4 Dec: 'i think one colour only. all pink?'). Was: before #ede5fb/#5b3fa8, new #d9f2ee/#1d6b61, kids #fff0bf/#7a5600;
+   dark: before #2f2647/#cdbdf5, new #183330/#8fd9cc, kids #3d3416/#f3d47a */
+:root { --st-before: #fde4ec; --st-before-ink: #a52a54; --st-preg: #fde4ec; --st-preg-ink: #a52a54; --st-new: #fde4ec; --st-new-ink: #a52a54;
+  --st-kids: #fde4ec; --st-kids-ink: #a52a54; --today: linear-gradient(150deg, #b8325e 0%, #d93f72 55%, #ee8fae 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-before: #43202f; --st-before-ink: #f7a8c2; --st-preg: #43202f; --st-preg-ink: #f7a8c2;
+  --st-new: #43202f; --st-new-ink: #f7a8c2; --st-kids: #43202f; --st-kids-ink: #f7a8c2; --today: linear-gradient(150deg, #5e1a33 0%, #87284b 55%, #a93f67 100%); } }
+:root[data-theme="dark"] { --st-before: #43202f; --st-before-ink: #f7a8c2; --st-preg: #43202f; --st-preg-ink: #f7a8c2;
+  --st-new: #43202f; --st-new-ink: #f7a8c2; --st-kids: #43202f; --st-kids-ink: #f7a8c2; --today: linear-gradient(150deg, #5e1a33 0%, #87284b 55%, #a93f67 100%); }
 
 /* 1. hero: shorter - one line under the headline, one link to switch to "last period" */
 .hm-hero .lead { margin-bottom: 0; }
@@ -1683,3 +1685,6 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 .cs-shop { display: block; color: var(--muted); font-size: .72rem; margin-top: 1px; }
 .cs-shop a { display: inline-block; margin: 3px 4px 0 0; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .cs-shop a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* drawn fruit (papaya has no emoji) - sits on the text line like an emoji */
+.fruit-svg { display: inline-block; vertical-align: -0.12em; }
