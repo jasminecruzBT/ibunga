@@ -257,13 +257,13 @@
     });
     function noteFor(p) {
       if (!p) return "";
-      if (p.kind === "typical") return esc((LANG === "ms" ? p.note_ms : p.note_en) + " " + S.preTypicalNote);
+      if (p.kind === "typical") return tipLines(esc((LANG === "ms" ? p.note_ms : p.note_en) + " " + S.preTypicalNote));
       var price = rm(p.price_from_rm).replace(".00", "") + (p.price_to_rm ? " - " + rm(p.price_to_rm).replace(".00", "") : "");
       var cav = p["caveat_" + LANG] || p.caveat_en || "";
       var expired = p.valid_until && iso(today()) > p.valid_until ? " " + S.promoEnded : "";
-      return esc(fill(p.days_unstated ? S.preCentreNoteNoDays : S.preCentreNote, { d: p.days, price: price, date: fmt(parseDate(p.checked)) })) +
-        (cav ? " <strong>" + esc(cav + expired) + "</strong>" : "") +
-        ' <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(S.preSource) + " ↗</a>";
+      return tipLines(esc(fill(p.days_unstated ? S.preCentreNoteNoDays : S.preCentreNote, { d: p.days, price: price, date: fmt(parseDate(p.checked)) }))) +
+        (cav ? "<br><strong>" + tipLines(esc(cav + expired)) + "</strong>" : "") +
+        '<br><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(S.preSource) + " ↗</a>";
     }
     function summary(c) {
       var p = parseFloat(val(c, "price").value), d = parseInt(val(c, "days").value, 10), sum = $(".q-sum", c);
@@ -976,7 +976,7 @@
             return X._unit - Y._unit;
           });
           html += '<section class="price-group" id="grp-' + g + '" data-g="' + g + '"><h2>' + esc(S.grp[g]) +
-            ((g === "infant" || g === "followon") ? " " + makeTip(esc(S.bfNote)) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
+            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
             '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + '</th><th class="num">' + esc(S.cUnit) +
             '</th><th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {
@@ -1311,6 +1311,11 @@
   }
 
   // ---------- ⓘ tips: hover on computers, tap on phones; one open at a time, kept on screen
+  // each sentence of an escaped tip on its own line (same rule as build.py tip_lines)
+  var TIP_ABBR = /^(e\.g|i\.e|dr|no|vs|st|sdn|bhd|p|pp|jln|mr|mrs|approx|etc|cth|dll|dsb|tel|bil|hj|prof|dato|datuk|.)$/i;
+  function tipLines(h) {
+    return h.replace(/(\S+?)([.!?])\s+(?=[A-Z0-9(‘“]|&#39;|&quot;)/g, function (m, w, p) { return TIP_ABBR.test(w) ? m : w + p + "<br>"; });
+  }
   function makeTip(htmlText) {
     return '<span class="tip"><button type="button" class="tip-btn" aria-label="' + esc(S.moreInfo) + '" aria-expanded="false">i</button>' +
       '<span class="tip-bubble" role="tooltip">' + htmlText + "</span></span>";

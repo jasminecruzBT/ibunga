@@ -748,9 +748,24 @@ def ad(name, x):
     return ""
 
 
+# words that end in a dot but don't end a sentence - never break a tip line after these
+_TIP_ABBR = {"e.g", "i.e", "dr", "no", "vs", "st", "sdn", "bhd", "p", "pp", "jln", "mr", "mrs", "approx", "etc",
+             "cth", "dll", "dsb", "tel", "bil", "hj", "prof", "dato", "datuk"}
+
+
+def tip_lines(h):
+    """4 Dec 2026 (owner: 'split the info bubbles on other pages too'): put each sentence of an escaped tip on its own
+    line. Breaks only after . ! ? followed by a space and a capital, digit, bracket or quote - and never after an
+    abbreviation or a single letter. app.js tipLines() does the same for tips built in the browser."""
+    def br(m):
+        w = m.group(1).lower()
+        return m.group(0) if (w in _TIP_ABBR or len(w) == 1) else m.group(1) + m.group(2) + "<br>"
+    return re.sub(r'(\S+?)([.!?])\s+(?=[A-Z0-9(‘“]|&#x27;|&quot;)', br, h)
+
+
 def tip(text, x, html_text=False):
     """Small ⓘ that shows extra details on hover (computers) or tap (phones) - keeps pages uncluttered."""
-    body = text if html_text else esc(text)
+    body = text if html_text else tip_lines(esc(text))
     return (f'<span class="tip"><button type="button" class="tip-btn" aria-label="{x("More info", "Maklumat lanjut")}" aria-expanded="false">i</button>'
             f'<span class="tip-bubble" role="tooltip">{body}</span></span>')
 
