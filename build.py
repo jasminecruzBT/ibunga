@@ -4779,7 +4779,7 @@ def carseat_fit(x):
             if not rs:
                 continue
             # cheapest first where an official Malaysian price is known; the rest keep the source's order
-            rs = sorted(rs, key=lambda r: (prices.get(_seat_key(r["seat"]), {}).get("pay") or 10 ** 9))
+            rs = sorted(rs, key=lambda r: (prices.get(_seat_key(r["seat"]), {}).get("price_rm") or 10 ** 9))  # normal price (owner, 4 Dec)
             n_fit = sum(r["sides"] in ("Y", "H") for r in rs)
             misfit = [r["seat"] for r in rs if r["sides"] not in ("Y", "H")]
             trs = []
@@ -4793,7 +4793,7 @@ def carseat_fit(x):
                 q = config.SHOP_SEARCH_URL.format(q=quote_plus(r["seat"] + " car seat"))
                 same = lambda a: re.sub(r"[^a-z0-9+]", "", a.lower())  # keeps '+': Pago+ is a newer Pago
                 sold_as = f' ({p["model"]})' if p and same(p["brand"] + " " + p["model"]) != same(r["seat"]) else ""
-                price = f'<span class="fit-price">RM{p["pay"]:,.0f}{esc(sold_as)}</span>' if p else ""
+                price = f'<span class="fit-price">RM{p["price_rm"]:,.0f}{esc(sold_as)}</span>' if p else ""
                 cells = cell[r["sides"]] + cell[r["middle"]] + (cell[r["third"]] if third_col else "")
                 trs.append(f'<tr><td><a href="{esc(q)}" target="_blank" rel="sponsored nofollow noopener">{esc(r["seat"])}</a>{price}'
                            + (f'<span class="fit-size">{esc(" · ".join(tags))}</span>' if tags else "") + f'</td>{cells}</tr>')
@@ -4872,7 +4872,7 @@ def carseat_shop_list(x):
     for s in P["seats"]:
         if s.get("price_rm"):
             s["pay"] = min(s["price_rm"], s.get("sale_rm") or s["price_rm"])
-    seats = sorted((s for s in P["seats"] if s.get("price_rm")), key=lambda s: (s["pay"], s["price_rm"]))
+    seats = sorted((s for s in P["seats"] if s.get("price_rm")), key=lambda s: (s["price_rm"], s["pay"]))  # normal price, low to high (owner, 4 Dec)
     checked = _dmy(P["checked"], x("en", "ms"))
     TYPE = {"infant carrier": x("Baby carrier", "Bakul bayi"), "convertible": x("Convertible", "Boleh tukar arah"),
             "all-in-one": x("All-in-one", "Semua peringkat"), "booster": x("Booster", "Booster")}
@@ -4894,15 +4894,15 @@ def carseat_shop_list(x):
             feats.append(x("turns 360°", "pusing 360°"))
         if s.get("base_extra"):
             feats.append(x("ISOFIX base sold separately", "tapak ISOFIX dijual berasingan"))
-        was = f'<span class="cs-was">{x("was", "asal")} RM{s["price_rm"]:,.0f}</span>' if s["pay"] < s["price_rm"] else ""
+        sale = f'<span class="cs-sale">{x("on sale", "jualan murah")} RM{s["pay"]:,.0f}</span>' if s["pay"] < s["price_rm"] else ""
         shop = x("official store", "kedai rasmi") + f' · {s["shop"]}' if s.get("official") else x(f'at {s["shop"]}', f'di {s["shop"]}')
         rows.append(f'<tr data-birth="{1 if s.get("from_birth") else 0}"><td><a href="{esc(s["source_url"])}" target="_blank" rel="noopener">{esc(s["brand"] + " " + s["model"])}</a>'
                     f'<span class="fit-size">{esc(" · ".join(b for b in bits if b))}</span>'
                     + (f'<span class="cs-feat">{esc(" · ".join(feats))}</span>' if feats else "")
-                    + f'<span class="cs-shop">{esc(shop)}</span></td><td class="cs-price">RM{s["pay"]:,.0f}{was}</td></tr>')
+                    + f'<span class="cs-shop">{esc(shop)}</span></td><td class="cs-price">RM{s["price_rm"]:,.0f}{sale}</td></tr>')
     return f'''<section class="card" id="car-seat-prices" data-cs><h2>{x("Car seats sold in Malaysia, cheapest first", "Kerusi keselamatan yang dijual di Malaysia, termurah dahulu")}</h2>
-<p class="small muted">{x(f"{len(seats)} seats from {len({s['brand'] for s in seats})} brands, at the price shown on {checked} on the brand's official Malaysian store (or the shop named, where the brand has none here). Prices and sales change - check before you buy.",
-                         f"{len(seats)} kerusi daripada {len({s['brand'] for s in seats})} jenama, pada harga yang dipaparkan pada {checked} di kedai rasmi jenama di Malaysia (atau kedai yang dinamakan, jika jenama itu tiada kedai rasmi di sini). Harga dan jualan murah berubah - semak sebelum membeli.")}</p>
+<p class="small muted">{x(f"{len(seats)} seats from {len({s['brand'] for s in seats})} brands, at the price shown on {checked} on the brand's official Malaysian store (or the shop named, where the brand has none here). Sorted by normal price; sale prices on that day are shown too. Prices and sales change - check before you buy.",
+                         f"{len(seats)} kerusi daripada {len({s['brand'] for s in seats})} jenama, pada harga yang dipaparkan pada {checked} di kedai rasmi jenama di Malaysia (atau kedai yang dinamakan, jika jenama itu tiada kedai rasmi di sini). Disusun ikut harga biasa; harga jualan murah pada hari itu turut ditunjukkan. Harga dan jualan murah berubah - semak sebelum membeli.")}</p>
 <div class="chips cs-filter" role="group" aria-label="{x("Show", "Tunjuk")}"><button type="button" class="chip-btn" data-f="all" aria-pressed="true">{x("All seats", "Semua kerusi")}</button>
 <button type="button" class="chip-btn" data-f="birth" aria-pressed="false">👶 {x("From birth", "Sejak lahir")}</button></div>
 <div class="table-wrap"><table class="fit-table cs-table"><thead><tr><th>{x("Seat", "Kerusi")}</th><th class="cs-price">{x("Price", "Harga")}</th></tr></thead>
