@@ -1612,26 +1612,26 @@ def p_planning(lang):
          "• anda, suami atau saudara-mara ada kecacatan tiub neural<br>• anda pernah hamil dengan kecacatan tiub neural"),
         ("ppc", "Get a pre-pregnancy check (Penjagaan Prakehamilan) at your klinik kesihatan",
          "Buat pemeriksaan prakehamilan (Penjagaan Prakehamilan) di klinik kesihatan",
-         "Especially important if you have diabetes, high blood pressure, heart, thyroid or kidney disease, epilepsy, or take long-term medicine.",
-         "Sangat penting jika anda menghidap diabetes, darah tinggi, penyakit jantung, tiroid atau buah pinggang, epilepsi, atau mengambil ubat jangka panjang."),
+         "<strong>Especially important if you:</strong><br>• have diabetes or high blood pressure<br>• have heart, thyroid or kidney disease<br>• have epilepsy<br>• take long-term medicine",
+         "<strong>Sangat penting jika anda:</strong><br>• menghidap diabetes atau darah tinggi<br>• ada penyakit jantung, tiroid atau buah pinggang<br>• menghidap epilepsi<br>• mengambil ubat jangka panjang"),
         ("meds", "Ask your doctor or pharmacist about every medicine and supplement you take - don't stop any on your own",
          "Tanya doktor atau ahli farmasi tentang setiap ubat dan suplemen yang anda ambil - jangan berhenti sendiri", "", ""),
         ("rubella", "Check you're protected against rubella (German measles)",
          "Pastikan anda dilindungi daripada rubela (campak Jerman)",
-         "If you need the vaccine, have it before pregnancy - your doctor will tell you how long to wait before trying.",
-         "Jika perlu vaksin, ambil sebelum hamil - doktor akan memberitahu berapa lama perlu menunggu sebelum mencuba."),
+         "<strong>Need the vaccine?</strong> Have it before pregnancy.<br><strong>Then:</strong> your doctor will tell you how long to wait before trying.",
+         "<strong>Perlu vaksin?</strong> Ambil sebelum hamil.<br><strong>Selepas itu:</strong> doktor akan memberitahu berapa lama perlu menunggu sebelum mencuba."),
         ("thal", "Know your thalassaemia carrier status - and your partner's", "Ketahui status pembawa talasemia anda - dan pasangan",
-         "Thalassaemia is common in Malaysia. If you both carry it, ask your klinik about counselling before pregnancy.",
-         "Talasemia biasa di Malaysia. Jika kedua-duanya pembawa, tanya klinik tentang kaunseling sebelum hamil."),
+         "Thalassaemia is common in Malaysia.<br><strong>Both of you carriers?</strong> Ask your klinik about counselling before pregnancy.",
+         "Talasemia biasa di Malaysia.<br><strong>Kedua-duanya pembawa?</strong> Tanya klinik tentang kaunseling sebelum hamil."),
         ("teeth", "See a dentist", "Jumpa doktor gigi", "", ""),
         ("weight", "Eat well, stay active and aim for a healthy weight", "Makan seimbang, kekal aktif dan capai berat badan sihat", "", ""),
         ("smoke", "Stop smoking, vaping and alcohol - and keep your home smoke-free", "Berhenti merokok, vape dan alkohol - dan pastikan rumah bebas asap rokok", "", ""),
         ("money", "Check your insurance or takaful: many plans only cover pregnancy after a waiting period",
          "Semak insurans atau takaful: banyak pelan hanya melindungi kehamilan selepas tempoh menunggu",
-         "Also look at delivery costs and start a small savings fund.", "Lihat juga kos bersalin dan mula simpanan kecil."),
+         "Also look at delivery costs.<br>Start a small savings fund.", "Lihat juga kos bersalin.<br>Mula simpanan kecil."),
     ]
     lis = "".join(
-        f'<li><label class="check"><input type="checkbox" data-key="pl_{k}"> {esc(x(en, ms))}</label>{tip(x(te, tm), x, html_text=(k == "folic")) if te else ""}</li>'
+        f'<li><label class="check"><input type="checkbox" data-key="pl_{k}"> {esc(x(en, ms))}</label>{tip(x(te, tm), x, html_text=True) if te else ""}</li>'
         for k, en, ms, te, tm in items)
     body = f"""
 <div data-store="tm_plan" data-progress="{x("{n} of {t} done", "{n} daripada {t} selesai")}" data-done="{x("All done - good luck!", "Semua selesai - semoga dipermudahkan!")}"></div>
