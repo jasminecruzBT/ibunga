@@ -4894,15 +4894,21 @@ def carseat_shop_list(x):
             feats.append(x("turns 360°", "pusing 360°"))
         if s.get("base_extra"):
             feats.append(x("ISOFIX base sold separately", "tapak ISOFIX dijual berasingan"))
-        sale = f'<span class="cs-sale">{x("on sale", "jualan murah")} RM{s["pay"]:,.0f}</span>' if s["pay"] < s["price_rm"] else ""
-        shop = x("official store", "kedai rasmi") + f' · {s["shop"]}' if s.get("official") else x(f'at {s["shop"]}', f'di {s["shop"]}')
-        rows.append(f'<tr data-birth="{1 if s.get("from_birth") else 0}"><td><a href="{esc(s["source_url"])}" target="_blank" rel="noopener">{esc(s["brand"] + " " + s["model"])}</a>'
+        sale = f'<span class="cs-sale">{x("on sale", "jualan murah")} <span>RM{s["pay"]:,.0f}</span></span>' if s["pay"] < s["price_rm"] else ""
+        # where to buy, in the order Malaysians shop (owner, 4 Dec): official Shopee store, else the brand's own website, then Lazada
+        links = [(u, lbl) for u, lbl in ((s.get("shopee_url"), "Shopee"), (s.get("site_url"), s.get("shop")), (s.get("lazada_url"), "Lazada"),
+                                         (s.get("shop_url"), s.get("shop"))) if u]
+        where = " ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(lbl)} ↗</a>' for u, lbl in links)
+        shop = (x("Official store: ", "Kedai rasmi: ") if s.get("official") else x("At ", "Di ")) + where
+        if s.get("shopee_name"):
+            shop += esc(x(f' (on Shopee: {s["shopee_name"]})', f' (di Shopee: {s["shopee_name"]})'))
+        rows.append(f'<tr data-birth="{1 if s.get("from_birth") else 0}"><td><a href="{esc(links[0][0])}" target="_blank" rel="noopener">{esc(s["brand"] + " " + s["model"])}</a>'
                     f'<span class="fit-size">{esc(" · ".join(b for b in bits if b))}</span>'
                     + (f'<span class="cs-feat">{esc(" · ".join(feats))}</span>' if feats else "")
-                    + f'<span class="cs-shop">{esc(shop)}</span></td><td class="cs-price">RM{s["price_rm"]:,.0f}{sale}</td></tr>')
+                    + f'<span class="cs-shop">{shop}</span></td><td class="cs-price">RM{s["price_rm"]:,.0f}{sale}</td></tr>')
     return f'''<section class="card" id="car-seat-prices" data-cs><h2>{x("Car seats sold in Malaysia, cheapest first", "Kerusi keselamatan yang dijual di Malaysia, termurah dahulu")}</h2>
-<p class="small muted">{x(f"{len(seats)} seats from {len({s['brand'] for s in seats})} brands, at the price shown on {checked} on the brand's official Malaysian store (or the shop named, where the brand has none here). Sorted by normal price; sale prices on that day are shown too. Prices and sales change - check before you buy.",
-                         f"{len(seats)} kerusi daripada {len({s['brand'] for s in seats})} jenama, pada harga yang dipaparkan pada {checked} di kedai rasmi jenama di Malaysia (atau kedai yang dinamakan, jika jenama itu tiada kedai rasmi di sini). Disusun ikut harga biasa; harga jualan murah pada hari itu turut ditunjukkan. Harga dan jualan murah berubah - semak sebelum membeli.")}</p>
+<p class="small muted">{x(f"{len(seats)} seats from {len({s['brand'] for s in seats})} brands, with where to buy them: the brand's official Shopee store first, else its own website, then Lazada (or the shop named, where the brand has no official store here). Prices are from the first shop listed, as shown on {checked}, before vouchers. Sorted by normal price; sale prices on that day are shown too. Prices and sales change - check before you buy.",
+                         f"{len(seats)} kerusi daripada {len({s['brand'] for s in seats})} jenama, dengan tempat untuk membelinya: kedai rasmi jenama di Shopee dahulu, jika tiada laman web jenama itu sendiri, kemudian Lazada (atau kedai yang dinamakan, jika jenama itu tiada kedai rasmi di sini). Harga diambil daripada kedai pertama yang disenaraikan, seperti yang dipaparkan pada {checked}, sebelum baucar. Disusun ikut harga biasa; harga jualan murah pada hari itu turut ditunjukkan. Harga dan jualan murah berubah - semak sebelum membeli.")}</p>
 <div class="chips cs-filter" role="group" aria-label="{x("Show", "Tunjuk")}"><button type="button" class="chip-btn" data-f="all" aria-pressed="true">{x("All seats", "Semua kerusi")}</button>
 <button type="button" class="chip-btn" data-f="birth" aria-pressed="false">👶 {x("From birth", "Sejak lahir")}</button></div>
 <div class="table-wrap"><table class="fit-table cs-table"><thead><tr><th>{x("Seat", "Kerusi")}</th><th class="cs-price">{x("Price", "Harga")}</th></tr></thead>

@@ -1,5 +1,5 @@
 {
- "_about": "Child car seats sold in Malaysia, price on the brand's official store / distributor / official LazMall store, or (official: false) the named shop where no official Malaysian source was found. sale_rm = the sale price shown on the check date. Collected 4 Dec 2026 (research/carseat-prices-2026-12.json has the full notes); spot-checked Koopers Revo, Koopers Armour 360, Combi Crossage on the brand sites.",
+ "_about": "Child car seats sold in Malaysia. Links in the order Malaysians shop: the brand's official Shopee store (shopee_url), else the brand's or its Malaysian distributor's own website (site_url), then the official LazMall store (lazada_url); shop_url = a named shop where the brand has no official Malaysian store. price_rm = normal price and sale_rm = price before vouchers, both from the first link (price_from), as shown on the check date. Shopee prices read in the browser on 4 Dec 2026 (owner: 'use shopee more'); the rest collected 4 Dec 2026 (research/carseat-prices-2026-12.json has those notes).",
  "checked": "2026-12-04",
  "seats": [
   {
@@ -12,14 +12,16 @@
    "isofix": false,
    "rotates_360": false,
    "price_rm": 379,
-   "sale_rm": 329,
-   "source_url": "https://koopers.co/product/koopers-pago-baby-car-seat-ece-r129-approved/",
+   "sale_rm": null,
    "shop": "koopers.co",
    "official": true,
    "base_extra": false,
    "aka": [
     "Koopers Pago"
-   ]
+   ],
+   "site_url": "https://koopers.co/product/koopers-pago-baby-car-seat-ece-r129-approved/",
+   "shopee_url": "https://shopee.com.my/product/49095500/9251022475",
+   "price_from": "Shopee"
   },
   {
    "brand": "Koopers",
@@ -32,13 +34,14 @@
    "rotates_360": false,
    "price_rm": 369,
    "sale_rm": null,
-   "source_url": "https://koopers.co/product/koopers-revo-baby-car-seat-ece-r44-04-approved/",
    "shop": "koopers.co",
    "official": true,
    "base_extra": false,
    "aka": [
     "Koopers Revo"
-   ]
+   ],
+   "site_url": "https://koopers.co/product/koopers-revo-baby-car-seat-ece-r44-04-approved/",
+   "price_from": "koopers.co"
   },
   {
    "brand": "Koopers",
@@ -50,14 +53,16 @@
    "isofix": true,
    "rotates_360": true,
    "price_rm": 804,
-   "sale_rm": 699,
-   "source_url": "https://koopers.co/product/koopers-armour-lite-360-baby-car-seat-ece-r129/",
+   "sale_rm": null,
    "shop": "koopers.co",
    "official": true,
    "base_extra": false,
    "aka": [
     "Koopers Armour Lite"
-   ]
+   ],
+   "site_url": "https://koopers.co/product/koopers-armour-lite-360-baby-car-seat-ece-r129/",
+   "shopee_url": "https://shopee.com.my/product/49095500/25626011327",
+   "price_from": "Shopee"
   },
   {
    "brand": "Koopers",
@@ -69,14 +74,16 @@
    "isofix": true,
    "rotates_360": true,
    "price_rm": 919,
-   "sale_rm": 799,
-   "source_url": "https://koopers.co/product/koopers-armour-baby-car-seat-ece-r129-approved-safe-collection/",
+   "sale_rm": null,
    "shop": "koopers.co",
    "official": true,
    "base_extra": false,
    "aka": [
     "Koopers Armour"
-   ]
+   ],
+   "site_url": "https://koopers.co/product/koopers-armour-baby-car-seat-ece-r129-approved-safe-collection/",
+   "shopee_url": "https://shopee.com.my/product/49095500/19490049893",
+   "price_from": "Shopee"
   },
   {
    "brand": "Koopers",
@@ -88,14 +95,16 @@
    "isofix": true,
    "rotates_360": true,
    "price_rm": 873,
-   "sale_rm": 759,
-   "source_url": "https://koopers.co/product/koopers-flex-360-baby-car-seat-ece-r129-approved-safe-collection/",
+   "sale_rm": null,
    "shop": "koopers.co",
    "official": true,
    "base_extra": false,
    "aka": [
     "Koopers Flex"
-   ]
+   ],
+   "site_url": "https://koopers.co/product/koopers-flex-360-baby-car-seat-ece-r129-approved-safe-collection/",
+   "shopee_url": "https://shopee.com.my/product/49095500/25561365641",
+   "price_from": "Shopee"
   },
   {
    "brand": "Joie",
@@ -107,14 +116,16 @@
    "isofix": false,
    "rotates_360": null,
    "price_rm": 1199,
-   "sale_rm": null,
-   "source_url": "https://www.lazada.com.my/products/pdp-i2048192430.html",
-   "shop": "LazMall",
+   "sale_rm": 929,
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Joie Stages"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i2048192430.html",
+   "shopee_url": "https://shopee.com.my/product/399447478/3782464054",
+   "price_from": "Shopee"
   },
   {
    "brand": "Joie",
@@ -127,13 +138,15 @@
    "rotates_360": null,
    "price_rm": 799,
    "sale_rm": 529,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3130586139.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
    "base_extra": true,
    "aka": [
     "Joie i-Snug 2"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3130586139.html",
+   "shopee_url": "https://shopee.com.my/product/399447478/20331430023",
+   "price_from": "Shopee"
   },
   {
    "brand": "Joie",
@@ -146,13 +159,15 @@
    "rotates_360": true,
    "price_rm": 1699,
    "sale_rm": 1599,
-   "source_url": "https://www.lazada.com.my/products/pdp-i14951778422.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Joie i-Pivot"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i14951778422.html",
+   "shopee_url": "https://shopee.com.my/product/399447478/57413671030",
+   "price_from": "Shopee"
   },
   {
    "brand": "Joie",
@@ -164,14 +179,16 @@
    "isofix": false,
    "rotates_360": null,
    "price_rm": 699,
-   "sale_rm": null,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3691520160.html",
-   "shop": "LazMall",
+   "sale_rm": 529,
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Joie Elevate"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3691520160.html",
+   "shopee_url": "https://shopee.com.my/product/399447478/20190017142",
+   "price_from": "Shopee"
   },
   {
    "brand": "Joie",
@@ -184,13 +201,15 @@
    "rotates_360": null,
    "price_rm": 799,
    "sale_rm": 669,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3802671556.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Joie i-Trillo FX"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3802671556.html",
+   "shopee_url": "https://shopee.com.my/product/399447478/22181506685",
+   "price_from": "Shopee"
   },
   {
    "brand": "Quinton",
@@ -203,13 +222,15 @@
    "rotates_360": true,
    "price_rm": 2779,
    "sale_rm": 1999,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4122420810.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Quinton Maple 360"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4122420810.html",
+   "shopee_url": "https://shopee.com.my/product/51491385/29802022418",
+   "price_from": "Shopee"
   },
   {
    "brand": "Crolla",
@@ -221,14 +242,16 @@
    "isofix": false,
    "rotates_360": null,
    "price_rm": 329,
-   "sale_rm": 315.84,
-   "source_url": "https://www.lazada.com.my/products/pdp-i889050311.html",
-   "shop": "LazMall",
+   "sale_rm": null,
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Crolla Air"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i889050311.html",
+   "shopee_url": "https://shopee.com.my/product/199596315/12938248367",
+   "price_from": "Shopee"
   },
   {
    "brand": "Crolla",
@@ -240,14 +263,16 @@
    "isofix": false,
    "rotates_360": null,
    "price_rm": 459,
-   "sale_rm": 440.64,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4496248529.html",
-   "shop": "LazMall",
+   "sale_rm": null,
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Crolla Alpha"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4496248529.html",
+   "shopee_url": "https://shopee.com.my/product/199596315/5544246707",
+   "price_from": "Shopee"
   },
   {
    "brand": "Osann",
@@ -260,13 +285,14 @@
    "rotates_360": true,
    "price_rm": 1399,
    "sale_rm": 799,
-   "source_url": "https://www.babydash.com.my/osann-one-360-i-size-convertible-car-seat-grey.html",
    "shop": "Babydash",
    "official": false,
    "base_extra": false,
    "aka": [
     "Osann One 360"
-   ]
+   ],
+   "shop_url": "https://www.babydash.com.my/osann-one-360-i-size-convertible-car-seat-grey.html",
+   "price_from": "Babydash"
   },
   {
    "brand": "Osann",
@@ -279,13 +305,14 @@
    "rotates_360": null,
    "price_rm": 899,
    "sale_rm": 479,
-   "source_url": "https://www.babydash.com.my/osann-huddle-2-i-size-car-seat-nero.html",
    "shop": "Babydash",
    "official": false,
    "base_extra": false,
    "aka": [
     "Osann Huddle 2"
-   ]
+   ],
+   "shop_url": "https://www.babydash.com.my/osann-huddle-2-i-size-car-seat-nero.html",
+   "price_from": "Babydash"
   },
   {
    "brand": "Chicco",
@@ -297,14 +324,16 @@
    "isofix": true,
    "rotates_360": null,
    "price_rm": 1299,
-   "sale_rm": 859,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4007545854.html",
-   "shop": "LazMall",
+   "sale_rm": 899,
+   "shop": "Lazada",
    "official": true,
    "base_extra": true,
    "aka": [
     "Chicco Kory Plus"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4007545854.html",
+   "shopee_url": "https://shopee.com.my/product/92533264/16695774766",
+   "price_from": "Shopee"
   },
   {
    "brand": "Chicco",
@@ -316,14 +345,16 @@
    "isofix": true,
    "rotates_360": true,
    "price_rm": 2899,
-   "sale_rm": 2324.07,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3771524680.html",
-   "shop": "LazMall",
+   "sale_rm": 2499,
+   "shop": "Lazada",
    "official": true,
    "base_extra": false,
    "aka": [
     "Chicco Bi-Seat"
-   ]
+   ],
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3771524680.html",
+   "shopee_url": "https://shopee.com.my/product/92533264/14699357217",
+   "price_from": "Shopee"
   },
   {
    "brand": "Combi",
@@ -335,11 +366,14 @@
    "isofix": true,
    "rotates_360": true,
    "price_rm": 2600,
-   "sale_rm": null,
-   "source_url": "https://combi.com.my/product/combi-crossage-360-plus-isofix-car-seat/",
+   "sale_rm": 1299,
    "shop": "combi.com.my",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "site_url": "https://combi.com.my/product/combi-crossage-360-plus-isofix-car-seat/",
+   "shopee_url": "https://shopee.com.my/product/325243358/49363753495",
+   "price_from": "Shopee",
+   "shopee_name": "CrossAge 360 SL Plus"
   },
   {
    "brand": "Combi",
@@ -351,11 +385,13 @@
    "isofix": true,
    "rotates_360": null,
    "price_rm": 3039,
-   "sale_rm": null,
-   "source_url": "https://combi.com.my/product/the-s-isofix/",
+   "sale_rm": 1399,
    "shop": "combi.com.my",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "site_url": "https://combi.com.my/product/the-s-isofix/",
+   "shopee_url": "https://shopee.com.my/product/325243358/55316303928",
+   "price_from": "Shopee"
   },
   {
    "brand": "Cybex",
@@ -368,10 +404,11 @@
    "rotates_360": null,
    "price_rm": 1299,
    "sale_rm": 1099,
-   "source_url": "https://mamours.com.my/products/cybex-gold-aton-s2-isize",
    "shop": "mamours.com.my",
    "official": true,
-   "base_extra": true
+   "base_extra": true,
+   "site_url": "https://mamours.com.my/products/cybex-gold-aton-s2-isize",
+   "price_from": "mamours.com.my"
   },
   {
    "brand": "Cybex",
@@ -384,10 +421,11 @@
    "rotates_360": true,
    "price_rm": 2199,
    "sale_rm": null,
-   "source_url": "https://www.mothercare.com.my/products/cybex-sirona-t",
    "shop": "Mothercare Malaysia",
    "official": false,
-   "base_extra": true
+   "base_extra": true,
+   "shop_url": "https://www.mothercare.com.my/products/cybex-sirona-t",
+   "price_from": "Mothercare Malaysia"
   },
   {
    "brand": "Cybex",
@@ -400,10 +438,11 @@
    "rotates_360": null,
    "price_rm": 899,
    "sale_rm": null,
-   "source_url": "https://www.mothercare.com.my/products/cybex-aton-b2-i-size",
    "shop": "Mothercare Malaysia",
    "official": false,
-   "base_extra": false
+   "base_extra": false,
+   "shop_url": "https://www.mothercare.com.my/products/cybex-aton-b2-i-size",
+   "price_from": "Mothercare Malaysia"
   },
   {
    "brand": "Doona",
@@ -415,11 +454,13 @@
    "isofix": null,
    "rotates_360": null,
    "price_rm": 3199,
-   "sale_rm": 3099,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4100482930.html",
-   "shop": "LazMall",
+   "sale_rm": null,
+   "shop": "Lazada",
    "official": true,
-   "base_extra": true
+   "base_extra": true,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4100482930.html",
+   "shopee_url": "https://shopee.com.my/product/373546111/29850092665",
+   "price_from": "Shopee"
   },
   {
    "brand": "Doona",
@@ -430,12 +471,14 @@
    "standard": "R129",
    "isofix": false,
    "rotates_360": null,
-   "price_rm": 3697,
-   "sale_rm": 2399,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3896639901.html",
-   "shop": "LazMall",
+   "price_rm": 3699,
+   "sale_rm": null,
+   "shop": "Lazada",
    "official": true,
-   "base_extra": true
+   "base_extra": true,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3896639901.html",
+   "shopee_url": "https://shopee.com.my/product/373546111/22888780415",
+   "price_from": "Shopee"
   },
   {
    "brand": "Sweet Cherry",
@@ -447,11 +490,13 @@
    "isofix": null,
    "rotates_360": null,
    "price_rm": 219,
-   "sale_rm": 205.97,
-   "source_url": "https://www.lazada.com.my/products/pdp-i2143928412.html",
-   "shop": "LazMall",
+   "sale_rm": 208.05,
+   "shop": "Lazada",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i2143928412.html",
+   "shopee_url": "https://shopee.com.my/product/24660560/8656905259",
+   "price_from": "Shopee"
   },
   {
    "brand": "Sweet Cherry",
@@ -463,11 +508,13 @@
    "isofix": false,
    "rotates_360": null,
    "price_rm": 479,
-   "sale_rm": 450.5,
-   "source_url": "https://www.lazada.com.my/products/pdp-i3802702005.html",
-   "shop": "LazMall",
+   "sale_rm": 455.05,
+   "shop": "Lazada",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i3802702005.html",
+   "shopee_url": "https://shopee.com.my/product/24660560/17096177680",
+   "price_from": "Shopee"
   },
   {
    "brand": "Sweet Cherry",
@@ -480,10 +527,12 @@
    "rotates_360": true,
    "price_rm": 649,
    "sale_rm": 616.55,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4221163210.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4221163210.html",
+   "shopee_url": "https://shopee.com.my/product/24660560/28707829775",
+   "price_from": "Shopee"
   },
   {
    "brand": "gb",
@@ -496,10 +545,11 @@
    "rotates_360": true,
    "price_rm": 3198,
    "sale_rm": 2256.21,
-   "source_url": "https://www.lazada.com.my/products/pdp-i4185094764.html",
-   "shop": "LazMall",
+   "shop": "Lazada",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i4185094764.html",
+   "price_from": "Lazada"
   },
   {
    "brand": "Mamakiddies",
@@ -510,12 +560,14 @@
    "standard": "R44",
    "isofix": true,
    "rotates_360": true,
-   "price_rm": 649,
-   "sale_rm": 359.92,
-   "source_url": "https://www.lazada.com.my/products/pdp-i1443556775.html",
-   "shop": "LazMall",
+   "price_rm": 858,
+   "sale_rm": 396.5,
+   "shop": "Lazada",
    "official": true,
-   "base_extra": false
+   "base_extra": false,
+   "lazada_url": "https://www.lazada.com.my/products/pdp-i1443556775.html",
+   "shopee_url": "https://shopee.com.my/product/11437389/5552722359",
+   "price_from": "Shopee"
   },
   {
    "brand": "Nuna",
@@ -528,10 +580,11 @@
    "rotates_360": true,
    "price_rm": 1999,
    "sale_rm": null,
-   "source_url": "https://mamours.com.my/products/todl%E2%84%A2-next",
    "shop": "Mamours",
    "official": false,
-   "base_extra": true
+   "base_extra": true,
+   "shop_url": "https://mamours.com.my/products/todl%E2%84%A2-next",
+   "price_from": "Mamours"
   },
   {
    "brand": "Maxi-Cosi",
@@ -544,10 +597,11 @@
    "rotates_360": null,
    "price_rm": 1319,
    "sale_rm": 699,
-   "source_url": "https://mamours.com.my/products/maxi-cosi-cabriofix",
    "shop": "Mamours",
    "official": false,
-   "base_extra": true
+   "base_extra": true,
+   "shop_url": "https://mamours.com.my/products/maxi-cosi-cabriofix",
+   "price_from": "Mamours"
   },
   {
    "brand": "Mimosa",
@@ -560,10 +614,11 @@
    "rotates_360": true,
    "price_rm": 1799,
    "sale_rm": 799,
-   "source_url": "https://www.mothercare.com.my/products/mimosa-salus-v2-360-i-size-car-seat",
    "shop": "Mothercare Malaysia",
    "official": false,
-   "base_extra": false
+   "base_extra": false,
+   "shop_url": "https://www.mothercare.com.my/products/mimosa-salus-v2-360-i-size-car-seat",
+   "price_from": "Mothercare Malaysia"
   }
  ]
 }

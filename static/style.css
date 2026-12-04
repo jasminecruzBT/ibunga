@@ -144,11 +144,12 @@ main { padding-bottom: 24px; }
 .tip-btn:hover, .tip.open .tip-btn { border-color: var(--brand); color: var(--brand); }
 .tip-bubble { position: absolute; z-index: 40; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(300px, calc(100vw - 32px));
   background: var(--ink); color: var(--bg); font-size: .82rem; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; text-align: left;
-  padding: 10px 12px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; visibility: hidden; transition: opacity .12s ease; pointer-events: none; }
+  padding: 10px 12px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); opacity: 0; visibility: hidden; transition: opacity .12s ease; pointer-events: none;
+  display: none; } /* closed bubbles take no room: a hidden one near the right edge made phone pages wider than the screen (4 Dec) */
 .tip-bubble a { color: inherit; font-weight: 600; }
 .tip-bubble strong { font-weight: 600; }
-.tip:hover .tip-bubble, .tip.open .tip-bubble, .tip-btn:focus-visible + .tip-bubble { opacity: 1; visibility: visible; pointer-events: auto; }
-@media (hover: none) { .tip:hover:not(.open) .tip-bubble { opacity: 0; visibility: hidden; } }
+.tip:hover .tip-bubble, .tip.open .tip-bubble, .tip-btn:focus-visible + .tip-bubble { display: block; opacity: 1; visibility: visible; pointer-events: auto; }
+@media (hover: none) { .tip:hover:not(.open) .tip-bubble { display: none; opacity: 0; visibility: hidden; } }
 
 /* ---------- forms */
 .field { display: block; margin: 0 0 12px; font-weight: 600; font-size: .88rem; color: var(--muted); }
@@ -1670,12 +1671,15 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 /* ---------- car seats: more cars (ASEAN NCAP installation checks), prices, "sold in Malaysia" list (4 Dec 2026) */
 .fit-table td.fit-na { text-align: center; vertical-align: middle; color: var(--muted); width: 3.4em; padding-left: 4px; padding-right: 4px; }
 .fit-table td.fit-h small { display: block; font-size: .64rem; font-weight: 700; line-height: 1.1; color: var(--accent); white-space: nowrap; }
-.fit-price { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.fit-price { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 700; white-space: normal; } /* may wrap: a long 'sold as' name made the table, and the phone page, too wide (4 Dec) */
 .fit-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); font-size: .88rem; }
 .fit-about { margin: -2px 0 8px; }
 .fit-legend { margin: 6px 0 10px; }
 .cs-filter { margin: 0 0 10px; }
 .cs-table .cs-feat { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
 .cs-table .cs-price { text-align: right; white-space: nowrap; font-weight: 700; }
-.cs-sale { display: block; font-size: .72rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.cs-sale { display: block; font-size: .72rem; font-weight: 600; color: var(--accent); white-space: normal; }
+.cs-sale span { white-space: nowrap; }
 .cs-shop { display: block; color: var(--muted); font-size: .72rem; margin-top: 1px; }
+.cs-shop a { display: inline-block; margin: 3px 4px 0 0; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cs-shop a:hover { text-decoration: underline; text-underline-offset: 2px; }
