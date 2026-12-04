@@ -1596,8 +1596,8 @@ def p_delivery(lang):
 def p_planning(lang):
     x = tr(lang)
     items = [
-        ("folic", "Start folic acid about 3 months before you try, and keep taking it until the end of the first trimester",
-         "Mula ambil asid folik lebih kurang 3 bulan sebelum mencuba, dan teruskan hingga akhir trimester pertama",
+        ("folic", "Start folic acid about 3 months before you start trying for a baby, and keep taking it until the end of the first trimester",
+         "Mula ambil asid folik lebih kurang 3 bulan sebelum mula mencuba untuk hamil, dan teruskan hingga akhir trimester pertama",
          "KKM's pre-pregnancy guideline. It helps prevent spine and brain defects in the baby. Ask your klinik for the right dose - it's higher if you have diabetes, epilepsy or had a baby with a neural tube defect.",
          "Garis panduan prakehamilan KKM. Ia membantu mencegah kecacatan tulang belakang dan otak bayi. Tanya klinik untuk dos yang sesuai - dos lebih tinggi jika anda menghidap diabetes, epilepsi atau pernah melahirkan bayi dengan kecacatan tiub neural."),
         ("ppc", "Get a pre-pregnancy check (Penjagaan Prakehamilan) at your klinik kesihatan",
