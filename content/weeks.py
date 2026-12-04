@@ -7,20 +7,9 @@ Keep wording general - no medical advice, always "ask your doctor/clinic".
 
 # week: (emoji, size_en, size_ms, length, weight,
 #        baby_en, baby_ms, mum_en, mum_ms, todo_en, todo_ms)
-# There is no papaya emoji (🍈 is a melon - owner, 4 Dec: "this is not papaya"), so papaya weeks use this small
-# drawing of a papaya cut in half: green skin, orange flesh, black seeds. Sized 1em so it sits where an emoji would.
-_P = 'translate(32 33) scale({s}) translate(-32 -33)'
-_PATH = 'M32 5C40 5 46 16 48 30C50 46 44 59 32 59C20 59 14 46 16 30C18 16 24 5 32 5Z'
-PAPAYA = ('<svg class="fruit-svg" viewBox="0 0 64 64" width="1em" height="1em" aria-hidden="true"><g transform="rotate(-30 32 32)">'
-          '<rect x="30.4" y="1" width="3.2" height="6" rx="1.4" fill="#6d4c41"/>'
-          f'<path d="{_PATH}" fill="#689f38"/>'
-          f'<path d="{_PATH}" fill="#fbc02d" transform="{_P.format(s=.9)}"/>'
-          f'<path d="{_PATH}" fill="#ff7a3d" transform="{_P.format(s=.84)}"/>'
-          '<ellipse cx="32" cy="37" rx="7.5" ry="14" fill="#e8562a"/>'
-          + "".join(f'<circle cx="{x}" cy="{y}" r="2.1" fill="#2b2118"/>' for x, y in
-                    ((32, 26), (29, 30), (35, 30), (28.5, 35), (32, 34), (35.5, 35), (28.5, 40), (32, 39), (35.5, 40),
-                     (29.5, 45), (34.5, 45), (32, 48.5)))
-          + '</g></svg>')
+# Weeks whose fruit has no emoji (or whose nearest emoji is another fruit) use a small drawing instead -
+# see content/fruit_art.py (owner, 4 Dec: "this is not papaya").
+from content.fruit_art import FRUIT as _F
 
 W = {
 4: ("🌱", "a poppy seed", "sebiji biji popi", "about 1 mm", "",
@@ -51,7 +40,7 @@ W = {
     "Bau dan makanan tertentu mungkin tiba-tiba membuat anda loya.",
     "At a klinik kesihatan you'll get the pink book (buku pink - Rekod Kesihatan Ibu). Bring it to every check-up and to the hospital.",
     "Di klinik kesihatan anda akan menerima buku pink (Rekod Kesihatan Ibu). Bawa buku ini ke setiap pemeriksaan dan ke hospital."),
-8: ("🌰", "a longan", "sebiji buah longan", "about 1.6 cm", "about 1 g",
+8: (_F["longan"], "a longan", "sebiji buah longan", "about 1.6 cm", "about 1 g",
     "Fingers and toes are starting to form, and your baby is making tiny movements you can't feel yet.",
     "Jari tangan dan kaki mula terbentuk, dan bayi mula bergerak sedikit - tetapi anda belum dapat merasainya.",
     "Your womb is growing, though your bump probably doesn't show yet.",
@@ -72,7 +61,7 @@ W = {
     "Anda mungkin perasan pinggang mula membesar.",
     "Ask your doctor which screening tests are offered in the first trimester (for example a scan between 11 and 14 weeks).",
     "Tanya doktor ujian saringan yang ditawarkan pada trimester pertama (contohnya imbasan antara minggu ke-11 hingga ke-14)."),
-11: ("🌴", "a date (kurma)", "sebiji kurma", "about 4.1 cm", "about 7 g",
+11: (_F["date"], "a date (kurma)", "sebiji kurma", "about 4.1 cm", "about 7 g",
     "Your baby can open and close their hands, and is moving around a lot.",
     "Bayi boleh membuka dan menggenggam tangan, dan banyak bergerak.",
     "Some mums start to feel a little better as the weeks go on.",
@@ -86,7 +75,7 @@ W = {
     "Rahim kini mula naik melepasi tulang pelvis.",
     "Many families share their news around now. Think about when to tell your employer.",
     "Ramai keluarga berkongsi berita gembira sekitar masa ini. Fikirkan bila hendak memberitahu majikan."),
-13: ("🥝", "a chiku", "sebiji ciku", "about 7.4 cm", "about 23 g",
+13: (_F["chiku"], "a chiku", "sebiji ciku", "about 7.4 cm", "about 23 g",
     "Fingerprints are forming on the tiny fingertips.",
     "Cap jari mula terbentuk pada hujung jari yang kecil.",
     "This is the last week of the first trimester.",
@@ -114,7 +103,7 @@ W = {
     "Perut mungkin mula nampak, terutama jika ini bukan anak pertama.",
     "Shortlist 3-5 confinement centres or nannies and ask for quotes - our cost comparer helps.",
     "Senarai pendek 3-5 pusat berpantang atau pengasuh dan minta sebut harga - alat perbandingan kos kami boleh membantu."),
-17: ("🍎", "a pomegranate", "sebiji delima", "about 13 cm", "about 140 g",
+17: (_F["pomegranate"], "a pomegranate", "sebiji delima", "about 13 cm", "about 140 g",
     "A layer of fat is starting to build under the skin.",
     "Lapisan lemak mula terbentuk di bawah kulit.",
     "You might feel round-ligament pain - a short, sharp twinge low in the tummy when you move.",
@@ -149,7 +138,7 @@ W = {
     "Gerakan bayi semakin kuat dan mudah dirasai.",
     "List the baby items you really need. Borrow or buy pre-loved where you can - but a car seat should be new or from someone you trust.",
     "Senaraikan barang bayi yang betul-betul perlu. Pinjam atau beli terpakai jika boleh - tetapi kerusi keselamatan kereta sebaiknya baharu atau daripada orang yang anda percayai."),
-22: (PAPAYA, "a papaya", "sebiji betik", "about 27.8 cm", "about 430 g",
+22: (_F["papaya"], "a papaya", "sebiji betik", "about 27.8 cm", "about 430 g",
     "Fine hair called lanugo covers the body, and the senses are developing fast.",
     "Bulu halus yang dipanggil lanugo menutupi badan, dan deria berkembang dengan pesat.",
     "Backache is common as your bump grows - mind your posture.",
@@ -170,7 +159,7 @@ W = {
     "Anda mungkin rasa perut mengeras sekejap tanpa sakit (Braxton Hicks) - 'latihan' kontraksi.",
     "Your clinic may test for diabetes in pregnancy (often a sugar test called OGTT), usually between 24 and 28 weeks.",
     "Klinik mungkin membuat ujian kencing manis semasa hamil (selalunya ujian gula OGTT), biasanya antara minggu ke-24 hingga ke-28."),
-25: ("🥦", "a cauliflower", "sebiji kubis bunga", "about 34.6 cm", "about 660 g",
+25: (_F["cauliflower"], "a cauliflower", "sebiji kubis bunga", "about 34.6 cm", "about 660 g",
     "Your baby is putting on fat and the skin is getting smoother.",
     "Bayi semakin berisi dan kulitnya semakin licin.",
     "Heartburn may start as your womb pushes up - smaller meals help.",
@@ -191,14 +180,14 @@ W = {
     "Minggu terakhir trimester kedua!",
     "Open our hospital bag checklist and start gathering things.",
     "Buka senarai semak beg hospital kami dan mula kumpulkan barang."),
-28: ("🍊", "a pomelo (limau bali)", "sebiji limau bali", "about 37.6 cm", "about 1 kg",
+28: (_F["pomelo"], "a pomelo (limau bali)", "sebiji limau bali", "about 37.6 cm", "about 1 kg",
     "Your baby can blink and is settling into a daily pattern of movement.",
     "Bayi boleh berkelip mata dan mempunyai corak gerakan harian.",
     "Welcome to the third trimester. Check-ups often become more frequent.",
     "Selamat datang ke trimester ketiga. Pemeriksaan biasanya lebih kerap.",
     "Get to know your baby's usual movements (your clinic may give you a kick chart). If movements slow down or change, go to the clinic or hospital the same day.",
     "Kenali corak gerakan biasa bayi (klinik mungkin memberi carta tendangan bayi). Jika gerakan berkurang atau berubah, pergi ke klinik atau hospital pada hari yang sama."),
-29: ("🎃", "a butternut squash", "sebiji labu butternut", "about 38.6 cm", "about 1.15 kg",
+29: (_F["butternut"], "a butternut squash", "sebiji labu butternut", "about 38.6 cm", "about 1.15 kg",
     "Muscles and lungs keep maturing, and kicks get stronger.",
     "Otot dan paru-paru terus matang, dan tendangan semakin kuat.",
     "Shortness of breath is common as your baby takes up more room.",
@@ -219,7 +208,7 @@ W = {
     "Sedikit kolostrum (susu awal) mungkin keluar - itu normal.",
     "Wash newborn clothes and swaddles with a gentle detergent.",
     "Basuh pakaian dan kain bedung bayi dengan sabun yang lembut."),
-32: (PAPAYA, "a large papaya", "sebiji betik besar", "about 42.4 cm", "about 1.7 kg",
+32: (_F["papaya"], "a large papaya", "sebiji betik besar", "about 42.4 cm", "about 1.7 kg",
     "Your baby is practising breathing movements. Many babies turn head-down between now and 36 weeks.",
     "Bayi sedang berlatih pergerakan bernafas. Ramai bayi berpusing kepala ke bawah antara minggu ini hingga minggu ke-36.",
     "You may need the toilet more often again.",
@@ -233,7 +222,7 @@ W = {
     "Perut mengeras (Braxton Hicks) mungkin lebih kerap.",
     "Learn the signs of labour and when to go to hospital.",
     "Kenali tanda-tanda bersalin dan bila perlu ke hospital."),
-34: ("🍈", "a winter melon (kundur)", "sebiji kundur", "about 45 cm", "about 2.1 kg",
+34: (_F["winter_melon"], "a winter melon (kundur)", "sebiji kundur", "about 45 cm", "about 2.1 kg",
     "The nervous system and lungs are maturing fast.",
     "Sistem saraf dan paru-paru semakin matang dengan pantas.",
     "Finding a comfy position is harder - short daytime naps help.",
@@ -261,7 +250,7 @@ W = {
     "Anda mungkin perasan lebih banyak lelehan, atau 'show' (lendir bercampur sedikit darah).",
     "If your waters break, or bleeding is more than spotting, go to hospital.",
     "Jika air ketuban pecah, atau pendarahan lebih daripada sedikit tompok, pergi ke hospital."),
-38: ("🍈", "a cempedak", "sebiji cempedak", "about 49.8 cm", "about 3.1 kg",
+38: (_F["cempedak"], "a cempedak", "sebiji cempedak", "about 49.8 cm", "about 3.1 kg",
     "Your baby has a firm grip and the organs are ready for life outside.",
     "Genggaman bayi kuat dan organnya sudah bersedia untuk hidup di luar rahim.",
     "Try to rest, eat well and stay fairly close to home.",
@@ -275,7 +264,7 @@ W = {
     "Kontraksi yang datang secara tetap dan semakin kuat mungkin tanda bersalin bermula.",
     "Time contractions from the start of one to the start of the next, and call your hospital for advice.",
     "Kira masa kontraksi dari permulaan satu kontraksi ke permulaan kontraksi seterusnya, dan hubungi hospital untuk nasihat."),
-40: ("👑", "a durian - the king of fruits", "sebiji durian - raja buah", "about 51.2 cm", "about 3.4 kg",
+40: (_F["durian"], "a durian - the king of fruits", "sebiji durian - raja buah", "about 51.2 cm", "about 3.4 kg",
     "Your due date! Only a small share of babies arrive exactly on the day.",
     "Tarikh jangkaan bersalin! Hanya sebilangan kecil bayi lahir tepat pada tarikh ini.",
     "If you go past your due date, your doctor will talk to you about extra checks.",

@@ -1687,4 +1687,4 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 .cs-shop a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 /* drawn fruit (papaya has no emoji) - sits on the text line like an emoji */
-.fruit-svg { display: inline-block; vertical-align: -0.12em; }
+.fruit-svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
