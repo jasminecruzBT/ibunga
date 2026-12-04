@@ -1485,7 +1485,8 @@
 
   // ---------- helper bot: keyword matching over a small list of topics, no AI, nothing leaves the phone
   function bot() {
-    var B = S.bot; if (!B) return;
+    var B = S.bot, askB = $("#bb-ask");
+    if (!B) { if (askB) askB.hidden = true; return; }
     var page = function (p) { return TM.root + LANG + "/" + p; };
     var fab = document.createElement("button");
     fab.type = "button"; fab.className = "chat-fab"; fab.setAttribute("aria-expanded", "false");
@@ -1546,9 +1547,12 @@
     function open(on) {
       panel.hidden = !on; fab.setAttribute("aria-expanded", on ? "true" : "false");
       if (on && !started) { started = true; say(B.greet, "bot"); }
-      if (on) input.focus(); else fab.focus();
+      if (askB) askB.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) input.focus(); else (fab.offsetParent || !askB ? fab : askB).focus();
     }
     fab.addEventListener("click", function () { open(panel.hidden); });
+    // phones: "Ask" in the bottom bar opens the same helper (the floating button is hidden there)
+    if (askB) askB.addEventListener("click", function () { open(panel.hidden); });
     $(".chat-x", panel).addEventListener("click", function () { open(false); });
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
     $(".chat-chips", panel).addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) ask(b.getAttribute("data-q")); });
@@ -2397,6 +2401,25 @@
     });
   }
 
+  // ---------- phone bottom bar (Home · My week · Tools · Ask · Search): "My week" goes straight to her week when a due
+  // date is saved; "Search" opens the header search. "Ask" is wired in bot(). (owner picked U3, 4 Dec 2026)
+  function bottomBar() {
+    var bar = $(".bbar"); if (!bar) return;
+    var wkA = $("#bb-week"), due = parseDate(get("tm_due", ""));
+    if (wkA && due && !bornNow()) {
+      var ga = 280 - diffDays(today(), due);
+      if (ga >= 0 && ga <= 44 * 7) wkA.href = TM.root + LANG + "/weeks/" + Math.min(Math.max(Math.floor(ga / 7), 4), 40) + ".html";
+    }
+    var sB = $("#bb-search"), hdr = $("#srch-btn");
+    if (sB && hdr) sB.addEventListener("click", function () { hdr.click(); }); else if (sB) sB.hidden = true;
+  }
+
+  // ---------- home: a link to index.html#stage-<k> (the coloured breadcrumb on every page) opens that stage's guides
+  function stageFromHash() {
+    var m = /^#stage-(\w+)$/.exec(location.hash), t = m && $('.stage-tab[data-stage="' + m[1] + '"]');
+    if (t && t.getAttribute("aria-expanded") !== "true") { t.click(); t.scrollIntoView({ block: "start" }); }
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -2420,5 +2443,5 @@
   freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); appWorker();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); bottomBar(); stageFromHash(); appWorker();
 })();

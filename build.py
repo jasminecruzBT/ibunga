@@ -98,6 +98,68 @@ NAV = [
 if config.FORUM_SUPABASE_URL and config.FORUM_SUPABASE_KEY:
     NAV.insert(1, ("forum.html", "Ask other mums", "Tanya ibu-ibu", "💬", "t-forum"))
 
+# One-line description of each guide (home page stage lists + the "Up next" card at the end of each page)
+GUIDE_DESC = {
+    "weeks/index.html": ("Baby's size and growth", "Saiz dan perkembangan bayi"),
+    "pantang.html": ("Your dated timeline", "Jadual bertarikh anda"),
+    "confinement-cost.html": ("Compare centres & nannies", "Banding pusat & pengasuh"),
+    "hospital-bag.html": ("What to pack", "Apa yang perlu dibawa"),
+    "leave.html": ("98 + 7 days, worked out", "98 + 7 hari, dikira"),
+    "prices.html": ("Cheapest shops near you", "Kedai termurah berhampiran"),
+    "nursery.html": ("Childcare near you", "Penjagaan anak berhampiran"),
+    "fertility.html": ("When you're most likely to conceive", "Bila peluang hamil paling tinggi"),
+    "names.html": ("From every Malaysian community", "Daripada pelbagai kaum di Malaysia"),
+    "labour.html": ("Count kicks, time contractions", "Kira tendangan, masa kontraksi"),
+    "after-birth.html": ("Birth cert, MyKid, ASB & savings", "Sijil lahir, MyKid, ASB & simpanan"),
+    "planning.html": ("Folic acid, checks & fertility help", "Asid folik, saringan & bantuan kesuburan"),
+    "delivery-cost.html": ("Government, university & private", "Kerajaan, universiti & swasta"),
+    "vaccines.html": ("Your baby's KKM vaccine dates", "Tarikh vaksin bayi (KKM)"),
+    "breastmilk.html": ("Latch, supply, pumping & storage", "Pelekapan, bekalan, memerah & simpanan"),
+    "newborn.html": ("What to buy before baby", "Apa perlu dibeli sebelum bayi"),
+    "antenatal.html": ("Klinik visits, tests & Tdap - dated", "Lawatan klinik, ujian & Tdap - bertarikh"),
+    "healthy-pregnancy.html": ("Food, fasting & flying", "Makanan, puasa & terbang"),
+    "budget.html": ("Add up baby's first year", "Kira kos tahun pertama bayi"),
+    "feelings.html": ("Private postnatal depression check", "Semakan kemurungan selepas bersalin"),
+    "aqiqah.html": ("7th, 14th & 21st day dates", "Tarikh hari ke-7, 14 & 21"),
+    "growth.html": ("WHO chart, milestones & sleep", "Carta WHO, perkembangan & tidur"),
+    "solids.html": ("Starting food at 6 months", "Mula makanan pada 6 bulan"),
+    "baby-log.html": ("Tap to log feeds, nappies & sleep", "Rekod susuan, lampin & tidur"),
+    "pregnancy-body.html": ("Is it normal? Symptoms, weight, HB", "Normalkah? Simptom, berat, HB"),
+    "recovery.html": ("Bleeding, stitches & check-ups", "Darah nifas, jahitan & pemeriksaan"),
+    "baby-health.html": ("Fever, crying, poo & rashes", "Demam, tangisan, najis & ruam"),
+    "safety.html": ("Car seats, home & choking", "Kerusi kereta, rumah & tercekik"),
+    "early-signs.html": ("When to test & what to do next", "Bila buat ujian & langkah seterusnya"),
+    "birth.html": ("When to go, stages & pain relief", "Bila ke hospital, peringkat & ubat sakit"),
+    "aid.html": ("STR, SARA, tax relief & state aid", "STR, SARA, cukai & bantuan negeri"),
+    "newborn-care.html": ("Cord, jaundice, rashes & is it normal?", "Tali pusat, kuning, ruam & normal atau tidak"),
+    "illnesses.html": ("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi"),
+    "klinik.html": ("Number, card scan & check-up dates", "Nombor, imbasan kad & tarikh pemeriksaan"),
+}
+
+# Which life stage each page belongs to (from the menu groups) - sets the page's colour (stage colours, 4 Dec 2026)
+STAGE_OF, STAGE_HEAD = {}, {}
+_stage = None
+for _h, _en, _ms, _ico, _cls in NAV:
+    if _h.startswith("#"):
+        _stage = _h[1:]
+        STAGE_HEAD[_stage] = (_en, _ms, _ico)
+    elif _stage:
+        STAGE_OF[_h] = _stage
+
+# "Up next" card at the end of each guide: the next page in a mum's journey (owner picked U4, 4 Dec 2026)
+NEXT_PAGE = {
+    "planning.html": "fertility.html", "fertility.html": "early-signs.html", "early-signs.html": "antenatal.html",
+    "weeks/index.html": "antenatal.html", "antenatal.html": "pregnancy-body.html", "pregnancy-body.html": "healthy-pregnancy.html",
+    "healthy-pregnancy.html": "delivery-cost.html", "delivery-cost.html": "confinement-cost.html", "confinement-cost.html": "budget.html",
+    "budget.html": "names.html", "names.html": "hospital-bag.html", "hospital-bag.html": "newborn.html", "newborn.html": "pantang.html",
+    "pantang.html": "birth.html", "birth.html": "labour.html", "labour.html": "newborn-care.html",
+    "newborn-care.html": "breastmilk.html", "breastmilk.html": "vaccines.html", "vaccines.html": "recovery.html",
+    "recovery.html": "feelings.html", "feelings.html": "aqiqah.html", "aqiqah.html": "after-birth.html", "after-birth.html": "leave.html",
+    "leave.html": "aid.html", "aid.html": "baby-health.html", "baby-health.html": "growth.html", "growth.html": "prices.html",
+    "prices.html": "solids.html", "solids.html": "illnesses.html", "illnesses.html": "baby-log.html", "baby-log.html": "nursery.html",
+    "nursery.html": "safety.html", "safety.html": "klinik.html", "klinik.html": "antenatal.html",
+}
+
 # Product groups on the prices page (icon, English, Malay) - also listed in the "Prices" drop-down.
 GROUPS = {
     "mum": ("🤰", "Milk for mums", "Susu untuk ibu"),
@@ -930,7 +992,7 @@ def write_page(lang, path, title, desc, body, data=None):
             top.append(html)
     for href, en, ms, ico, cls in NAV:
         if href.startswith("#"):
-            sections.append([ico, x(en, ms), [], False])
+            sections.append([ico, x(en, ms), [], False, href[1:]])
             continue
         active = href == path or (href == "weeks/index.html" and path.startswith("weeks/"))
         label = x(en, ms) if href != "prices.html" else x("Prices", "Harga barang keperluan")
@@ -957,8 +1019,8 @@ def write_page(lang, path, title, desc, body, data=None):
         add(f'<li><a class="mi {cls}" href="{lroot}{href}"{cur}><span class="mi-ico" aria-hidden="true">{ico}</span>{esc(label)}</a></li>', active)
     items = top + [
         f'<li class="menu-sec"><details class="menu-grp" name="menu-grp"{" open" if act else ""}>'
-        f'<summary class="menu-group"><span aria-hidden="true">{gico}</span> {esc(title)}<span class="chev" aria-hidden="true"></span></summary>'
-        f'<ul>{"".join(its)}</ul></details></li>' for gico, title, its, act in sections]
+        f'<summary class="menu-group mg-{gk}"><span class="mg-ico" aria-hidden="true">{gico}</span> {esc(title)}<span class="chev" aria-hidden="true"></span></summary>'
+        f'<ul class="mg-list mg-{gk}">{"".join(its)}</ul></details></li>' for gico, title, its, act, gk in sections]
     fb_cur = ' aria-current="page"' if path == "feedback.html" else ""
     fb_link = (f'<a class="foot-link foot-fb" href="{lroot}feedback.html"{fb_cur}><span aria-hidden="true">✍️</span>'
                f'<span>{x("Suggest an improvement", "Hantar cadangan")}<small>{x("Tell us what to add or fix", "Beritahu kami apa perlu ditambah atau dibaiki")}</small></span></a>'
@@ -968,6 +1030,47 @@ def write_page(lang, path, title, desc, body, data=None):
       <summary class="menu-btn" aria-label="{x("Open menu", "Buka menu")}"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">{esc(current)}</span></summary>
       <nav class="menu-panel" aria-label="{x("Main", "Utama")}"><ul>{"".join(items)}{extra}</ul></nav>
     </details>"""
+
+    # stage colour, top band (breadcrumb + sources chip) and "Up next" card - owner picked U1-U5, 4 Dec 2026
+    stage = STAGE_OF.get(path) or ("preg" if path.startswith("weeks/") else "")
+    if stage and '<header class="page-head' in body:
+        sen, sms, sico = STAGE_HEAD[stage]
+        slabel = esc(x(sen, sms))
+        def crumb(m):
+            eb = m.group(1)
+            tail = f' <span class="ph-sep" aria-hidden="true">›</span> {eb}' if eb and eb != slabel else ""
+            return (f'<p class="ph-eyebrow ph-crumb"><a href="{lroot}index.html#stage-{stage}"><span aria-hidden="true">{sico}</span> {slabel}</a>{tail}</p>')
+        body = re.sub(r'<p class="ph-eyebrow">(.*?)</p>', crumb, body, count=1)
+    src_at = body.find('<p class="small muted src-line">')
+    if src_at >= 0 and '<header class="page-head' in body and 'id="sources"' not in body:
+        before = body[:src_at]
+        in_tab = before.count('<div class="dpanel"') > before.count("<!--/tp ")
+        in_fold = before.count("<details") > before.count("</details>")
+        if not in_tab and not in_fold:
+            body = body[:src_at] + '<p class="small muted src-line" id="sources">' + body[src_at + len('<p class="small muted src-line">'):]
+            h_at = body.find('<header class="page-head')
+            e_at = body.find("</div></header>", h_at)
+            chip = f'<a class="ph-chip" href="#sources"><span aria-hidden="true">📚</span> {x("Sources at the bottom", "Sumber di bahagian bawah")}</a>'
+            body = body[:e_at] + chip + body[e_at:]
+    nxt = NEXT_PAGE.get(path)
+    if nxt:
+        n_en, n_ms, n_ico, n_cls = next((e, m, i, c) for h, e, m, i, c in NAV if h == nxt)
+        d_en, d_ms = GUIDE_DESC.get(nxt, ("", ""))
+        n_stage = STAGE_OF.get(nxt, "")
+        body += (f'\n<a class="up-next {n_cls}{(" un-" + n_stage) if n_stage else ""}" href="{lroot}{nxt}">'
+                 f'<span class="un-ico" aria-hidden="true">{n_ico}</span>'
+                 f'<span class="un-text"><small>{x("Up next", "Seterusnya")}</small><b>{esc(x(n_en, n_ms))}</b>'
+                 + (f'<span class="muted">{esc(x(d_en, d_ms))}</span>' if d_en else "")
+                 + '</span><span class="un-arr" aria-hidden="true">→</span></a>')
+    cur_home = ' aria-current="page"' if path == "index.html" else ""
+    cur_week = ' aria-current="page"' if path.startswith("weeks/") else ""
+    bbar = f"""<nav class="bbar" aria-label="{x("Quick links", "Pautan pantas")}">
+  <a href="{lroot}index.html"{cur_home}><span aria-hidden="true">🏠</span><span>{x("Home", "Utama")}</span></a>
+  <a href="{lroot}weeks/index.html" id="bb-week"{cur_week}><span aria-hidden="true">📅</span><span>{x("My week", "Minggu saya")}</span></a>
+  <a href="{lroot}index.html#hm-tools"><span aria-hidden="true">🧰</span><span>{x("Tools", "Alat")}</span></a>
+  <button type="button" id="bb-ask" aria-expanded="false"><span aria-hidden="true">💬</span><span>{x("Ask", "Tanya")}</span></button>
+  <button type="button" id="bb-search"><span aria-hidden="true">🔍</span><span>{x("Search", "Cari")}</span></button>
+</nav>"""
 
     tm = {"lang": lang, "root": root, "s": JS_STR[lang], "ver": VER,
           "wk": {n: wk.get(n, lang)["size"] for n in wk.W}}  # for the helper bot's week answers
@@ -995,7 +1098,7 @@ def write_page(lang, path, title, desc, body, data=None):
 <link rel="stylesheet" href="{root}assets/style.css?v={VER}">
 {seo}{ads}
 </head>
-<body>
+<body{f' class="stg-{stage}"' if stage else ""}>
 <a class="skip" href="#main">{x("Skip to content", "Langkau ke kandungan")}</a>
 <header class="top">
   <div class="wrap top-row">
@@ -1016,6 +1119,7 @@ def write_page(lang, path, title, desc, body, data=None):
          "Sentiasa ikut nasihat doktor, jururawat atau bidan anda. Sesetengah pautan kedai ialah pautan afiliasi: kami mungkin mendapat komisen kecil tanpa kos tambahan kepada anda. Kami tidak pernah mendapat komisen daripada susu formula bayi."), x)}
   · © {TODAY.year} {esc(site)}</p>
 </div></footer>
+{bbar}
 <script>window.TM={tm_json}</script>
 <script src="{root}assets/app.js?v={VER}" defer></script>
 </body>
@@ -1823,35 +1927,7 @@ def p_home(lang):
         ("prices.html", "🍼", "Milk, diapers & essentials", "Harga barang keperluan", "Cheapest shops near you", "Kedai termurah berhampiran", "t-prices"),
         ("nursery.html", "🧸", "Taska & tadika", "Taska & tadika", "Childcare near you", "Penjagaan anak berhampiran", "t-nursery"),
     ]
-    desc = {h: (de, dm) for h, i, te, tm, de, dm, c in tools}
-    desc.update({
-        "fertility.html": ("When you're most likely to conceive", "Bila peluang hamil paling tinggi"),
-        "names.html": ("From every Malaysian community", "Daripada pelbagai kaum di Malaysia"),
-        "labour.html": ("Count kicks, time contractions", "Kira tendangan, masa kontraksi"),
-        "after-birth.html": ("Birth cert, MyKid, ASB & savings", "Sijil lahir, MyKid, ASB & simpanan"),
-        "planning.html": ("Folic acid, checks & fertility help", "Asid folik, saringan & bantuan kesuburan"),
-        "delivery-cost.html": ("Government, university & private", "Kerajaan, universiti & swasta"),
-        "vaccines.html": ("Your baby's KKM vaccine dates", "Tarikh vaksin bayi (KKM)"),
-        "breastmilk.html": ("Latch, supply, pumping & storage", "Pelekapan, bekalan, memerah & simpanan"),
-        "newborn.html": ("What to buy before baby", "Apa perlu dibeli sebelum bayi"),
-        "antenatal.html": ("Klinik visits, tests & Tdap - dated", "Lawatan klinik, ujian & Tdap - bertarikh"),
-        "healthy-pregnancy.html": ("Food, fasting & flying", "Makanan, puasa & terbang"),
-        "budget.html": ("Add up baby's first year", "Kira kos tahun pertama bayi"),
-        "feelings.html": ("Private postnatal depression check", "Semakan kemurungan selepas bersalin"),
-        "aqiqah.html": ("7th, 14th & 21st day dates", "Tarikh hari ke-7, 14 & 21"),
-        "growth.html": ("WHO chart, milestones & sleep", "Carta WHO, perkembangan & tidur"),
-        "solids.html": ("Starting food at 6 months", "Mula makanan pada 6 bulan"),
-        "baby-log.html": ("Tap to log feeds, nappies & sleep", "Rekod susuan, lampin & tidur"),
-        "pregnancy-body.html": ("Is it normal? Symptoms, weight, HB", "Normalkah? Simptom, berat, HB"),
-        "recovery.html": ("Bleeding, stitches & check-ups", "Darah nifas, jahitan & pemeriksaan"),
-        "baby-health.html": ("Fever, crying, poo & rashes", "Demam, tangisan, najis & ruam"),
-        "safety.html": ("Car seats, home & choking", "Kerusi kereta, rumah & tercekik"),
-        "early-signs.html": ("When to test & what to do next", "Bila buat ujian & langkah seterusnya"),
-        "birth.html": ("When to go, stages & pain relief", "Bila ke hospital, peringkat & ubat sakit"),
-        "aid.html": ("STR, SARA, tax relief & state aid", "STR, SARA, cukai & bantuan negeri"),
-        "newborn-care.html": ("Cord, jaundice, rashes & is it normal?", "Tali pusat, kuning, ruam & normal atau tidak"),
-        "illnesses.html": ("HFMD, diarrhoea, cough & dengue", "HFMD, cirit-birit, batuk & denggi"),
-    })
+    desc = GUIDE_DESC
     # record book card (3 Dec 2026): New mum after the vaccine dates, Mum & kids after growth (the book runs to age 6)
     record_after = {"vaccines.html", "growth.html"}
     record_card = (f'<a class="tool-card t-klinik" href="klinik.html#record-book"><span class="tool-ico" aria-hidden="true">📘</span>'
@@ -1934,7 +2010,7 @@ def p_home(lang):
   <div class="hm-sh"><h2 class="hm-h">{x("How big is baby this week?", "Sebesar mana bayi minggu ini?")}</h2><a href="weeks/index.html">{x("All weeks", "Semua minggu")} →</a></div>
   <div class="hm-weeks" id="hm-weeks">{week_tiles}</div>
 </section>
-<section class="hm-sec">
+<section class="hm-sec" id="hm-tools">
   <h2 class="hm-h">{x("Most-used tools", "Alat paling popular")}</h2>
   <div class="hm-tools">{tool_tiles}</div>
 </section>

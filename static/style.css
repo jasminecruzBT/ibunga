@@ -1581,3 +1581,88 @@ dialog.sure::backdrop { background: rgba(20, 12, 18, .5); }
   .hm-hero .due-top { margin-bottom: 4px; }
   .hm-hero .due-ask { margin: 6px 0 8px; }
 }
+
+/* =====================================================================================================
+   Site-wide look U1-U5 (4 Dec 2026, owner picked U1-U5 from research/home-ui-proposal-2026-12-04.html):
+   U1 a colour per life stage (menu groups, page bands, cards) - U2 coloured top band with breadcrumb on every guide -
+   U3 bottom bar on phones (replaces the floating "Ask Teman") - U4 "Up next" card at the end of each guide -
+   U5 bigger emoji on soft colour tiles, stage lists two per row on phones. Overrides the calm pass where they meet.
+   ===================================================================================================== */
+body { --pg: var(--brand-soft); --pg-ink: var(--brand); }
+body.stg-before { --pg: var(--st-before); --pg-ink: var(--st-before-ink); }
+body.stg-preg { --pg: var(--st-preg); --pg-ink: var(--st-preg-ink); }
+body.stg-new { --pg: var(--st-new); --pg-ink: var(--st-new-ink); }
+body.stg-kids { --pg: var(--st-kids); --pg-ink: var(--st-kids-ink); }
+:root { --tile: rgba(255, 255, 255, .72); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile: rgba(0, 0, 0, .22); } }
+:root[data-theme="dark"] { --tile: rgba(0, 0, 0, .22); }
+
+/* U2: coloured band at the top of every guide - breadcrumb, big icon, title, one line, sources chip */
+.page-head { background: var(--pg); border: 0; border-radius: 24px; padding: 18px 16px 20px; margin: 16px 0 22px; align-items: center; }
+@media (min-width: 640px) { .page-head { padding: 24px 26px 26px; } }
+.page-head .ph-ico { width: 68px; height: 68px; border-radius: 20px; font-size: 2.15rem; background: var(--tile) !important; }
+@media (min-width: 640px) { .page-head .ph-ico { width: 78px; height: 78px; font-size: 2.5rem; } }
+.page-head .ph-eyebrow { color: var(--pg-ink); }
+.ph-crumb { text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 600; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.ph-crumb a { color: inherit; font-weight: 800; text-decoration: none; }
+.ph-crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ph-sep { opacity: .6; }
+.page-head .lead { color: var(--ink); opacity: .85; }
+.ph-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; padding: 4px 11px; border-radius: 999px; background: var(--tile);
+  color: var(--pg-ink); font-size: .76rem; font-weight: 700; text-decoration: none; }
+.ph-chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* week pages: the same band behind the baby-size header */
+body.stg-preg .week-hero { background: var(--pg); border-radius: 24px; padding: 18px 16px; }
+body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
+
+/* U1 + U5: menu - each stage heading gets its colour tile, its guides get small tinted icon tiles */
+.mg-before { --mg: var(--st-before); } .mg-preg { --mg: var(--st-preg); } .mg-new { --mg: var(--st-new); } .mg-kids { --mg: var(--st-kids); }
+.menu-panel .menu-group > span.mg-ico { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 10px; background: var(--mg); font-size: 1.05rem; margin-right: 4px; }
+.menu-panel .mg-list a.mi, .menu-panel .mg-list summary.mi { gap: 10px; }
+.menu-panel .mg-list .mi-ico { display: grid; width: 30px; height: 30px; border-radius: 10px; font-size: 1.05rem; background: var(--mg) !important; }
+.menu-panel .mg-list .menu-sub ul .mi-ico { width: 24px; height: 24px; background: none !important; }
+
+/* U5: home stage lists - two per row on phones, bigger icons on the stage's colour */
+.stage-panel[data-stage="before"] { --mg: var(--st-before); } .stage-panel[data-stage="preg"] { --mg: var(--st-preg); }
+.stage-panel[data-stage="new"] { --mg: var(--st-new); } .stage-panel[data-stage="kids"] { --mg: var(--st-kids); }
+.stage-panel .tool-ico { width: 50px; height: 50px; border-radius: 16px; font-size: 1.65rem; background: var(--mg) !important; }
+@media (max-width: 639px) {
+  .stage-panel.tools { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stage-panel .tool-card { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 14px 12px; gap: 8px; }
+  .stage-panel .tool-card strong { font-size: .88rem; }
+  .stage-panel .tool-card .muted { font-size: .76rem; }
+  .stage-panel .tool-card::after { display: none; }
+}
+
+/* U4: "Up next" card at the end of each guide, in the colour of the stage it leads to */
+.up-next { display: flex; align-items: center; gap: 14px; margin: 34px 0 8px; padding: 16px; border-radius: 20px; background: var(--un, var(--brand-soft));
+  color: var(--ink); text-decoration: none; border: 2px solid transparent; transition: border-color .12s ease; }
+.up-next:hover { border-color: var(--un-ink, var(--brand)); }
+.up-next.un-before { --un: var(--st-before); --un-ink: var(--st-before-ink); } .up-next.un-preg { --un: var(--st-preg); --un-ink: var(--st-preg-ink); }
+.up-next.un-new { --un: var(--st-new); --un-ink: var(--st-new-ink); } .up-next.un-kids { --un: var(--st-kids); --un-ink: var(--st-kids-ink); }
+.un-ico { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 16px; background: var(--tile); font-size: 1.75rem; }
+.un-text { min-width: 0; }
+.un-text small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--un-ink, var(--brand)); }
+.un-text b { display: block; font-size: 1.04rem; font-weight: 700; line-height: 1.3; }
+.un-text .muted { display: block; font-size: .84rem; margin-top: 2px; }
+.un-arr { margin-left: auto; font-size: 1.3rem; font-weight: 700; color: var(--un-ink, var(--brand)); }
+
+/* U3: bottom bar on phones and small tablets (computers keep the side menu and the floating helper) */
+.bbar { display: none; }
+@media (max-width: 899px) {
+  .bbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-top: 1px solid var(--line); }
+  .bbar a, .bbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 4px 2px;
+    background: none; border: 0; border-radius: 14px; color: var(--muted); font: inherit; font-size: .7rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .bbar [hidden] { display: none; }
+  .bbar a > span:last-child, .bbar button > span:last-child { white-space: nowrap; letter-spacing: -.01em; }
+  .bbar a > span[aria-hidden], .bbar button > span[aria-hidden] { font-size: 1.3rem; line-height: 1.15; }
+  .bbar [aria-current="page"], .bbar [aria-expanded="true"] { color: var(--brand); background: var(--brand-soft); }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .chat-fab { display: none !important; }
+  .chat-panel { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); max-height: min(560px, calc(100vh - 150px)); }
+  .menu-panel { max-height: calc(100vh - 160px); }
+  /* search lives in the bottom bar here, which also stops long page names pushing the BM button off the screen */
+  .top .srch-btn { display: none; }
+}
