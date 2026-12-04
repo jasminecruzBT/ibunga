@@ -475,7 +475,7 @@ JS_STR["en"].update({
     "hmWeek": "Week {w}", "hmPlusDays": "+ {d} days", "hmDo": "One thing to do this week", "hmChange": "Change date",
     "hmModeDue": "Don't know your due date? Use your last period instead", "hmModeLmp": "Know your due date? Use it instead",
     "hmBag": "Hospital bag", "hmChecks": "Check-up dates", "hmKicks": "Kick counter", "hmKlinik": "My klinik", "hmKlinikAdd": "Save your klinik's number",
-    "hmUp": "Coming up for you", "hmNow": "Now", "hmUpAll": "All your check-up dates",
+    "hmUp": "Coming up for you", "hmNow": "Now", "hmUpAll": "All dates",
     "hmNPantang": "Plan your pantang", "hmNPantangS": "Compare confinement centre and nanny costs.",
     "hmNBag": "Pack your hospital bag", "hmNBagS": "Pack it by about 36 weeks.",
     "hmNCar": "Get the infant car seat fitted", "hmNCarS": "Fit it before the birth - it's required by law.",
@@ -489,7 +489,7 @@ JS_STR["ms"].update({
     "hmWeek": "Minggu {w}", "hmPlusDays": "+ {d} hari", "hmDo": "Satu perkara untuk minggu ini", "hmChange": "Tukar tarikh",
     "hmModeDue": "Tak tahu tarikh jangkaan? Guna haid terakhir", "hmModeLmp": "Tahu tarikh jangkaan? Guna tarikh itu",
     "hmBag": "Beg hospital", "hmChecks": "Tarikh pemeriksaan", "hmKicks": "Pengira tendangan", "hmKlinik": "Klinik saya", "hmKlinikAdd": "Simpan nombor klinik",
-    "hmUp": "Akan datang untuk anda", "hmNow": "Sekarang", "hmUpAll": "Semua tarikh pemeriksaan anda",
+    "hmUp": "Akan datang untuk anda", "hmNow": "Sekarang", "hmUpAll": "Semua tarikh",
     "hmNPantang": "Rancang pantang anda", "hmNPantangS": "Banding kos pusat berpantang dan pengasuh.",
     "hmNBag": "Kemas beg hospital", "hmNBagS": "Siapkan sebelum kira-kira 36 minggu.",
     "hmNCar": "Pasang kerusi keselamatan bayi", "hmNCarS": "Pasang sebelum bersalin - ia diwajibkan oleh undang-undang.",
@@ -1758,9 +1758,60 @@ def p_feedback(lang):
                body)
 
 
+HOME_MYTH_PAGES = [  # (function, page#myths, stage) - feeds the home 'Myth or fact?' card; stage picks which come first
+    ("fertility_myths", "fertility.html#myths", "before"),
+    ("pregnancy_myths", "healthy-pregnancy.html#myths", "preg"), ("birth_myths", "birth.html#myths", "preg"),
+    ("pantang_myths", "pantang.html#myths", "new"), ("breastfeeding_myths", "breastmilk.html#myths", "new"),
+    ("newborn_myths", "newborn-care.html#myths", "new"), ("recovery_myths", "recovery.html#myths", "new"),
+    ("feelings_myths", "feelings.html#myths", "new"), ("vaccine_myths", "vaccines.html#myths", "new"),
+    ("babyhealth_myths", "baby-health.html#myths", "kids"), ("illness_myths", "illnesses.html#myths", "kids"),
+    ("growth_myths", "growth.html#myths", "kids"), ("solids_myths", "solids.html#myths", "kids"),
+    ("safety_myths", "safety.html#myths", "kids"),
+]
+
+
+def first_sentences(text, min_len=70):
+    """The first sentence of a myth answer (two if the first is very short), skipping abbreviations like 'e.g.'."""
+    for m in re.finditer(r"(\S+?)([.!?])\s+(?=[A-Z0-9(‘“'\"])", text):
+        w = m.group(1).lower()
+        if w in _TIP_ABBR or len(w) == 1:
+            continue
+        if m.end() >= min_len:
+            return text[:m.end()].strip()
+    return text.strip()
+
+
+def home_myths(lang):
+    """[icon, verdict, belief, short answer, page#myths, stage] for every quoted belief on the myth cards (not the 'do this' rows)."""
+    global _PETUA_CAPTURE
+    x = tr(lang)
+    out = []
+    for fn, href, stage in HOME_MYTH_PAGES:
+        _PETUA_CAPTURE = []
+        try:
+            globals()[fn](x)
+            rows = _PETUA_CAPTURE
+        finally:
+            _PETUA_CAPTURE = None
+        for ico, v, t, b, _keys in rows:
+            if v == "yes" or not t.startswith("'"):
+                continue
+            out.append([ico, v, "“" + t.strip("'") + "”", first_sentences(b), href, stage])
+    return out
+
+
+def wk_short(size, lang):
+    """'a calamansi lime (limau kasturi)' -> 'limau kasturi'; 'sebiji nanas' -> 'nanas' (week strip labels)."""
+    s = size.split(" - ")[0]
+    m = re.search(r"\(([^)]+)\)", s)
+    if m:
+        return m.group(1)
+    return re.sub(r"^(a|an|sebiji|sebatang|setongkol)\s+", "", s)
+
+
 def p_home(lang):
     x = tr(lang)
-    weeks_js = {n: [wk.W[n][0], wk.get(n, lang)["size"]] for n in wk.W}
+    weeks_js = {n: [wk.W[n][0], wk.get(n, lang)["size"], wk.get(n, lang)["length"], wk.get(n, lang)["weight"], wk.get(n, lang)["todo"]] for n in wk.W}
     tools = [
         ("weeks/index.html", "📅", "Week by week", "Minggu demi minggu", "Baby's size and growth", "Saiz dan perkembangan bayi", "t-weeks"),
         ("pantang.html", "🍲", "Pantang planner", "Perancang pantang", "Your dated timeline", "Jadual bertarikh anda", "t-pantang"),
@@ -1815,58 +1866,95 @@ def p_home(lang):
                                 f'<span><strong>{esc(x(en, ms))}</strong><span class="muted">{esc(x(de, dm))}</span></span></a>')
             if h in record_after:  # home-only card for the record book (klinik.html sits at the top of the menu, in no stage)
                 cur_stage[3].append(record_card)
-    stage_tabs = "".join(f'<button type="button" class="stage-tab" role="tab" data-stage="{k}" aria-selected="false"><span aria-hidden="true">{ic}</span> {esc(lbl)}</button>'
+    stage_sub = {"before": x("Fertile days, tests, planning", "Hari subur, ujian, persediaan"),
+                 "preg": x("Week by week, check-ups, birth", "Minggu demi minggu, pemeriksaan, bersalin"),
+                 "new": x("Pantang, feeding, vaccines", "Pantang, penyusuan, vaksin"),
+                 "kids": x("Growth, illness, taska", "Tumbesaran, penyakit, taska")}
+    # 4 big stage tiles (owner, 4 Dec 2026): each opens or closes its own list of guides below the tiles
+    stage_tabs = "".join(f'<button type="button" class="stage-tab hm-st st-{k}" data-stage="{k}" aria-expanded="false" aria-controls="stage-{k}">'
+                         f'<span class="hm-st-e" aria-hidden="true">{ic}</span><span class="hm-st-t">{esc(lbl)}</span>'
+                         f'<span class="hm-st-s">{esc(stage_sub.get(k, ""))}</span></button>'
                          for k, ic, lbl, _ in stages)
+    week_tiles = "".join(f'<a class="hm-wk" href="weeks/{n}.html" data-week="{n}"><span class="hm-wk-e" aria-hidden="true">{wk.W[n][0]}</span>'
+                         f'<b>{x("Week", "Minggu")} {n}</b><small>{esc(wk_short(wk.get(n, lang)["size"], lang))}</small></a>'
+                         for n in range(4, 41))
+    top_tools = [("weeks/index.html", "📅", "t-weeks", x("Week by week", "Minggu demi minggu"), x("Baby's size & growth", "Saiz & perkembangan bayi")),
+                 ("pantang.html", "🍲", "t-pantang", x("Pantang planner", "Perancang pantang"), x("Your dated timeline", "Jadual bertarikh anda")),
+                 ("confinement-cost.html", "💰", "t-cost", x("Confinement cost", "Kos berpantang"), x("Compare centres & nannies", "Banding pusat & pengasuh")),
+                 ("hospital-bag.html", "👜", "t-bag", x("Hospital bag", "Beg hospital"), x("Tick as you pack", "Tanda semasa mengemas")),
+                 ("prices.html", "🍼", "t-prices", x("Milk & diaper prices", "Harga susu & lampin"), x("Cheapest shops near you", "Kedai termurah berhampiran")),
+                 ("names.html", "✨", "t-names", x("Baby names", "Nama bayi"), x("From every Malaysian community", "Daripada pelbagai kaum di Malaysia"))]
+    tool_tiles = "".join(f'<a class="hm-tool {c}" href="{h}"><span class="hm-tool-ic" aria-hidden="true">{i}</span><b>{esc(t)}</b><small>{esc(d)}</small></a>'
+                         for h, i, c, t, d in top_tools)
+    bag_total = sum(len(items) for _en, _ms, items in BAG)
+    ante_items = [[k, a, b, ico, x(en, ms), x(te, tm), ln] for k, a, b, ico, en, ms, te, tm, ln in tp.ANTENATAL]
     forum_card = (f'''<a class="tool-card t-forum home-forum" href="forum.html"><span class="tool-ico" aria-hidden="true">💬</span>
 <span><strong>{x("Ask other mums", "Tanya ibu-ibu")}</strong><span class="muted">{x("Questions about pregnancy, pantang or your baby? Ask other mums and vote for the most helpful answers.",
                                                                                      "Ada soalan tentang kehamilan, pantang atau bayi? Tanya ibu-ibu lain dan undi jawapan yang paling membantu.")}</span></span></a>'''
                   if config.FORUM_SUPABASE_URL and config.FORUM_SUPABASE_KEY else "")
-    stage_panels = "".join(f'<div class="stage-panel tools" role="tabpanel" data-stage="{k}">{"".join(cs)}</div>' for k, ic, lbl, cs in stages)
+    stage_panels = "".join(f'<div class="stage-panel tools" id="stage-{k}" data-stage="{k}" hidden>{"".join(cs)}</div>' for k, ic, lbl, cs in stages)
+    asks = (f'''<section class="hm-sec" id="hm-asks">
+  <div class="hm-sh"><h2 class="hm-h">{x("Mums are asking", "Soalan ibu-ibu")}</h2><a href="forum.html">{x("Ask yours", "Tanya soalan anda")} →</a></div>
+  <ul class="hm-qs" id="hm-qs" hidden></ul>
+  {forum_card}
+</section>''' if forum_card else "")
     body = f"""
-<section class="hero2">
+<section id="hm-today" class="hm-today-wrap" aria-live="polite" hidden></section>
+<section class="hero2 hm-hero" id="hm-hero">
   <div class="hero-text">
-    <p class="eyebrow">{x("Free · No sign-up · English & BM", "Percuma · Tanpa daftar · BM & English")}</p>
     <h1>{x("Your pregnancy &amp; <span class=\"hl\">pantang</span> companion", "Teman kehamilan &amp; <span class=\"hl\">berpantang</span> anda")}</h1>
-    <p class="lead">{x("Follow your baby week by week, plan pantang, compare confinement costs and find the cheapest milk and diapers near you.",
-                       "Ikuti bayi minggu demi minggu, rancang pantang, banding kos berpantang dan cari susu serta lampin paling murah berhampiran.")}</p>
+    <p class="lead">{x("Week by week, pantang, costs and prices - free, in English &amp; BM, no sign-up.",
+                       "Minggu demi minggu, pantang, kos dan harga - percuma, dalam BM &amp; English, tanpa daftar.")}</p>
     <div class="due-box" id="due-tool">
       <div class="due-top">
         <span class="due-q">{x("Which week am I?", "Minggu ke berapa saya?")}</span>
         {tip(x("Your date is saved only on this phone. No sign-up.", "Tarikh anda disimpan dalam telefon ini sahaja. Tiada pendaftaran."), x)}
       </div>
-      <div class="seg" role="group" aria-label="{x("I know my", "Saya tahu")}">
-        <button type="button" data-mode="due" aria-pressed="true">{x("Due date", "Tarikh jangkaan")}</button>
-        <button type="button" data-mode="lmp" aria-pressed="false">{x("Last period", "Haid terakhir")}</button>
-      </div>
-      <p class="due-ask"><span id="due-label" data-due="{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}" data-lmp="{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</span>
+      <p class="due-ask"><label id="due-label" for="due-input" data-due="{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}" data-lmp="{x("When did your last period start?", "Bila hari pertama haid terakhir anda?")}">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}</label>
         <small id="due-hint">{x("The date your baby is expected, as given by your clinic or doctor.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor.")}</small></p>
       <div class="due-row">
-        <input type="date" id="due-input" aria-labelledby="due-label">
+        <input type="date" id="due-input">
         <button type="button" class="btn" id="due-go">{x("Show my week", "Tunjuk minggu saya")}</button>
       </div>
+      <p class="hm-mode"><button type="button" class="link-btn" id="due-mode" aria-pressed="false">{x("Don't know your due date? Use your last period instead", "Tak tahu tarikh jangkaan? Guna haid terakhir")}</button></p>
       <div id="due-lmp-hint" hidden>{lmp_hint(x, "fertility.html#day1")}</div>
     </div>
+    <div id="due-result" aria-live="polite"></div>
   </div>
   <div class="hero-visual">{HERO_SVG}</div>
 </section>
-<div id="due-result" aria-live="polite"></div>
-<section class="stages">
-  <h2 class="sec-q">{x("Where are you on your journey?", "Anda di peringkat mana sekarang?")}</h2>
-  <div class="stage-tabs" role="tablist" aria-label="{x("Your stage", "Peringkat anda")}">{stage_tabs}</div>
+<section class="stages hm-stages">
+  <h2 class="hm-h">{x("Where are you now?", "Anda di peringkat mana sekarang?")}</h2>
+  <div class="hm-stage-grid">{stage_tabs}</div>
   {stage_panels}
 </section>
-{forum_card}
-<ul class="trust">
+<section class="hm-sec">
+  <div class="hm-sh"><h2 class="hm-h">{x("How big is baby this week?", "Sebesar mana bayi minggu ini?")}</h2><a href="weeks/index.html">{x("All weeks", "Semua minggu")} →</a></div>
+  <div class="hm-weeks" id="hm-weeks">{week_tiles}</div>
+</section>
+<section class="hm-sec">
+  <h2 class="hm-h">{x("Most-used tools", "Alat paling popular")}</h2>
+  <div class="hm-tools">{tool_tiles}</div>
+</section>
+<section class="hm-sec" id="hm-myth-sec" hidden>
+  <div class="hm-sh"><h2 class="hm-h">{x("Myth or fact?", "Mitos atau fakta?")}</h2><a id="hm-myth-more" href="healthy-pregnancy.html#myths">{x("More myths", "Lagi mitos")} →</a></div>
+  <div class="hm-myth" id="hm-myth"></div>
+</section>
+{asks}
+<ul class="trust hm-trust">
   <li><span aria-hidden="true">📊</span>{x("Official shop prices from the government's KPDN survey", "Harga kedai rasmi daripada tinjauan KPDN kerajaan")}</li>
   <li><span aria-hidden="true">🔒</span>{x("What you type stays on your phone", "Apa yang anda taip kekal dalam telefon anda")}</li>
   <li><span aria-hidden="true">💗</span>{x("Made for Malaysian families", "Dibina untuk keluarga Malaysia")}</li>
 </ul>
 {ad("in_content", x)}
 """
+    data = {"weeks": weeks_js, "myths": home_myths(lang), "ante": ante_items, "bagTotal": bag_total}
+    if forum_card:
+        data["forum"] = {"url": config.FORUM_SUPABASE_URL, "key": config.FORUM_SUPABASE_KEY}
     write_page(lang, "index.html", x("Pregnancy & pantang companion", "Teman kehamilan & berpantang"),
                x("Free week-by-week pregnancy guide, pantang planner, confinement cost comparer and baby milk prices for Malaysian families.",
                  "Panduan kehamilan minggu demi minggu, perancang pantang, perbandingan kos berpantang dan harga susu bayi untuk keluarga Malaysia - percuma."),
-               body, {"weeks": weeks_js})
+               body, data)
 
 
 TRI_TXT = {1: ("First trimester", "Trimester pertama", "1–13", "early pregnancy", "awal kehamilan"),

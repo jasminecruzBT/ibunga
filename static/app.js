@@ -82,20 +82,24 @@
     var box = $("#due-tool"); if (!box) return;
     var input = $("#due-input"), out = $("#due-result"), label = $("#due-label");
     var mode = "due";
-    var btns = $$(".seg button", box);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        mode = b.getAttribute("data-mode");
-        btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-        label.textContent = label.getAttribute("data-" + mode);
-        var lh = $("#due-lmp-hint"); if (lh) lh.hidden = mode !== "lmp";
-        var dh = $("#due-hint"); if (dh) dh.hidden = mode !== "due";
-        input.value = "";
-        out.innerHTML = "";
-      });
+    function setMode(m) {
+      mode = m;
+      label.textContent = label.getAttribute("data-" + mode);
+      var lh = $("#due-lmp-hint"); if (lh) lh.hidden = mode !== "lmp";
+      var dh = $("#due-hint"); if (dh) dh.hidden = mode !== "due";
+      input.value = "";
+      out.innerHTML = "";
+    }
+    // one link under the date box switches between "due date" and "last period" (home redesign, 4 Dec 2026)
+    var modeBtn = $("#due-mode");
+    if (modeBtn) modeBtn.addEventListener("click", function () {
+      setMode(mode === "due" ? "lmp" : "due");
+      modeBtn.setAttribute("aria-pressed", mode === "lmp" ? "true" : "false");
+      modeBtn.textContent = mode === "lmp" ? S.hmModeLmp : S.hmModeDue;
     });
-    function show(due) {
+    function show(due, fromClick) {
       var bn = bornNow();
+      if (!bn && TM.homeToday && TM.homeToday(due, fromClick)) { out.innerHTML = ""; return; }
       if (bn) {
         out.innerHTML = '<div class="result"><p><strong>' + esc(fill(S.homeBorn, { d: fmt(bn), n: diffDays(bn, today()) + 1 })) + '</strong></p><p class="hint">' +
           esc(S.homeBornHint) + '</p><a class="btn" href="pantang.html">' + esc(S.openPantang) + "</a></div>";
@@ -131,7 +135,7 @@
       var due = mode === "lmp" ? addDays(d, 280) : d;
       set("tm_due", iso(due));
       forgetBirthDuring(due);
-      show(due);
+      show(due, true);
       var lft = diffDays(today(), due);
       if (TM.setStage && (bornNow() || (280 - lft >= 0 && 280 - lft <= 44 * 7))) TM.setStage(bornNow() || lft < 0 ? "new" : "preg");
     });
@@ -446,19 +450,150 @@
   }
 
 
-  // ---------- home: stage tabs (pregnant / new mum / mum & kids); picks a sensible tab from the saved due date
+  // ---------- home: 4 big stage tiles (before / pregnant / new mum / mum & kids). Each opens or closes its own list of
+  // guides; none is open by default (home redesign, 4 Dec 2026). The stage is still saved (tm_stage) for the myth card.
   function homeTabs() {
     var tabs = $$(".stage-tab"); if (!tabs.length) return;
-    var due = parseDate(get("tm_due", "")), stage = get("tm_stage", "");
-    if (!stage) stage = due ? (diffDays(today(), due) < 0 ? "new" : "preg") : (get("tm_fert", {}).lmp ? "before" : "preg");
-    if (stage === "preg" && bornNow()) stage = "new";  // baby has arrived since the tab was last chosen
     function show(sv) {
-      tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-stage") === sv ? "true" : "false"); });
+      tabs.forEach(function (t) { t.setAttribute("aria-expanded", t.getAttribute("data-stage") === sv ? "true" : "false"); });
       $$(".stage-panel").forEach(function (p) { p.hidden = p.getAttribute("data-stage") !== sv; });
     }
-    tabs.forEach(function (t) { t.addEventListener("click", function () { var v = t.getAttribute("data-stage"); set("tm_stage", v); show(v); }); });
-    show(stage);
-    TM.setStage = function (v) { set("tm_stage", v); show(v); };
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var v = t.getAttribute("data-stage"), open = t.getAttribute("aria-expanded") === "true";
+        if (!open) set("tm_stage", v);
+        show(open ? "" : v);
+      });
+    });
+    TM.setStage = function (v) { set("tm_stage", v); };
+  }
+
+  function homeStage() {
+    var due = parseDate(get("tm_due", "")), stage = get("tm_stage", "");
+    if (!stage) stage = due ? (diffDays(today(), due) < 0 ? "new" : "preg") : (get("tm_fert", {}).lmp ? "before" : "preg");
+    if (stage === "preg" && bornNow()) stage = "new";
+    return stage;
+  }
+
+  // ---------- home: Today card for a mum whose due date is saved - her week, baby's size, progress, the week's
+  // one thing to do, her shortcuts and the next dated things (from the antenatal schedule). Returns false when
+  // the date isn't a current pregnancy, so the due tool shows its usual message instead.
+  function homeToday() {
+    var wrap = $("#hm-today"); if (!wrap) return;
+    var hero = $("#hm-hero");
+    TM.homeToday = function (due, fromClick) {
+      var left = diffDays(today(), due), ga = 280 - left;
+      if (left < 0 || ga < 0 || ga > 44 * 7) return false;
+      var w = Math.floor(ga / 7), d = ga % 7, early = w < 4, pw = Math.min(Math.max(w, 4), 40);
+      var info = early ? ["🌱", "", "", "", ""] : ((TM.weeks || {})[pw] || ["👶", "", "", "", ""]);
+      var tri = w <= 13 ? 1 : (w <= 27 ? 2 : 3), pct = Math.min(100, Math.max(1, Math.round(ga / 280 * 100)));
+      var dateTxt = today().toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+      var link = early ? ["early-signs.html", S.earlyBtn] : ["weeks/" + pw + ".html", fill(S.readWeek, { w: pw })];
+      var html = '<div class="hm-today">' +
+        '<span class="hm-fruit" aria-hidden="true">' + info[0] + "</span>" +
+        '<p class="hm-t-date">' + esc(dateTxt + " · " + S["hmTri" + tri]) + "</p>" +
+        '<h2 class="hm-t-wk">' + esc(fill(S.hmWeek, { w: w })) + (d ? " <span>" + esc(fill(S.hmPlusDays, { d: d })) + "</span>" : "") + "</h2>" +
+        '<p class="hm-t-size">' + esc(early ? S.early : fill(S.sizeOf, { size: info[1] })) +
+        (info[2] ? "<br><span>" + esc(info[2] + " · " + info[3]) + "</span>" : "") + "</p>" +
+        '<div class="hm-t-bar" role="progressbar" aria-label="' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+        '<p class="hm-t-small">' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + " · " + esc(fill(left ? S.daysToGo : S.dueToday, { n: left, date: fmt(due) })) + "</p>" +
+        (info[4] ? '<div class="hm-t-do"><b>' + esc(S.hmDo) + "</b>" + esc(info[4]) + "</div>" : "") +
+        '<div class="hm-t-acts"><a class="hm-t-btn" href="' + link[0] + '">' + esc(link[1]) + ' →</a><button type="button" class="hm-t-btn o" id="hm-change">' + esc(S.hmChange) + "</button></div></div>";
+      // shortcuts: what she has saved on this phone
+      var bag = get("tm_bag", {}), packed = Object.keys(bag).filter(function (k) { return bag[k]; }).length, kl = get("tm_klinik", null);
+      var chips = '<a class="hm-chip" href="hospital-bag.html">👜 ' + esc(S.hmBag) + (TM.bagTotal ? " <small>" + Math.min(packed, TM.bagTotal) + "/" + TM.bagTotal + "</small>" : "") + "</a>" +
+        '<a class="hm-chip" href="antenatal.html">🩺 ' + esc(S.hmChecks) + "</a>" +
+        (w >= 28 ? '<a class="hm-chip" href="labour.html">👣 ' + esc(S.hmKicks) + "</a>" : "") +
+        '<a class="hm-chip" href="klinik.html">📞 ' + esc(kl && kl.tel ? S.hmKlinik : S.hmKlinikAdd) + "</a>";
+      html += '<div class="hm-chips">' + chips + "</div>";
+      // coming up: the next check-up step not ticked off on the antenatal page, then one planning nudge for her week
+      var lmp = addDays(due, -280), t = today(), done = (get("tm_ante", {}) || {}).done || {}, ups = [];
+      (TM.ante || []).some(function (it) {
+        var key = it[0], a = it[1], b = it[2]; if (key === "kicks" || done[key]) return false;
+        var start = addDays(lmp, a * 7), end = addDays(lmp, b * 7 + (b > a ? -1 : 0)); if (t > end) return false;
+        var when = key === "booking" ? fill(S.anteBefore, { d: fmt(addDays(lmp, 12 * 7)) }) : (a === b ? fmt(start) : fmt(start) + " – " + fmt(end));
+        var lbl = key === "post" ? S.antePost : a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
+        ups.push({ ico: it[3], t: it[4], s: lbl + " · " + when, href: "antenatal.html", now: t >= start });
+        return true;
+      });
+      [[24, 36, "🍲", S.hmNPantang, S.hmNPantangS, "confinement-cost.html"], [30, 37, "👜", S.hmNBag, S.hmNBagS, "hospital-bag.html"],
+       [32, 41, "🚗", S.hmNCar, S.hmNCarS, "safety.html#car"], [14, 24, "✨", S.hmNNames, S.hmNNamesS, "names.html"]].forEach(function (n) {
+        if (w >= n[0] && w < n[1] && ups.length < 2) ups.push({ ico: n[2], t: n[3], s: n[4], href: n[5] });
+      });
+      if (ups.length) {
+        html += '<div class="hm-sec hm-up"><div class="hm-sh"><h2 class="hm-h">' + esc(S.hmUp) + '</h2><a href="antenatal.html">' + esc(S.hmUpAll) + " →</a></div>" +
+          ups.map(function (u) {
+            return '<a class="hm-next" href="' + u.href + '"><span class="hm-next-ic" aria-hidden="true">' + u.ico + "</span><span><b>" + esc(u.t) +
+              (u.now ? ' <em class="hm-now">' + esc(S.hmNow) + "</em>" : "") + "</b><small>" + esc(u.s) + "</small></span></a>";
+          }).join("") + "</div>";
+      }
+      wrap.innerHTML = html; wrap.hidden = false;
+      if (hero) hero.hidden = true;
+      $("#hm-change").addEventListener("click", function () {
+        if (hero) { hero.hidden = false; hero.scrollIntoView({ block: "start" }); }
+        var inp = $("#due-input"); if (inp) inp.focus();
+      });
+      homeWeeks(w);
+      if (fromClick) wrap.scrollIntoView({ block: "start" });
+      return true;
+    };
+  }
+
+  // ---------- home: week strip - highlight this week and scroll the strip (not the page) to it
+  function homeWeeks(cur) {
+    var strip = $("#hm-weeks"); if (!strip) return;
+    if (cur === undefined) {
+      var due = parseDate(get("tm_due", "")); if (!due || bornNow()) return;
+      var ga = 280 - diffDays(today(), due); if (ga < 0 || ga > 44 * 7) return;
+      cur = Math.floor(ga / 7);
+    }
+    cur = Math.min(Math.max(cur, 4), 40);
+    $$(".hm-wk", strip).forEach(function (a) { a.classList.toggle("now", +a.getAttribute("data-week") === cur); });
+    var el = $('.hm-wk[data-week="' + cur + '"]', strip);
+    if (el) strip.scrollLeft = el.offsetLeft - strip.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2;
+  }
+
+  // ---------- home: Myth or fact? - a belief from one of the myth cards (her stage first), tap Myth or Fact to see
+  // what doctors say; "Another one" picks the next. Text and links come from the pages' own myth sections.
+  function homeMyth() {
+    var box = $("#hm-myth"), list = TM.myths || []; if (!box || !list.length) return;
+    var stage = homeStage(), mine = list.filter(function (m) { return m[5] === stage; }), pool = mine.length ? mine : list;
+    var i = Math.floor(Math.random() * pool.length), more = $("#hm-myth-more");
+    function render() {
+      var m = pool[i % pool.length];
+      if (more) more.href = m[4];
+      box.innerHTML = '<span class="hm-myth-big" aria-hidden="true">' + m[0] + "</span>" +
+        '<p class="hm-myth-lbl">' + esc(S.hmMythTap) + "</p>" +
+        '<p class="hm-myth-q">' + esc(m[2]) + "</p>" +
+        '<div class="hm-myth-row"><button type="button" class="hm-m" data-g="myth">' + esc(S.hmMyth) + '</button><button type="button" class="hm-f" data-g="fact">' + esc(S.hmFact) + "</button></div>";
+      $$(".hm-myth-row button", box).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var g = b.getAttribute("data-g"), verdict = m[1] === "care" ? S.hmCare : (g === "myth" ? S.hmRight : S.hmWrong);
+          box.innerHTML = '<span class="hm-myth-big" aria-hidden="true">' + m[0] + "</span>" +
+            '<p class="hm-myth-q">' + esc(m[2]) + "</p>" +
+            '<p class="hm-myth-ans"><b>' + esc(verdict) + "</b> " + esc(m[3]) + "</p>" +
+            '<div class="hm-myth-row"><a class="hm-m" href="' + m[4] + '">' + esc(S.hmRead) + ' →</a><button type="button" class="hm-f" id="hm-myth-next">' + esc(S.hmAnother) + " ›</button></div>";
+          $("#hm-myth-next").addEventListener("click", function () { i++; render(); var q = $(".hm-myth-row button", box); if (q) q.focus(); });
+        });
+      });
+    }
+    render();
+    $("#hm-myth-sec").hidden = false;
+  }
+
+  // ---------- home: the 2 newest questions from "Tanya ibu-ibu" (the invitation card stays if there are none)
+  function homeAsks() {
+    var ul = $("#hm-qs"), F = TM.forum || {}; if (!ul || !F.url || !F.key || !window.fetch) return;
+    fetch(F.url.replace(/\/$/, "") + "/rest/v1/questions?select=id,title,answers&order=created_at.desc&limit=2", { headers: { apikey: F.key, Authorization: "Bearer " + F.key } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!rows || !rows.length) return;
+        ul.innerHTML = rows.map(function (r) {
+          return '<li><a href="forum.html#q-' + encodeURIComponent(r.id) + '">' + esc(r.title) + "<small>💬 " + (+r.answers || 0) + "</small></a></li>";
+        }).join("");
+        ul.hidden = false;
+        var card = $("#hm-asks .home-forum"); if (card) card.hidden = true;
+      }).catch(function () { /* offline: keep the invitation card */ });
   }
 
   // ---------- vaccination dates from the baby's birth date (ticks saved on this phone)
@@ -2275,7 +2410,7 @@
     document.querySelectorAll(".photo-fold").forEach(function (d) { d.addEventListener("toggle", function () { load(d); }); load(d); });
   }
 
-  freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
+  freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
   earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); appWorker();
