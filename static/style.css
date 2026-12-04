@@ -1420,3 +1420,18 @@ dialog.sure::backdrop { background: rgba(20, 12, 18, .5); }
 @media (max-width: 400px) { .top-row { gap: 6px; } .lang .globe { display: none; } .lang { padding: 7px 10px; }
   .theme-btn.srch-btn { padding: 0 11px 0 9px; gap: 4px; } }
 @media (max-width: 350px) { .brand { display: none; } .theme-btn.srch-btn { margin-left: auto; } }
+
+/* ---------- Child safety > which car seat fits my car (MIROS FitSURE tables, 4 Dec 2026) */
+.fit-mode { margin: 0 0 12px; }
+.fit-summ { margin: 0 0 8px; font-weight: 600; }
+.fit-table td, .fit-table th { padding: 8px 10px; }
+.fit-table th.fit-col { padding-left: 4px; padding-right: 4px; text-align: center; text-transform: none; letter-spacing: 0; font-size: .74rem; line-height: 1.25; }
+.fit-table td.fit-y, .fit-table td.fit-n { text-align: center; vertical-align: middle; font-weight: 700; font-size: 1.05rem; width: 3.4em; padding-left: 4px; padding-right: 4px; }
+.fit-table td.fit-y { color: var(--accent); }
+.fit-table td.fit-n { color: var(--muted); opacity: .7; }
+.fit-table td a { font-weight: 600; }
+.fit-size { display: block; color: var(--muted); font-size: .78rem; }
+.fit-panel .btn.ghost { margin-top: 4px; }
+.fit-foot { margin: 12px 0 0; }
+.checklist li:has(.fit-link) { flex-wrap: wrap; }
+.checklist .fit-link { order: 3; flex-basis: 100%; margin: -4px 0 0; padding: 0 0 10px 32px; font-size: .8rem; font-weight: 600; text-decoration: none; }

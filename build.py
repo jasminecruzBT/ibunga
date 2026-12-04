@@ -834,6 +834,11 @@ def shop(key, q, x):
             f'{x("Shop", "Beli")}<span aria-hidden="true"> ↗</span></a>')
 
 
+def fit_link(x):
+    """Small pill beside a car seat checklist item -> Child safety > Car seats (buying tips + which seat fits my car)."""
+    return f'<a class="fit-link" href="safety.html#car">🚗 {x("Which seat fits my car?", "Kerusi mana muat kereta saya?")} →</a>'
+
+
 def danger(x):
     items_en = ["Bleeding from the vagina", "Fluid leaking from the vagina",
                 "A bad headache, blurred vision, or sudden swelling of the face or hands",
@@ -1355,7 +1360,7 @@ def p_newborn(lang):
     for te, tm, items in extra.ESSENTIALS:
         lis = "".join(
             f'<li><label class="check"><input type="checkbox" data-key="nb_{k}"> {esc(x(en, ms))}</label>'
-            f'{shop(aff, en, x) if aff else ""}</li>' for k, en, ms, aff in items)
+            f'{fit_link(x) if k == "carseat" else ""}{shop(aff, en, x) if aff else ""}</li>' for k, en, ms, aff in items)
         secs.append(f'<section class="card"><h2>{esc(x(te, tm))}</h2><ul class="checklist">{lis}</ul></section>')
     icons = ["🛏️", "🍼", "🛁", "🧷", "👕", "🚗"]
     nb_tabs = tabbar(x, "nb", [(f"s{i}", icons[i % len(icons)], te, tm, f"0 / {len(items)}", "", "", True) for i, (te, tm, items) in enumerate(extra.ESSENTIALS)],
@@ -2238,7 +2243,7 @@ def p_bag(lang):
     for te, tm, items in BAG:
         lis = "".join(
             f'<li><label class="check"><input type="checkbox" data-key="{k}"> {esc(x(en, ms))}</label>'
-            f'{shop(k, q, x) if q else ""}</li>' for k, en, ms, q in items)
+            f'{fit_link(x) if k == "car_seat" else ""}{shop(k, q, x) if q else ""}</li>' for k, en, ms, q in items)
         note = rb_note if te == "Documents" else ""
         secs.append(f'<section class="card"><h2>{esc(x(te, tm))}</h2><ul class="checklist">{lis}</ul>{note}</section>')
     icons = ["📄", "🤰", "👶", "👨"]
@@ -4478,6 +4483,74 @@ def p_babyhealth(lang):
                body)
 
 
+def carseat_buy(x):
+    """Child safety > Car seats: how to buy a legal seat + Shopee link (4 Dec 2026). Shopee can't vouch for a listing, so the
+    parent checks the approval label themselves (JPJ CRS page: UN R44 or R129)."""
+    url = config.AFFILIATE_LINKS.get("car_seat") or config.SHOP_SEARCH_URL.format(q=quote_plus("infant car seat R129"))
+    return f'''<section class="card" id="buy-car-seat"><h2>{x("Buying a car seat", "Membeli kerusi keselamatan")}</h2>
+{ico_list([
+    ("🏷️", "<strong>" + x("Check the approval label on the seat: a circled 'E' and 'R44' or 'R129'", "Semak label kelulusan pada kerusi: huruf 'E' dalam bulatan dan 'R44' atau 'R129'") + "</strong> - " + x("the law needs one of these", "undang-undang memerlukan salah satu")),
+    ("📸", x("Buying online? Ask the seller for a photo of the label before you pay", "Beli dalam talian? Minta penjual hantar gambar label sebelum anda bayar")),
+    ("👶", x("For a newborn: a rear-facing seat that starts from birth (from 0 kg or 40 cm)", "Untuk bayi baru lahir: kerusi menghadap belakang yang boleh digunakan sejak lahir (dari 0 kg atau 40 cm)")),
+    ("🚗", x("Check it fits your car - see below", "Pastikan ia muat dalam kereta anda - lihat di bawah")),
+])}
+<div class="btn-row"><a class="btn" href="{esc(url)}" target="_blank" rel="sponsored nofollow noopener">🛒 {x("Shop car seats on Shopee", "Beli kerusi keselamatan di Shopee")}</a>
+{tip(x("Shopee can't promise every listing meets the law - check the label yourself. Some shop links are affiliate links: we may earn a small commission at no extra cost to you.",
+       "Shopee tidak dapat menjamin setiap penjual mematuhi undang-undang - semak label sendiri. Sesetengah pautan kedai ialah pautan afiliasi: kami mungkin menerima komisen kecil tanpa kos tambahan kepada anda."), x)}</div></section>'''
+
+
+def carseat_fit(x):
+    """Child safety > Car seats: 'Which car seat fits my car?' (4 Dec 2026). Data: site-data/carseat-fit.json, read from MIROS FitSURE
+    charts (ASEAN NCAP). Server-rendered: one table per car x (newborn rear-facing | bigger child forward-facing); app.js carFit() shows one.
+    Back seats only (P1=P3 'sides', P2 middle, P4=P6 third row); the front seat stays in the official chart."""
+    with open(os.path.join(HERE, "site-data", "carseat-fit.json"), encoding="utf-8") as f:
+        D = json.load(f)
+    carriers = set(D["carriers"])
+    yes = f'<td class="fit-y"><span aria-hidden="true">✓</span><span class="sr-only">{x("Fits", "Muat")}</span></td>'
+    no = f'<td class="fit-n"><span aria-hidden="true">✗</span><span class="sr-only">{x("Does not fit", "Tidak muat")}</span></td>'
+    opts, panels = [], []
+    for c in D["cars"]:
+        label = f'{c["name"]} ({c["year"]})'
+        opts.append(f'<option value="{c["id"]}">{esc(label)}</option>')
+        rows = D["fit"][c["id"]]
+        mpv = any(r["P4"] != "o" for r in rows)
+        for mode in ("rwd", "fwd"):
+            rs = sorted((r for r in rows if r["mode"].lower().startswith(mode)),
+                        key=lambda r: (r["P1"] != "Y", r["P2"] != "Y", r["P4"] != "Y"))  # stable: chart order within each group
+            n_fit = sum(r["P1"] == "Y" for r in rs)
+            misfit = [r["seat"] for r in rs if r["P1"] != "Y"]
+            trs = []
+            for r in rs:
+                size = r["mode"].split(" ", 1)[1].replace("-", "–")
+                extra_tag = f' · {x("baby carrier", "jenis bakul")}' if r["seat"] in carriers else ""
+                q = config.SHOP_SEARCH_URL.format(q=quote_plus(r["seat"] + " car seat"))
+                cells = (yes if r["P1"] == "Y" else no) + (yes if r["P2"] == "Y" else no) + ((yes if r["P4"] == "Y" else no) if mpv else "")
+                trs.append(f'<tr><td><a href="{esc(q)}" target="_blank" rel="sponsored nofollow noopener">{esc(r["seat"])}</a>'
+                           f'<span class="fit-size">{size}{extra_tag}</span></td>{cells}</tr>')
+            third = f'<th class="fit-col">{x("3rd row", "Baris ke-3")}</th>' if mpv else ""
+            head = (f'<tr><th>{x("Seat tested", "Kerusi diuji")}</th><th class="fit-col">{x("Back, by the doors", "Belakang, tepi pintu")}</th>'
+                    f'<th class="fit-col">{x("Back, middle", "Belakang, tengah")}</th>{third}</tr>')
+            if misfit:
+                summ = x(f"{n_fit} of {len(rs)} seats fit the back seats by the doors. Doesn't fit: {', '.join(misfit)}.",
+                         f"{n_fit} daripada {len(rs)} kerusi muat di tempat duduk belakang tepi pintu. Tidak muat: {', '.join(misfit)}.")
+            else:
+                summ = x(f"All {len(rs)} seats fit the back seats by the doors.", f"Kesemua {len(rs)} kerusi muat di tempat duduk belakang tepi pintu.")
+            panels.append(
+                f'<div class="fit-panel" data-car="{c["id"]}" data-mode="{mode}" hidden><p class="fit-summ">{esc(summ)}</p>'
+                f'<div class="table-wrap"><table class="fit-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
+                f'<a class="btn ghost" href="{esc(D["chart_base"] + c["chart"])}" target="_blank" rel="noopener">📄 {x("Official MIROS chart", "Carta rasmi MIROS")}: {esc(label)}</a></div>')
+    return f'''<section class="card" id="fits-my-car" data-fit><h2>{x("Which car seat fits my car?", "Kerusi keselamatan mana yang muat dalam kereta saya?")}</h2>
+<p class="small muted">{x("MIROS, Malaysia's road safety research institute, tested which car seats can be fitted properly in popular cars.", "MIROS, institut penyelidikan keselamatan jalan raya Malaysia, menguji kerusi keselamatan mana yang boleh dipasang dengan betul dalam kereta popular.")}
+{tip(x("These are fit tests: can the seat be installed properly in that car. They are not crash-test scores or user reviews. The tested model year is shown - other years of the same car may differ. Car not listed? Try the seat in your car before you pay.",
+       "Ini ujian kesesuaian: sama ada kerusi boleh dipasang dengan betul dalam kereta itu. Ia bukan skor ujian rempuhan atau ulasan pengguna. Tahun model yang diuji ditunjukkan - tahun lain bagi kereta yang sama mungkin berbeza. Kereta anda tiada? Cuba pasang kerusi dalam kereta anda sebelum membayar."), x)}</p>
+<label class="field">{x("Your car", "Kereta anda")}<select class="fit-car"><option value="">{x("Choose your car", "Pilih kereta anda")}</option>{"".join(opts)}</select></label>
+<div class="chips fit-mode" role="group" aria-label="{x("Child", "Anak")}"><button type="button" class="chip-btn" data-mode="rwd" aria-pressed="true">👶 {x("Newborn (rear-facing)", "Bayi baru lahir (menghadap belakang)")}</button>
+<button type="button" class="chip-btn" data-mode="fwd" aria-pressed="false">🧒 {x("Bigger child (forward-facing)", "Anak lebih besar (menghadap hadapan)")}</button></div>
+{"".join(panels)}
+<p class="small muted fit-foot">{x("Back seats only - the safest place for a child. The official chart also shows the front seat.", "Tempat duduk belakang sahaja - tempat paling selamat untuk anak. Carta rasmi juga menunjukkan tempat duduk hadapan.")}
+<a href="https://www.aseancap.org/fitsure" target="_blank" rel="noopener">MIROS FitSURE ↗</a></p></section>'''
+
+
 def sf_tabs(x):
     """Child safety > Car seats, At home and Choking tabs (short one-liners since 3 Dec 2026).
     Sources: JPJ CRS page, KPWKM, NHS baby safety, choking, burns, poisoning."""
@@ -4494,6 +4567,8 @@ def sf_tabs(x):
     ("🚫", "<strong>" + x("Never a rear-facing seat in front of a passenger airbag that is switched on", "Jangan letak kerusi menghadap belakang di hadapan beg udara penumpang yang aktif") + "</strong>"),
 ])}
 <a class="btn ghost" href="https://www.jpj.gov.my/en/child-restraint-system-crs/" target="_blank" rel="noopener">JPJ ↗</a></section>
+{carseat_buy(x)}
+{carseat_fit(x)}
 <aside class="box danger"><h2>{x("Never leave a child alone in a car", "Jangan sekali-kali tinggalkan kanak-kanak seorang diri dalam kereta")}</h2><ul>
 <li>{x("Not directly behind the driver's seat - it's a blind spot", "Jangan letak bayi betul-betul di belakang kerusi pemandu - ia titik buta")}</li>
 <li>{x("Handbag or phone in the back, baby's bag on the front seat - as a reminder", "Beg tangan atau telefon di belakang, beg keperluan bayi di kerusi hadapan - sebagai peringatan")}</li>

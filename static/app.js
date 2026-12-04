@@ -2232,6 +2232,27 @@
     }, 80);
   }
 
+  // ---------- Child safety > "Which car seat fits my car?": pick a car + newborn / bigger child -> show that car's MIROS table.
+  // The tables are built by build.py (carseat_fit); the choice is remembered on this phone.
+  function carFit() {
+    $$("[data-fit]").forEach(function (box) {
+      var sel = $(".fit-car", box), btns = $$(".fit-mode .chip-btn", box), st = get("tm_fit", {});
+      if (!sel) return;
+      if (st.car && $('option[value="' + st.car + '"]', sel)) sel.value = st.car;
+      var mode = st.mode === "fwd" ? "fwd" : "rwd";
+      function show() {
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+        $$(".fit-panel", box).forEach(function (p) {
+          p.hidden = !(p.getAttribute("data-car") === sel.value && p.getAttribute("data-mode") === mode);
+        });
+        set("tm_fit", { car: sel.value, mode: mode });
+      }
+      sel.addEventListener("change", show);
+      btns.forEach(function (b) { b.addEventListener("click", function () { mode = b.getAttribute("data-mode"); show(); }); });
+      show();
+    });
+  }
+
   // ---------- a #link to a fold-out (<details id=...>) opens it
   function openTarget() {
     function go() {
@@ -2255,5 +2276,5 @@
   freshness(); tips(); menu(); dueTool(); homeTabs(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); appWorker();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); appWorker();
 })();
