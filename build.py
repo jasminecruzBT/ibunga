@@ -1627,14 +1627,14 @@ def p_planning(lang):
 <div data-store="tm_plan" data-progress="{x("{n} of {t} done", "{n} daripada {t} selesai")}" data-done="{x("All done - good luck!", "Semua selesai - semoga dipermudahkan!")}"></div>
 {page_head(x, "📝", "t-plan", x("Before pregnancy", "Sebelum hamil"), x("Planning a pregnancy", "Persediaan sebelum hamil"),
            x("What to do in the months before you try for a baby.", "Perkara yang perlu dibuat beberapa bulan sebelum mencuba untuk hamil."))}
-{tabbar(x, "pl", [("check", "✅", "Checklist", "Senarai semak", f"0 / {len(items)}", "before you try", "sebelum mencuba", True),
+{tabbar(x, "pl", [("check", "✅", "Checklist", "Senarai semak", f"0 / {len(items)}", "before trying for a baby", "sebelum mencuba untuk hamil", True),
                     ("test", "🧪", "Test & signs", "Ujian & tanda", x("When to test?", "Bila boleh uji?"), "", "", False),
                     ("help", "💬", "Not pregnant yet?", "Belum hamil?", "LPPKN · KWSP", "", "", False)],
                 prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))}
 <div class="dpanel" role="tabpanel" id="tp-pl-check" aria-labelledby="tb-pl-check" data-group="pl" data-tab="check">
 <div class="bag-progress card"><div class="bp-top"><strong id="bag-progress" aria-live="polite"></strong><button type="button" class="link-btn muted" id="bag-reset" data-confirm="{x("Untick everything on this list?", "Buang semua tanda dalam senarai ini?")}" data-yes="{x("Untick all", "Buang tanda")}">{x("Untick everything", "Buang semua tanda")}</button></div>
 <div class="progress"><span id="bag-bar" style="width:0%"></span></div></div>
-<section class="card"><h2><span aria-hidden="true">✅</span> {x("Before you try", "Sebelum mencuba")}</h2><ul class="checklist">{lis}</ul></section>
+<section class="card"><h2><span aria-hidden="true">✅</span> {x("Before trying for a baby", "Sebelum mencuba untuk hamil")}</h2><ul class="checklist">{lis}</ul></section>
 <div class="tool-row">
   <a class="tool-card t-fert" href="fertility.html"><span class="tool-ico" aria-hidden="true">🌸</span><span><strong>{x("Fertile days", "Hari subur")}</strong><span class="muted">{x("Find your best days to try", "Cari hari terbaik untuk mencuba")}</span></span></a>
   <a class="tool-card t-deliv" href="delivery-cost.html"><span class="tool-ico" aria-hidden="true">🏥</span><span><strong>{x("Delivery cost", "Kos bersalin")}</strong><span class="muted">{x("Budget for the birth", "Bajet untuk bersalin")}</span></span></a>
