@@ -473,6 +473,7 @@ JS_STR["ms"].update({
 JS_STR["en"].update({
     "hmTri1": "First trimester", "hmTri2": "Second trimester", "hmTri3": "Third trimester",
     "hmWeek": "Week {w}", "hmPlusDays": "+ {d} days", "hmDo": "One thing to do this week", "hmChange": "Change date",
+    "hmNew": "I'm new here - start over", "hmNewAsk": "Start over? The saved due date ({d}) will be removed from this phone.",
     "hmModeDue": "Don't know your due date? Use your last period instead", "hmModeLmp": "Know your due date? Use it instead",
     "hmBag": "Hospital bag", "hmChecks": "Check-up dates", "hmKicks": "Kick counter", "hmKlinik": "My klinik", "hmKlinikAdd": "Save your klinik's number",
     "hmUp": "Coming up for you", "hmNow": "Now", "hmUpAll": "All dates",
@@ -487,6 +488,7 @@ JS_STR["en"].update({
 JS_STR["ms"].update({
     "hmTri1": "Trimester pertama", "hmTri2": "Trimester kedua", "hmTri3": "Trimester ketiga",
     "hmWeek": "Minggu {w}", "hmPlusDays": "+ {d} hari", "hmDo": "Satu perkara untuk minggu ini", "hmChange": "Tukar tarikh",
+    "hmNew": "Saya baru di sini - mula dari awal", "hmNewAsk": "Mula dari awal? Tarikh jangka bersalin yang disimpan ({d}) akan dipadam dari telefon ini.",
     "hmModeDue": "Tak tahu tarikh jangkaan? Guna haid terakhir", "hmModeLmp": "Tahu tarikh jangkaan? Guna tarikh itu",
     "hmBag": "Beg hospital", "hmChecks": "Tarikh pemeriksaan", "hmKicks": "Pengira tendangan", "hmKlinik": "Klinik saya", "hmKlinikAdd": "Simpan nombor klinik",
     "hmUp": "Akan datang untuk anda", "hmNow": "Sekarang", "hmUpAll": "Semua tarikh",

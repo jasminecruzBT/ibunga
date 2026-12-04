@@ -498,7 +498,8 @@
         '<div class="hm-t-bar" role="progressbar" aria-label="' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
         '<p class="hm-t-small">' + esc(fill(S.wcBar, { w: Math.min(w, 40) })) + " · " + esc(fill(left ? S.daysToGo : S.dueToday, { n: left, date: fmt(due) })) + "</p>" +
         (info[4] ? '<div class="hm-t-do"><b>' + esc(S.hmDo) + "</b>" + esc(info[4]) + "</div>" : "") +
-        '<div class="hm-t-acts"><a class="hm-t-btn" href="' + link[0] + '">' + esc(link[1]) + ' →</a><button type="button" class="hm-t-btn o" id="hm-change">' + esc(S.hmChange) + "</button></div></div>";
+        '<div class="hm-t-acts"><a class="hm-t-btn" href="' + link[0] + '">' + esc(link[1]) + ' →</a><button type="button" class="hm-t-btn o" id="hm-change">' + esc(S.hmChange) + "</button></div>" +
+        '<button type="button" class="hm-t-new" id="hm-new">👋 ' + esc(S.hmNew) + "</button></div>";
       // shortcuts: what she has saved on this phone
       var bag = get("tm_bag", {}), packed = Object.keys(bag).filter(function (k) { return bag[k]; }).length, kl = get("tm_klinik", null);
       var chips = '<a class="hm-chip" href="hospital-bag.html">👜 ' + esc(S.hmBag) + (TM.bagTotal ? " <small>" + Math.min(packed, TM.bagTotal) + "/" + TM.bagTotal + "</small>" : "") + "</a>" +
@@ -532,6 +533,12 @@
       $("#hm-change").addEventListener("click", function () {
         if (hero) { hero.hidden = false; hero.scrollIntoView({ block: "start" }); }
         var inp = $("#due-input"); if (inp) inp.focus();
+      });
+      // someone new on this phone (or a new pregnancy): forget the saved due date and show the welcome screen again
+      $("#hm-new").addEventListener("click", function () {
+        if (!window.confirm(fill(S.hmNewAsk, { d: fmt(due) }))) return;
+        try { localStorage.removeItem("tm_due"); localStorage.removeItem("tm_stage"); } catch (e) { /* private mode */ }
+        window.scrollTo(0, 0); location.reload();
       });
       homeWeeks(w);
       if (fromClick) wrap.scrollIntoView({ block: "start" });
