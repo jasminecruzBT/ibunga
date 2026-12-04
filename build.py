@@ -468,6 +468,37 @@ JS_STR["ms"].update({
     "shopClear": "Tunjuk semua barang", "shopHint": "Cari kedai bernama “{q}” ({n})", "shopNeedState": "Untuk cari ikut nama kedai, pilih negeri dahulu.",
 })
 
+# Home page redesign (4 Dec 2026, owner picked 1-6 + a-c from research/home-ui-proposal-2026-12-04.html):
+# Today card, shortcuts, coming-up reminders, myth-or-fact card, latest forum questions
+JS_STR["en"].update({
+    "hmTri1": "First trimester", "hmTri2": "Second trimester", "hmTri3": "Third trimester",
+    "hmWeek": "Week {w}", "hmPlusDays": "+ {d} days", "hmDo": "One thing to do this week", "hmChange": "Change date",
+    "hmModeDue": "Don't know your due date? Use your last period instead", "hmModeLmp": "Know your due date? Use it instead",
+    "hmBag": "Hospital bag", "hmChecks": "Check-up dates", "hmKicks": "Kick counter", "hmKlinik": "My klinik", "hmKlinikAdd": "Save your klinik's number",
+    "hmUp": "Coming up for you", "hmNow": "Now", "hmUpAll": "All your check-up dates",
+    "hmNPantang": "Plan your pantang", "hmNPantangS": "Compare confinement centre and nanny costs.",
+    "hmNBag": "Pack your hospital bag", "hmNBagS": "Pack it by about 36 weeks.",
+    "hmNCar": "Get the infant car seat fitted", "hmNCarS": "Fit it before the birth - it's required by law.",
+    "hmNNames": "Shortlist baby names", "hmNNamesS": "Names from every Malaysian community.",
+    "hmMythTap": "Tap your answer", "hmMyth": "Myth", "hmFact": "Fact",
+    "hmRight": "Right - it's a myth.", "hmWrong": "Actually, it's a myth.", "hmCare": "It's not that simple.",
+    "hmRead": "Read what doctors say", "hmAnother": "Another one",
+})
+JS_STR["ms"].update({
+    "hmTri1": "Trimester pertama", "hmTri2": "Trimester kedua", "hmTri3": "Trimester ketiga",
+    "hmWeek": "Minggu {w}", "hmPlusDays": "+ {d} hari", "hmDo": "Satu perkara untuk minggu ini", "hmChange": "Tukar tarikh",
+    "hmModeDue": "Tak tahu tarikh jangkaan? Guna haid terakhir", "hmModeLmp": "Tahu tarikh jangkaan? Guna tarikh itu",
+    "hmBag": "Beg hospital", "hmChecks": "Tarikh pemeriksaan", "hmKicks": "Pengira tendangan", "hmKlinik": "Klinik saya", "hmKlinikAdd": "Simpan nombor klinik",
+    "hmUp": "Akan datang untuk anda", "hmNow": "Sekarang", "hmUpAll": "Semua tarikh pemeriksaan anda",
+    "hmNPantang": "Rancang pantang anda", "hmNPantangS": "Banding kos pusat berpantang dan pengasuh.",
+    "hmNBag": "Kemas beg hospital", "hmNBagS": "Siapkan sebelum kira-kira 36 minggu.",
+    "hmNCar": "Pasang kerusi keselamatan bayi", "hmNCarS": "Pasang sebelum bersalin - ia diwajibkan oleh undang-undang.",
+    "hmNNames": "Senarai pendek nama bayi", "hmNNamesS": "Nama daripada pelbagai kaum di Malaysia.",
+    "hmMythTap": "Pilih jawapan anda", "hmMyth": "Mitos", "hmFact": "Fakta",
+    "hmRight": "Betul - itu mitos.", "hmWrong": "Sebenarnya, itu mitos.", "hmCare": "Tidak semudah itu.",
+    "hmRead": "Baca kata doktor", "hmAnother": "Satu lagi",
+})
+
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)
 # Keywords work in both languages. A keyword starting with "=" must match a whole word
 # (so "hi" doesn't match "which"); others match the start of a word or a phrase.
@@ -2904,9 +2935,14 @@ def p_klinik(lang):
                body)
 
 
+_PETUA_CAPTURE = None  # home_myths() sets this to a list to collect every page's myth rows
+
+
 def petua_items(x, S, rows):
     """<li>s for a 'petua' list: each common belief, a verdict chip, why (plain words) and its own source links.
     S = {key: (label, url)}; rows = [(icon, verdict, title, why, [source keys])]; verdict = no / care / info / yes."""
+    if _PETUA_CAPTURE is not None:
+        _PETUA_CAPTURE.extend(rows)
     chip = {"no": x("✗ Not advised", "✗ Tidak digalakkan"), "care": x("⚠ With care", "⚠ Dengan berhati-hati"),
             "info": x("ℹ The facts", "ℹ Faktanya"), "yes": x("✓ Do this", "✓ Lakukan")}
     def srcs(keys):
@@ -4539,6 +4575,17 @@ def carseat_fit(x):
                 f'<div class="fit-panel" data-car="{c["id"]}" data-mode="{mode}" hidden><p class="fit-summ">{esc(summ)}</p>'
                 f'<div class="table-wrap"><table class="fit-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
                 f'<a class="btn ghost" href="{esc(D["chart_base"] + c["chart"])}" target="_blank" rel="noopener">📄 {x("Official MIROS chart", "Carta rasmi MIROS")}: {esc(label)}</a></div>')
+    # 'My car isn't listed' (4 Dec 2026, owner asked for Bezza and X50 - MIROS has not fit-tested them; only 7 cars so far)
+    opts.append(f'<option value="other">{x("My car isn&#x27;t listed (e.g. Bezza, X50)", "Kereta saya tiada dalam senarai (cth. Bezza, X50)")}</option>')
+    panels.append(
+        f'<div class="fit-panel" data-car="other" data-mode="any" hidden><p class="fit-summ">{x("MIROS hasn&#x27;t tested your car yet. Before you buy:", "MIROS belum menguji kereta anda. Sebelum membeli:")}</p>'
+        + ico_list([
+            ("📖", x("Check your car's manual for which back seats have ISOFIX points - two metal bars in the gap between the seat cushion and the backrest",
+                     "Semak manual kereta anda: tempat duduk belakang mana yang ada titik ISOFIX - dua palang besi di celah antara kusyen dan sandaran kerusi")),
+            ("🛍️", x("Ask the shop to let you try the seat in your car before you pay", "Minta kedai benarkan anda cuba pasang kerusi dalam kereta anda sebelum membayar")),
+            ("🔎", x("MIROS is still adding cars - check their list now and then", "MIROS masih menambah kereta - semak senarai mereka dari semasa ke semasa")
+                   + ' <a href="https://www.aseancap.org/fitsure" target="_blank" rel="noopener">MIROS FitSURE ↗</a>'),
+        ]) + "</div>")
     return f'''<section class="card" id="fits-my-car" data-fit><h2>{x("Which car seat fits my car?", "Kerusi keselamatan mana yang muat dalam kereta saya?")}</h2>
 <p class="small muted">{x("MIROS, Malaysia's road safety research institute, tested which car seats can be fitted properly in popular cars.", "MIROS, institut penyelidikan keselamatan jalan raya Malaysia, menguji kerusi keselamatan mana yang boleh dipasang dengan betul dalam kereta popular.")}
 {tip(x("These are fit tests: can the seat be installed properly in that car. They are not crash-test scores or user reviews. The tested model year is shown - other years of the same car may differ. Car not listed? Try the seat in your car before you pay.",

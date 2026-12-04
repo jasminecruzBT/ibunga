@@ -2243,8 +2243,10 @@
       function show() {
         btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
         $$(".fit-panel", box).forEach(function (p) {
-          p.hidden = !(p.getAttribute("data-car") === sel.value && p.getAttribute("data-mode") === mode);
+          var pm = p.getAttribute("data-mode");
+          p.hidden = !(p.getAttribute("data-car") === sel.value && (pm === mode || pm === "any"));
         });
+        $$(".fit-mode, .fit-foot", box).forEach(function (el) { el.hidden = sel.value === "other"; });  // no tables for an untested car
         set("tm_fit", { car: sel.value, mode: mode });
       }
       sel.addEventListener("change", show);
