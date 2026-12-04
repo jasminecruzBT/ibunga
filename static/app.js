@@ -2384,12 +2384,27 @@
           var pm = p.getAttribute("data-mode");
           p.hidden = !(p.getAttribute("data-car") === sel.value && (pm === mode || pm === "any"));
         });
-        $$(".fit-mode, .fit-foot", box).forEach(function (el) { el.hidden = sel.value === "other"; });  // no tables for an untested car
+        var any = !!$('.fit-panel[data-car="' + sel.value + '"][data-mode="any"]', box);  // untested car / Bezza: no tables
+        $$(".fit-mode, .fit-foot", box).forEach(function (el) { el.hidden = any; });
         set("tm_fit", { car: sel.value, mode: mode });
       }
       sel.addEventListener("change", show);
       btns.forEach(function (b) { b.addEventListener("click", function () { mode = b.getAttribute("data-mode"); show(); }); });
       show();
+    });
+  }
+
+  // ---------- "Car seats sold in Malaysia": All seats / From birth filter
+  function carSeatList() {
+    $$("[data-cs]").forEach(function (box) {
+      var btns = $$(".cs-filter .chip-btn", box);
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var f = b.getAttribute("data-f");
+          btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+          $$("tbody tr", box).forEach(function (tr) { tr.hidden = f === "birth" && tr.getAttribute("data-birth") !== "1"; });
+        });
+      });
     });
   }
 
@@ -2435,5 +2450,5 @@
   freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); bottomBar(); stageFromHash(); appWorker();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); carSeatList(); bottomBar(); stageFromHash(); appWorker();
 })();

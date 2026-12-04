@@ -4701,35 +4701,99 @@ def carseat_buy(x):
        "Shopee tidak dapat menjamin setiap penjual mematuhi undang-undang - semak label sendiri. Sesetengah pautan kedai ialah pautan afiliasi: kami mungkin menerima komisen kecil tanpa kos tambahan kepada anda."), x)}</div></section>'''
 
 
+def _seat_key(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def carseat_price_list():
+    """site-data/carseat-prices.json (official Malaysian stores, checked on a date) -> {seat key: seat dict}, checked date"""
+    p = os.path.join(HERE, "site-data", "carseat-prices.json")
+    if not os.path.exists(p):
+        return {}, ""
+    with open(p, encoding="utf-8") as f:
+        P = json.load(f)
+    out = {}
+    for s in P["seats"]:
+        if s.get("price_rm"):
+            out[_seat_key(s["brand"] + " " + s["model"])] = s
+            for a in s.get("aka", []):
+                out[_seat_key(a)] = s
+    return out, P.get("checked", "")
+
+
 def carseat_fit(x):
-    """Child safety > Car seats: 'Which car seat fits my car?' (4 Dec 2026). Data: site-data/carseat-fit.json, read from MIROS FitSURE
-    charts (ASEAN NCAP). Server-rendered: one table per car x (newborn rear-facing | bigger child forward-facing); app.js carFit() shows one.
-    Back seats only (P1=P3 'sides', P2 middle, P4=P6 third row); the front seat stays in the official chart."""
+    """Child safety > Car seats: 'Which car seat fits my car?' (4 Dec 2026). Two official sources, both run by MIROS:
+    - site-data/carseat-fit.json: MIROS FitSURE fit charts (7 cars, 20 seats sold in Malaysia)
+    - site-data/carseat-ncap.json: the 'CRS installation assessment' table in each car's ASEAN NCAP crash-test report (17 more cars,
+      9-11 seats each; owner asked for Myvi 2022, Ativa and other common cars). Myvi 2022 = the 2017 Myvi's FitSURE results + a note.
+    Server-rendered: one table per car x (newborn rear-facing | bigger child forward-facing); app.js carFit() shows one. Back seats only.
+    Seats are listed cheapest first where an official Malaysian price is known (site-data/carseat-prices.json), the rest after."""
     with open(os.path.join(HERE, "site-data", "carseat-fit.json"), encoding="utf-8") as f:
         D = json.load(f)
+    with open(os.path.join(HERE, "site-data", "carseat-ncap.json"), encoding="utf-8") as f:
+        N = json.load(f)
+    prices, checked = carseat_price_list()
     carriers = set(D["carriers"])
-    yes = f'<td class="fit-y"><span aria-hidden="true">✓</span><span class="sr-only">{x("Fits", "Muat")}</span></td>'
-    no = f'<td class="fit-n"><span aria-hidden="true">✗</span><span class="sr-only">{x("Does not fit", "Tidak muat")}</span></td>'
-    opts, panels = [], []
+    cell = {
+        "Y": f'<td class="fit-y"><span aria-hidden="true">✓</span><span class="sr-only">{x("Fits", "Muat")}</span></td>',
+        "H": f'<td class="fit-y fit-h"><span aria-hidden="true">✓</span><small>{x("one side", "satu sisi")}</small><span class="sr-only">{x("Fits on one side only", "Muat pada satu sisi sahaja")}</span></td>',
+        "X": f'<td class="fit-n"><span aria-hidden="true">✗</span><span class="sr-only">{x("Does not fit", "Tidak muat")}</span></td>',
+        "N": f'<td class="fit-na"><span aria-hidden="true">–</span><span class="sr-only">{x("Not allowed here", "Tidak dibenarkan di sini")}</span></td>',
+        "o": f'<td class="fit-na"><span aria-hidden="true"></span><span class="sr-only">{x("No seat here", "Tiada tempat duduk")}</span></td>',
+    }
+    # every car as (brand, id, label, rows, source); rows: seat, mode rwd|fwd, size, sides, middle, third, carrier, pick
+    cars = []
     for c in D["cars"]:
-        label = f'{c["name"]} ({c["year"]})'
-        opts.append(f'<option value="{c["id"]}">{esc(label)}</option>')
-        rows = D["fit"][c["id"]]
-        mpv = any(r["P4"] != "o" for r in rows)
+        rows = [{"seat": r["seat"], "mode": "rwd" if r["mode"].lower().startswith("rwd") else "fwd",
+                 "size": r["mode"].split(" ", 1)[1].replace("-", "–"), "sides": r["P1"], "middle": r["P2"], "third": r["P4"],
+                 "carrier": r["seat"] in carriers, "pick": False} for r in D["fit"][c["id"]]]
+        src = {"kind": "fitsure", "url": D["chart_base"] + c["chart"]}
+        cars.append((c["name"].split()[0], c["id"], f'{c["name"]} ({c["year"]})', rows, src))
+        if c["id"] == "myvi":  # owner asked for the Myvi 2022 - same car (facelift), not tested on its own
+            cars.append(("Perodua", "myvi22", "Perodua Myvi (2022)", rows, dict(src, note=x(
+                "MIROS tested the 2017 Myvi. The Myvi sold since 2022 is an update of the same car, so these are the closest results - try the seat in your car before you pay.",
+                "MIROS menguji Myvi 2017. Myvi yang dijual sejak 2022 ialah versi baharu kereta yang sama, jadi ini keputusan paling hampir - cuba pasang kerusi dalam kereta anda sebelum membayar."))))
+    for c in N["cars"]:
+        rows = [dict(r, size="") for r in c["rows"]]
+        src = {"kind": "ncap", "url": N["report_base"] + c["pdf"], "year": c["year"], "stars": c["stars"]}
+        cars.append((c["brand"], c["id"], f'{c["name"]} ({c["year"]})', rows, src))
+    bz = N["bezza"]  # 2016 crash test (older rules): no seat installation check - its own panel below
+    cars.append(("Perodua", "bezza", f'{bz["name"]} ({bz["year"]})', None, {"kind": "bezza"}))
+    cars.sort(key=lambda c: (c[0], c[2]))
+
+    opts, panels, brand = [], [], None
+    for b, cid, label, rows, src in cars:
+        if b != brand:
+            if brand:
+                opts.append("</optgroup>")
+            opts.append(f'<optgroup label="{esc(b)}">')
+            brand = b
+        opts.append(f'<option value="{cid}">{esc(label)}</option>')
+        if rows is None:
+            continue
+        third_col = any(r["third"] not in ("o", "", None) for r in rows)
         for mode in ("rwd", "fwd"):
-            rs = sorted((r for r in rows if r["mode"].lower().startswith(mode)),
-                        key=lambda r: (r["P1"] != "Y", r["P2"] != "Y", r["P4"] != "Y"))  # stable: chart order within each group
-            n_fit = sum(r["P1"] == "Y" for r in rs)
-            misfit = [r["seat"] for r in rs if r["P1"] != "Y"]
+            rs = [r for r in rows if r["mode"] == mode]
+            if not rs:
+                continue
+            # cheapest first where an official Malaysian price is known; the rest keep the source's order
+            rs = sorted(rs, key=lambda r: (prices.get(_seat_key(r["seat"]), {}).get("price_rm") or 10 ** 9))
+            n_fit = sum(r["sides"] in ("Y", "H") for r in rs)
+            misfit = [r["seat"] for r in rs if r["sides"] not in ("Y", "H")]
             trs = []
             for r in rs:
-                size = r["mode"].split(" ", 1)[1].replace("-", "–")
-                extra_tag = f' · {x("baby carrier", "jenis bakul")}' if r["seat"] in carriers else ""
+                p = prices.get(_seat_key(r["seat"]))
+                tags = [r["size"]] if r["size"] else []
+                if r["carrier"]:
+                    tags.append(x("baby carrier", "jenis bakul"))
+                if r["pick"]:
+                    tags.append(x("car maker's pick", "pilihan pembuat kereta"))
                 q = config.SHOP_SEARCH_URL.format(q=quote_plus(r["seat"] + " car seat"))
-                cells = (yes if r["P1"] == "Y" else no) + (yes if r["P2"] == "Y" else no) + ((yes if r["P4"] == "Y" else no) if mpv else "")
-                trs.append(f'<tr><td><a href="{esc(q)}" target="_blank" rel="sponsored nofollow noopener">{esc(r["seat"])}</a>'
-                           f'<span class="fit-size">{size}{extra_tag}</span></td>{cells}</tr>')
-            third = f'<th class="fit-col">{x("3rd row", "Baris ke-3")}</th>' if mpv else ""
+                price = f'<span class="fit-price">RM{p["price_rm"]:,.0f}</span>' if p else ""
+                cells = cell[r["sides"]] + cell[r["middle"]] + (cell[r["third"]] if third_col else "")
+                trs.append(f'<tr><td><a href="{esc(q)}" target="_blank" rel="sponsored nofollow noopener">{esc(r["seat"])}</a>{price}'
+                           + (f'<span class="fit-size">{esc(" · ".join(tags))}</span>' if tags else "") + f'</td>{cells}</tr>')
+            third = f'<th class="fit-col">{x("3rd row", "Baris ke-3")}</th>' if third_col else ""
             head = (f'<tr><th>{x("Seat tested", "Kerusi diuji")}</th><th class="fit-col">{x("Back, by the doors", "Belakang, tepi pintu")}</th>'
                     f'<th class="fit-col">{x("Back, middle", "Belakang, tengah")}</th>{third}</tr>')
             if misfit:
@@ -4737,31 +4801,100 @@ def carseat_fit(x):
                          f"{n_fit} daripada {len(rs)} kerusi muat di tempat duduk belakang tepi pintu. Tidak muat: {', '.join(misfit)}.")
             else:
                 summ = x(f"All {len(rs)} seats fit the back seats by the doors.", f"Kesemua {len(rs)} kerusi muat di tempat duduk belakang tepi pintu.")
+            one = [r["seat"] for r in rs if r["sides"] == "H"]
+            if one:
+                summ += x(f" Only on one side: {', '.join(one)}.", f" Satu sisi sahaja: {', '.join(one)}.")
+            if src["kind"] == "ncap":
+                about = x(f"From the official crash test of this car ({src['year']}, {src['stars']}★): the testers fitted each seat in each place.",
+                          f"Daripada ujian rempuhan rasmi kereta ini ({src['year']}, {src['stars']}★): penguji memasang setiap kerusi di setiap tempat duduk.")
+                btn = f'📄 {x("Official ASEAN NCAP report", "Laporan rasmi ASEAN NCAP")}: {esc(label)}'
+            else:
+                about = ""
+                btn = f'📄 {x("Official MIROS chart", "Carta rasmi MIROS")}: {esc(label)}'
+            used = {r["sides"] for r in rs} | {r["middle"] for r in rs} | ({r["third"] for r in rs} if third_col else set())
+            legend = [x("✓ fits", "✓ muat"), x("✗ doesn't fit", "✗ tidak muat")]
+            if "H" in used:
+                legend.append(x("✓ one side = fits on only one of the two side seats", "✓ satu sisi = muat di satu tempat duduk tepi sahaja"))
+            if "N" in used:
+                legend.append(x("– not allowed there (e.g. no ISOFIX in the middle)", "– tidak dibenarkan di situ (cth. tiada ISOFIX di tengah)"))
+            note = f'<p class="fit-note">{esc(src["note"])}</p>' if src.get("note") else ""
             panels.append(
-                f'<div class="fit-panel" data-car="{c["id"]}" data-mode="{mode}" hidden><p class="fit-summ">{esc(summ)}</p>'
-                f'<div class="table-wrap"><table class="fit-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
-                f'<a class="btn ghost" href="{esc(D["chart_base"] + c["chart"])}" target="_blank" rel="noopener">📄 {x("Official MIROS chart", "Carta rasmi MIROS")}: {esc(label)}</a></div>')
-    # 'My car isn't listed' (4 Dec 2026, owner asked for Bezza and X50 - MIROS has not fit-tested them; only 7 cars so far)
-    opts.append(f'<option value="other">{x("My car isn&#x27;t listed (e.g. Bezza, X50)", "Kereta saya tiada dalam senarai (cth. Bezza, X50)")}</option>')
+                f'<div class="fit-panel" data-car="{cid}" data-mode="{mode}" hidden>{note}<p class="fit-summ">{esc(summ)}</p>'
+                + (f'<p class="small muted fit-about">{esc(about)}</p>' if about else "")
+                + f'<div class="table-wrap"><table class="fit-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
+                f'<p class="small muted fit-legend">{esc(" · ".join(legend))}</p>'
+                f'<a class="btn ghost" href="{esc(src["url"])}" target="_blank" rel="noopener">{btn}</a></div>')
+    opts.append("</optgroup>")
+    tips = [
+        ("📖", x("Check your car's manual for which back seats have ISOFIX points - two metal bars in the gap between the seat cushion and the backrest",
+                 "Semak manual kereta anda: tempat duduk belakang mana yang ada titik ISOFIX - dua palang besi di celah antara kusyen dan sandaran kerusi")),
+        ("🛍️", x("Ask the shop to let you try the seat in your car before you pay", "Minta kedai benarkan anda cuba pasang kerusi dalam kereta anda sebelum membayar")),
+        ("🔎", x("MIROS is still adding cars - check their list now and then", "MIROS masih menambah kereta - semak senarai mereka dari semasa ke semasa")
+               + ' <a href="https://www.aseancap.org/fitsure" target="_blank" rel="noopener">MIROS FitSURE ↗</a>'),
+    ]
+    # Bezza: its 2016 crash test (older rules) has no seat installation check - say what it does show
     panels.append(
-        f'<div class="fit-panel" data-car="other" data-mode="any" hidden><p class="fit-summ">{x("MIROS hasn&#x27;t tested your car yet. Before you buy:", "MIROS belum menguji kereta anda. Sebelum membeli:")}</p>'
-        + ico_list([
-            ("📖", x("Check your car's manual for which back seats have ISOFIX points - two metal bars in the gap between the seat cushion and the backrest",
-                     "Semak manual kereta anda: tempat duduk belakang mana yang ada titik ISOFIX - dua palang besi di celah antara kusyen dan sandaran kerusi")),
-            ("🛍️", x("Ask the shop to let you try the seat in your car before you pay", "Minta kedai benarkan anda cuba pasang kerusi dalam kereta anda sebelum membayar")),
-            ("🔎", x("MIROS is still adding cars - check their list now and then", "MIROS masih menambah kereta - semak senarai mereka dari semasa ke semasa")
-                   + ' <a href="https://www.aseancap.org/fitsure" target="_blank" rel="noopener">MIROS FitSURE ↗</a>'),
-        ]) + "</div>")
+        f'<div class="fit-panel" data-car="bezza" data-mode="any" hidden><p class="fit-summ">{x("No seat installation check for the Bezza yet.", "Belum ada semakan pemasangan kerusi untuk Bezza.")}</p>'
+        f'<p>{x("Its 2016 crash test (5★) fixed two Britax seats with ISOFIX in the back: the Baby-Safe Plus baby carrier on an ISOFIX base, and the Duo Plus. Other seats weren&#x27;t checked. Before you buy:", "Ujian rempuhan 2016 (5★) memasang dua kerusi Britax dengan ISOFIX di belakang: bakul bayi Baby-Safe Plus pada tapak ISOFIX, dan Duo Plus. Kerusi lain tidak disemak. Sebelum membeli:")}</p>'
+        + ico_list(tips[:2]) + f'<a class="btn ghost" href="{esc(N["report_base"] + bz["pdf"])}" target="_blank" rel="noopener">📄 {x("Official ASEAN NCAP report", "Laporan rasmi ASEAN NCAP")}: {esc(bz["name"])} ({bz["year"]})</a></div>')
+    # 'My car isn't listed' (MIROS / ASEAN NCAP haven't tested it)
+    opts.append(f'<option value="other">{x("My car isn&#x27;t listed (e.g. Proton X70)", "Kereta saya tiada dalam senarai (cth. Proton X70)")}</option>')
+    panels.append(
+        f'<div class="fit-panel" data-car="other" data-mode="any" hidden><p class="fit-summ">{x("Your car hasn&#x27;t been tested yet. Before you buy:", "Kereta anda belum diuji. Sebelum membeli:")}</p>'
+        + ico_list(tips) + "</div>")
+    price_note = (f' {x(f"Prices: official Malaysian stores, checked {checked} - they change, so check before you buy.", f"Harga: kedai rasmi di Malaysia, disemak {checked} - harga berubah, jadi semak sebelum membeli.")}'
+                  if checked else "")
     return f'''<section class="card" id="fits-my-car" data-fit><h2>{x("Which car seat fits my car?", "Kerusi keselamatan mana yang muat dalam kereta saya?")}</h2>
-<p class="small muted">{x("MIROS, Malaysia's road safety research institute, tested which car seats can be fitted properly in popular cars.", "MIROS, institut penyelidikan keselamatan jalan raya Malaysia, menguji kerusi keselamatan mana yang boleh dipasang dengan betul dalam kereta popular.")}
-{tip(x("These are fit tests: can the seat be installed properly in that car. They are not crash-test scores or user reviews. The tested model year is shown - other years of the same car may differ. Car not listed? Try the seat in your car before you pay.",
-       "Ini ujian kesesuaian: sama ada kerusi boleh dipasang dengan betul dalam kereta itu. Ia bukan skor ujian rempuhan atau ulasan pengguna. Tahun model yang diuji ditunjukkan - tahun lain bagi kereta yang sama mungkin berbeza. Kereta anda tiada? Cuba pasang kerusi dalam kereta anda sebelum membayar."), x)}</p>
+<p class="small muted">{x(f"{len(cars)} popular cars. MIROS, Malaysia's road safety research institute, checked which car seats can be fitted properly - in its FitSURE tests and in each car's official crash test (ASEAN NCAP). Cheapest seats first.",
+                         f"{len(cars)} kereta popular. MIROS, institut penyelidikan keselamatan jalan raya Malaysia, menyemak kerusi keselamatan mana yang boleh dipasang dengan betul - dalam ujian FitSURE dan dalam ujian rempuhan rasmi setiap kereta (ASEAN NCAP). Kerusi termurah dahulu.")}
+{tip(x("These are fit checks: can the seat be installed properly in that car. They are not crash-test scores for the seats or user reviews. The tested model year is shown - other years of the same car may differ. Seats from the crash tests are often European models; not all are sold here. Car not listed? Try the seat in your car before you pay." + price_note,
+       "Ini semakan kesesuaian: sama ada kerusi boleh dipasang dengan betul dalam kereta itu. Ia bukan skor ujian rempuhan kerusi atau ulasan pengguna. Tahun model yang diuji ditunjukkan - tahun lain bagi kereta yang sama mungkin berbeza. Kerusi dalam ujian rempuhan kebanyakannya model Eropah; tidak semua dijual di sini. Kereta anda tiada? Cuba pasang kerusi dalam kereta anda sebelum membayar." + price_note), x)}</p>
 <label class="field">{x("Your car", "Kereta anda")}<select class="fit-car"><option value="">{x("Choose your car", "Pilih kereta anda")}</option>{"".join(opts)}</select></label>
 <div class="chips fit-mode" role="group" aria-label="{x("Child", "Anak")}"><button type="button" class="chip-btn" data-mode="rwd" aria-pressed="true">👶 {x("Newborn (rear-facing)", "Bayi baru lahir (menghadap belakang)")}</button>
 <button type="button" class="chip-btn" data-mode="fwd" aria-pressed="false">🧒 {x("Bigger child (forward-facing)", "Anak lebih besar (menghadap hadapan)")}</button></div>
 {"".join(panels)}
-<p class="small muted fit-foot">{x("Back seats only - the safest place for a child. The official chart also shows the front seat.", "Tempat duduk belakang sahaja - tempat paling selamat untuk anak. Carta rasmi juga menunjukkan tempat duduk hadapan.")}
+<p class="small muted fit-foot">{x("Back seats only - the safest place for a child. The official chart or report also shows the front seat.", "Tempat duduk belakang sahaja - tempat paling selamat untuk anak. Carta atau laporan rasmi juga menunjukkan tempat duduk hadapan.")}
 <a href="https://www.aseancap.org/fitsure" target="_blank" rel="noopener">MIROS FitSURE ↗</a></p></section>'''
+
+
+def carseat_shop_list(x):
+    """Child safety > Car seats: 'Car seats sold in Malaysia, cheapest first' (owner, 4 Dec 2026: more brands, ordered by price).
+    Data: site-data/carseat-prices.json - prices from official Malaysian stores / distributors on the date shown."""
+    p = os.path.join(HERE, "site-data", "carseat-prices.json")
+    if not os.path.exists(p):
+        return ""
+    with open(p, encoding="utf-8") as f:
+        P = json.load(f)
+    seats = sorted((s for s in P["seats"] if s.get("price_rm")), key=lambda s: s["price_rm"])
+    TYPE = {"infant carrier": x("Baby carrier", "Bakul bayi"), "convertible": x("Convertible", "Boleh tukar arah"),
+            "all-in-one": x("All-in-one", "Semua peringkat"), "booster": x("Booster", "Booster")}
+    rows = []
+    for s in seats:
+        bits = [TYPE.get(s.get("type", ""), "")]
+        if s.get("from_birth"):
+            bits.append(x("from birth", "sejak lahir"))
+        if s.get("size_range"):
+            bits.append(s["size_range"])
+        feats = []
+        if s.get("standard") in ("R129", "R44"):
+            feats.append(s["standard"])
+        if s.get("isofix"):
+            feats.append("ISOFIX")
+        if s.get("rotates_360"):
+            feats.append(x("turns 360°", "pusing 360°"))
+        sale = (f' <span class="cs-sale">{x("now", "kini")} RM{s["sale_rm"]:,.0f}</span>' if s.get("sale_rm") and s["sale_rm"] < s["price_rm"] else "")
+        rows.append(f'<tr data-birth="{1 if s.get("from_birth") else 0}"><td><a href="{esc(s["source_url"])}" target="_blank" rel="noopener">{esc(s["brand"] + " " + s["model"])}</a>'
+                    f'<span class="fit-size">{esc(" · ".join(b for b in bits if b))}</span></td>'
+                    f'<td class="cs-feat">{esc(" · ".join(feats))}</td><td class="cs-price">RM{s["price_rm"]:,.0f}{sale}</td></tr>')
+    return f'''<section class="card" id="car-seat-prices" data-cs><h2>{x("Car seats sold in Malaysia, cheapest first", "Kerusi keselamatan yang dijual di Malaysia, termurah dahulu")}</h2>
+<p class="small muted">{x(f"{len(seats)} seats from {len({s['brand'] for s in seats})} brands, at the price on the official Malaysian store or distributor, checked {P['checked']}. Prices change - check before you buy.",
+                         f"{len(seats)} kerusi daripada {len({s['brand'] for s in seats})} jenama, pada harga di kedai rasmi atau pengedar di Malaysia, disemak {P['checked']}. Harga berubah - semak sebelum membeli.")}</p>
+<div class="chips cs-filter" role="group" aria-label="{x("Show", "Tunjuk")}"><button type="button" class="chip-btn" data-f="all" aria-pressed="true">{x("All seats", "Semua kerusi")}</button>
+<button type="button" class="chip-btn" data-f="birth" aria-pressed="false">👶 {x("From birth", "Sejak lahir")}</button></div>
+<div class="table-wrap"><table class="fit-table cs-table"><thead><tr><th>{x("Seat", "Kerusi")}</th><th>{x("Has", "Ciri")}</th><th class="cs-price">{x("Price", "Harga")}</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<p class="small muted">{x("R129 (i-Size) is the newer approval, R44 the older one - both are legal in Malaysia. Check the seat fits your car (above) before you pay.",
+                         "R129 (i-Size) ialah kelulusan lebih baharu, R44 yang lebih lama - kedua-duanya sah di Malaysia. Pastikan kerusi muat dalam kereta anda (di atas) sebelum membayar.")}</p></section>'''
 
 
 def sf_tabs(x):
@@ -4782,6 +4915,7 @@ def sf_tabs(x):
 <a class="btn ghost" href="https://www.jpj.gov.my/en/child-restraint-system-crs/" target="_blank" rel="noopener">JPJ ↗</a></section>
 {carseat_buy(x)}
 {carseat_fit(x)}
+{carseat_shop_list(x)}
 <aside class="box danger"><h2>{x("Never leave a child alone in a car", "Jangan sekali-kali tinggalkan kanak-kanak seorang diri dalam kereta")}</h2><ul>
 <li>{x("Not directly behind the driver's seat - it's a blind spot", "Jangan letak bayi betul-betul di belakang kerusi pemandu - ia titik buta")}</li>
 <li>{x("Handbag or phone in the back, baby's bag on the front seat - as a reminder", "Beg tangan atau telefon di belakang, beg keperluan bayi di kerusi hadapan - sebagai peringatan")}</li>

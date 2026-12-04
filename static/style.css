@@ -1666,3 +1666,15 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
   /* search lives in the bottom bar here, which also stops long page names pushing the BM button off the screen */
   .top .srch-btn { display: none; }
 }
+
+/* ---------- car seats: more cars (ASEAN NCAP installation checks), prices, "sold in Malaysia" list (4 Dec 2026) */
+.fit-table td.fit-na { text-align: center; vertical-align: middle; color: var(--muted); width: 3.4em; padding-left: 4px; padding-right: 4px; }
+.fit-table td.fit-h small { display: block; font-size: .64rem; font-weight: 700; line-height: 1.1; color: var(--accent); white-space: nowrap; }
+.fit-price { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 700; white-space: nowrap; }
+.fit-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); font-size: .88rem; }
+.fit-about { margin: -2px 0 8px; }
+.fit-legend { margin: 6px 0 10px; }
+.cs-filter { margin: 0 0 10px; }
+.cs-table td.cs-feat { font-size: .78rem; color: var(--muted); }
+.cs-table .cs-price { text-align: right; white-space: nowrap; font-weight: 700; }
+.cs-sale { display: block; font-size: .74rem; font-weight: 600; color: var(--accent); }

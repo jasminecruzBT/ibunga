@@ -1,0 +1,1758 @@
+{
+ "_about": "ASEAN NCAP crash-test reports (aseancap.org, run by MIROS), table 'CRS installation assessment': each listed child seat installed in each seating position. PASS = installs without problem (Y), FAIL = safety-critical problem (X), EXEMPT = installation not allowed by the seat or car maker (N), N/A = no such seat (o). sides = 2nd-row left + right (H = only one of them passes), middle = 2nd-row centre, third = 3rd-row left + right. pick = the car maker's own choice of seat. Read with pdftotext -table on 4 Dec 2026 and spot-checked against the PDFs.",
+ "report_base": "https://www.aseancap.org",
+ "result_url": "https://www.aseancap.org/x/result.php?slug={slug}",
+ "bezza": {
+  "name": "Perodua Bezza",
+  "year": "2016",
+  "slug": "perodua-bezza",
+  "pdf": "/uploads/reports/97-perodua-perodua-bezza.pdf",
+  "stars": 5
+ },
+ "cars": [
+  {
+   "id": "ativa",
+   "name": "Perodua Ativa",
+   "year": "2021",
+   "brand": "Perodua",
+   "slug": "perodua-ativa-2",
+   "pdf": "/uploads/reports/41-perodua-perodua-ativa.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages ISOFIX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "aruz",
+   "name": "Perodua Aruz",
+   "year": "2018",
+   "brand": "Perodua",
+   "slug": "perodua-aruz",
+   "pdf": "/uploads/reports/66-perodua-perodua-aruz.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "X",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "X",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix XP",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Takata Mini",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": true,
+     "carrier": true
+    },
+    {
+     "seat": "Takata Midi i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "traz",
+   "name": "Perodua Traz",
+   "year": "2025",
+   "brand": "Perodua",
+   "slug": "perodua-traz",
+   "pdf": "/uploads/reports/6-perodua-perodua-traz.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie i-Spin 360 GTi",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "saga25",
+   "name": "Proton Saga",
+   "year": "2025",
+   "brand": "Proton",
+   "slug": "proton-saga-2025",
+   "pdf": "/uploads/reports/8-proton-proton-saga-2025.pdf",
+   "stars": 4,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "H",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Römer Baby-Safe i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": true
+    },
+    {
+     "seat": "Joie i-Spin 360",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "persona",
+   "name": "Proton Persona / Iriz",
+   "year": "2020",
+   "brand": "Proton",
+   "slug": "new-proton",
+   "pdf": "/uploads/reports/20260524040452_f97deca0f8b7.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix XP",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "x50",
+   "name": "Proton X50",
+   "year": "2020",
+   "brand": "Proton",
+   "slug": "proton-x50",
+   "pdf": "/uploads/reports/20260524040535_15d731b9a779.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix XP",
+     "mode": "fwd",
+     "sides": "H",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages ISOFIX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "s70",
+   "name": "Proton S70",
+   "year": "2023",
+   "brand": "Proton",
+   "slug": "proton-s70",
+   "pdf": "/uploads/reports/24-proton-proton-s70.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": true
+    },
+    {
+     "seat": "Joie i-Spin 360",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "x90",
+   "name": "Proton X90",
+   "year": "2023",
+   "brand": "Proton",
+   "slug": "proton-x90",
+   "pdf": "/uploads/reports/28-proton-proton-x90.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": true,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages ISOFIX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "hrv",
+   "name": "Honda HR-V",
+   "year": "2022",
+   "brand": "Honda",
+   "slug": "honda-hr-v-2022",
+   "pdf": "/uploads/reports/35-honda-honda-hr-v-2022.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Honda Baby & Kids i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "civic",
+   "name": "Honda Civic",
+   "year": "2021",
+   "brand": "Honda",
+   "slug": "honda-civic-2021",
+   "pdf": "/uploads/reports/39-honda-honda-civic-2021.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Honda Baby & Kids i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "brv",
+   "name": "Honda BR-V",
+   "year": "2022",
+   "brand": "Honda",
+   "slug": "honda-br-v-2022",
+   "pdf": "/uploads/reports/36-honda-honda-br-v-2022.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "H",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Honda Baby & Kids i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "wrv",
+   "name": "Honda WR-V",
+   "year": "2023",
+   "brand": "Honda",
+   "slug": "honda-wr-v",
+   "pdf": "/uploads/reports/31-honda-honda-wr-v.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Honda Baby & Kids i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "yaris",
+   "name": "Toyota Yaris",
+   "year": "2018",
+   "brand": "Toyota",
+   "slug": "toyota-yaris",
+   "pdf": "/uploads/reports/81-toyota-toyota-yaris.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "X",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "X",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Parkway",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Toyota i-Size Midi (ISOFIX)",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "yariscross",
+   "name": "Toyota Yaris Cross",
+   "year": "2025",
+   "brand": "Toyota",
+   "slug": "toyota-yaris-cross",
+   "pdf": "/uploads/reports/15-toyota-toyota-yaris-cross.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "H",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joyson i-Size Midi",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "ccross",
+   "name": "Toyota Corolla Cross",
+   "year": "2020",
+   "brand": "Toyota",
+   "slug": "toyota-corolla-cross",
+   "pdf": "/uploads/reports/50-toyota-toyota-corolla-cross.pdf",
+   "stars": 5,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix FP",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Toyota i-Size Midi (ISOFIX)",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": true,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "almera",
+   "name": "Nissan Almera",
+   "year": "2025",
+   "brand": "Nissan",
+   "slug": "nissan-almera-2025",
+   "pdf": "/uploads/reports/16-nissan-nissan-almera-2025.pdf",
+   "stars": 4,
+   "rows": [
+    {
+     "seat": "Peg-Perego Primo Viaggio SL",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Stages",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi CabrioFix + FamilyFix base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Joie Every Stage FX",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi Titan Pro",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix 2 R",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Römer Baby-Safe i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Britax Römer Dualfix i-Size",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "o",
+     "pick": false,
+     "carrier": false
+    }
+   ]
+  },
+  {
+   "id": "xpander",
+   "name": "Mitsubishi Xpander",
+   "year": "2018",
+   "brand": "Mitsubishi",
+   "slug": "mitsubishi-xpander",
+   "pdf": "/uploads/reports/77-mitsubishi-mitsubishi-xpander.pdf",
+   "stars": 4,
+   "rows": [
+    {
+     "seat": "Maxi-Cosi CabrioFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Malgot",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "Y",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Combi Buon Junior Air",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Baby-Safe Plus + ISOFIX base",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": true
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "rwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Maxi-Cosi MiloFix",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax Duo Plus",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "N",
+     "third": "N",
+     "pick": false,
+     "carrier": false
+    },
+    {
+     "seat": "Britax KidFix XP",
+     "mode": "fwd",
+     "sides": "Y",
+     "middle": "X",
+     "third": "Y",
+     "pick": false,
+     "carrier": false
+    }
+   ]
+  }
+ ]
+}
