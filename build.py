@@ -544,7 +544,7 @@ JS_STR["en"].update({
     "hmNCar": "Get the infant car seat fitted", "hmNCarS": "Fit it before the birth - it's required by law.",
     "hmNNames": "Shortlist baby names", "hmNNamesS": "Names from every Malaysian community.",
     "hmMythTap": "Tap your answer", "hmMyth": "Myth", "hmFact": "Fact",
-    "hmRight": "Right - it's a myth.", "hmWrong": "Actually, it's a myth.", "hmCare": "It's not that simple.",
+    "hmIsMyth": "Myth.", "hmRight": "Right - it's a myth.", "hmWrong": "Actually, it's a myth.", "hmCare": "It's not that simple.",
     "hmRead": "Read what doctors say", "hmAnother": "Another one",
 })
 JS_STR["ms"].update({
@@ -559,7 +559,7 @@ JS_STR["ms"].update({
     "hmNCar": "Pasang kerusi keselamatan bayi", "hmNCarS": "Pasang sebelum bersalin - ia diwajibkan oleh undang-undang.",
     "hmNNames": "Senarai pendek nama bayi", "hmNNamesS": "Nama daripada pelbagai kaum di Malaysia.",
     "hmMythTap": "Pilih jawapan anda", "hmMyth": "Mitos", "hmFact": "Fakta",
-    "hmRight": "Betul - itu mitos.", "hmWrong": "Sebenarnya, itu mitos.", "hmCare": "Tidak semudah itu.",
+    "hmIsMyth": "Mitos.", "hmRight": "Betul - itu mitos.", "hmWrong": "Sebenarnya, itu mitos.", "hmCare": "Tidak semudah itu.",
     "hmRead": "Baca kata doktor", "hmAnother": "Satu lagi",
 })
 

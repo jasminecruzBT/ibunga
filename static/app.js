@@ -566,23 +566,15 @@
     var box = $("#hm-myth"), list = TM.myths || []; if (!box || !list.length) return;
     var stage = homeStage(), mine = list.filter(function (m) { return m[5] === stage; }), pool = mine.length ? mine : list;
     var i = Math.floor(Math.random() * pool.length), more = $("#hm-myth-more");
+    // shows the belief and the answer straight away (owner, 4 Dec 2026: "just give the answer right away")
     function render() {
       var m = pool[i % pool.length];
       if (more) more.href = m[4];
       box.innerHTML = '<span class="hm-myth-big" aria-hidden="true">' + m[0] + "</span>" +
-        '<p class="hm-myth-lbl">' + esc(S.hmMythTap) + "</p>" +
         '<p class="hm-myth-q">' + esc(m[2]) + "</p>" +
-        '<div class="hm-myth-row"><button type="button" class="hm-m" data-g="myth">' + esc(S.hmMyth) + '</button><button type="button" class="hm-f" data-g="fact">' + esc(S.hmFact) + "</button></div>";
-      $$(".hm-myth-row button", box).forEach(function (b) {
-        b.addEventListener("click", function () {
-          var g = b.getAttribute("data-g"), verdict = m[1] === "care" ? S.hmCare : (g === "myth" ? S.hmRight : S.hmWrong);
-          box.innerHTML = '<span class="hm-myth-big" aria-hidden="true">' + m[0] + "</span>" +
-            '<p class="hm-myth-q">' + esc(m[2]) + "</p>" +
-            '<p class="hm-myth-ans"><b>' + esc(verdict) + "</b> " + esc(m[3]) + "</p>" +
-            '<div class="hm-myth-row"><a class="hm-m" href="' + m[4] + '">' + esc(S.hmRead) + ' →</a><button type="button" class="hm-f" id="hm-myth-next">' + esc(S.hmAnother) + " ›</button></div>";
-          $("#hm-myth-next").addEventListener("click", function () { i++; render(); var q = $(".hm-myth-row button", box); if (q) q.focus(); });
-        });
-      });
+        '<p class="hm-myth-ans"><b>' + esc(m[1] === "care" ? S.hmCare : S.hmIsMyth) + "</b> " + esc(m[3]) + "</p>" +
+        '<div class="hm-myth-row"><a class="hm-m" href="' + m[4] + '">' + esc(S.hmRead) + ' →</a><button type="button" class="hm-f" id="hm-myth-next">' + esc(S.hmAnother) + " ›</button></div>";
+      $("#hm-myth-next").addEventListener("click", function () { i++; render(); $("#hm-myth-next").focus(); });
     }
     render();
     $("#hm-myth-sec").hidden = false;
