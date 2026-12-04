@@ -1675,6 +1675,7 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 .fit-about { margin: -2px 0 8px; }
 .fit-legend { margin: 6px 0 10px; }
 .cs-filter { margin: 0 0 10px; }
-.cs-table td.cs-feat { font-size: .78rem; color: var(--muted); }
+.cs-table .cs-feat { display: block; font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
 .cs-table .cs-price { text-align: right; white-space: nowrap; font-weight: 700; }
-.cs-sale { display: block; font-size: .74rem; font-weight: 600; color: var(--accent); }
+.cs-was { display: block; font-size: .72rem; font-weight: 500; color: var(--muted); text-decoration: line-through; }
+.cs-shop { display: block; color: var(--muted); font-size: .72rem; margin-top: 1px; }
