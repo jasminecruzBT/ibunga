@@ -1598,8 +1598,18 @@ def p_planning(lang):
     items = [
         ("folic", "Start folic acid about 3 months before you start trying for a baby, and keep taking it until the end of the first trimester",
          "Mula ambil asid folik lebih kurang 3 bulan sebelum mula mencuba untuk hamil, dan teruskan hingga akhir trimester pertama",
-         "KKM's pre-pregnancy guideline. It helps prevent spine and brain defects in the baby. The usual dose is 400 micrograms (0.4 mg) a day (NHS) - get it at your klinik kesihatan's pre-pregnancy check, or buy it at a pharmacy such as Watsons or Guardian. Some women need a higher dose of 5 mg, prescribed by the klinik or a doctor - for example if you have diabetes, epilepsy or a blood condition such as thalassaemia, take HIV medicine, or if you, your husband or a relative has a neural tube defect (or you had a pregnancy with one).",
-         "Garis panduan prakehamilan KKM. Ia membantu mencegah kecacatan tulang belakang dan otak bayi. Dos biasa ialah 400 mikrogram (0.4 mg) sehari (NHS) - dapatkan di klinik kesihatan semasa pemeriksaan prakehamilan, atau beli di farmasi seperti Watsons atau Guardian. Sesetengah wanita perlukan dos lebih tinggi, 5 mg, yang diberi oleh klinik atau doktor - contohnya jika anda menghidap diabetes, epilepsi atau masalah darah seperti talasemia, mengambil ubat HIV, atau jika anda, suami atau saudara-mara mempunyai kecacatan tiub neural (atau anda pernah hamil dengan kecacatan ini)."),
+         "<strong>Why:</strong> it helps prevent spine and brain defects in the baby (KKM).<br>"
+         "<strong>Dose:</strong> 400 micrograms (0.4 mg) a day (NHS).<br>"
+         "<strong>Where:</strong> your klinik kesihatan's pre-pregnancy check, or a pharmacy such as Watsons or Guardian.<br>"
+         "<strong>5 mg instead</strong>, from the klinik or a doctor, if:<br>"
+         "• you have diabetes or epilepsy<br>• you have a blood condition such as thalassaemia<br>• you take HIV medicine<br>"
+         "• you, your husband or a relative has a neural tube defect<br>• you had a pregnancy with a neural tube defect",
+         "<strong>Kenapa:</strong> ia membantu mencegah kecacatan tulang belakang dan otak bayi (KKM).<br>"
+         "<strong>Dos:</strong> 400 mikrogram (0.4 mg) sehari (NHS).<br>"
+         "<strong>Di mana:</strong> klinik kesihatan semasa pemeriksaan prakehamilan, atau farmasi seperti Watsons atau Guardian.<br>"
+         "<strong>Perlu 5 mg</strong>, diberi oleh klinik atau doktor, jika:<br>"
+         "• anda menghidap diabetes atau epilepsi<br>• anda ada masalah darah seperti talasemia<br>• anda mengambil ubat HIV<br>"
+         "• anda, suami atau saudara-mara ada kecacatan tiub neural<br>• anda pernah hamil dengan kecacatan tiub neural"),
         ("ppc", "Get a pre-pregnancy check (Penjagaan Prakehamilan) at your klinik kesihatan",
          "Buat pemeriksaan prakehamilan (Penjagaan Prakehamilan) di klinik kesihatan",
          "Especially important if you have diabetes, high blood pressure, heart, thyroid or kidney disease, epilepsy, or take long-term medicine.",
@@ -1621,7 +1631,7 @@ def p_planning(lang):
          "Also look at delivery costs and start a small savings fund.", "Lihat juga kos bersalin dan mula simpanan kecil."),
     ]
     lis = "".join(
-        f'<li><label class="check"><input type="checkbox" data-key="pl_{k}"> {esc(x(en, ms))}</label>{tip(x(te, tm), x) if te else ""}</li>'
+        f'<li><label class="check"><input type="checkbox" data-key="pl_{k}"> {esc(x(en, ms))}</label>{tip(x(te, tm), x, html_text=(k == "folic")) if te else ""}</li>'
         for k, en, ms, te, tm in items)
     body = f"""
 <div data-store="tm_plan" data-progress="{x("{n} of {t} done", "{n} daripada {t} selesai")}" data-done="{x("All done - good luck!", "Semua selesai - semoga dipermudahkan!")}"></div>
