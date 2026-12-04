@@ -4584,7 +4584,10 @@ def p_early(lang):
     ("🩺", x("At the klinik kesihatan they check your health and blood", "Di klinik kesihatan, kesihatan dan darah anda akan diperiksa")),
     ("📕", x("You get your pink book (Rekod Kesihatan Ibu) - bring it to every visit", "Anda akan diberi buku pink (Rekod Kesihatan Ibu) - bawa setiap kali lawatan")),
 ])}
-<p class="tool-links"><a class="btn" href="antenatal.html">🩺 {x("Your check-up dates", "Tarikh pemeriksaan anda")} →</a> <a class="btn ghost" href="index.html">📅 {x("Which week am I?", "Minggu ke berapa saya?")} →</a></p></section>
+<div class="btn-row"><a class="btn" id="es-near-klinik" href="https://www.google.com/maps/search/?api=1&amp;query={quote_plus("klinik kesihatan near me")}" target="_blank" rel="noopener">📍 {x("Klinik kesihatan near me", "Klinik kesihatan berhampiran")}</a>
+{tip(x("Opens Google Maps, which uses your phone's location. It shows each klinik's distance, star rating, opening hours and directions.", "Membuka Google Maps, yang menggunakan lokasi telefon anda. Ia menunjukkan jarak, penilaian bintang, waktu buka dan arah ke setiap klinik."), x)}</div>
+<p class="small muted">{x("Pick one near your home - you'll go back many times, and its nurses visit you at home after the birth. Star ratings are Google reviews from the public, not from KKM.", "Pilih klinik yang dekat dengan rumah - anda akan ke sana berkali-kali, dan jururawatnya akan melawat anda di rumah selepas bersalin. Penilaian bintang ialah ulasan orang ramai di Google, bukan daripada KKM.")}</p>
+<p class="tool-links"><a class="btn ghost" href="antenatal.html">🩺 {x("Your check-up dates", "Tarikh pemeriksaan anda")} →</a> <a class="btn ghost" href="index.html">📅 {x("Which week am I?", "Minggu ke berapa saya?")} →</a></p></section>
 <section class="card"><h2>{x("In the first weeks", "Pada minggu-minggu awal")}</h2>
 <p>{x("Morning sickness, tiredness and peeing more are normal. Our guides cover what to eat, what's normal and the warning signs.", "Alahan, letih dan kerap kencing adalah normal. Panduan kami merangkumi makanan, apa yang normal dan tanda bahaya.")}</p>
 <p class="tool-links"><a class="btn ghost" href="pregnancy-body.html">🤰 {x("Is this normal?", "Normalkah ini?")} →</a> <a class="btn ghost" href="healthy-pregnancy.html">🥗 {x("Food & healthy pregnancy", "Makanan & penjagaan kesihatan")} →</a></p></section>''')}
