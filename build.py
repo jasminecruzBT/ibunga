@@ -1598,8 +1598,8 @@ def p_planning(lang):
     items = [
         ("folic", "Start folic acid about 3 months before you start trying for a baby, and keep taking it until the end of the first trimester",
          "Mula ambil asid folik lebih kurang 3 bulan sebelum mula mencuba untuk hamil, dan teruskan hingga akhir trimester pertama",
-         "KKM's pre-pregnancy guideline. It helps prevent spine and brain defects in the baby. Ask your klinik for the right dose - it's higher if you have diabetes, epilepsy or had a baby with a neural tube defect.",
-         "Garis panduan prakehamilan KKM. Ia membantu mencegah kecacatan tulang belakang dan otak bayi. Tanya klinik untuk dos yang sesuai - dos lebih tinggi jika anda menghidap diabetes, epilepsi atau pernah melahirkan bayi dengan kecacatan tiub neural."),
+         "KKM's pre-pregnancy guideline. It helps prevent spine and brain defects in the baby. Get it at your klinik kesihatan's pre-pregnancy check, or buy folic acid tablets at a pharmacy such as Watsons or Guardian. Ask your klinik for the right dose - it's higher if you have diabetes, epilepsy or had a baby with a neural tube defect.",
+         "Garis panduan prakehamilan KKM. Ia membantu mencegah kecacatan tulang belakang dan otak bayi. Dapatkan di klinik kesihatan semasa pemeriksaan prakehamilan, atau beli tablet asid folik di farmasi seperti Watsons atau Guardian. Tanya klinik untuk dos yang sesuai - dos lebih tinggi jika anda menghidap diabetes, epilepsi atau pernah melahirkan bayi dengan kecacatan tiub neural."),
         ("ppc", "Get a pre-pregnancy check (Penjagaan Prakehamilan) at your klinik kesihatan",
          "Buat pemeriksaan prakehamilan (Penjagaan Prakehamilan) di klinik kesihatan",
          "Especially important if you have diabetes, high blood pressure, heart, thyroid or kidney disease, epilepsy, or take long-term medicine.",
@@ -1665,8 +1665,8 @@ def p_planning(lang):
 ])}</aside>
 </div>
 {ad("in_content", x)}
-<p class="small muted">{x("Sources: KKM Pre-pregnancy Care guideline (Dec 2023), LPPKN, KWSP and LHDN websites, checked November 2026. General information only - follow your doctor's advice.",
-                          "Sumber: Garis Panduan Perkhidmatan Prakehamilan KKM (Dis 2023), laman LPPKN, KWSP dan LHDN, disemak November 2026. Maklumat umum sahaja - ikut nasihat doktor anda.")}</p>
+<p class="small muted">{x("Sources: KKM Pre-pregnancy Care guideline (Dec 2023), LPPKN, KWSP and LHDN websites, checked November 2026; MyGOV pre-pregnancy health page, checked December 2026. General information only - follow your doctor's advice.",
+                          "Sumber: Garis Panduan Perkhidmatan Prakehamilan KKM (Dis 2023), laman LPPKN, KWSP dan LHDN, disemak November 2026; laman kesihatan prakehamilan MyGOV, disemak Disember 2026. Maklumat umum sahaja - ikut nasihat doktor anda.")}</p>
 """
     write_page(lang, "planning.html", x("Planning a pregnancy: checklist for Malaysian mums", "Persediaan sebelum hamil: senarai semak"),
                x("Before you try for a baby: folic acid, pre-pregnancy check at the klinik kesihatan, rubella and thalassaemia, when to test, and fertility help from LPPKN and EPF.",
