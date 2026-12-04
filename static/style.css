@@ -1564,6 +1564,10 @@ dialog.sure::backdrop { background: rgba(20, 12, 18, .5); }
   color: var(--ink); text-decoration: none; font-weight: 700; font-size: .84rem; white-space: nowrap; }
 .hm-chip:hover { border-color: var(--brand); }
 .hm-chip small { color: var(--muted); font-weight: 600; }
+/* wide screens: the shortcuts share the row edge to edge, so it looks even (owner, 4 Dec) - long labels (BM) wrap to 2 lines
+   instead of the last chip being cut off; phones keep one sideways-scrolling line */
+@media (min-width: 760px) { .hm-chips { overflow: visible; }
+  .hm-chip { flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center; white-space: normal; line-height: 1.25; } }
 
 /* c. coming up */
 .hm-up { margin-top: 18px; }

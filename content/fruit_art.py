@@ -189,6 +189,67 @@ def _durian():
 
 DURIAN = _svg(_durian())
 
+# --- shared: the segments of a cut citrus fruit (lime, calamansi)
+def _segments(cx, cy, ro, ri, n, fill, gap=4):
+    out = []
+    for i in range(n):
+        a0, a1 = i * 360 / n + gap, (i + 1) * 360 / n - gap
+        p0, p1, q0, q1 = _pt(cx, cy, ro, a0), _pt(cx, cy, ro, a1), _pt(cx, cy, ri, a0), _pt(cx, cy, ri, a1)
+        out.append(f'<path d="M{_f(q0[0])} {_f(q0[1])}L{_f(p0[0])} {_f(p0[1])}A{ro} {ro} 0 0 1 {_f(p1[0])} {_f(p1[1])}'
+                   f'L{_f(q1[0])} {_f(q1[1])}Z" fill="{fill}"/>')
+    return "".join(out)
+
+
+# --- poppy seed (week 4): a little heap of tiny slate-grey seeds
+def _poppy():
+    seeds = []
+    for i, n in enumerate((9, 8, 7, 6, 4, 3)):
+        for k in range(n):
+            x = 32 + (k - (n - 1) / 2) * 5.6 + (1.2 if (i + k) % 3 == 0 else -0.6)
+            y = 55 - i * 4.6 + (0.8 if k % 2 else -0.4)
+            seeds.append((x, y, (i * 37 + k * 53) % 180))
+    seeds += [(9, 58, 30), (56, 57, 120), (14, 50, 75), (51, 48, 10), (44, 22, 60), (22, 28, 140)]
+    return "".join(f'<ellipse cx="{_f(x)}" cy="{_f(y)}" rx="3.1" ry="2.4" fill="#56617a" stroke="#3b4457" stroke-width=".9" '
+                   f'transform="rotate({r} {_f(x)} {_f(y)})"/>' for x, y, r in seeds)
+
+
+POPPY_SEED = _svg(_poppy())
+
+# --- sesame seed (week 5): flat cream teardrop seeds
+_SES = 'M0 -15C6 -9 9 4 4.5 12C2 15 -2 15 -4.5 12C-9 4 -6 -9 0 -15Z'
+SESAME_SEED = _svg("".join(
+    f'<g transform="translate({x} {y}) rotate({r}) scale({s})"><path d="{_SES}" fill="#f2e0b5" stroke="#c9ad72" stroke-width="1.5"/>'
+    f'<path d="M0 -10V9" stroke="#e0c78f" stroke-width="1.2"/><ellipse cx="-2.5" cy="-2" rx="1.6" ry="5" fill="#fff" opacity=".55"/></g>'
+    for x, y, r, s in ((19, 26, -35, .95), (46, 28, 30, .95), (33, 40, 8, 1.35))))
+
+# --- calamansi / limau kasturi (week 10): small round green fruits, one cut - orange flesh
+CALAMANSI = _svg(
+    '<path d="M38 12C44 3 56 3 60 8C54 15 44 16 38 12Z" fill="#3f8a35"/><path d="M39 12 57 7" stroke="#7cc06a" stroke-width="1.2"/>'
+    + "".join(f'<circle cx="{x}" cy="{y}" r="12" fill="#4f9a2f" stroke="#3b7a22" stroke-width="1.4"/>'
+              f'<ellipse cx="{x + 4}" cy="{y + 4}" rx="6.5" ry="5.5" fill="#f2a33a" opacity=".55"/>'
+              f'<circle cx="{x}" cy="{y - 11}" r="1.6" fill="#3b7a22"/>' + _shine(x - 4, y - 4, 3.5, 2) for x, y in ((19, 24), (44, 26)))
+    + '<circle cx="31" cy="45" r="15" fill="#4f9a2f"/><circle cx="31" cy="45" r="13.4" fill="#f8ecc0"/>'
+    + _segments(31, 45, 11.6, 1.8, 8, "#f6a02e") + '<circle cx="31" cy="45" r="1.5" fill="#f8ecc0"/>')
+
+# --- lime / limau nipis (week 12): bright green, one whole and one cut - pale green flesh
+LIME = _svg(
+    '<g transform="rotate(-20 41 24)"><ellipse cx="41" cy="24" rx="19" ry="15.5" fill="#6db540" stroke="#4f9330" stroke-width="1.4"/>'
+    '<ellipse cx="60.5" cy="24" rx="2.2" ry="2.6" fill="#4f9330"/><ellipse cx="21.5" cy="24" rx="1.6" ry="2" fill="#4f9330"/>'
+    + "".join(f'<circle cx="{x}" cy="{y}" r=".8" fill="#4f9330" opacity=".6"/>' for x, y in ((34, 18), (46, 15), (52, 25), (40, 30), (30, 27)))
+    + _shine(34, 16, 6, 2.6, rot=0) + '</g>'
+    '<circle cx="24" cy="42" r="19" fill="#5aa333"/><circle cx="24" cy="42" r="17" fill="#eef5cd"/>'
+    + _segments(24, 42, 14.8, 2.2, 10, "#c5e06a", gap=3.5) + '<circle cx="24" cy="42" r="2" fill="#eef5cd"/>'
+    + _shine(18, 36, 3, 1.6, op=.6))
+
+# --- pumpkin / labu (week 35): plain ribbed orange pumpkin (the 🎃 emoji has a carved Halloween face)
+PUMPKIN = _svg(
+    '<path d="M32 18C31 12 33 7 38 4" stroke="#5b7a2e" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    '<path d="M36 14C42 11 47 13 48 17C44 19 39 18 36 14Z" fill="#6a9a3a"/>'
+    + "".join(f'<ellipse cx="{x}" cy="38" rx="{rx}" ry="{ry}" fill="{f}" stroke="#c4650f" stroke-width="1.4"/>' for x, rx, ry, f in
+              ((14, 11, 17, "#e8801f"), (50, 11, 17, "#e8801f"), (22, 12, 20, "#f08a24"), (42, 12, 20, "#f08a24"), (32, 11, 21.5, "#f59a33")))
+    + _shine(29, 28, 2, 7, rot=0, op=.35) + _shine(19, 32, 1.6, 5, rot=0, op=.25))
+
 FRUIT = {"papaya": PAPAYA, "longan": LONGAN, "date": DATE, "chiku": CHIKU, "pomegranate": POMEGRANATE,
          "cauliflower": CAULIFLOWER, "pomelo": POMELO, "butternut": BUTTERNUT, "winter_melon": WINTER_MELON,
-         "cempedak": CEMPEDAK, "durian": DURIAN}
+         "cempedak": CEMPEDAK, "durian": DURIAN,
+         "poppy_seed": POPPY_SEED, "sesame_seed": SESAME_SEED, "calamansi": CALAMANSI, "lime": LIME, "pumpkin": PUMPKIN}

@@ -505,7 +505,8 @@
       var chips = '<a class="hm-chip" href="hospital-bag.html">👜 ' + esc(S.hmBag) + (TM.bagTotal ? " <small>" + Math.min(packed, TM.bagTotal) + "/" + TM.bagTotal + "</small>" : "") + "</a>" +
         '<a class="hm-chip" href="antenatal.html">🩺 ' + esc(S.hmChecks) + "</a>" +
         (w >= 28 ? '<a class="hm-chip" href="labour.html">👣 ' + esc(S.hmKicks) + "</a>" : "") +
-        '<a class="hm-chip" href="klinik.html">📞 ' + esc(kl && kl.tel ? S.hmKlinik : S.hmKlinikAdd) + "</a>";
+        '<a class="hm-chip" href="klinik.html">📞 ' + esc(kl && kl.tel ? S.hmKlinik : S.hmKlinikAdd) + "</a>" +
+        '<a class="hm-chip" href="pantang.html">🍲 ' + esc(S.hmPantang) + "</a>";
       html += '<div class="hm-chips">' + chips + "</div>";
       // coming up: the next check-up step not ticked off on the antenatal page, then one planning nudge for her week
       var lmp = addDays(due, -280), t = today(), done = (get("tm_ante", {}) || {}).done || {}, ups = [];
