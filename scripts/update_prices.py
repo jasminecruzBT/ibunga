@@ -355,18 +355,42 @@ EXTRA_ITEMS = {
     295: ("personal", "Fresh & White toothpaste", "Ubat gigi Fresh & White"),
     1524: ("personal", "Colgate toothbrush (soft)", "Berus gigi Colgate (lembut)"),
     1525: ("personal", "Oral-B toothbrush (soft)", "Berus gigi Oral-B (lembut)"),
+    # pantang additions (owner: "add more pantang ingredients", 7 Dec 2026)
+    60: ("fish", "Ikan merah (red snapper, whole)", "Ikan merah (seekor)"),
+    51: ("fish", "Jenahak (golden snapper, whole)", "Ikan jenahak (seekor)"),
+    360: ("spice", "Sup bunjut soup spice bag, Adabi", "Sup bunjut Adabi"),
+    361: ("spice", "Sup bunjut soup spice bag, Mak Siti", "Sup bunjut Mak Siti"),
+    271: ("staples", "Ghee, QBB", "Minyak sapi QBB"),
+    365: ("spice", "Turmeric powder, Adabi", "Serbuk kunyit Adabi"),
 }
 GROCERY_GROUPS = {g for g, _, _ in EXTRA_ITEMS.values()}
 
 # Start unticked in 'Choose items' (brand or size variants, less common items) so the default list stays short.
-OPTIONAL = {20, 24, 26, 27, 31, 38, 43, 49, 55, 65, 66, 73, 78, 94, 104, 119, 120, 124, 125, 131, 160, 190, 195, 201, 206, 212, 214, 218, 225, 246, 266, 295, 346, 347, 350, 364, 367, 368, 847, 849, 850, 867, 868, 869, 883, 896, 904, 910, 919, 992, 1084, 1094, 1095, 1100, 1114, 1115, 1128, 1129, 1130, 1139, 1142, 1144, 1151, 1153, 1371, 1374, 1396, 1399, 1402, 1412, 1432, 1436, 1438, 1441, 1443, 1444, 1445, 1474, 1485, 1491, 1498, 1506, 1524, 1525, 1539, 1540, 1552, 1553, 1554, 1557, 1562, 1563, 1566, 1567, 1568, 1570, 1572, 1573, 1577, 1585, 1587, 1588, 1590, 1594, 1604, 1609, 1615, 1616, 1635, 1636, 1637, 1638, 1646, 1650, 1818, 1821, 1827, 1828, 1849, 1852, 1870, 1872, 1882, 1884, 1900, 1913, 1926, 1927, 1929, 1931, 1939, 1943, 1944, 1947, 1952, 1955, 1977, 1979, 1980, 1981, 1982, 1983, 1984, 1991, 1992, 1993, 1995, 1999, 2004, 2008, 2017, 2018, 2019, 2036, 2056, 2107, 2113, 2115}
+OPTIONAL = {51, 60, 87, 271, 343, 360, 361, 365, 863, 864, 865, 866, 870, 871, 873, 1930,
+            20, 24, 26, 27, 31, 38, 43, 49, 55, 65, 66, 73, 78, 94, 104, 119, 120, 124, 125, 131, 160, 190, 195, 201, 206, 212, 214, 218, 225, 246, 266, 295, 346, 347, 350, 364, 367, 368, 847, 849, 850, 867, 868, 869, 883, 896, 904, 910, 919, 992, 1084, 1094, 1095, 1100, 1114, 1115, 1128, 1129, 1130, 1139, 1142, 1144, 1151, 1153, 1371, 1374, 1396, 1399, 1402, 1412, 1432, 1436, 1438, 1441, 1443, 1444, 1445, 1474, 1485, 1491, 1498, 1506, 1524, 1525, 1539, 1540, 1552, 1553, 1554, 1557, 1562, 1563, 1566, 1567, 1568, 1570, 1572, 1573, 1577, 1585, 1587, 1588, 1590, 1594, 1604, 1609, 1615, 1616, 1635, 1636, 1637, 1638, 1646, 1650, 1818, 1821, 1827, 1828, 1849, 1852, 1870, 1872, 1882, 1884, 1900, 1913, 1926, 1927, 1929, 1931, 1939, 1943, 1944, 1947, 1952, 1955, 1977, 1979, 1980, 1981, 1982, 1983, 1984, 1991, 1992, 1993, 1995, 1999, 2004, 2008, 2017, 2018, 2019, 2036, 2056, 2107, 2113, 2115}
 
 # Show even when no shop reported a price this month (owner asked for bread and pads): listed with
 # 'no survey price' and a link to online prices instead of a shop price.
-SHOW_WITHOUT_PRICE = {272, 1949, 1669, 1670, 1985, 1986}
+SHOW_WITHOUT_PRICE = {272, 1949, 1669, 1670, 1985, 1986,
+                      # key pantang items no shop priced in Nov-Dec 2026: black/white pepper, haruan, kampung eggs,
+                      # jintan manis, ketumbar, kayu manis, bunga lawang, cengkih, pelaga, halba, rempah sup, sup bunjut
+                      871, 873, 87, 1930, 863, 870, 343, 865, 864, 866, 896, 347, 360}
 
-# Common pantang cooking: ginger, turmeric, pepper, chicken, eggs, fish, a few vegetables, rice.
-PANTANG = {95, 108, 1564, 871, 873, 1, 1109, 1930, 87, 1476, 1437, 79, 1475, 1556, 109, 918, 1582, 1589}
+# Common pantang cooking (owner asked for more, 7 Dec 2026). Warming spices and soup spices, ginger, turmeric,
+# onions and garlic, pepper, chicken, eggs, the usual pantang fish, green vegetables, papaya, rice, oats.
+# KKM Perinatal Care Manual: cutting out vegetables, fruit, chicken, eggs or seafood in pantang is harmful, so the
+# list keeps vegetables and fruit in. Whole pantang list starts ticked (app.js picked()).
+PANTANG = {
+    95, 108, 365, 1564, 1442, 1440, 871, 873,          # ginger, fresh + powdered turmeric, garlic, shallots, onion, pepper
+    863, 870, 343, 865, 864, 866, 896, 347, 1577, 360, 361,  # jintan, ketumbar, kayu manis, bunga lawang, cengkih,
+                                                       # pelaga, halba, rempah sup, perencah sup, sup bunjut
+    1, 2, 1109, 1930,                                  # chicken, eggs
+    87, 60, 51, 1554, 1438, 1437, 1475, 1436, 69, 1476,  # haruan, merah, jenahak, tenggiri, siakap, bawal putih,
+                                                       # kerisi, selar kuning, kembung
+    1556, 1558, 2086, 109, 1479,                       # bayam, sawi, pak choy, carrots, broccoli
+    16,                                                # papaya
+    1582, 918, 271, 1589, 1605, 1964,                  # rice, cooking oil, ghee, sugar, salt, oats
+}
 
 # Clean display names (product names stay as sold in Malaysia).
 NAMES = {

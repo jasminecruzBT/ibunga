@@ -1101,8 +1101,9 @@
       var picks = get("tm_pr_pick", {}); if (!picks || typeof picks !== "object") picks = {};
       var curList = get("tm_pr_list", "baby"); if (listKeys.indexOf(curList) < 0) curList = listKeys[0] || "baby";
       function custom() { return Array.isArray(picks[curList]); }
-      // untouched list: everything except the items marked "x" (brand/size variants start unticked)
-      function picked(c) { return custom() ? picks[curList].indexOf(c) >= 0 : !(data.items[c] || {}).x; }
+      // untouched list: everything except the items marked "x" (brand/size variants start unticked);
+      // the pantang list is short and chosen on purpose, so all of it starts ticked
+      function picked(c) { return custom() ? picks[curList].indexOf(c) >= 0 : (curList === "pantang" || !(data.items[c] || {}).x); }
 
       function draw(state, district) {
         var key = district ? "D|" + state + "|" + district : (state ? "S|" + state : "MY");
@@ -1149,8 +1150,8 @@
           noPrice.forEach(function (c) {
             var it = data.items[c], dash = '<td class="num"><span class="muted">–</span></td>';
             html += '<tr class="np-row" data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row"><div>' +
-              esc(nameOf(it)) + "<small>" + esc(it.u) + '</small><span class="np-note">' + esc(S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
-              encodeURIComponent(nameOf(it) + " " + it.u) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
+              esc(nameOf(it)) + "<small>" + esc(it.u || "") + '</small><span class="np-note">' + esc(S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
+              encodeURIComponent(nameOf(it) + " " + (it.u || "")) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
               '<td class="num hide-sm"><span class="muted">–</span></td>' + (hasUnit ? dash : "") + '<td class="num hide-sm"><span class="muted">–</span></td></tr>';
           });
           html += "</tbody></table></div></section>";
