@@ -429,6 +429,8 @@ NOT_SURVEYED = {
     "90023": ("babycare", "Breast pads (disposable)", "Pad payudara pakai buang", "1 kotak"),
     "90024": ("babycare", "Nipple cream (lanolin)", "Krim puting (lanolin)", "1 tiub"),
     "90025": ("babycare", "Maternity pads", "Tuala wanita bersalin", "1 paket"),  # = 90007, for new mums (owner, 7 Dec 2026)
+    # = 90022, on the groceries list too (owner, 7 Dec 2026); lists after nipple cream in the pharmacy section
+    "90026": ("pharmacy", "Breast milk storage bags", "Beg simpanan susu ibu", "1 kotak"),
 }
 
 # Clean display names (product names stay as sold in Malaysia).
