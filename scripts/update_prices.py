@@ -392,6 +392,18 @@ PANTANG = {
     1582, 918, 271, 1589, 1605, 1964,                  # rice, cooking oil, ghee, sugar, salt, oats
 }
 
+# First foods for babies from the groceries list (owner, 7 Dec 2026: "add more baby foods that are safe for babies").
+# Shown on the baby list too (flag "bf"), with their survey prices, like the pantang list. Picked from the site's own
+# solids advice: rice and oats for porridge, eggs, chicken, beef, low-mercury fish (no shark, swordfish or marlin),
+# carrots, broccoli, spinach, potatoes, bananas, papaya. Nothing salty, sweetened or with honey; no whole nuts.
+BABY_FIRST_FOODS = {
+    1582, 1964,                # rice (Cap Jasmine), Quaker instant oats
+    1109, 1551, 1431,          # eggs grade A (tray of 30 - the 10-pack has almost no shop prices), chicken breast, local beef
+    1476, 1437, 1921,          # kembung, siakap, red tilapia
+    109, 1479, 1556, 861,      # carrots, broccoli, spinach, potatoes
+    18, 16,                    # pisang berangan, papaya
+}
+
 # Items the survey does not cover at all, shown with an online price link (key: (group, English, Malay, unit)).
 NOT_SURVEYED = {
     "90001": ("pharmacy", "Folic acid tablets", "Tablet asid folik", "1 botol"),
@@ -431,6 +443,15 @@ NOT_SURVEYED = {
     "90025": ("babycare", "Maternity pads", "Tuala wanita bersalin", "1 paket"),  # = 90007, for new mums (owner, 7 Dec 2026)
     # = 90022, on the groceries list too (owner, 7 Dec 2026); lists after nipple cream in the pharmacy section
     "90026": ("pharmacy", "Breast milk storage bags", "Beg simpanan susu ibu", "1 kotak"),
+    # ready-made baby food the survey doesn't cover (owner, 7 Dec 2026): kinds, not brands - what to look for on the
+    # label. Before 1 year: no honey, salt or added sugar (KKM feeding guide, NHS); plain full-fat yoghurt from 6 months.
+    "90027": ("food", "Baby rice cereal (no added sugar)", "Bijirin beras bayi (tanpa gula tambahan)", "1 kotak"),
+    "90028": ("food", "Baby oat cereal (no added sugar)", "Bijirin oat bayi (tanpa gula tambahan)", "1 kotak"),
+    "90029": ("food", "Fruit puree pouch (no added sugar)", "Puri buah dalam pek (tanpa gula tambahan)", "1 pek"),
+    "90030": ("food", "Vegetable puree pouch (no added salt or sugar)", "Puri sayur dalam pek (tanpa garam atau gula tambahan)", "1 pek"),
+    "90031": ("food", "Baby puffs (no added sugar or salt)", "Snek puff bayi (tanpa gula atau garam tambahan)", "1 bekas"),
+    "90032": ("food", "Baby noodles (no added salt)", "Mi bayi (tanpa garam tambahan)", "1 bungkus"),
+    "90033": ("food", "Plain full-fat yoghurt (unsweetened)", "Yogurt asli penuh krim (tanpa gula)", "1 bekas"),
 }
 
 # Clean display names (product names stay as sold in Malaysia).
@@ -571,6 +592,8 @@ def main(raw):
             meta[str(code)]["nm"] = extra[2]
         if code in PANTANG:
             meta[str(code)]["p"] = 1
+        if code in BABY_FIRST_FOODS:
+            meta[str(code)]["bf"] = 1
         if code in OPTIONAL:
             meta[str(code)]["x"] = 1
         if code not in keep:

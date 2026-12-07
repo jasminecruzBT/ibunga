@@ -1094,7 +1094,8 @@
       (TM.prLists || [["baby", ["mum", "infant", "followon", "growing", "diaper", "food"]]]).forEach(function (l) { LISTS[l[0]] = l[1]; listKeys.push(l[0]); });
       function inList(c, k) {
         var it = data.items[c]; if (!it) return false;
-        return k === "pantang" ? !!(it.p || it.g === "pantang") : (LISTS[k] || []).indexOf(it.g) >= 0;
+        // baby list: its own groups + first foods from the groceries (flag bf, 7 Dec 2026)
+        return k === "pantang" ? !!(it.p || it.g === "pantang") : ((LISTS[k] || []).indexOf(it.g) >= 0 || (k === "baby" && !!it.bf));
       }
       function listCodes(k) { return Object.keys(data.items).filter(function (c) { return inList(c, k); }); }
       listKeys = listKeys.filter(function (k) { return listCodes(k).length; });
@@ -1110,7 +1111,7 @@
       function custom() { return Array.isArray(picks[curList]); }
       // untouched list: everything except the items marked "x" (brand/size variants start unticked);
       // the pantang list is short and chosen on purpose, so all of it starts ticked
-      function picked(c) { return custom() ? picks[curList].indexOf(c) >= 0 : (curList === "pantang" || !(data.items[c] || {}).x); }
+      function picked(c) { return custom() ? picks[curList].indexOf(c) >= 0 : (curList === "pantang" || (curList === "baby" && !!(data.items[c] || {}).bf) || !(data.items[c] || {}).x); }
 
       function draw(state, district) {
         var key = district ? "D|" + state + "|" + district : (state ? "S|" + state : "MY");
@@ -1138,7 +1139,7 @@
           // groceries have no "per unit" price: leave that column out rather than fill it with dashes
           var hasUnit = codes.some(function (c) { return data.items[c]._unit; });
           html += '<section class="price-group" id="grp-' + g + '" data-g="' + g + '"><h2>' + esc(S.grp[g]) +
-            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : g === "pharmacy" && S.pharmNote ? " " + makeTip(tipLines(esc(S.pharmNote))) : g === "babycare" && S.babyNote ? " " + makeTip(tipLines(esc(S.babyNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
+            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : g === "pharmacy" && S.pharmNote ? " " + makeTip(tipLines(esc(S.pharmNote))) : g === "babycare" && S.babyNote ? " " + makeTip(tipLines(esc(S.babyNote))) : g === "food" && S.foodNote ? " " + makeTip(tipLines(esc(S.foodNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
             '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + "</th>" + (hasUnit ? '<th class="num">' + esc(S.cUnit) + "</th>" : "") +
             '<th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {
