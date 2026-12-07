@@ -424,6 +424,10 @@ NOT_SURVEYED = {
     "90020": ("babycare", "Baby nail clipper", "Pengetip kuku bayi", "1 unit"),
     "90021": ("babycare", "Teething ring", "Gelang gigitan bayi", "1 unit"),
     "90022": ("babycare", "Breast milk storage bags", "Beg simpanan susu ibu", "1 kotak"),
+    # same products as 90008 / 90009 in the mums' pharmacy section, listed again for breastfeeding mums on the baby
+    # list (owner, 7 Dec 2026). Own keys so each list keeps its own ticks; each row belongs to one group.
+    "90023": ("babycare", "Breast pads (disposable)", "Pad payudara pakai buang", "1 kotak"),
+    "90024": ("babycare", "Nipple cream (lanolin)", "Krim puting (lanolin)", "1 tiub"),
 }
 
 # Clean display names (product names stay as sold in Malaysia).
