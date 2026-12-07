@@ -1138,7 +1138,7 @@
           // groceries have no "per unit" price: leave that column out rather than fill it with dashes
           var hasUnit = codes.some(function (c) { return data.items[c]._unit; });
           html += '<section class="price-group" id="grp-' + g + '" data-g="' + g + '"><h2>' + esc(S.grp[g]) +
-            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : g === "pharmacy" && S.pharmNote ? " " + makeTip(tipLines(esc(S.pharmNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
+            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : g === "pharmacy" && S.pharmNote ? " " + makeTip(tipLines(esc(S.pharmNote))) : g === "babycare" && S.babyNote ? " " + makeTip(tipLines(esc(S.babyNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
             '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + "</th>" + (hasUnit ? '<th class="num">' + esc(S.cUnit) + "</th>" : "") +
             '<th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {

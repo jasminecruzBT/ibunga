@@ -168,6 +168,7 @@ GROUPS = {
     "followon": ("🍼", "Follow-on formula (Step 2)", "Rumusan susulan (Langkah 2)"),
     "growing": ("🥛", "Growing-up milk (1 year +)", "Susu pertumbuhan (1 tahun +)"),
     "diaper": ("🧷", "Diapers", "Lampin pakai buang"),
+    "babycare": ("🩹", "Baby care & pharmacy", "Penjagaan & farmasi bayi"),  # online price links only, like "pharmacy"
     "food": ("🥣", "Baby food", "Makanan bayi"),
     # everyday groceries (7 Dec 2026: the page became a shopping list - pick what you buy)
     "staples": ("🍚", "Rice, oil & pantry", "Beras, minyak & barang dapur"),
@@ -183,7 +184,7 @@ GROUPS = {
     "essentials": ("🧴", "Mum & home essentials", "Barang keperluan ibu & rumah"),
     "pantang": ("🍲", "Pantang cooking basics", "Bahan masakan pantang"),
 }
-BABY_GROUPS = ["mum", "infant", "followon", "growing", "diaper", "food"]
+BABY_GROUPS = ["mum", "infant", "followon", "growing", "diaper", "babycare", "food"]
 # The three lists on the prices page: (key, icon, English, Malay, groups). Pantang = items marked "p" in the data.
 PRICE_LISTS = [
     ("baby", "👶", "Baby things", "Barang bayi", BABY_GROUPS),
@@ -249,7 +250,7 @@ JS_STR = {
         "lvEarly": "Note: under the Employment Act, maternity leave can't start more than 30 days before the birth.",
         "grp": {"mum": "Milk for mums (pregnancy & breastfeeding)", "infant": "Infant formula (Step 1)",
                 "followon": "Follow-on formula (Step 2)", "growing": "Growing-up milk (1 year and above)",
-                "diaper": "Diapers", "food": "Baby food",
+                "diaper": "Diapers", "babycare": "Baby care & pharmacy (fever, blocked nose, nappy rash)", "food": "Baby food",
                 "staples": "Rice, oil & pantry", "meat": "Chicken, meat, eggs & tofu", "fish": "Fish & seafood",
                 "veg": "Vegetables & fruit", "spice": "Onions, ginger & spices", "breakfast": "Milk, bread & drinks",
                 "household": "Laundry & home", "personal": "Bath & personal care", "pharmacy": "Pharmacy (vitamins, test kits, after the birth)",
@@ -269,6 +270,7 @@ JS_STR = {
         "searchAll": "Showing matches from all lists.",
         "npNote": "No shop reported a price in the government survey this month.",
         "nsNote": "Not in the government price survey.",
+        "babyNote": "A baby under 3 months with a fever of 38°C or more needs a klinik or hospital now. Paracetamol only from 2 months - ask the pharmacist for the dose for your baby's weight and measure it with a syringe. No cough or cold medicine under 2 years (KKM) - use saline drops and a nose sucker instead. No talcum powder or antiseptic cream for nappy rash.",
         "pharmNote": "When you're pregnant, your klinik kesihatan gives you folic acid and iron at your check-ups. Pick a multivitamin made for pregnancy - ordinary ones and fish liver oil can have too much vitamin A. Ask your doctor or pharmacist before taking any other supplement.",
         "sortUnit": "Cheapest per unit", "sortTypical": "Cheapest typical price", "sortFrom": "Cheapest 'from' price", "sortAz": "Name A-Z", "sortShops": "Most shops",
         "cProduct": "Product", "cTypical": "Typical", "cFrom": "From", "cUnit": "Per unit",
@@ -368,7 +370,7 @@ JS_STR = {
         "lvEarly": "Nota: di bawah Akta Kerja, cuti bersalin tidak boleh bermula lebih awal daripada 30 hari sebelum bersalin.",
         "grp": {"mum": "Susu untuk ibu (hamil & menyusu)", "infant": "Rumusan bayi (Langkah 1)",
                 "followon": "Rumusan susulan (Langkah 2)", "growing": "Susu pertumbuhan (1 tahun ke atas)",
-                "diaper": "Lampin pakai buang", "food": "Makanan bayi",
+                "diaper": "Lampin pakai buang", "babycare": "Penjagaan & farmasi bayi (demam, hidung tersumbat, ruam lampin)", "food": "Makanan bayi",
                 "staples": "Beras, minyak & barang dapur", "meat": "Ayam, daging, telur & tauhu", "fish": "Ikan & makanan laut",
                 "veg": "Sayur & buah", "spice": "Bawang, halia & rempah", "breakfast": "Susu, roti & minuman",
                 "household": "Dobi & rumah", "personal": "Mandi & penjagaan diri", "pharmacy": "Farmasi (vitamin, alat ujian, selepas bersalin)",
@@ -388,6 +390,7 @@ JS_STR = {
         "searchAll": "Menunjukkan padanan daripada semua senarai.",
         "npNote": "Tiada kedai melaporkan harga dalam tinjauan kerajaan bulan ini.",
         "nsNote": "Tiada dalam tinjauan harga kerajaan.",
+        "babyNote": "Bayi bawah 3 bulan yang demam 38°C atau lebih perlu ke klinik atau hospital sekarang. Parasetamol hanya mulai umur 2 bulan - tanya ahli farmasi dos mengikut berat bayi dan sukat dengan picagari. Jangan beri ubat batuk atau selesema kepada anak bawah 2 tahun (KKM) - guna titisan hidung salin dan penyedut hingus. Jangan guna bedak talkum atau krim antiseptik untuk ruam lampin.",
         "pharmNote": "Semasa hamil, klinik kesihatan memberi asid folik dan zat besi semasa pemeriksaan. Pilih multivitamin khas untuk ibu hamil - multivitamin biasa dan minyak hati ikan boleh mengandungi vitamin A yang terlalu tinggi. Tanya doktor atau ahli farmasi sebelum mengambil suplemen lain.",
         "sortUnit": "Seunit paling murah", "sortTypical": "Harga biasa paling murah", "sortFrom": "Harga 'dari' paling murah", "sortAz": "Nama A-Z", "sortShops": "Paling banyak kedai",
         "cProduct": "Produk", "cTypical": "Biasa", "cFrom": "Dari", "cUnit": "Seunit",

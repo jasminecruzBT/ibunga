@@ -406,7 +406,24 @@ NOT_SURVEYED = {
     "90007": ("pharmacy", "Maternity pads", "Tuala wanita bersalin", "1 paket"),
     "90008": ("pharmacy", "Breast pads (disposable)", "Pad payudara pakai buang", "1 kotak"),
     "90009": ("pharmacy", "Nipple cream (lanolin)", "Krim puting (lanolin)", "1 tiub"),
-    "90010": ("pharmacy", "Digital thermometer", "Termometer digital", "1 unit"),
+    # baby care & pharmacy (owner, 7 Dec 2026: "add baby pharmacy items too"), on the baby list. The thermometer moved
+    # here from the mums' pharmacy section. Matches the site's advice: no cough/cold medicine under 2 (KKM) -> saline
+    # drops + nose sucker instead; paracetamol from 2 months, measured with a syringe; barrier cream for nappy rash, no
+    # talc (NHS); a cooled teething ring, no teething necklace or adult gels. Left out on purpose: cough/cold syrups,
+    # teething gels, talcum powder, gripe water.
+    "90010": ("babycare", "Digital thermometer", "Termometer digital", "1 unit"),
+    "90011": ("babycare", "Children's paracetamol syrup", "Sirap parasetamol kanak-kanak", "1 botol"),
+    "90012": ("babycare", "Oral syringe for medicine", "Picagari sukat ubat", "1 unit"),
+    "90013": ("babycare", "Oral rehydration salts (ORS)", "Garam rehidrasi oral (ORS)", "1 kotak"),
+    "90014": ("babycare", "Saline nose drops", "Titisan hidung salin", "1 botol"),
+    "90015": ("babycare", "Baby nose sucker (nasal aspirator)", "Penyedut hingus bayi", "1 unit"),
+    "90016": ("babycare", "Nappy rash cream", "Krim ruam lampin", "1 tiub"),
+    "90017": ("babycare", "Baby wipes (fragrance-free)", "Tisu basah bayi (tanpa pewangi)", "1 bungkus"),
+    "90018": ("babycare", "Cotton wool", "Kapas", "1 bungkus"),
+    "90019": ("babycare", "Gentle baby wash", "Sabun mandi bayi", "1 botol"),
+    "90020": ("babycare", "Baby nail clipper", "Pengetip kuku bayi", "1 unit"),
+    "90021": ("babycare", "Teething ring", "Gelang gigitan bayi", "1 unit"),
+    "90022": ("babycare", "Breast milk storage bags", "Beg simpanan susu ibu", "1 kotak"),
 }
 
 # Clean display names (product names stay as sold in Malaysia).
