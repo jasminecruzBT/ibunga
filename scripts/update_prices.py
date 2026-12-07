@@ -521,6 +521,23 @@ def group_of(row):
 def main(raw):
     items = pd.read_parquet(os.path.join(raw, "lookup_item.parquet"))
     prem = pd.read_parquet(os.path.join(raw, "lookup_premise.parquet"))
+    # Pumpkin and sweet potato for the baby list (owner, 7 Dec 2026). Their survey codes weren't known when this was
+    # written, so they are found by name - "LABU" (not "LABU AIR", bottle gourd) and "KELEDEK" - and listed with the
+    # vegetables, flagged as baby first foods. The log line shows what was matched.
+    for _, r in items.iterrows():
+        nm, code = str(r["item"]).upper(), int(r["item_code"])
+        if code in EXTRA_ITEMS:
+            continue
+        if re.search(r"\bLABU\b", nm) and "AIR" not in nm:
+            en = "Pumpkin"
+        elif "KELEDEK" in nm:
+            en = "Sweet potato"
+        else:
+            continue
+        ms = " ".join(str(r["item"]).split()).capitalize()
+        EXTRA_ITEMS[code] = ("veg", f"{en} ({ms})", ms)
+        BABY_FIRST_FOODS.add(code)
+        print(f"found by name: {code} {r['item']} | {r.get('unit')} | {r.get('item_category')}")
     files = sorted(glob.glob(os.path.join(raw, "pricecatcher_*.parquet")))
     if not files:
         sys.exit("no pricecatcher_*.parquet files in " + raw)
