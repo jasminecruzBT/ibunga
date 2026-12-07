@@ -1607,12 +1607,13 @@
         areaDet.addEventListener("toggle", function () { if (areaDet.open) pickDet.open = false; });
         pickDet.addEventListener("toggle", function () { if (pickDet.open) areaDet.open = false; });
       }
-      // phones: the search box is narrow, so it just says "Search"
+      // the search box shares its row, so when it is too narrow for the long hint it just says "Search"
       var qIn = $("#pr-q");
-      if (qIn && qIn.getAttribute("data-short") && window.matchMedia) {
-        var qLong = qIn.placeholder, qMq = window.matchMedia("(max-width: 600px)");
-        var qPh = function () { qIn.placeholder = qMq.matches ? qIn.getAttribute("data-short") : qLong; };
-        qPh(); if (qMq.addEventListener) qMq.addEventListener("change", qPh);
+      if (qIn && qIn.getAttribute("data-short")) {
+        var qLong = qIn.placeholder;
+        var qPh = function () { qIn.placeholder = qIn.clientWidth && qIn.clientWidth < 380 ? qIn.getAttribute("data-short") : qLong; };
+        qPh();
+        if (window.ResizeObserver) new ResizeObserver(qPh).observe(qIn); else window.addEventListener("resize", qPh);
       }
       areaLine();
     }).catch(function () { tables.innerHTML = '<p class="err">' + esc(S.loadFail) + "</p>"; });

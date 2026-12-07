@@ -1853,31 +1853,33 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 #pr-tables.list-baby .bf-how { display: block; }
 @media (max-width: 640px) { #pr-tables .bf-how { grid-area: how; font-size: .76rem; } }
 
-/* prices: "Choose items" sits in the search row - first on phones, so tick list, search and area are one line
-   (owner, 7 Dec 2026); on wider screens it keeps its own full-width line under search + area */
+/* prices: "Choose items", search and area share one row on every screen (owner, 7 Dec 2026: phones first, then
+   "i want the one row in desktop too"). The tick list opens as a drop-down under the whole row, like the area one. */
 .pick-short { display: none; }
 .pick-lbl { display: inline-flex; align-items: center; gap: 4px; }
-.pr-toprow { flex-wrap: wrap; }
-.pr-toprow #pr-pick { order: 3; flex: 1 1 100%; min-width: 0; margin: 0; }
-@media (max-width: 600px) {
-  .pr-toprow { flex-wrap: nowrap; gap: 6px; }
-  .pr-toprow #pr-pick { order: -1; flex: 0 0 auto; }
-  .pr-toprow { gap: 5px; }
-  .pr-toprow #pr-pick > .pick-btn { display: grid; grid-template-columns: auto; grid-template-areas: "lbl" "cnt";
-    align-content: center; row-gap: 1px; height: 100%; min-height: 54px; padding: 6px 10px; border-radius: 999px; }
-  /* no arrows on phones: the pills are narrow, and the text already says what they do */
-  .pr-toprow #pr-pick > .pick-btn::after, .pr-toprow .area-pick > .pick-btn::after { display: none; }
-  .pr-toprow #pr-pick[open] > .pick-btn { border-radius: 999px; border-color: var(--brand); }
-  .pr-toprow #pr-pick .pick-lbl { grid-area: lbl; font-size: .88rem; font-weight: 600; }
-  .pr-toprow #pr-pick .pick-count { grid-area: cnt; margin: 0; text-align: left; font-size: .74rem; }
+.pr-toprow #pr-pick { order: -1; flex: 0 0 auto; min-width: 0; margin: 0; }
+.pr-toprow .pr-search { flex: 1 1 0; }
+.pr-toprow #pr-pick > .pick-btn { display: grid; grid-template-columns: auto auto; grid-template-areas: "lbl chev" "cnt chev";
+  align-content: center; column-gap: 10px; row-gap: 1px; height: 100%; min-height: 54px; padding: 6px 14px 6px 16px; border-radius: 999px; }
+.pr-toprow #pr-pick > .pick-btn::after { grid-area: chev; align-self: center; }
+.pr-toprow #pr-pick[open] > .pick-btn { border-radius: 999px; border-color: var(--brand); }
+.pr-toprow #pr-pick .pick-lbl { grid-area: lbl; font-size: .93rem; font-weight: 600; white-space: nowrap; }
+.pr-toprow #pr-pick .pick-count { grid-area: cnt; margin: 0; text-align: left; font-size: .82rem; white-space: nowrap; }
+.pr-toprow #pr-pick .pick-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+  border: 1px solid var(--brand); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+.pr-toprow #pr-pick .pick-foot { border-radius: 0 0 14px 14px; }
+/* phones and narrow tablets: short words ("Items 42/42", "Search"), no arrows - the pills are narrow */
+@media (max-width: 760px) {
   .pr-toprow #pr-pick .pick-long { display: none; }
   .pr-toprow #pr-pick .pick-short { display: inline; }
-  /* the tick list opens as a drop-down under the whole row, like the area one */
-  .pr-toprow #pr-pick .pick-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
-    border: 1px solid var(--brand); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
-  .pr-toprow #pr-pick .pick-foot { border-radius: 0 0 14px 14px; }
+}
+@media (max-width: 600px) {
+  .pr-toprow { gap: 5px; }
+  .pr-toprow #pr-pick > .pick-btn { grid-template-columns: auto; grid-template-areas: "lbl" "cnt"; padding: 6px 10px; }
+  .pr-toprow #pr-pick > .pick-btn::after, .pr-toprow .area-pick > .pick-btn::after { display: none; }
+  .pr-toprow #pr-pick .pick-lbl { font-size: .88rem; }
+  .pr-toprow #pr-pick .pick-count { font-size: .74rem; }
   .pr-toprow .area-pick, .pr-toprow .area-pick[open] { flex: 0 0 auto; max-width: 42%; }
-  .pr-toprow .pr-search { flex: 1 1 0; }
   .pr-toprow .area-pick > .pick-btn { padding: 6px 10px; }
   .pr-toprow .area-pick .area-main { font-size: .86rem; }
   .pr-search .search-ic { left: 12px; font-size: 1rem; }
@@ -1885,3 +1887,4 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   .pr-search input[type="search"]:placeholder-shown { padding-right: 8px; }
   .pr-search .search-x { right: 4px; width: 30px; height: 30px; }
 }
+
