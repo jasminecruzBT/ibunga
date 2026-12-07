@@ -411,16 +411,27 @@ BABY_FIRST_FOODS = {
     1558: "greens", 2086: "greens", 1560: "greens", 1559: "kangkung",
     114: "tomato", 113: "cucumber", 1923: "brinjal", 2087: "radish", 1128: "capsicum",
     1131: "potato",                               # China potatoes: far more shop prices than Holland
+    # more protein (owner, 7 Dec 2026: "add more protein foods babies can eat"), all priced in the survey.
+    # Fish: low-mercury kinds only - no tongkol (tuna) or tenggiri; prawns carry an allergen line.
+    1: "chicken_bone", 1550: "chicken_bone", 1552: "chicken_bone", 1914: "beef", 1369: "goat", 1110: "egg",
+    1475: "fish", 88: "fish", 2045: "fish", 69: "fish", 1554: "fish", 1436: "fish", 87: "fish",
+    1555: "prawn",
 }
 # Found in the survey by name in main(), because their codes weren't known here (owner, 7 Dec 2026):
-# (pattern, word that rules it out, English, Malay fallback name, fallback unit, age-line key). If no shop priced any
-# match this month, one row with an online price link is listed instead (keys 90034+).
+# (pattern, pattern that rules it out, English, Malay fallback name, fallback unit, age-line key, group). If no shop
+# priced any match this month, one row with an online price link is listed instead (keys 90034+, in this order -
+# add new ones at the END so the keys stay put).
 BABY_BY_NAME = [
-    (r"\bLABU\b", "AIR", "Pumpkin", "Labu", "1kg", "pumpkin"),       # not "labu air" (bottle gourd)
-    (r"KELEDEK", None, "Sweet potato", "Ubi keledek", "1kg", "sweet_potato"),
-    (r"\bEPAL\b", None, "Apple", "Epal", "1kg", "apple"),
-    (r"AVOKADO|AVOCADO", None, "Avocado", "Avokado", "1 biji", "avocado"),
-    (r"MANGGA|MEMPELAM", None, "Mango", "Mangga", "1kg", "mango"),
+    (r"\bLABU\b", r"AIR", "Pumpkin", "Labu", "1kg", "pumpkin", "veg"),       # not "labu air" (bottle gourd)
+    (r"KELEDEK", None, "Sweet potato", "Ubi keledek", "1kg", "sweet_potato", "veg"),
+    (r"\bEPAL\b", None, "Apple", "Epal", "1kg", "apple", "veg"),
+    (r"AVOKADO|AVOCADO", None, "Avocado", "Avokado", "1 biji", "avocado", "veg"),
+    (r"MANGGA|MEMPELAM", None, "Mango", "Mangga", "1kg", "mango", "veg"),
+    # protein (owner, 7 Dec 2026): plain tofu only - not fried, dried or puffs
+    (r"\bTAUHU\b", r"GORENG|KERING|\bPOK\b|SOS|FAH|BAKAR", "Tofu", "Tauhu", "1 bungkus", "tofu", "meat"),
+    (r"\bTEMPE\b", None, "Tempeh", "Tempe", "1 bungkus", "tempeh", "meat"),
+    (r"\bDHAL\b|\bDAL\b|LENTIL", None, "Red lentils (dhal)", "Kacang dal", "1 bungkus", "lentils", "staples"),
+    (r"KACANG KUDA|CHICKPEA", None, "Chickpeas", "Kacang kuda", "1 bungkus", "chickpeas", "staples"),
 ]
 
 # Items the survey does not cover at all, shown with an online price link (key: (group, English, Malay, unit)).
@@ -547,10 +558,10 @@ def main(raw):
         nm, code = str(r["item"]).upper(), int(r["item_code"])
         if code in EXTRA_ITEMS:
             continue
-        for pat, not_word, en, _ms, _u, key in BABY_BY_NAME:
-            if re.search(pat, nm) and not (not_word and not_word in nm):
+        for pat, not_pat, en, _ms, _u, key, grp in BABY_BY_NAME:
+            if re.search(pat, nm) and not (not_pat and re.search(not_pat, nm)):
                 ms = " ".join(str(r["item"]).split()).capitalize()
-                EXTRA_ITEMS[code] = ("veg", f"{en} ({ms})", ms)
+                EXTRA_ITEMS[code] = (grp, f"{en} ({ms})", ms)
                 BABY_FIRST_FOODS[code] = key
                 by_name[code] = key
                 print(f"found by name: {code} {r['item']} | {r.get('unit')} | {r.get('item_category')}")
@@ -598,9 +609,9 @@ def main(raw):
     # A baby first food found by name that no shop priced this month: one row with an online price link instead.
     priced = {k for c, k in by_name.items() if c in keep}
     ns_bf = {}
-    for i, (_pat, _nw, en, ms, unit, key) in enumerate(BABY_BY_NAME):
+    for i, (_pat, _nw, en, ms, unit, key, grp) in enumerate(BABY_BY_NAME):
         if key not in priced:
-            NOT_SURVEYED[str(90034 + i)] = ("veg", en, ms, unit)
+            NOT_SURVEYED[str(90034 + i)] = (grp, en, ms, unit)
             ns_bf[str(90034 + i)] = key
             print(f"not priced this month, listed with an online price link: {en}")
 
