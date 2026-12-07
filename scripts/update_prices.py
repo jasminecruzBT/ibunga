@@ -392,6 +392,12 @@ PANTANG = {
     1582, 918, 271, 1589, 1605, 1964,                  # rice, cooking oil, ghee, sugar, salt, oats
 }
 
+# Items the survey does not cover at all, shown with an online price link (key: (group, English, Malay, unit)).
+NOT_SURVEYED = {
+    "90001": ("pharmacy", "Folic acid tablets", "Tablet asid folik", "1 botol"),
+    "90002": ("pharmacy", "Pregnancy test kit", "Alat ujian kehamilan", "1 kit"),
+}
+
 # Clean display names (product names stay as sold in Malaysia).
 NAMES = {
     299: "Lactogen 1", 300: "Lactogen 2", 303: "Enfagrow A+ Mind Pro 3 (vanilla)",
@@ -526,6 +532,10 @@ def main(raw):
             meta[str(code)]["x"] = 1
         if code not in keep:
             meta[str(code)]["np"] = 1  # no shop price this month
+    # Not in the government survey at all (it has no pharmacy items), but wanted before pregnancy
+    # (owner, 7 Dec 2026): listed with an online price link only. Keys stay clear of PriceCatcher codes.
+    for key, (g, en, ms, unit) in NOT_SURVEYED.items():
+        meta[key] = {"n": en, "nm": ms, "u": unit, "g": g, "gr": None, "pc": None, "t": None, "np": 1}
 
     os.makedirs(os.path.join(OUT, "shops"), exist_ok=True)
     summary = {

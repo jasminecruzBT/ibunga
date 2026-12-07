@@ -1099,7 +1099,14 @@
       function listCodes(k) { return Object.keys(data.items).filter(function (c) { return inList(c, k); }); }
       listKeys = listKeys.filter(function (k) { return listCodes(k).length; });
       var picks = get("tm_pr_pick", {}); if (!picks || typeof picks !== "object") picks = {};
-      var curList = get("tm_pr_list", "baby"); if (listKeys.indexOf(curList) < 0) curList = listKeys[0] || "baby";
+      // no list picked yet: before / during pregnancy start on groceries, after the birth on baby things
+      function stageList() {
+        var st = get("tm_stage", "");
+        if (st === "before" || st === "preg") return "grocery";
+        if (st === "new" || st === "kids" || get("tm_baby_birth", "")) return "baby";
+        return get("tm_due", "") ? "grocery" : "baby";
+      }
+      var curList = get("tm_pr_list", "") || stageList(); if (listKeys.indexOf(curList) < 0) curList = listKeys[0] || "baby";
       function custom() { return Array.isArray(picks[curList]); }
       // untouched list: everything except the items marked "x" (brand/size variants start unticked);
       // the pantang list is short and chosen on purpose, so all of it starts ticked
@@ -1297,9 +1304,9 @@
 
       // the three list buttons
       var listBox = $("#pr-lists");
-      function setList(k) {
+      function setList(k, keep) {
         if (listKeys.indexOf(k) < 0) return;
-        curList = k; set("tm_pr_list", k);
+        curList = k; if (keep !== false) set("tm_pr_list", k);  // remembered only once the visitor chooses
         if (listBox) $$("button[data-list]", listBox).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-list") === k ? "true" : "false"); });
         buildPicker(); applyFilter(); if (shopMode) renderShopMode();
       }
@@ -1317,7 +1324,7 @@
         return m[2];
       }
       scrollTo = fromHash();
-      setList(curList);
+      setList(curList, /^#(list|grp)-/.test(location.hash));
 
       var params = new URLSearchParams(location.search);
       if (params.get("q")) qIn.value = params.get("q").slice(0, 60);

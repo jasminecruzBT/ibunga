@@ -47,6 +47,8 @@ NAV = [
     ("index.html", "Home", "Utama", "🏠", "t-home"),
     # top level so it's one tap away from any page (owner asked for it in the menu, 3 Dec 2026)
     ("klinik.html", "My klinik's number", "Nombor klinik saya", "📞", "t-klinik"),
+    # top level too (owner, 7 Dec 2026): groceries are for every stage, not only mums with a baby
+    ("prices.html", "Prices: groceries, baby things & pantang", "Harga barang keperluan", "🛒", "t-prices"),
     ("#before", "Before pregnancy", "Sebelum hamil", "🌱", ""),
     # owner's order (3 Dec 2026, changed from journey order the same day): fertile days, early signs, then planning
     ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
@@ -86,7 +88,6 @@ NAV = [
     # first foods at 6 months, common illnesses, the daily log, childcare when leave ends, then safety
     ("baby-health.html", "Baby health: when to see the klinik", "Kesihatan bayi: bila ke klinik", "🩺", "t-bhealth"),
     ("growth.html", "Baby's growth", "Tumbesaran bayi", "📈", "t-growth"),
-    ("prices.html", "Prices: milk, diapers & essentials", "Harga barang keperluan", "🍼", "t-prices"),
     ("solids.html", "Baby's first foods", "Pengenalan makanan pejal", "🥣", "t-solids"),
     ("illnesses.html", "Common childhood illnesses", "Penyakit biasa kanak-kanak", "🤒", "t-ill"),
     ("baby-log.html", "Baby's daily log", "Rekod harian bayi", "📝", "t-log"),
@@ -177,6 +178,7 @@ GROUPS = {
     "breakfast": ("🥛", "Milk, bread & drinks", "Susu, roti & minuman"),
     "household": ("🧺", "Laundry & home", "Dobi & rumah"),
     "personal": ("🧴", "Bath & personal care", "Mandi & penjagaan diri"),
+    "pharmacy": ("💊", "Pharmacy", "Farmasi"),  # not in the government survey: online price links only
     # older price files (before 7 Dec 2026) used these two; kept so an old file still shows
     "essentials": ("🧴", "Mum & home essentials", "Barang keperluan ibu & rumah"),
     "pantang": ("🍲", "Pantang cooking basics", "Bahan masakan pantang"),
@@ -186,7 +188,7 @@ BABY_GROUPS = ["mum", "infant", "followon", "growing", "diaper", "food"]
 PRICE_LISTS = [
     ("baby", "👶", "Baby things", "Barang bayi", BABY_GROUPS),
     ("grocery", "🛒", "Groceries & home", "Barang dapur & rumah",
-     ["staples", "meat", "fish", "veg", "spice", "breakfast", "household", "personal", "essentials", "pantang"]),
+     ["staples", "meat", "fish", "veg", "spice", "breakfast", "household", "personal", "pharmacy", "essentials", "pantang"]),
     ("pantang", "🍲", "Pantang cooking", "Bahan masakan pantang", []),
 ]
 
@@ -1056,18 +1058,16 @@ def write_page(lang, path, title, desc, body, data=None):
                           f'<span>{esc(label)}<small>{x("Questions answered by other mums", "Soalan dijawab oleh ibu-ibu lain")}</small></span></a>')
             continue
         if href == "prices.html":  # "Prices" opens its own list of product groups + a search box
+            order = ["grocery", "baby", "pantang"]
             subs = "".join(
-                f'<li><a href="{lroot}prices.html#grp-{g}"><span class="mi-ico" aria-hidden="true">{GROUPS[g][0]}</span>'
-                f'{esc(x(GROUPS[g][1], GROUPS[g][2]))}</a></li>' for g in PRICE_GROUPS if g in BABY_GROUPS)
-            subs += "".join(
                 f'<li><a href="{lroot}prices.html#list-{k}"><span class="mi-ico" aria-hidden="true">{ico_}</span>'
-                f'{esc(x(en_, ms_))}</a></li>' for k, ico_, en_, ms_, _g in PRICE_LISTS if k != "baby")
+                f'{esc(x(en_, ms_))}</a></li>' for k, ico_, en_, ms_, _g in sorted(PRICE_LISTS, key=lambda l: order.index(l[0])))
             add(f"""<li><details class="menu-sub"{" open" if active else ""}>
   <summary class="mi {cls}"{cur}><span class="mi-ico" aria-hidden="true">{ico}</span>{esc(label)}<span class="chev" aria-hidden="true"></span></summary>
   <ul>
-    <li><a href="{lroot}prices.html"><span class="mi-ico" aria-hidden="true">📋</span>{x("All prices", "Semua harga")}</a></li>{subs}
+{subs}
     <li><form class="search-row" action="{lroot}prices.html" method="get" role="search">
-      <input type="search" name="q" placeholder="{x("Search, e.g. Drypers", "Cari, cth. Drypers")}" aria-label="{x("Search products", "Cari produk")}">
+      <input type="search" name="q" placeholder="{x("Search, e.g. onion", "Cari, cth. bawang")}" aria-label="{x("Search products", "Cari produk")}">
       <button type="submit" class="btn">{x("Search", "Cari")}</button></form></li>
   </ul></details></li>""", active)
             continue
