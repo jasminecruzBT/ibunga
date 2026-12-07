@@ -2573,12 +2573,14 @@ def p_prices(lang):
     </div>
   </details>
   <div class="pr-total" id="pr-total" aria-live="polite"></div>
+  <details class="pick area-pick" id="pr-area">
+    <summary class="pick-btn"><span class="area-txt" id="pr-areatxt">📍 {x("All Malaysia", "Seluruh Malaysia")}</span><span class="area-edit">{x("Change", "Tukar")}</span></summary>
+    <div class="pick-panel area-panel">
   <div class="filter-row">
     <select id="pr-state" autocomplete="off" aria-label="{x("State", "Negeri")}"></select>
     <select id="pr-district" autocomplete="off" aria-label="{x("District", "Daerah")}" disabled></select>
     <select id="pr-shop" autocomplete="off" aria-label="{x("Shop", "Kedai")}" disabled><option value="">{x("Shop: choose a state first", "Kedai: pilih negeri dahulu")}</option></select>
   </div>
-  <div class="chip-scroll" id="pr-chips" role="group" aria-label="{x("Your state", "Negeri anda")}"></div>
   <label class="sort-row"><span>⇅ {x("Sort by", "Susun ikut")}</span>
     <select id="pr-sort" autocomplete="off">
       <option value="unit">{x("Cheapest per unit", "Seunit paling murah")}</option>
@@ -2587,6 +2589,8 @@ def p_prices(lang):
       <option value="az">{x("Name A-Z", "Nama A-Z")}</option>
       <option value="shops">{x("Most shops", "Paling banyak kedai")}</option>
     </select></label>
+    </div>
+  </details>
 </section>
 <div id="pr-shopres" class="shopres" aria-live="polite" hidden></div>
 <div id="pr-tables" aria-live="polite"><p class="muted">{x("Loading prices...", "Memuatkan harga...")}</p></div>

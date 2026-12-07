@@ -1566,6 +1566,17 @@
       }
       areaPicker($("#pr-state"), $("#pr-district"), states, draw);
       syncChips();
+      // one line instead of four boxes: "📍 Selangor, Petaling · Mydin · Cheapest per unit"  [Change]
+      var areaDet = $("#pr-area"), areaTxt = $("#pr-areatxt");
+      function areaLine() {
+        if (!areaTxt) return;
+        var st = $("#pr-state"), di = $("#pr-district"), sh = $("#pr-shop"), so = $("#pr-sort");
+        var parts = [(st && st.value ? shortName(st.value) + (di && di.value ? ", " + di.value : "") : S.allMy)];
+        if (sh && sh.value && !sh.disabled) parts.push(sh.options[sh.selectedIndex].text);
+        areaTxt.innerHTML = "📍 " + esc(parts.join(" · ")) + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
+      }
+      if (areaDet) areaDet.addEventListener("change", function () { setTimeout(areaLine, 0); });
+      areaLine();
     }).catch(function () { tables.innerHTML = '<p class="err">' + esc(S.loadFail) + "</p>"; });
   }
 
