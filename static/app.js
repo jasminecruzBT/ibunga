@@ -1293,7 +1293,8 @@
           var items = shownBoxes(gi.closest("fieldset")), k = items.filter(function (i) { return i.checked; }).length;
           gi.checked = k === items.length; gi.indeterminate = k > 0 && k < items.length;
         });
-        if (pickCount) pickCount.textContent = fill(S.pickCount, { n: on, t: all.length });
+        if (pickCount) pickCount.innerHTML = '<span class="pick-long">' + esc(fill(S.pickCount, { n: on, t: all.length })) +
+          '</span><span class="pick-short">' + on + "/" + all.length + "</span>";  // phones: "42/42"
       }
       function savePick() {
         picks[curList] = $$("input[value]", pickBox).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
@@ -1601,6 +1602,18 @@
         areaTxt.innerHTML = '<span class="area-main">📍 ' + place + shop + "</span>" + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
       }
       if (areaDet) areaDet.addEventListener("change", function () { setTimeout(areaLine, 0); });
+      // area and tick list share one row: opening one closes the other, so their drop-downs never overlap
+      if (areaDet && pickDet) {
+        areaDet.addEventListener("toggle", function () { if (areaDet.open) pickDet.open = false; });
+        pickDet.addEventListener("toggle", function () { if (pickDet.open) areaDet.open = false; });
+      }
+      // phones: the search box is narrow, so it just says "Search"
+      var qIn = $("#pr-q");
+      if (qIn && qIn.getAttribute("data-short") && window.matchMedia) {
+        var qLong = qIn.placeholder, qMq = window.matchMedia("(max-width: 600px)");
+        var qPh = function () { qIn.placeholder = qMq.matches ? qIn.getAttribute("data-short") : qLong; };
+        qPh(); if (qMq.addEventListener) qMq.addEventListener("change", qPh);
+      }
       areaLine();
     }).catch(function () { tables.innerHTML = '<p class="err">' + esc(S.loadFail) + "</p>"; });
   }

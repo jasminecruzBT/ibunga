@@ -188,7 +188,7 @@ BABY_GROUPS = ["mum", "infant", "followon", "growing", "diaper", "babycare", "fo
 # The three lists on the prices page: (key, icon, English, Malay, groups). Pantang = items marked "p" in the data.
 PRICE_LISTS = [
     ("baby", "👶", "Baby things", "Barang bayi", BABY_GROUPS),
-    ("grocery", "🛒", "Groceries & home", "Barang dapur & rumah",
+    ("grocery", "🧺", "Groceries & home", "Barang dapur & rumah",
      ["staples", "meat", "fish", "veg", "spice", "breakfast", "household", "personal", "pharmacy", "essentials", "pantang"]),
     ("pantang", "🍲", "Pantang cooking", "Bahan masakan pantang", []),
 ]
@@ -2564,14 +2564,14 @@ def p_prices(lang):
   <p class="pr-lists-lbl" id="pr-lists-lbl">{x("What are you shopping for?", "Anda nak beli apa?")}</p>
   <div class="seg pr-lists" id="pr-lists" role="group" aria-labelledby="pr-lists-lbl">
     <button type="button" data-list="baby" aria-pressed="true"><span aria-hidden="true">👶</span> {x("Baby", "Bayi")}</button>
-    <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🛒</span> {x("Groceries", "Dapur & rumah")}</button>
+    <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🧺</span> {x("Groceries", "Dapur & rumah")}</button>
     <button type="button" data-list="pantang" aria-pressed="false"><span aria-hidden="true">🍲</span> {x("Pantang", "Pantang")}</button>
   </div>
   <div class="pr-toprow">
   <form class="search-row pr-search" id="pr-search" role="search">
     <div class="search-box">
       <span class="search-ic" aria-hidden="true">🔍</span>
-      <input type="search" id="pr-q" autocomplete="off" enterkeyhint="search" placeholder="{x("Search, e.g. onion, Drypers or Mydin", "Cari, cth. bawang, Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
+      <input type="search" id="pr-q" autocomplete="off" enterkeyhint="search" placeholder="{x("Search, e.g. onion, Drypers or Mydin", "Cari, cth. bawang, Drypers atau Mydin")}" data-short="{x("Search", "Cari")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
       <button type="button" class="search-x" id="pr-qx" aria-label="{x("Clear search", "Padam carian")}" hidden>✕</button>
     </div>
   </form>
@@ -2593,10 +2593,8 @@ def p_prices(lang):
     </select></label>
     </div>
   </details>
-  </div>
-  <p class="shop-hint" id="pr-shophint" hidden></p>
   <details class="pick" id="pr-pick">
-    <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
+    <summary class="pick-btn"><span class="pick-lbl"><span aria-hidden="true">☑️</span> <span class="pick-long">{x("Choose items", "Pilih barang")}</span><span class="pick-short">{x("Items", "Barang")}</span></span><span class="pick-count" id="pr-pickcount"></span></summary>
     <div class="pick-panel">
       <div class="pick-scroll">
       <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
@@ -2607,6 +2605,8 @@ def p_prices(lang):
       <div class="pick-foot"><button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button></div>
     </div>
   </details>
+  </div>
+  <p class="shop-hint" id="pr-shophint" hidden></p>
   <div class="pr-total" id="pr-total" aria-live="polite"></div>
 </section>
 <div id="pr-shopres" class="shopres" aria-live="polite" hidden></div>
