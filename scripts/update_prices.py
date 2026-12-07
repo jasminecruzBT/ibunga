@@ -362,6 +362,7 @@ EXTRA_ITEMS = {
     361: ("spice", "Sup bunjut soup spice bag, Mak Siti", "Sup bunjut Mak Siti"),
     271: ("staples", "Ghee, QBB", "Minyak sapi QBB"),
     365: ("spice", "Turmeric powder, Adabi", "Serbuk kunyit Adabi"),
+    1422: ("staples", "Red lentils (dhal)", "Kacang dal"),  # baby first food; found by name on 7 Dec 2026
 }
 GROCERY_GROUPS = {g for g, _, _ in EXTRA_ITEMS.values()}
 
@@ -415,7 +416,7 @@ BABY_FIRST_FOODS = {
     # Fish: low-mercury kinds only - no tongkol (tuna) or tenggiri; prawns carry an allergen line.
     1: "chicken_bone", 1550: "chicken_bone", 1552: "chicken_bone", 1914: "beef", 1369: "goat", 1110: "egg",
     1475: "fish", 88: "fish", 2045: "fish", 69: "fish", 1554: "fish", 1436: "fish", 87: "fish",
-    1555: "prawn",
+    1555: "prawn", 1422: "lentils",
 }
 # Found in the survey by name in main(), because their codes weren't known here (owner, 7 Dec 2026):
 # (pattern, pattern that rules it out, English, Malay fallback name, fallback unit, age-line key, group). If no shop
@@ -553,12 +554,14 @@ def main(raw):
     prem = pd.read_parquet(os.path.join(raw, "lookup_premise.parquet"))
     # Pumpkin, sweet potato, apple and avocado for the baby list (BABY_BY_NAME): found by name, listed with the
     # vegetables & fruit, flagged as baby first foods. The log lines show what was matched.
-    by_name = {}
+    by_name, coded_keys = {}, set(BABY_FIRST_FOODS.values())
     for _, r in items.iterrows():
         nm, code = str(r["item"]).upper(), int(r["item_code"])
         if code in EXTRA_ITEMS:
             continue
         for pat, not_pat, en, _ms, _u, key, grp in BABY_BY_NAME:
+            if key in coded_keys:
+                continue
             if re.search(pat, nm) and not (not_pat and re.search(not_pat, nm)):
                 ms = " ".join(str(r["item"]).split()).capitalize()
                 EXTRA_ITEMS[code] = (grp, f"{en} ({ms})", ms)
@@ -607,7 +610,7 @@ def main(raw):
     p = p[p["item_code"].isin(keep)]
     want = want[want["item_code"].isin(keep | SHOW_WITHOUT_PRICE)]
     # A baby first food found by name that no shop priced this month: one row with an online price link instead.
-    priced = {k for c, k in by_name.items() if c in keep}
+    priced = {k for c, k in BABY_FIRST_FOODS.items() if c in keep}
     ns_bf = {}
     for i, (_pat, _nw, en, ms, unit, key, grp) in enumerate(BABY_BY_NAME):
         if key not in priced:
