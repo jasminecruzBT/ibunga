@@ -1074,6 +1074,19 @@
       var data = res[0];
       var sortSel = $("#pr-sort");
       function nameOf(it) { return LANG === "ms" && it.nm ? it.nm : it.n; }
+      // Pack sizes come from Malay data ("1 biji", "1 botol", "+-450g", "920 ML"). English pages get English words,
+      // and both languages get one style for weights and volumes (owner, 7 Dec 2026: "standardise the language").
+      var UNIT_EN = { biji: ["piece", "pcs"], batang: ["piece", "pieces"], bekas: ["tub", "tubs"], botol: ["bottle", "bottles"],
+        bungkus: ["pack", "packs"], kotak: ["box", "boxes"], liter: ["litre", "litres"], paket: ["pack", "packs"], pek: ["pouch", "pouches"],
+        tiub: ["tube", "tubes"], beg: ["bag", "bags"], pad: ["pad", "pads"] };
+      function unitOf(it) {
+        var u = String((it && it.u) || "").replace(/\+-\s*/g, LANG === "ms" ? "lebih kurang " : "about ")
+          .replace(/(\d)\s*(kg|g|ml)\b/gi, function (m, d, w) { return d + " " + w.toLowerCase(); }).replace(/(\d)\s*X\s*(\d)/g, "$1 x $2");
+        if (LANG === "ms") return u;
+        return u.replace(/(?:(\d+(?:\.\d+)?)\s+)?\b(biji|batang|bekas|botol|bungkus|kotak|liter|paket|pek|tiub|beg|pad)\b/gi, function (m, n, w) {
+          var f = UNIT_EN[w.toLowerCase()]; return (n ? n + " " : "") + f[!n || +n === 1 ? 0 : 1];
+        });
+      }
       // baby first foods: "from 6 months - how to give it" (shown on the baby list only, 7 Dec 2026)
       function bfHow(it) { var t = it.bf && S.bfHow && S.bfHow[it.bf]; return t ? '<span class="bf-how">👶 ' + esc(t) + "</span>" : ""; }
       if (sortSel) {
@@ -1146,7 +1159,7 @@
             '<th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {
             var it = data.items[c], a = area[c];
-            var pack = it.pc ? it.u + " · " + (it.t === "pants" ? S.pants : S.tape) : it.u;
+            var pack = it.pc ? it.u + " · " + (it.t === "pants" ? S.pants : S.tape) : unitOf(it);
             var unit = !hasUnit ? "" : '<td class="num c-unit" data-l="' + esc(S.cUnit) + '">' + (it._unit ? rm(it._unit) + '<small class="per">' + esc(it.gr ? S.per100 : S.perPiece) + "</small>" : '<span class="muted">–</span>') + "</td>";
             // Photos only - formula still gets no shop links, ads or commission.
             var pic = pics[c] ?
@@ -1160,8 +1173,8 @@
           noPrice.forEach(function (c) {
             var it = data.items[c], dash = '<td class="num"><span class="muted">–</span></td>';
             html += '<tr class="np-row" data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row"><div>' +
-              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(it.u || "") + "</small>" + bfHow(it) + '<span class="np-note">' + esc(it.ns && S.nsNote ? S.nsNote : S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
-              encodeURIComponent(nameOf(it) + " " + (it.u || "")) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
+              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(unitOf(it)) + "</small>" + bfHow(it) + '<span class="np-note">' + esc(it.ns && S.nsNote ? S.nsNote : S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
+              encodeURIComponent(nameOf(it) + " " + unitOf(it)) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
               '<td class="num hide-sm"><span class="muted">–</span></td>' + (hasUnit ? dash : "") + '<td class="num hide-sm"><span class="muted">–</span></td></tr>';
           });
           html += "</tbody></table></div></section>";
@@ -1253,7 +1266,7 @@
             cs.map(function (c) {
               var it = data.items[c];
               return '<li><label class="check"><input type="checkbox" value="' + c + '"' + (picked(c) ? " checked" : "") + "> <span>" + esc(nameOf(it)) +
-                ' <small class="muted">' + esc(it.u) + "</small></span></label></li>";
+                ' <small class="muted">' + esc(it.pc ? it.u : unitOf(it)) + "</small></span></label></li>";
             }).join("") + "</ul></fieldset>";
         });
         pickBox.innerHTML = html;
@@ -1436,7 +1449,7 @@
             if (!codes.length) return "";
             return "<h3>" + esc(S.grp[gg]) + '</h3><ul class="shop-list shopres-list">' + codes.map(function (c) {
               var it = data.items[c], x = best[c], s = sd.p[x[0]];
-              return '<li><span class="sr-row"><span>' + esc(nameOf(it)) + ' <small class="muted">' + esc(it.u) + "</small></span><strong>" + rm(x[1]) + "</strong></span>" +
+              return '<li><span class="sr-row"><span>' + esc(nameOf(it)) + ' <small class="muted">' + esc(it.pc ? it.u : unitOf(it)) + "</small></span><strong>" + rm(x[1]) + "</strong></span>" +
                 '<span class="addr">' + esc(s[0]) + " · " + esc(fmt(parseDate(x[2]))) + "</span></li>";
             }).join("") + "</ul>";
           }).join("");
@@ -1495,7 +1508,7 @@
         var code = tr.getAttribute("data-code"), st = cur.state, di = cur.district;
         var it0 = data.items[code];
         // Online prices (Shopee, Lazada, pharmacies) are often cheaper than shop shelves - Google Shopping lists them.
-        var online = '<a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' + encodeURIComponent(nameOf(it0) + " " + it0.u) +
+        var online = '<a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' + encodeURIComponent(nameOf(it0) + " " + (it0.pc ? it0.u : unitOf(it0))) +
           '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a>";
         if (!cur.state) { cell.innerHTML = esc(S.chooseState) + "<br>" + online; return; }
         var p = shopCache[st] || fetch(TM.root + "data/shops/" + slug(st) + ".json?v=" + TM.ver).then(function (r) { if (!r.ok) throw 0; return r.json(); });

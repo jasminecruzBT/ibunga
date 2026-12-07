@@ -404,6 +404,8 @@ BABY_FIRST_FOODS = {
     1476: "fish", 1437: "fish", 1921: "fish",     # kembung, siakap, red tilapia
     109: "carrot", 1479: "broccoli", 1556: "spinach", 861: "potato",
     18: "banana", 16: "papaya",
+    # more fruit (owner, 7 Dec 2026: "add more fruits babies can eat like pear and mango"), all priced in the survey
+    19: "banana", 31: "pear", 21: "watermelon", 24: "honeydew", 22: "dragonfruit", 27: "grapes",  # red grapes only: green have ~6 shop prices
 }
 # Found in the survey by name in main(), because their codes weren't known here (owner, 7 Dec 2026):
 # (pattern, word that rules it out, English, Malay fallback name, fallback unit, age-line key). If no shop priced any
@@ -413,6 +415,7 @@ BABY_BY_NAME = [
     (r"KELEDEK", None, "Sweet potato", "Ubi keledek", "1kg", "sweet_potato"),
     (r"\bEPAL\b", None, "Apple", "Epal", "1kg", "apple"),
     (r"AVOKADO|AVOCADO", None, "Avocado", "Avokado", "1 biji", "avocado"),
+    (r"MANGGA|MEMPELAM", None, "Mango", "Mangga", "1kg", "mango"),
 ]
 
 # Items the survey does not cover at all, shown with an online price link (key: (group, English, Malay, unit)).
