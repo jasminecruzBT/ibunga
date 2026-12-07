@@ -428,6 +428,7 @@ NOT_SURVEYED = {
     # list (owner, 7 Dec 2026). Own keys so each list keeps its own ticks; each row belongs to one group.
     "90023": ("babycare", "Breast pads (disposable)", "Pad payudara pakai buang", "1 kotak"),
     "90024": ("babycare", "Nipple cream (lanolin)", "Krim puting (lanolin)", "1 tiub"),
+    "90025": ("babycare", "Maternity pads", "Tuala wanita bersalin", "1 paket"),  # = 90007, for new mums (owner, 7 Dec 2026)
 }
 
 # Clean display names (product names stay as sold in Malaysia).
