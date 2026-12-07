@@ -1226,7 +1226,7 @@
           if (area[c]) { sum += area[c][0]; n++; } else miss++;
         });
         if (!n && !miss) { totalBox.innerHTML = note; return; }
-        totalBox.innerHTML = '<p class="total-line">🧾 <strong>' + esc(fill(S.totalLine, { n: n, rm: rm(sum) })) + "</strong></p>" +
+        totalBox.innerHTML = '<p class="total-line">🧾 <strong>' + esc(fill(n === 1 ? S.totalLine1 : S.totalLine, { n: n, rm: rm(sum) })) + "</strong></p>" +
           '<p class="hint">' + esc(fill(S.totalNote, { area: cur.name })) + (miss ? " " + esc(fill(S.totalMissing, { n: miss })) : "") + "</p>" + note;
       }
 
