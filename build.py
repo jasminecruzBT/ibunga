@@ -263,6 +263,7 @@ JS_STR = {
         "totalAsk": "Tick the items you buy to see a total for your list.",
         "pantangNote": "Common pantang cooking ingredients. Food rules differ between families - follow what your doctor, midwife or family advise.",
         "searchAll": "Showing matches from all lists.",
+        "npNote": "No shop reported a price in the government survey this month.",
         "sortUnit": "Cheapest per unit", "sortTypical": "Cheapest typical price", "sortFrom": "Cheapest 'from' price", "sortAz": "Name A-Z", "sortShops": "Most shops",
         "cProduct": "Product", "cTypical": "Typical", "cFrom": "From", "cUnit": "Per unit",
         "cShops": "Shops", "per100": "/100 g", "perPiece": "/diaper (M)",
@@ -377,6 +378,7 @@ JS_STR = {
         "totalAsk": "Tanda barang yang anda beli untuk melihat jumlah senarai anda.",
         "pantangNote": "Bahan yang biasa digunakan dalam masakan pantang. Amalan pantang berbeza mengikut keluarga - ikut nasihat doktor, bidan atau keluarga anda.",
         "searchAll": "Menunjukkan padanan daripada semua senarai.",
+        "npNote": "Tiada kedai melaporkan harga dalam tinjauan kerajaan bulan ini.",
         "sortUnit": "Seunit paling murah", "sortTypical": "Harga biasa paling murah", "sortFrom": "Harga 'dari' paling murah", "sortAz": "Nama A-Z", "sortShops": "Paling banyak kedai",
         "cProduct": "Produk", "cTypical": "Biasa", "cFrom": "Dari", "cUnit": "Seunit",
         "cShops": "Kedai", "per100": "/100 g", "perPiece": "/helai (M)",
@@ -2553,7 +2555,7 @@ def p_prices(lang):
     <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
     <div class="pick-panel">
       <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
-      <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button></p>
+      <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button><button type="button" class="link-btn muted" data-pick="reset">{x("Back to default", "Pilihan asal")}</button></p>
       <div id="pr-picklist"></div>
       <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
     </div>

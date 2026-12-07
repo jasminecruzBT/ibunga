@@ -1101,7 +1101,8 @@
       var picks = get("tm_pr_pick", {}); if (!picks || typeof picks !== "object") picks = {};
       var curList = get("tm_pr_list", "baby"); if (listKeys.indexOf(curList) < 0) curList = listKeys[0] || "baby";
       function custom() { return Array.isArray(picks[curList]); }
-      function picked(c) { return !custom() || picks[curList].indexOf(c) >= 0; }
+      // untouched list: everything except the items marked "x" (brand/size variants start unticked)
+      function picked(c) { return custom() ? picks[curList].indexOf(c) >= 0 : !(data.items[c] || {}).x; }
 
       function draw(state, district) {
         var key = district ? "D|" + state + "|" + district : (state ? "S|" + state : "MY");
@@ -1111,7 +1112,9 @@
         var sortBy = sortSel ? sortSel.value : "unit";
         (TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"]).forEach(function (g) {
           var codes = Object.keys(data.items).filter(function (c) { return data.items[c].g === g && area[c]; });
-          if (!codes.length) return;
+          // items no shop priced this month (bread, pads): listed last, with a link to online prices
+          var noPrice = Object.keys(data.items).filter(function (c) { return data.items[c].g === g && data.items[c].np && !area[c]; });
+          if (!codes.length && !noPrice.length) return;
           codes.forEach(function (c) {
             var it = data.items[c], a = area[c];
             it._unit = it.gr ? a[0] / it.gr * 100 : (it.pc ? a[0] / it.pc : 0);
@@ -1142,6 +1145,13 @@
                 ? '<span class="few-badge" title="' + esc(S.fewShops) + '">⚠ ' + esc(S.fewBadge) + '<span class="sr-only"> - ' + esc(S.fewShops) + "</span></span>" : "") + '<span class="row-btns"><button type="button" class="where-btn">' + esc(S.where) +
               '</button><button type="button" class="cmp-btn">' + esc(S.cmpBtn) + '</button></span></div></div></td><td class="num">' + rm(a[0]) + '</td><td class="num hide-sm">' + rm(a[1]) + "</td>" + unit +
               '<td class="num hide-sm">' + a[2] + "</td></tr>";
+          });
+          noPrice.forEach(function (c) {
+            var it = data.items[c], dash = '<td class="num"><span class="muted">–</span></td>';
+            html += '<tr class="np-row" data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row"><div>' +
+              esc(nameOf(it)) + "<small>" + esc(it.u) + '</small><span class="np-note">' + esc(S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
+              encodeURIComponent(nameOf(it) + " " + it.u) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
+              '<td class="num hide-sm"><span class="muted">–</span></td>' + (hasUnit ? dash : "") + '<td class="num hide-sm"><span class="muted">–</span></td></tr>';
           });
           html += "</tbody></table></div></section>";
         });
@@ -1249,6 +1259,7 @@
       if (pickDet) pickDet.addEventListener("click", function (e) {
         var b = e.target.closest("[data-pick]"); if (!b) return;
         var k = b.getAttribute("data-pick");
+        if (k === "reset") { delete picks[curList]; set("tm_pr_pick", picks); buildPicker(); applyFilter(); if (shopMode) renderShopMode(); return; }
         if (k === "done") {
           pickDet.open = false;
           var sum = $("summary", pickDet); if (sum) { sum.focus(); sum.scrollIntoView({ block: "nearest" }); }

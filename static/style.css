@@ -1720,3 +1720,6 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 .pr-total p { margin: 4px 0 0; }
 .pr-total .total-line { font-size: 1.02rem; margin-top: 2px; }
 .price-group { scroll-margin-top: 84px; }
+.pick-actions { flex-wrap: wrap; gap: 6px 16px; }
+.np-note { display: block; margin-top: 2px; font-size: .78rem; color: var(--muted); }
+tr.np-row .online { font-size: .82rem; padding-top: 4px; }
