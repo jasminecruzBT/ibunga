@@ -1385,6 +1385,8 @@ body.srch-open { overflow: hidden; }
 /* Prices sits at the top level too (owner, 7 Dec 2026): show its trolley like the klinik phone */
 .menu-panel summary.mi.t-prices { gap: 10px; }
 .menu-panel summary.mi.t-prices > .mi-ico { display: grid; width: 28px; height: 28px; border-radius: 8px; font-size: .95rem; }
+.menu-panel summary.mi.t-prices + ul a { display: flex; align-items: center; gap: 8px; }
+.menu-panel summary.mi.t-prices + ul .mi-ico { display: grid; width: 22px; height: 22px; background: none !important; font-size: .95rem; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-klinik .mi-ico, :root:not([data-theme="light"]) .t-klinik .ph-ico { background: #4a2232; } }
 :root[data-theme="dark"] .t-klinik .mi-ico, :root[data-theme="dark"] .t-klinik .ph-ico { background: #4a2232; }
 
