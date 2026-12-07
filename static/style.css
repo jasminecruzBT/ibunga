@@ -1796,3 +1796,12 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   .pr-toprow .area-sort { display: none; }
   .pr-toprow .area-main { font-size: .9rem; }
 }
+
+/* prices: phones say "Malaysia" when no state is chosen; Done button in its own footer (owner, 7 Dec 2026) */
+.area-short { display: none; }
+@media (max-width: 600px) { .pr-toprow .area-long { display: none; } .pr-toprow .area-short { display: inline; } }
+#pr-pick .pick-panel { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+#pr-pick .pick-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: auto; padding: 4px 14px 12px; }
+#pr-pick .pick-scroll > .hint:first-child { margin-top: 8px; }
+#pr-pick .pick-foot { flex: none; padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 12px 12px; }
+#pr-pick .pick-done { position: static; margin: 0; width: 100%; box-shadow: none; }

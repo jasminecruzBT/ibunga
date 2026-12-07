@@ -1571,9 +1571,10 @@
       function areaLine() {
         if (!areaTxt) return;
         var st = $("#pr-state"), di = $("#pr-district"), sh = $("#pr-shop"), so = $("#pr-sort");
-        var parts = [(st && st.value ? shortName(st.value) + (di && di.value ? ", " + di.value : "") : S.allMy)];
-        if (sh && sh.value && !sh.disabled) parts.push(sh.options[sh.selectedIndex].text);
-        areaTxt.innerHTML = '<span class="area-main">📍 ' + esc(parts.join(" · ")) + "</span>" + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
+        var place = st && st.value ? esc(shortName(st.value) + (di && di.value ? ", " + di.value : ""))
+          : '<span class="area-long">' + esc(S.allMy) + '</span><span class="area-short">Malaysia</span>';  // phones: "Malaysia"
+        var shop = sh && sh.value && !sh.disabled ? " · " + esc(sh.options[sh.selectedIndex].text) : "";
+        areaTxt.innerHTML = '<span class="area-main">📍 ' + place + shop + "</span>" + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
       }
       if (areaDet) areaDet.addEventListener("change", function () { setTimeout(areaLine, 0); });
       areaLine();

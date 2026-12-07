@@ -2587,11 +2587,13 @@ def p_prices(lang):
   <details class="pick" id="pr-pick">
     <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
     <div class="pick-panel">
+      <div class="pick-scroll">
       <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
       <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button><button type="button" class="link-btn muted" data-pick="reset">{x("Back to default", "Pilihan asal")}</button></p>
       <p class="hint pick-nomatch" id="pr-picknone" hidden></p>
       <div id="pr-picklist"></div>
-      <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
+      </div>
+      <div class="pick-foot"><button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button></div>
     </div>
   </details>
   <div class="pr-total" id="pr-total" aria-live="polite"></div>
