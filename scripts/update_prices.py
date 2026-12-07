@@ -451,7 +451,8 @@ NAMES = {
     2098: "Drypers Wee Wee Dry", 2099: "Huggies Dry (tape)", 2100: "Drypers Drypantz",
     2101: "Huggies Dry Pants",
     1145: "Nestle Cerelac Rice (tin)", 1515: "Heinz Farley's Rusks", 1517: "Heinz Apple Puree",
-    1628: "Nestle Cerelac Wheat & Honey", 1629: "Nestle Cerelac Brown Rice & Milk",
+    1628: "Nestle Cerelac Wheat & Honey",  # dropped in main(): honey (see "No honey before 1 year")
+    1629: "Nestle Cerelac Brown Rice & Milk",
     1966: "Milna Rusks",
     **MUM_MILK,
 }
@@ -513,6 +514,11 @@ def main(raw):
     want = items[items["item_category"].isin(BABY_CATEGORIES) | items["item_code"].isin(MUM_MILK)
                  | items["item_code"].isin(EXTRA_ITEMS)].copy()
     want["group"] = want.apply(group_of, axis=1)
+    # No honey before 1 year, not even cooked into cereal or biscuits (infant botulism - KKM feeding guide, NHS; the
+    # site's own solids page says so). The survey's baby-food category has Cerelac Wheat & Honey (1628), so drop every
+    # baby food with honey in its name, now and whenever a new one turns up (owner, 7 Dec 2026).
+    honey = want["item"].astype(str).str.upper().str.contains(r"HONEY|MADU")
+    want = want[~((want["group"] == "food") & honey)]
     p = prices[prices["item_code"].isin(want["item_code"])]
 
     # Latest price per shop per item.
