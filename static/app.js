@@ -1607,12 +1607,18 @@
         areaDet.addEventListener("toggle", function () { if (areaDet.open) pickDet.open = false; });
         pickDet.addEventListener("toggle", function () { if (pickDet.open) areaDet.open = false; });
       }
-      // the search box shares its row, so when it is too narrow for the long hint it just says "Search"
+      // the long search hint whenever it fits (computers, owner 7 Dec 2026); a narrow box (phones) just says "Search"
       var qIn = $("#pr-q");
       if (qIn && qIn.getAttribute("data-short")) {
-        var qLong = qIn.placeholder;
-        var qPh = function () { qIn.placeholder = qIn.clientWidth && qIn.clientWidth < 380 ? qIn.getAttribute("data-short") : qLong; };
+        var qLong = qIn.placeholder, qCtx = document.createElement("canvas").getContext("2d");
+        var qPh = function () {
+          var cs = getComputedStyle(qIn), ps = getComputedStyle(qIn, "::placeholder");
+          var room = qIn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          qCtx.font = cs.fontWeight + " " + (ps.fontSize || cs.fontSize) + " " + cs.fontFamily;
+          qIn.placeholder = room > 0 && qCtx.measureText(qLong).width > room ? qIn.getAttribute("data-short") : qLong;
+        };
         qPh();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(qPh);
         if (window.ResizeObserver) new ResizeObserver(qPh).observe(qIn); else window.addEventListener("resize", qPh);
       }
       areaLine();

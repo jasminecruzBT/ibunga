@@ -380,7 +380,7 @@ JS_STR = {
                 "pantang": "Bahan masakan pantang (halia, ayam, ikan, telur, beras)"},
         "lists": {"baby": "Barang bayi", "grocery": "Barang dapur & rumah", "pantang": "Bahan masakan pantang"},
         "pickBtn": "Pilih barang", "pickAll": "Tanda semua", "pickNone": "Kosongkan", "pickDone": "Siap",
-        "pickCount": "{n} daripada {t} ditanda",
+        "pickCount": "{n}/{t} ditanda",
         "pickHint": "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.",
         "pickEmpty": "Belum ada barang ditanda. Buka \"Pilih barang\" dan tanda barang yang anda beli.",
         "totalLine": "Anggaran jumlah belanja: {rm} ({n} barang)", "totalLine1": "Anggaran jumlah belanja: {rm} (1 barang)",

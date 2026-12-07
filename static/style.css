@@ -1868,6 +1868,22 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .pr-toprow #pr-pick .pick-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
   border: 1px solid var(--brand); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
 .pr-toprow #pr-pick .pick-foot { border-radius: 0 0 14px 14px; }
+/* computers: room for the long search hint (owner, 7 Dec 2026) - the area pill takes only the width it needs,
+   the hint is a touch smaller, and "Change" hides until the screen is wide (the arrow still shows it opens) */
+@media (min-width: 761px) {
+  .pr-toprow .area-pick, .pr-toprow .area-pick[open] { flex: 0 1 auto; max-width: 280px; }
+  .pr-search input[type="search"]::placeholder { font-size: .9em; }
+  .pr-search input[type="search"]:placeholder-shown { padding-left: 42px; padding-right: 10px; }
+}
+@media (min-width: 761px) and (max-width: 1199px) { .pr-toprow .area-edit { display: none; } }
+/* small laptops: "Items 42/42" and no sort line, so the long hint still fits */
+@media (min-width: 761px) and (max-width: 999px) {
+  .pr-toprow #pr-pick .pick-long { display: none; }
+  .pr-toprow #pr-pick .pick-short { display: inline; }
+  .pr-toprow .area-sort { display: none; }
+  .pr-toprow #pr-pick > .pick-btn { grid-template-columns: auto; grid-template-areas: "lbl" "cnt"; }
+  .pr-toprow #pr-pick > .pick-btn::after, .pr-toprow .area-pick > .pick-btn::after { display: none; }
+}
 /* phones and narrow tablets: short words ("Items 42/42", "Search"), no arrows - the pills are narrow */
 @media (max-width: 760px) {
   .pr-toprow #pr-pick .pick-long { display: none; }
