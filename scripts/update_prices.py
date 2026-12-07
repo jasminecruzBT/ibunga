@@ -450,7 +450,7 @@ NAMES = {
     2015: "PetPet Pants Gold+", 2032: "PetPet Gold+", 2042: "PetPet Pants Gold+",
     2098: "Drypers Wee Wee Dry", 2099: "Huggies Dry (tape)", 2100: "Drypers Drypantz",
     2101: "Huggies Dry Pants",
-    1145: "Nestle Cerelac Rice (tin)", 1515: "Heinz Farley's Rusks", 1517: "Heinz Apple Puree",
+    1145: "Nestle Cerelac Rice (tin)", 1515: "Heinz Farley's Rusks",  # dropped in main(): added sugar 1517: "Heinz Apple Puree",
     1628: "Nestle Cerelac Wheat & Honey",  # dropped in main(): honey (see "No honey before 1 year")
     1629: "Nestle Cerelac Brown Rice & Milk",
     1966: "Milna Rusks",
@@ -517,8 +517,10 @@ def main(raw):
     # No honey before 1 year, not even cooked into cereal or biscuits (infant botulism - KKM feeding guide, NHS; the
     # site's own solids page says so). The survey's baby-food category has Cerelac Wheat & Honey (1628), so drop every
     # baby food with honey in its name, now and whenever a new one turns up (owner, 7 Dec 2026).
-    honey = want["item"].astype(str).str.upper().str.contains(r"HONEY|MADU")
-    want = want[~((want["group"] == "food") & honey)]
+    # Farley's Rusks too (owner, 7 Dec 2026): sugar is the 2nd ingredient (~29 g/100 g, reduced-sugar ~20 g) and the
+    # site says no added sugar before 1 year. Milna Rusks stay (reviews say low sugar; label not found).
+    not_for_baby = want["item"].astype(str).str.upper().str.contains(r"HONEY|MADU|FARLEY")
+    want = want[~((want["group"] == "food") & (not_for_baby | want["item_code"].isin({1515})))]
     p = prices[prices["item_code"].isin(want["item_code"])]
 
     # Latest price per shop per item.
