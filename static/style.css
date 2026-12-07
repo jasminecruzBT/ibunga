@@ -1805,3 +1805,10 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 #pr-pick .pick-scroll > .hint:first-child { margin-top: 8px; }
 #pr-pick .pick-foot { flex: none; padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 12px 12px; }
 #pr-pick .pick-done { position: static; margin: 0; width: 100%; box-shadow: none; }
+/* prices: two columns of ticks on phones too (owner, 7 Dec 2026) */
+@media (max-width: 639px) {
+  #pr-pick .pick-grp ul { grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  #pr-pick .pick-grp .check { font-size: .86rem; gap: 6px; line-height: 1.3; }
+  #pr-pick .pick-grp .check input { width: 18px; height: 18px; flex: none; }
+  #pr-pick .pick-grp small { white-space: normal; font-size: .72rem; }
+}
