@@ -1812,3 +1812,33 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   #pr-pick .pick-grp .check input { width: 18px; height: 18px; flex: none; }
   #pr-pick .pick-grp small { white-space: normal; font-size: .72rem; }
 }
+
+/* prices: on phones each item is a card, two per row (owner: "make the price tables two columns on phone too", 7 Dec 2026).
+   The table stays a table on wider screens. A "cheapest shops" / "compare states" panel spans the whole row under its pair. */
+@media (max-width: 640px) {
+  #pr-tables .table-wrap { background: none; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+  #pr-tables table { display: block; width: 100%; border: 0; }
+  #pr-tables thead { display: none; }
+  #pr-tables tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: row dense; }
+  #pr-tables tbody > tr[hidden] { display: none !important; }
+  #pr-tables tr[data-code] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-content: start;
+    grid-template-areas: "thumb name" "thumb pack" "badge badge" "price price" "unit unit" "btns btns";
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 8px; min-width: 0; box-shadow: var(--shadow); }
+  #pr-tables tr[data-code] > td.prod, #pr-tables tr[data-code] .prod-row, #pr-tables tr[data-code] .prod-row > div { display: contents; }
+  #pr-tables tr[data-code] > td { padding: 0; border: 0; text-align: left; background: none; }
+  #pr-tables tr[data-code] .thumb { grid-area: thumb; width: 36px; height: 36px; margin-bottom: 4px; }
+  #pr-tables .pname { grid-area: name; font-weight: 600; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
+  #pr-tables .prod-row small { grid-area: pack; font-size: .74rem; color: var(--muted); }
+  #pr-tables .few-badge, #pr-tables .np-note { grid-area: badge; justify-self: start; margin-top: 4px; }
+  #pr-tables .np-note { font-size: .76rem; }
+  #pr-tables td.c-typ { grid-area: price; margin-top: 8px; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  #pr-tables td.c-unit { grid-area: unit; margin-top: 4px; font-size: .84rem; }
+  #pr-tables td.c-typ::before, #pr-tables td.c-unit::before { content: attr(data-l); display: block; font-size: .68rem; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #pr-tables td.c-unit .per { display: inline; margin-left: 2px; }
+  #pr-tables tr.np-row td.num { display: none; }
+  #pr-tables .row-btns { grid-area: btns; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid var(--line); font-size: .84rem; }
+  #pr-tables tr[data-for] { grid-column: 1 / -1; display: block; }
+  #pr-tables tr[data-for] > td { display: block; width: auto; background: var(--surface); border: 1px solid var(--brand); border-radius: 14px; padding: 10px 12px; }
+}
