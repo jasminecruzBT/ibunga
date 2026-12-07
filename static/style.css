@@ -1692,3 +1692,31 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 
 /* drawn fruit (papaya has no emoji) - sits on the text line like an emoji */
 .fruit-svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+
+/* ---------- prices: three lists + "Choose items" ticks + total (7 Dec 2026) */
+.pr-lists { margin: 0 0 10px; }
+.pr-lists button { line-height: 1.25; }
+.pick { margin: 0 0 8px; }
+.pick-btn { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 14px; min-height: 46px;
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: .92rem; }
+.pick-btn::-webkit-details-marker { display: none; }
+.pick-btn::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s ease; flex: none; }
+.pick[open] > .pick-btn { border-color: var(--brand); border-radius: 12px 12px 0 0; }
+.pick[open] > .pick-btn::after { transform: rotate(-135deg) translateY(-2px); }
+.pick-count { margin-left: auto; color: var(--muted); font-weight: 500; font-size: .84rem; text-align: right; }
+.pick-panel { border: 1px solid var(--brand); border-top: 0; border-radius: 0 0 12px 12px; background: var(--surface); padding: 4px 14px 0; max-height: 65vh; overflow-y: auto; overscroll-behavior: contain; }
+.pick-panel > .hint { margin-top: 8px; }
+.pick-actions { display: flex; gap: 20px; margin: 4px 0 0; }
+.pick-grp { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+.pick-grp legend { padding: 0; width: 100%; border-bottom: 1px solid var(--line); }
+.pick-grp ul { list-style: none; padding: 0; margin: 2px 0 0; display: grid; grid-template-columns: 1fr; }
+.pick-grp li { margin: 0; }
+.pick-grp .check { align-items: flex-start; padding: 7px 0; line-height: 1.35; }
+.pick-grp .check input { margin-top: 1px; }
+.pick-grp small { white-space: nowrap; }
+.pick-done { position: sticky; bottom: 0; width: 100%; margin: 14px 0 0; box-shadow: 0 -10px 14px var(--surface); }
+@media (min-width: 640px) { .pick-grp ul { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
+.pr-total { margin: 0 0 6px; }
+.pr-total p { margin: 4px 0 0; }
+.pr-total .total-line { font-size: 1.02rem; margin-top: 2px; }
+.price-group { scroll-margin-top: 84px; }

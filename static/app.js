@@ -1086,13 +1086,27 @@
         if (p[0] === "D") (states[p[1]] = states[p[1]] || []).push(p[2]);
       });
       Object.keys(states).forEach(function (s) { states[s].sort(); });
-      var cur = { state: "", district: "" };
+      var cur = { state: "", district: "", key: "MY", name: S.allMy };
+
+      // ---------- three lists (baby things / groceries & home / pantang cooking) + "Choose items" ticks
+      // Ticks are kept per list in tm_pr_pick; a list nobody has ticked yet shows everything.
+      var LISTS = {}, listKeys = [];
+      (TM.prLists || [["baby", ["mum", "infant", "followon", "growing", "diaper", "food"]]]).forEach(function (l) { LISTS[l[0]] = l[1]; listKeys.push(l[0]); });
+      function inList(c, k) {
+        var it = data.items[c]; if (!it) return false;
+        return k === "pantang" ? !!(it.p || it.g === "pantang") : (LISTS[k] || []).indexOf(it.g) >= 0;
+      }
+      function listCodes(k) { return Object.keys(data.items).filter(function (c) { return inList(c, k); }); }
+      listKeys = listKeys.filter(function (k) { return listCodes(k).length; });
+      var picks = get("tm_pr_pick", {}); if (!picks || typeof picks !== "object") picks = {};
+      var curList = get("tm_pr_list", "baby"); if (listKeys.indexOf(curList) < 0) curList = listKeys[0] || "baby";
+      function custom() { return Array.isArray(picks[curList]); }
+      function picked(c) { return !custom() || picks[curList].indexOf(c) >= 0; }
 
       function draw(state, district) {
-        cur = { state: state, district: district };
         var key = district ? "D|" + state + "|" + district : (state ? "S|" + state : "MY");
+        cur = { state: state, district: district, key: key, name: district ? district + ", " + state : (state || S.allMy) };
         var area = data.areas[key] || {};
-        var areaName = district ? district + ", " + state : (state || S.allMy);
         var html = "";  // the area is already visible in the drop-downs
         var sortBy = sortSel ? sortSel.value : "unit";
         (TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"]).forEach(function (g) {
@@ -1110,56 +1124,166 @@
             if (sortBy === "typical" || !X._unit || !Y._unit) return ax[0] - ay[0];
             return X._unit - Y._unit;
           });
+          // groceries have no "per unit" price: leave that column out rather than fill it with dashes
+          var hasUnit = codes.some(function (c) { return data.items[c]._unit; });
           html += '<section class="price-group" id="grp-' + g + '" data-g="' + g + '"><h2>' + esc(S.grp[g]) +
             ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
-            '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + '</th><th class="num">' + esc(S.cUnit) +
-            '</th><th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
+            '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + "</th>" + (hasUnit ? '<th class="num">' + esc(S.cUnit) + "</th>" : "") +
+            '<th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {
             var it = data.items[c], a = area[c];
             var pack = it.pc ? it.u + " · " + (it.t === "pants" ? S.pants : S.tape) : it.u;
-            var unit = it._unit ? rm(it._unit) + '<small class="per">' + esc(it.gr ? S.per100 : S.perPiece) + "</small>" : '<span class="muted">–</span>';
+            var unit = !hasUnit ? "" : '<td class="num">' + (it._unit ? rm(it._unit) + '<small class="per">' + esc(it.gr ? S.per100 : S.perPiece) + "</small>" : '<span class="muted">–</span>') + "</td>";
             // Photos only - formula still gets no shop links, ads or commission.
             var pic = pics[c] ?
               '<img class="thumb" src="https://down-my.img.susercontent.com/file/' + encodeURIComponent(pics[c]) + '_tn" alt="" loading="lazy" width="48" height="48">' : "";
             html += '<tr data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row">' + pic + "<div>" + esc(nameOf(it)) + "<small>" + esc(pack) + "</small>" +
               (a[2] < 5 || ((data.areas.MY || {})[c] || [0, 0, 0])[2] < 20
                 ? '<span class="few-badge" title="' + esc(S.fewShops) + '">⚠ ' + esc(S.fewBadge) + '<span class="sr-only"> - ' + esc(S.fewShops) + "</span></span>" : "") + '<span class="row-btns"><button type="button" class="where-btn">' + esc(S.where) +
-              '</button><button type="button" class="cmp-btn">' + esc(S.cmpBtn) + '</button></span></div></div></td><td class="num">' + rm(a[0]) + '</td><td class="num hide-sm">' + rm(a[1]) + '</td><td class="num">' + unit +
-              '</td><td class="num hide-sm">' + a[2] + "</td></tr>";
+              '</button><button type="button" class="cmp-btn">' + esc(S.cmpBtn) + '</button></span></div></div></td><td class="num">' + rm(a[0]) + '</td><td class="num hide-sm">' + rm(a[1]) + "</td>" + unit +
+              '<td class="num hide-sm">' + a[2] + "</td></tr>";
           });
           html += "</tbody></table></div></section>";
         });
         tables.innerHTML = html + '<p class="no-match" id="pr-none" hidden></p>';
         applyFilter();
         shopsForArea();
+        if (scrollTo) {  // came from a menu link such as #grp-diaper
+          var sec = $("#grp-" + scrollTo, tables); scrollTo = "";
+          if (sec && !sec.hidden) sec.scrollIntoView({ block: "start" });
+        }
       }
 
-      // search box + product-type filter (also fed by the "Prices" drop-down: ?q=... and #grp-...)
-      var qIn = $("#pr-q"), grpSel = $("#pr-group");
+      // search box + list + ticks (also fed by the "Prices" drop-down: ?q=..., #grp-... and #list-...)
+      // A search looks through every list and ignores the ticks; with no search, the chosen list and its ticks decide.
+      var qIn = $("#pr-q"), scrollTo = "";
+      // each word must start a word in the name ("ayam" finds "ayam bersih", not "bayam")
+      function words(t) { return " " + String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " "; }
+      function hasWords(name, q) { var n = words(name); return words(q).trim().split(" ").every(function (w) { return !w || n.indexOf(" " + w) >= 0; }); }
+      function matches(tr, q) { return hasWords(tr.getAttribute("data-name"), q); }
+      function visibleCode(c, q) {  // the same rule for the shop view
+        var it = data.items[c]; if (!it) return false;
+        if (!q) return inList(c, curList) && picked(c);
+        return hasWords(it.n + " " + (it.nm || "") + " " + (S.grp[it.g] || ""), q);
+      }
       function applyFilter() {
-        var q = (qIn.value || "").toLowerCase().trim(), g = grpSel.value, shown = 0;
+        var q = (qIn.value || "").toLowerCase().trim(), shown = 0;
         $$(".price-group", tables).forEach(function (sec) {
           var n = 0;
           $$("tr[data-code]", sec).forEach(function (tr) {
-            var ok = !q || q.split(/\s+/).every(function (w) { return tr.getAttribute("data-name").indexOf(w) >= 0; });
+            var c = tr.getAttribute("data-code");
+            var ok = q ? matches(tr, q) : (inList(c, curList) && picked(c));
             tr.hidden = !ok;
-            $$('tr[data-for="' + tr.getAttribute("data-code") + '"]', sec).forEach(function (r) { r.hidden = !ok; });
+            $$('tr[data-for="' + c + '"]', sec).forEach(function (r) { r.hidden = !ok; });
             if (ok) n++;
           });
-          sec.hidden = !n || (g && sec.getAttribute("data-g") !== g);
-          if (!sec.hidden) shown += n;
+          sec.hidden = !n;
+          shown += n;
         });
         var none = $("#pr-none");
         if (none) {
           none.hidden = shown > 0;
-          none.innerHTML = esc(fill(S.noMatch, { q: qIn.value })) + (/avent|pigeon|tommee|medela|spectra|botol|bottle|puting|teat|pam|pump|steril/i.test(qIn.value) ? " " + esc(S.noMatchFeed) : "") +
+          if (q) none.innerHTML = esc(fill(S.noMatch, { q: qIn.value })) + (/avent|pigeon|tommee|medela|spectra|botol|bottle|puting|teat|pam|pump|steril/i.test(qIn.value) ? " " + esc(S.noMatchFeed) : "") +
             ' <button type="button" class="where-btn" id="pr-clear">' + esc(S.clearSearch) + "</button>";
+          else none.textContent = custom() && !picks[curList].length ? S.pickEmpty : S.noShops;
         }
+        totals();
       }
+
+      // the total for the ticked items, at typical prices in the chosen area
+      var totalBox = $("#pr-total");
+      function totals() {
+        if (!totalBox) return;
+        var q = (qIn.value || "").trim();
+        var note = curList === "pantang" ? '<p class="hint">' + esc(S.pantangNote) + "</p>" : "";
+        if (q) { totalBox.innerHTML = '<p class="hint">' + esc(S.searchAll) + "</p>"; return; }
+        if (!custom()) { totalBox.innerHTML = '<p class="hint">' + esc(S.totalAsk) + "</p>" + note; return; }
+        var area = data.areas[cur.key] || {}, sum = 0, n = 0, miss = 0;
+        picks[curList].forEach(function (c) {
+          if (!inList(c, curList)) return;
+          if (area[c]) { sum += area[c][0]; n++; } else miss++;
+        });
+        if (!n && !miss) { totalBox.innerHTML = note; return; }
+        totalBox.innerHTML = '<p class="total-line">🧾 <strong>' + esc(fill(S.totalLine, { n: n, rm: rm(sum) })) + "</strong></p>" +
+          '<p class="hint">' + esc(fill(S.totalNote, { area: cur.name })) + (miss ? " " + esc(fill(S.totalMissing, { n: miss })) : "") + "</p>" + note;
+      }
+
+      // "Choose items": a tick box for every item in the list, grouped like the tables
+      var pickDet = $("#pr-pick"), pickBox = $("#pr-picklist"), pickCount = $("#pr-pickcount");
+      function buildPicker() {
+        if (!pickBox) return;
+        var codes = listCodes(curList), html = "";
+        (TM.grpOrder || []).forEach(function (g) {
+          var cs = codes.filter(function (c) { return data.items[c].g === g; })
+            .sort(function (a, b) { return nameOf(data.items[a]).localeCompare(nameOf(data.items[b])); });
+          if (!cs.length) return;
+          html += '<fieldset class="pick-grp"><legend><label class="check"><input type="checkbox" data-pick-g="' + g + '"> <strong>' + esc(S.grp[g]) + "</strong></label></legend><ul>" +
+            cs.map(function (c) {
+              var it = data.items[c];
+              return '<li><label class="check"><input type="checkbox" value="' + c + '"' + (picked(c) ? " checked" : "") + "> <span>" + esc(nameOf(it)) +
+                ' <small class="muted">' + esc(it.u) + "</small></span></label></li>";
+            }).join("") + "</ul></fieldset>";
+        });
+        pickBox.innerHTML = html;
+        syncPicker();
+      }
+      function syncPicker() {
+        if (!pickBox) return;
+        var all = $$("input[value]", pickBox), on = all.filter(function (i) { return i.checked; }).length;
+        $$("input[data-pick-g]", pickBox).forEach(function (gi) {
+          var items = $$("input[value]", gi.closest("fieldset")), k = items.filter(function (i) { return i.checked; }).length;
+          gi.checked = k === items.length; gi.indeterminate = k > 0 && k < items.length;
+        });
+        if (pickCount) pickCount.textContent = fill(S.pickCount, { n: on, t: all.length });
+      }
+      function savePick() {
+        picks[curList] = $$("input[value]", pickBox).filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+        set("tm_pr_pick", picks);
+        syncPicker(); applyFilter(); if (shopMode) renderShopMode();
+      }
+      if (pickBox) pickBox.addEventListener("change", function (e) {
+        var gi = e.target.closest("input[data-pick-g]");
+        if (gi) $$("input[value]", gi.closest("fieldset")).forEach(function (i) { i.checked = gi.checked; });
+        savePick();
+      });
+      if (pickDet) pickDet.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-pick]"); if (!b) return;
+        var k = b.getAttribute("data-pick");
+        if (k === "done") {
+          pickDet.open = false;
+          var sum = $("summary", pickDet); if (sum) { sum.focus(); sum.scrollIntoView({ block: "nearest" }); }
+          return;
+        }
+        $$("input[value]", pickBox).forEach(function (i) { i.checked = k === "all"; });
+        savePick();
+      });
+
+      // the three list buttons
+      var listBox = $("#pr-lists");
+      function setList(k) {
+        if (listKeys.indexOf(k) < 0) return;
+        curList = k; set("tm_pr_list", k);
+        if (listBox) $$("button[data-list]", listBox).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-list") === k ? "true" : "false"); });
+        buildPicker(); applyFilter(); if (shopMode) renderShopMode();
+      }
+      if (listBox) {
+        $$("button[data-list]", listBox).forEach(function (b) { b.hidden = listKeys.indexOf(b.getAttribute("data-list")) < 0; });
+        listBox.addEventListener("click", function (e) { var b = e.target.closest("button[data-list]"); if (b) setList(b.getAttribute("data-list")); });
+      }
+      // #list-grocery, #grp-diaper (older links: #grp-essentials, #grp-pantang)
+      function fromHash() {
+        var m = location.hash.match(/^#(list|grp)-(\w+)$/); if (!m) return "";
+        if (m[1] === "list") return listKeys.indexOf(m[2]) >= 0 ? (curList = m[2], "") : "";
+        if (m[2] === "pantang" && listKeys.indexOf("pantang") >= 0) { curList = "pantang"; return ""; }
+        var k = listKeys.filter(function (l) { return (LISTS[l] || []).indexOf(m[2]) >= 0; })[0];
+        if (k) curList = k;
+        return m[2];
+      }
+      scrollTo = fromHash();
+      setList(curList);
+
       var params = new URLSearchParams(location.search);
       if (params.get("q")) qIn.value = params.get("q").slice(0, 60);
-      var hashG = (location.hash.match(/^#grp-(\w+)$/) || [])[1];
-      if (hashG) grpSel.value = hashG;
       qIn.addEventListener("input", function () {
         if (shopMode && shopMode.q) exitShopMode();
         applyFilter();
@@ -1167,14 +1291,15 @@
         checkShopHint();
       });
       $("#pr-search").addEventListener("submit", function (e) { e.preventDefault(); applyFilter(); tables.scrollIntoView({ behavior: "smooth", block: "start" }); });
-      ["change", "input"].forEach(function (ev) { grpSel.addEventListener(ev, function () { applyFilter(); if (shopMode) renderShopMode(); }); });
       window.addEventListener("pageshow", function (e) { if (e.persisted) { applyFilter(); if (shopMode) renderShopMode(); } });
       tables.addEventListener("click", function (e) {
-        if (e.target.id === "pr-clear") { qIn.value = ""; grpSel.value = ""; applyFilter(); }
+        if (e.target.id === "pr-clear") { qIn.value = ""; applyFilter(); checkShopHint(); }
       });
       window.addEventListener("hashchange", function () {
-        var h = (location.hash.match(/^#grp-(\w+)$/) || [])[1];
-        if (h) { grpSel.value = h; applyFilter(); if (shopMode) renderShopMode(); }
+        var g = fromHash();
+        setList(curList);
+        var sec = g && $("#grp-" + g, tables);
+        if (sec && !sec.hidden) sec.scrollIntoView({ block: "start" });
       });
 
       // ---------- shops: search by shop name + the "Kedai" filter (chains surveyed in the chosen state)
@@ -1237,18 +1362,18 @@
         var mode = shopMode;
         stateShops().then(function (sd) {
           if (!sd || shopMode !== mode) return;
-          var g = grpSel.value, best = {}, outlets = {};
-          var q = mode.q ? "" : (qIn.value || "").toLowerCase().trim(), qw = q ? q.split(/\s+/) : [];
+          var best = {}, outlets = {};
+          var q = mode.q ? "" : (qIn.value || "").toLowerCase().trim();
           forArea(sd, function (x, c) {
             var s = sd.p[x[0]], it = data.items[c]; if (!s || !it || !mode.test(s[0])) return;
             outlets[x[0]] = 1;
-            if (qw.length && !qw.every(function (w) { return (it.n + " " + (it.nm || "")).toLowerCase().indexOf(w) >= 0; })) return;
+            if (!visibleCode(c, q)) return;
             if (!best[c] || x[1] < best[c][1]) best[c] = x;
           });
           var area = cur.district ? cur.district + ", " + cur.state : cur.state;
-          var gName = g ? (S.grp[g] || "") : "";
+          var gName = q ? "" : ((S.lists || {})[curList] || "");
           var html = '<div class="shopres-head"><h2>' + esc(fill(S.shopTitle, { s: mode.label, a: area }) + (gName ? " · " + gName : "")) + '</h2><button type="button" class="link-btn" id="pr-shopclear">' + esc(S.shopClear) + "</button></div>";
-          var groups = (TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"]).filter(function (gg) { return !g || gg === g; });
+          var groups = TM.grpOrder || ["mum", "infant", "followon", "growing", "diaper", "food"];
           var body = groups.map(function (gg) {
             var codes = Object.keys(best).filter(function (c) { return data.items[c].g === gg; }).sort(function (a, b) { return best[a][1] - best[b][1]; });
             if (!codes.length) return "";
@@ -1289,13 +1414,24 @@
         if (e.target.closest && e.target.closest("#pr-shopq")) setQueryShop((qIn.value || "").trim());
       });
 
+      // Each product row has two panels ("Cheapest shops", "Compare states"); only one is open at a time,
+      // and closing one puts its button back to its own label.
+      function closePanel(tr, rowCls, btnCls, label) {
+        var r = tr.parentNode.querySelector("tr." + rowCls + '[data-for="' + tr.getAttribute("data-code") + '"]');
+        if (r) r.remove();
+        var b = tr.querySelector("." + btnCls);
+        if (b) { b.textContent = label; b.setAttribute("aria-expanded", "false"); }
+        return !!r;
+      }
       tables.addEventListener("click", function (e) {
         var btn = e.target.closest(".where-btn"); if (!btn) return;
-        var tr = btn.closest("tr"), next = tr.parentNode.querySelector('tr.shops[data-for="' + tr.getAttribute("data-code") + '"]');
-        if (next) { next.remove(); btn.textContent = S.where; return; }
+        var tr = btn.closest("tr[data-code]"); if (!tr) return;
+        if (closePanel(tr, "shops", "where-btn", S.where)) return;
+        closePanel(tr, "states-row", "cmp-btn", S.cmpBtn);
+        btn.setAttribute("aria-expanded", "true");
         var row = document.createElement("tr");
         row.className = "shops"; row.setAttribute("data-for", tr.getAttribute("data-code"));
-        row.innerHTML = '<td colspan="5"></td>';
+        row.innerHTML = '<td colspan="' + tr.children.length + '"></td>';
         tr.after(row);
         btn.textContent = S.hide;
         var cell = row.firstChild;
@@ -1337,9 +1473,11 @@
       function shortName(st) { return SHORT[st] || st; }
       tables.addEventListener("click", function (e) {
         var btn = e.target.closest(".cmp-btn"); if (!btn) return;
-        var tr = btn.closest("tr"), code = tr.getAttribute("data-code");
-        var open = tr.parentNode.querySelector('tr.states-row[data-for="' + code + '"]');
-        if (open) { open.remove(); btn.textContent = S.cmpBtn; return; }
+        var tr = btn.closest("tr[data-code]"); if (!tr) return;
+        var code = tr.getAttribute("data-code");
+        if (closePanel(tr, "states-row", "cmp-btn", S.cmpBtn)) return;
+        closePanel(tr, "shops", "where-btn", S.where);
+        btn.setAttribute("aria-expanded", "true");
         var list = Object.keys(states).filter(function (st) { return (data.areas["S|" + st] || {})[code]; })
           .map(function (st) { return [st, data.areas["S|" + st][code]]; })
           .sort(function (a, b) { return a[1][0] - b[1][0]; });
@@ -1353,13 +1491,12 @@
         } else note = S.cmpPick;
         var row = document.createElement("tr");
         row.className = "states-row"; row.setAttribute("data-for", code);
-        row.innerHTML = '<td colspan="5"><p class="cmp-title">' + esc(S.cmpTitle) + (my ? ' <span class="muted">· ' + esc(fill(S.cmpMy, { p: rm(my[0]) })) + "</span>" : "") + "</p>" +
+        row.innerHTML = '<td colspan="' + tr.children.length + '"><p class="cmp-title">' + esc(S.cmpTitle) + (my ? ' <span class="muted">· ' + esc(fill(S.cmpMy, { p: rm(my[0]) })) + "</span>" : "") + "</p>" +
           '<p class="cmp-note">' + esc(note) + '</p><ol class="cmp-list">' + list.map(function (x) {
             return '<li class="' + (x[0] === me ? "me" : "") + '"><span class="cmp-st">' + esc(shortName(x[0])) + '</span><strong>' + rm(x[1][0]) + "</strong>" +
               '<small>' + esc(fill(S.cmpShops, { n: x[1][2] })) + (x[1][2] < 3 ? " ⚠" : "") + "</small></li>";
           }).join("") + "</ol></td>";
-        var after = tr.parentNode.querySelector('tr.shops[data-for="' + code + '"]') || tr;
-        after.after(row);
+        tr.after(row);
         btn.textContent = S.hide;
       });
 

@@ -168,9 +168,27 @@ GROUPS = {
     "growing": ("🥛", "Growing-up milk (1 year +)", "Susu pertumbuhan (1 tahun +)"),
     "diaper": ("🧷", "Diapers", "Lampin pakai buang"),
     "food": ("🥣", "Baby food", "Makanan bayi"),
+    # everyday groceries (7 Dec 2026: the page became a shopping list - pick what you buy)
+    "staples": ("🍚", "Rice, oil & pantry", "Beras, minyak & barang dapur"),
+    "meat": ("🍗", "Chicken, meat & eggs", "Ayam, daging & telur"),
+    "fish": ("🐟", "Fish & seafood", "Ikan & makanan laut"),
+    "veg": ("🥬", "Vegetables & fruit", "Sayur & buah"),
+    "spice": ("🧄", "Onions, ginger & spices", "Bawang, halia & rempah"),
+    "breakfast": ("🥛", "Milk, bread & drinks", "Susu, roti & minuman"),
+    "household": ("🧺", "Laundry & home", "Dobi & rumah"),
+    "personal": ("🧴", "Bath & personal care", "Mandi & penjagaan diri"),
+    # older price files (before 7 Dec 2026) used these two; kept so an old file still shows
     "essentials": ("🧴", "Mum & home essentials", "Barang keperluan ibu & rumah"),
     "pantang": ("🍲", "Pantang cooking basics", "Bahan masakan pantang"),
 }
+BABY_GROUPS = ["mum", "infant", "followon", "growing", "diaper", "food"]
+# The three lists on the prices page: (key, icon, English, Malay, groups). Pantang = items marked "p" in the data.
+PRICE_LISTS = [
+    ("baby", "👶", "Baby things", "Barang bayi", BABY_GROUPS),
+    ("grocery", "🛒", "Groceries & home", "Barang dapur & rumah",
+     ["staples", "meat", "fish", "veg", "spice", "breakfast", "household", "personal", "essentials", "pantang"]),
+    ("pantang", "🍲", "Pantang cooking", "Bahan masakan pantang", []),
+]
 
 
 def _price_groups():
@@ -229,8 +247,22 @@ JS_STR = {
         "lvEarly": "Note: under the Employment Act, maternity leave can't start more than 30 days before the birth.",
         "grp": {"mum": "Milk for mums (pregnancy & breastfeeding)", "infant": "Infant formula (Step 1)",
                 "followon": "Follow-on formula (Step 2)", "growing": "Growing-up milk (1 year and above)",
-                "diaper": "Diapers", "food": "Baby food", "essentials": "Mum & home essentials (laundry, bath, dishes)",
+                "diaper": "Diapers", "food": "Baby food",
+                "staples": "Rice, oil & pantry", "meat": "Chicken, meat, eggs & tofu", "fish": "Fish & seafood",
+                "veg": "Vegetables & fruit", "spice": "Onions, ginger & spices", "breakfast": "Milk, bread & drinks",
+                "household": "Laundry & home", "personal": "Bath & personal care",
+                "essentials": "Mum & home essentials (laundry, bath, dishes)",
                 "pantang": "Pantang cooking basics (ginger, chicken, fish, eggs, rice)"},
+        "lists": {"baby": "Baby things", "grocery": "Groceries & home", "pantang": "Pantang cooking"},
+        "pickBtn": "Choose items", "pickAll": "Tick all", "pickNone": "Clear all", "pickDone": "Done",
+        "pickCount": "{n} of {t} ticked",
+        "pickHint": "Tick only what you buy - the list below shows just those, with a total.",
+        "pickEmpty": "Nothing ticked yet. Open \"Choose items\" and tick what you buy.",
+        "totalLine": "{n} items · about {rm}", "totalNote": "Typical prices in {area}. Shops differ - check in store.",
+        "totalMissing": "{n} ticked items have no price in this area yet.",
+        "totalAsk": "Tick the items you buy to see a total for your list.",
+        "pantangNote": "Common pantang cooking ingredients. Food rules differ between families - follow what your doctor, midwife or family advise.",
+        "searchAll": "Showing matches from all lists.",
         "sortUnit": "Cheapest per unit", "sortTypical": "Cheapest typical price", "sortFrom": "Cheapest 'from' price", "sortAz": "Name A-Z", "sortShops": "Most shops",
         "cProduct": "Product", "cTypical": "Typical", "cFrom": "From", "cUnit": "Per unit",
         "cShops": "Shops", "per100": "/100 g", "perPiece": "/diaper (M)",
@@ -329,8 +361,22 @@ JS_STR = {
         "lvEarly": "Nota: di bawah Akta Kerja, cuti bersalin tidak boleh bermula lebih awal daripada 30 hari sebelum bersalin.",
         "grp": {"mum": "Susu untuk ibu (hamil & menyusu)", "infant": "Rumusan bayi (Langkah 1)",
                 "followon": "Rumusan susulan (Langkah 2)", "growing": "Susu pertumbuhan (1 tahun ke atas)",
-                "diaper": "Lampin pakai buang", "food": "Makanan bayi", "essentials": "Barang keperluan ibu & rumah (dobi, mandi, pinggan)",
+                "diaper": "Lampin pakai buang", "food": "Makanan bayi",
+                "staples": "Beras, minyak & barang dapur", "meat": "Ayam, daging, telur & tauhu", "fish": "Ikan & makanan laut",
+                "veg": "Sayur & buah", "spice": "Bawang, halia & rempah", "breakfast": "Susu, roti & minuman",
+                "household": "Dobi & rumah", "personal": "Mandi & penjagaan diri",
+                "essentials": "Barang keperluan ibu & rumah (dobi, mandi, pinggan)",
                 "pantang": "Bahan masakan pantang (halia, ayam, ikan, telur, beras)"},
+        "lists": {"baby": "Barang bayi", "grocery": "Barang dapur & rumah", "pantang": "Bahan masakan pantang"},
+        "pickBtn": "Pilih barang", "pickAll": "Tanda semua", "pickNone": "Kosongkan", "pickDone": "Siap",
+        "pickCount": "{n} daripada {t} ditanda",
+        "pickHint": "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.",
+        "pickEmpty": "Belum ada barang ditanda. Buka \"Pilih barang\" dan tanda barang yang anda beli.",
+        "totalLine": "{n} barang · lebih kurang {rm}", "totalNote": "Harga biasa di {area}. Harga berbeza antara kedai - semak di kedai.",
+        "totalMissing": "{n} barang yang ditanda belum ada harga di kawasan ini.",
+        "totalAsk": "Tanda barang yang anda beli untuk melihat jumlah senarai anda.",
+        "pantangNote": "Bahan yang biasa digunakan dalam masakan pantang. Amalan pantang berbeza mengikut keluarga - ikut nasihat doktor, bidan atau keluarga anda.",
+        "searchAll": "Menunjukkan padanan daripada semua senarai.",
         "sortUnit": "Seunit paling murah", "sortTypical": "Harga biasa paling murah", "sortFrom": "Harga 'dari' paling murah", "sortAz": "Nama A-Z", "sortShops": "Paling banyak kedai",
         "cProduct": "Produk", "cTypical": "Biasa", "cFrom": "Dari", "cUnit": "Seunit",
         "cShops": "Kedai", "per100": "/100 g", "perPiece": "/helai (M)",
@@ -677,8 +723,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "leave": ("leave.html", "Mothers get 98 days of paid maternity leave and married fathers 7 days of paternity leave under the Employment Act. The calculator works out your dates.",
               "Ibu layak 98 hari cuti bersalin bergaji dan bapa yang berkahwin 7 hari cuti paterniti di bawah Akta Kerja. Kalkulator mengira tarikh anda.",
               "Open leave calculator", "Buka kalkulator cuti"),
-    "prices": ("prices.html", "See typical baby milk, diaper and baby food prices for your state and district, and the cheapest shops, from the government's price survey.",
-               "Lihat harga biasa susu bayi, lampin dan makanan bayi di negeri dan daerah anda, serta kedai termurah, daripada tinjauan harga kerajaan.",
+    "prices": ("prices.html", "See typical prices for baby milk, diapers, groceries and pantang cooking in your state and district, and the cheapest shops, from the government's price survey. Tick what you buy to get a total.",
+               "Lihat harga biasa susu bayi, lampin, barang dapur dan bahan masakan pantang di negeri dan daerah anda, serta kedai termurah, daripada tinjauan harga kerajaan. Tanda barang yang anda beli untuk dapat jumlahnya.",
                "See milk & diaper prices", "Lihat harga susu & lampin"),
     "nursery": ("nursery.html", "Find a taska (under 4) or tadika (4-6) near you on Google Maps, plus the questions to ask before you choose.",
                 "Cari taska (bawah 4 tahun) atau tadika (4-6 tahun) berhampiran di Google Maps, serta soalan yang perlu ditanya sebelum memilih.",
@@ -1006,7 +1052,10 @@ def write_page(lang, path, title, desc, body, data=None):
         if href == "prices.html":  # "Prices" opens its own list of product groups + a search box
             subs = "".join(
                 f'<li><a href="{lroot}prices.html#grp-{g}"><span class="mi-ico" aria-hidden="true">{GROUPS[g][0]}</span>'
-                f'{esc(x(GROUPS[g][1], GROUPS[g][2]))}</a></li>' for g in PRICE_GROUPS)
+                f'{esc(x(GROUPS[g][1], GROUPS[g][2]))}</a></li>' for g in PRICE_GROUPS if g in BABY_GROUPS)
+            subs += "".join(
+                f'<li><a href="{lroot}prices.html#list-{k}"><span class="mi-ico" aria-hidden="true">{ico_}</span>'
+                f'{esc(x(en_, ms_))}</a></li>' for k, ico_, en_, ms_, _g in PRICE_LISTS if k != "baby")
             add(f"""<li><details class="menu-sub"{" open" if active else ""}>
   <summary class="mi {cls}"{cur}><span class="mi-ico" aria-hidden="true">{ico}</span>{esc(label)}<span class="chev" aria-hidden="true"></span></summary>
   <ul>
@@ -2495,16 +2544,27 @@ def p_prices(lang):
 {page_head(x, "🍼", "t-prices", x("Prices", "Harga"), x("Milk, diapers & essentials", "Harga susu, lampin & barang keperluan"), lead=x("Official shop prices near you.", "Harga kedai rasmi berhampiran anda."), lead_id="pr-updated", extra=tip(x("Shop prices from the government's price survey: PriceCatcher by KPDN, published on data.gov.my. Typical = the middle price across shops. From = 1 in 10 shops charge this or less. Prices change often - check in store.",
                                                                          "Harga kedai daripada tinjauan harga kerajaan: PriceCatcher oleh KPDN, diterbitkan di data.gov.my. Biasa = harga pertengahan di semua kedai. Dari = 1 daripada 10 kedai mengenakan harga ini atau lebih rendah. Harga sering berubah - semak di kedai."), x))}
 <section class="filters">
+  <div class="seg pr-lists" id="pr-lists" role="group" aria-label="{x("Which list", "Senarai mana")}">
+    <button type="button" data-list="baby" aria-pressed="true"><span aria-hidden="true">👶</span> {x("Baby", "Bayi")}</button>
+    <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🛒</span> {x("Groceries", "Dapur & rumah")}</button>
+    <button type="button" data-list="pantang" aria-pressed="false"><span aria-hidden="true">🍲</span> {x("Pantang", "Pantang")}</button>
+  </div>
+  <details class="pick" id="pr-pick">
+    <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
+    <div class="pick-panel">
+      <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
+      <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button></p>
+      <div id="pr-picklist"></div>
+      <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
+    </div>
+  </details>
+  <div class="pr-total" id="pr-total" aria-live="polite"></div>
   <form class="search-row" id="pr-search" role="search">
     <input type="search" id="pr-q" autocomplete="off" placeholder="{x("Search a product or shop, e.g. Drypers or Mydin", "Cari barang atau kedai, cth. Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
     <button type="submit" class="btn">{x("Search", "Cari")}</button>
   </form>
   <p class="shop-hint" id="pr-shophint" hidden></p>
   <div class="filter-row">
-    <select id="pr-group" autocomplete="off" aria-label="{x("Product type", "Jenis produk")}">
-      <option value="">{x("All products", "Semua produk")}</option>
-      {"".join(f'<option value="{g}">{GROUPS[g][0]} {esc(x(GROUPS[g][1], GROUPS[g][2]))}</option>' for g in PRICE_GROUPS)}
-    </select>
     <select id="pr-state" autocomplete="off" aria-label="{x("State", "Negeri")}"></select>
     <select id="pr-district" autocomplete="off" aria-label="{x("District", "Daerah")}" disabled></select>
     <select id="pr-shop" autocomplete="off" aria-label="{x("Shop", "Kedai")}" disabled><option value="">{x("Shop: choose a state first", "Kedai: pilih negeri dahulu")}</option></select>
@@ -2524,9 +2584,9 @@ def p_prices(lang):
 {ad("bottom", x)}
 """
     write_page(lang, "prices.html", x("Baby milk, diaper & essentials prices in Malaysia", "Harga susu bayi, lampin & barang keperluan di Malaysia"),
-               x("Compare baby milk, formula, diaper, maternity pad, laundry and pantang food prices by state and district in Malaysia, from the government's PriceCatcher survey. Find the cheapest shops near you.",
-                 "Banding harga susu bayi, susu formula, lampin, tuala wanita, barang dobi dan bahan masakan pantang mengikut negeri dan daerah, daripada tinjauan PriceCatcher kerajaan. Cari kedai paling murah berhampiran anda."),
-               body, {"grpOrder": list(GROUPS)})
+               x("Compare baby milk, formula, diaper, grocery, laundry and pantang food prices by state and district in Malaysia, from the government's PriceCatcher survey. Tick what you buy for a shopping list with a total, and find the cheapest shops near you.",
+                 "Banding harga susu bayi, susu formula, lampin, barang dapur, barang dobi dan bahan masakan pantang mengikut negeri dan daerah, daripada tinjauan PriceCatcher kerajaan. Tanda barang yang anda beli untuk senarai belanja berserta jumlahnya, dan cari kedai paling murah berhampiran anda."),
+               body, {"grpOrder": list(GROUPS), "prLists": [[k, g] for k, _i, _e, _m, g in PRICE_LISTS]})
 
 
 def p_nursery(lang):
