@@ -261,6 +261,7 @@ JS_STR = {
         "totalLine": "{n} items · about {rm}", "totalNote": "Typical prices in {area}. Shops differ - check in store.",
         "totalMissing": "{n} ticked items have no price in this area yet.",
         "totalAsk": "Tick the items you buy to see a total for your list.",
+        "pickNoMatch": "Nothing in this list matches “{q}”.",
         "pantangNote": "Common pantang cooking ingredients. Food rules differ between families - follow what your doctor, midwife or family advise.",
         "searchAll": "Showing matches from all lists.",
         "npNote": "No shop reported a price in the government survey this month.",
@@ -376,6 +377,7 @@ JS_STR = {
         "totalLine": "{n} barang · lebih kurang {rm}", "totalNote": "Harga biasa di {area}. Harga berbeza antara kedai - semak di kedai.",
         "totalMissing": "{n} barang yang ditanda belum ada harga di kawasan ini.",
         "totalAsk": "Tanda barang yang anda beli untuk melihat jumlah senarai anda.",
+        "pickNoMatch": "Tiada barang dalam senarai ini sepadan dengan “{q}”.",
         "pantangNote": "Bahan yang biasa digunakan dalam masakan pantang. Amalan pantang berbeza mengikut keluarga - ikut nasihat doktor, bidan atau keluarga anda.",
         "searchAll": "Menunjukkan padanan daripada semua senarai.",
         "npNote": "Tiada kedai melaporkan harga dalam tinjauan kerajaan bulan ini.",
@@ -2552,21 +2554,25 @@ def p_prices(lang):
     <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🛒</span> {x("Groceries", "Dapur & rumah")}</button>
     <button type="button" data-list="pantang" aria-pressed="false"><span aria-hidden="true">🍲</span> {x("Pantang", "Pantang")}</button>
   </div>
+  <form class="search-row pr-search" id="pr-search" role="search">
+    <div class="search-box">
+      <span class="search-ic" aria-hidden="true">🔍</span>
+      <input type="search" id="pr-q" autocomplete="off" enterkeyhint="search" placeholder="{x("Search, e.g. onion, Drypers or Mydin", "Cari, cth. bawang, Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
+      <button type="button" class="search-x" id="pr-qx" aria-label="{x("Clear search", "Padam carian")}" hidden>✕</button>
+    </div>
+  </form>
+  <p class="shop-hint" id="pr-shophint" hidden></p>
   <details class="pick" id="pr-pick">
     <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
     <div class="pick-panel">
       <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
       <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button><button type="button" class="link-btn muted" data-pick="reset">{x("Back to default", "Pilihan asal")}</button></p>
+      <p class="hint pick-nomatch" id="pr-picknone" hidden></p>
       <div id="pr-picklist"></div>
       <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
     </div>
   </details>
   <div class="pr-total" id="pr-total" aria-live="polite"></div>
-  <form class="search-row" id="pr-search" role="search">
-    <input type="search" id="pr-q" autocomplete="off" placeholder="{x("Search a product or shop, e.g. Drypers or Mydin", "Cari barang atau kedai, cth. Drypers atau Mydin")}" aria-label="{x("Search products or shops", "Cari barang atau kedai")}">
-    <button type="submit" class="btn">{x("Search", "Cari")}</button>
-  </form>
-  <p class="shop-hint" id="pr-shophint" hidden></p>
   <div class="filter-row">
     <select id="pr-state" autocomplete="off" aria-label="{x("State", "Negeri")}"></select>
     <select id="pr-district" autocomplete="off" aria-label="{x("District", "Daerah")}" disabled></select>

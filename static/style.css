@@ -1731,3 +1731,15 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .seg.pr-lists button:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
 .seg.pr-lists button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--brand) 35%, transparent); }
 @media (max-width: 400px) { .seg.pr-lists button { font-size: .88rem; } }
+
+/* prices: ONE live search box above "Choose items" - filters the tick list and the tables (owner, 7 Dec 2026) */
+.pr-search { margin: 0 0 10px; }
+.pr-search .search-box { position: relative; flex: 1; min-width: 0; }
+.pr-search .search-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: .95rem; opacity: .75; }
+.pr-search input { width: 100%; padding-left: 40px; padding-right: 46px; }
+.pr-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.pr-search .search-x { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: var(--brand-soft); color: var(--brand); font-size: .95rem; font-weight: 700; line-height: 1; cursor: pointer; }
+.pr-search .search-x:hover { background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.pr-search .search-x[hidden] { display: none; }
+.pick-nomatch { margin: 10px 0 0; }

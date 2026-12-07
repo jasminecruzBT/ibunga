@@ -1171,11 +1171,22 @@
       // each word must start a word in the name ("ayam" finds "ayam bersih", not "bayam")
       function words(t) { return " " + String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ") + " "; }
       function hasWords(name, q) { var n = words(name); return words(q).trim().split(" ").every(function (w) { return !w || n.indexOf(" " + w) >= 0; }); }
-      function matches(tr, q) { return hasWords(tr.getAttribute("data-name"), q); }
-      function visibleCode(c, q) {  // the same rule for the shop view
+      // Item names first ("baw" = the onions, not every spice in "Bawang, halia & rempah"); the section title
+      // counts only when no item name matches at all ("lampin" still finds the diapers, "sayur" the vegetables).
+      var grpQ = null, grpOn = false;
+      function itemMatch(c, q) {
         var it = data.items[c]; if (!it) return false;
+        if (grpQ !== q) {
+          grpQ = q;
+          grpOn = !Object.keys(data.items).some(function (k) { var x = data.items[k]; return hasWords(x.n + " " + (x.nm || ""), q); });
+        }
+        return hasWords(it.n + " " + (it.nm || ""), q) || (grpOn && hasWords(S.grp[it.g] || "", q));
+      }
+      function matches(tr, q) { return itemMatch(tr.getAttribute("data-code"), q); }
+      function visibleCode(c, q) {  // the same rule for the shop view
+        if (!data.items[c]) return false;
         if (!q) return inList(c, curList) && picked(c);
-        return hasWords(it.n + " " + (it.nm || "") + " " + (S.grp[it.g] || ""), q);
+        return itemMatch(c, q);
       }
       function applyFilter() {
         var q = (qIn.value || "").toLowerCase().trim(), shown = 0;
@@ -1236,13 +1247,27 @@
             }).join("") + "</ul></fieldset>";
         });
         pickBox.innerHTML = html;
+        filterPicker();
+      }
+      // the one search box also narrows the tick list, so a mum can find "bawang" without scrolling 200 boxes
+      var pickNone = $("#pr-picknone");
+      function shownBoxes(root) { return $$("input[value]", root).filter(function (i) { return !i.closest("li").hidden; }); }
+      function filterPicker() {
+        if (!pickBox) return;
+        var q = (qIn.value || "").trim(), any = false;
+        $$("fieldset", pickBox).forEach(function (fs) {
+          var n = 0;
+          $$("li", fs).forEach(function (li) { var ok = !q || itemMatch($("input", li).value, q.toLowerCase()); li.hidden = !ok; if (ok) n++; });
+          fs.hidden = !n; if (n) any = true;
+        });
+        if (pickNone) { pickNone.hidden = any || !q; pickNone.textContent = fill(S.pickNoMatch, { q: q }); }
         syncPicker();
       }
       function syncPicker() {
         if (!pickBox) return;
         var all = $$("input[value]", pickBox), on = all.filter(function (i) { return i.checked; }).length;
         $$("input[data-pick-g]", pickBox).forEach(function (gi) {
-          var items = $$("input[value]", gi.closest("fieldset")), k = items.filter(function (i) { return i.checked; }).length;
+          var items = shownBoxes(gi.closest("fieldset")), k = items.filter(function (i) { return i.checked; }).length;
           gi.checked = k === items.length; gi.indeterminate = k > 0 && k < items.length;
         });
         if (pickCount) pickCount.textContent = fill(S.pickCount, { n: on, t: all.length });
@@ -1254,7 +1279,7 @@
       }
       if (pickBox) pickBox.addEventListener("change", function (e) {
         var gi = e.target.closest("input[data-pick-g]");
-        if (gi) $$("input[value]", gi.closest("fieldset")).forEach(function (i) { i.checked = gi.checked; });
+        if (gi) shownBoxes(gi.closest("fieldset")).forEach(function (i) { i.checked = gi.checked; });
         savePick();
       });
       if (pickDet) pickDet.addEventListener("click", function (e) {
@@ -1266,7 +1291,7 @@
           var sum = $("summary", pickDet); if (sum) { sum.focus(); sum.scrollIntoView({ block: "nearest" }); }
           return;
         }
-        $$("input[value]", pickBox).forEach(function (i) { i.checked = k === "all"; });
+        shownBoxes(pickBox).forEach(function (i) { i.checked = k === "all"; });
         savePick();
       });
 
@@ -1296,16 +1321,25 @@
 
       var params = new URLSearchParams(location.search);
       if (params.get("q")) qIn.value = params.get("q").slice(0, 60);
-      qIn.addEventListener("input", function () {
+      var qX = $("#pr-qx");
+      function onQuery() {
         if (shopMode && shopMode.q) exitShopMode();
-        applyFilter();
+        if (qX) qX.hidden = !qIn.value;
+        applyFilter(); filterPicker();
         if (shopMode) renderShopMode();
         checkShopHint();
+      }
+      qIn.addEventListener("input", onQuery);
+      if (qX) qX.addEventListener("click", function () { qIn.value = ""; onQuery(); qIn.focus(); });
+      qIn.addEventListener("keydown", function (e) { if (e.key === "Escape" && qIn.value) { e.preventDefault(); qIn.value = ""; onQuery(); } });
+      $("#pr-search").addEventListener("submit", function (e) {
+        e.preventDefault(); qIn.blur();
+        if (!(pickDet && pickDet.open)) tables.scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      $("#pr-search").addEventListener("submit", function (e) { e.preventDefault(); applyFilter(); tables.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      if (qX) qX.hidden = !qIn.value;
       window.addEventListener("pageshow", function (e) { if (e.persisted) { applyFilter(); if (shopMode) renderShopMode(); } });
       tables.addEventListener("click", function (e) {
-        if (e.target.id === "pr-clear") { qIn.value = ""; applyFilter(); checkShopHint(); }
+        if (e.target.id === "pr-clear") { qIn.value = ""; onQuery(); }
       });
       window.addEventListener("hashchange", function () {
         var g = fromHash();
