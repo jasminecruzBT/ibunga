@@ -406,6 +406,11 @@ BABY_FIRST_FOODS = {
     18: "banana", 16: "papaya",
     # more fruit (owner, 7 Dec 2026: "add more fruits babies can eat like pear and mango"), all priced in the survey
     19: "banana", 31: "pear", 21: "watermelon", 24: "honeydew", 22: "dragonfruit", 27: "grapes",  # red grapes only: green have ~6 shop prices
+    # more vegetables (owner, 7 Dec 2026: "add more vegetables babies can eat"), all priced in the survey
+    97: "beans", 98: "beans", 96: "okra", 1481: "cauliflower", 105: "cabbage",
+    1558: "greens", 2086: "greens", 1560: "greens", 1559: "kangkung",
+    114: "tomato", 113: "cucumber", 1923: "brinjal", 2087: "radish", 1128: "capsicum",
+    1131: "potato",                               # China potatoes: far more shop prices than Holland
 }
 # Found in the survey by name in main(), because their codes weren't known here (owner, 7 Dec 2026):
 # (pattern, word that rules it out, English, Malay fallback name, fallback unit, age-line key). If no shop priced any
