@@ -1822,7 +1822,7 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   #pr-tables tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: row dense; }
   #pr-tables tbody > tr[hidden] { display: none !important; }
   #pr-tables tr[data-code] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-content: start;
-    grid-template-areas: "thumb name" "thumb pack" "badge badge" "price price" "unit unit" "btns btns";
+    grid-template-areas: "thumb name" "thumb pack" "how how" "badge badge" "price price" "unit unit" "btns btns";
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 8px; min-width: 0; box-shadow: var(--shadow); }
   #pr-tables tr[data-code] > td.prod, #pr-tables tr[data-code] .prod-row, #pr-tables tr[data-code] .prod-row > div { display: contents; }
   #pr-tables tr[data-code] > td { padding: 0; border: 0; text-align: left; background: none; }
@@ -1842,3 +1842,8 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   #pr-tables tr[data-for] { grid-column: 1 / -1; display: block; }
   #pr-tables tr[data-for] > td { display: block; width: auto; background: var(--surface); border: 1px solid var(--brand); border-radius: 14px; padding: 10px 12px; }
 }
+
+/* baby list: "from 6 months - how to give it" under each first food (owner, 7 Dec 2026) */
+.bf-how { display: none; margin-top: 3px; font-size: .8rem; line-height: 1.35; color: var(--ink); }
+#pr-tables.list-baby .bf-how { display: block; }
+@media (max-width: 640px) { #pr-tables .bf-how { grid-area: how; font-size: .76rem; } }

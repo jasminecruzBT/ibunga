@@ -1074,6 +1074,8 @@
       var data = res[0];
       var sortSel = $("#pr-sort");
       function nameOf(it) { return LANG === "ms" && it.nm ? it.nm : it.n; }
+      // baby first foods: "from 6 months - how to give it" (shown on the baby list only, 7 Dec 2026)
+      function bfHow(it) { var t = it.bf && S.bfHow && S.bfHow[it.bf]; return t ? '<span class="bf-how">👶 ' + esc(t) + "</span>" : ""; }
       if (sortSel) {
         sortSel.value = get("tm_pr_sort", "unit");
         sortSel.addEventListener("change", function () { set("tm_pr_sort", sortSel.value); draw(cur.state, cur.district); });
@@ -1149,7 +1151,7 @@
             // Photos only - formula still gets no shop links, ads or commission.
             var pic = pics[c] ?
               '<img class="thumb" src="https://down-my.img.susercontent.com/file/' + encodeURIComponent(pics[c]) + '_tn" alt="" loading="lazy" width="48" height="48">' : "";
-            html += '<tr data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row">' + pic + "<div>" + '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(pack) + "</small>" +
+            html += '<tr data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row">' + pic + "<div>" + '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(pack) + "</small>" + bfHow(it) +
               (a[2] < 5 || ((data.areas.MY || {})[c] || [0, 0, 0])[2] < 20
                 ? '<span class="few-badge" title="' + esc(S.fewShops) + '">⚠ ' + esc(S.fewBadge) + '<span class="sr-only"> - ' + esc(S.fewShops) + "</span></span>" : "") + '<span class="row-btns"><button type="button" class="where-btn">' + esc(S.where) +
               '</button><button type="button" class="cmp-btn">' + esc(S.cmpBtn) + '</button></span></div></div></td><td class="num c-typ" data-l="' + esc(S.cTypical) + '">' + rm(a[0]) + '</td><td class="num hide-sm">' + rm(a[1]) + "</td>" + unit +
@@ -1158,7 +1160,7 @@
           noPrice.forEach(function (c) {
             var it = data.items[c], dash = '<td class="num"><span class="muted">–</span></td>';
             html += '<tr class="np-row" data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row"><div>' +
-              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(it.u || "") + '</small><span class="np-note">' + esc(it.ns && S.nsNote ? S.nsNote : S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
+              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(it.u || "") + "</small>" + bfHow(it) + '<span class="np-note">' + esc(it.ns && S.nsNote ? S.nsNote : S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
               encodeURIComponent(nameOf(it) + " " + (it.u || "")) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
               '<td class="num hide-sm"><span class="muted">–</span></td>' + (hasUnit ? dash : "") + '<td class="num hide-sm"><span class="muted">–</span></td></tr>';
           });
@@ -1308,6 +1310,7 @@
       function setList(k, keep) {
         if (listKeys.indexOf(k) < 0) return;
         curList = k; if (keep !== false) set("tm_pr_list", k);  // remembered only once the visitor chooses
+        tables.classList.toggle("list-baby", k === "baby");
         if (listBox) $$("button[data-list]", listBox).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-list") === k ? "true" : "false"); });
         buildPicker(); applyFilter(); if (shopMode) renderShopMode();
       }

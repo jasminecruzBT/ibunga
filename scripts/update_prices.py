@@ -396,13 +396,24 @@ PANTANG = {
 # Shown on the baby list too (flag "bf"), with their survey prices, like the pantang list. Picked from the site's own
 # solids advice: rice and oats for porridge, eggs, chicken, beef, low-mercury fish (no shark, swordfish or marlin),
 # carrots, broccoli, spinach, potatoes, bananas, papaya. Nothing salty, sweetened or with honey; no whole nuts.
+# Value = key of the "from what age, how to give it" line the baby list shows under the item (build.py JS_STR bfHow;
+# owner, 7 Dec 2026: "tell mums [babies] can eat at what ages").
 BABY_FIRST_FOODS = {
-    1582, 1964,                # rice (Cap Jasmine), Quaker instant oats
-    1109, 1551, 1431,          # eggs grade A (tray of 30 - the 10-pack has almost no shop prices), chicken breast, local beef
-    1476, 1437, 1921,          # kembung, siakap, red tilapia
-    109, 1479, 1556, 861,      # carrots, broccoli, spinach, potatoes
-    18, 16,                    # pisang berangan, papaya
+    1582: "rice", 1964: "oats",
+    1109: "egg", 1551: "chicken", 1431: "beef",   # eggs: tray of 30 - the 10-pack has almost no shop prices
+    1476: "fish", 1437: "fish", 1921: "fish",     # kembung, siakap, red tilapia
+    109: "carrot", 1479: "broccoli", 1556: "spinach", 861: "potato",
+    18: "banana", 16: "papaya",
 }
+# Found in the survey by name in main(), because their codes weren't known here (owner, 7 Dec 2026):
+# (pattern, word that rules it out, English, Malay fallback name, fallback unit, age-line key). If no shop priced any
+# match this month, one row with an online price link is listed instead (keys 90034+).
+BABY_BY_NAME = [
+    (r"\bLABU\b", "AIR", "Pumpkin", "Labu", "1kg", "pumpkin"),       # not "labu air" (bottle gourd)
+    (r"KELEDEK", None, "Sweet potato", "Ubi keledek", "1kg", "sweet_potato"),
+    (r"\bEPAL\b", None, "Apple", "Epal", "1kg", "apple"),
+    (r"AVOKADO|AVOCADO", None, "Avocado", "Avokado", "1 biji", "avocado"),
+]
 
 # Items the survey does not cover at all, shown with an online price link (key: (group, English, Malay, unit)).
 NOT_SURVEYED = {
@@ -521,23 +532,21 @@ def group_of(row):
 def main(raw):
     items = pd.read_parquet(os.path.join(raw, "lookup_item.parquet"))
     prem = pd.read_parquet(os.path.join(raw, "lookup_premise.parquet"))
-    # Pumpkin and sweet potato for the baby list (owner, 7 Dec 2026). Their survey codes weren't known when this was
-    # written, so they are found by name - "LABU" (not "LABU AIR", bottle gourd) and "KELEDEK" - and listed with the
-    # vegetables, flagged as baby first foods. The log line shows what was matched.
+    # Pumpkin, sweet potato, apple and avocado for the baby list (BABY_BY_NAME): found by name, listed with the
+    # vegetables & fruit, flagged as baby first foods. The log lines show what was matched.
+    by_name = {}
     for _, r in items.iterrows():
         nm, code = str(r["item"]).upper(), int(r["item_code"])
         if code in EXTRA_ITEMS:
             continue
-        if re.search(r"\bLABU\b", nm) and "AIR" not in nm:
-            en = "Pumpkin"
-        elif "KELEDEK" in nm:
-            en = "Sweet potato"
-        else:
-            continue
-        ms = " ".join(str(r["item"]).split()).capitalize()
-        EXTRA_ITEMS[code] = ("veg", f"{en} ({ms})", ms)
-        BABY_FIRST_FOODS.add(code)
-        print(f"found by name: {code} {r['item']} | {r.get('unit')} | {r.get('item_category')}")
+        for pat, not_word, en, _ms, _u, key in BABY_BY_NAME:
+            if re.search(pat, nm) and not (not_word and not_word in nm):
+                ms = " ".join(str(r["item"]).split()).capitalize()
+                EXTRA_ITEMS[code] = ("veg", f"{en} ({ms})", ms)
+                BABY_FIRST_FOODS[code] = key
+                by_name[code] = key
+                print(f"found by name: {code} {r['item']} | {r.get('unit')} | {r.get('item_category')}")
+                break
     files = sorted(glob.glob(os.path.join(raw, "pricecatcher_*.parquet")))
     if not files:
         sys.exit("no pricecatcher_*.parquet files in " + raw)
@@ -578,6 +587,14 @@ def main(raw):
             print(f"left out (only {int(counts.get(c, 0))} shops): {c} {EXTRA_ITEMS[c][1]}")
     p = p[p["item_code"].isin(keep)]
     want = want[want["item_code"].isin(keep | SHOW_WITHOUT_PRICE)]
+    # A baby first food found by name that no shop priced this month: one row with an online price link instead.
+    priced = {k for c, k in by_name.items() if c in keep}
+    ns_bf = {}
+    for i, (_pat, _nw, en, ms, unit, key) in enumerate(BABY_BY_NAME):
+        if key not in priced:
+            NOT_SURVEYED[str(90034 + i)] = ("veg", en, ms, unit)
+            ns_bf[str(90034 + i)] = key
+            print(f"not priced this month, listed with an online price link: {en}")
 
     def stats(df):
         out = {}
@@ -610,7 +627,7 @@ def main(raw):
         if code in PANTANG:
             meta[str(code)]["p"] = 1
         if code in BABY_FIRST_FOODS:
-            meta[str(code)]["bf"] = 1
+            meta[str(code)]["bf"] = BABY_FIRST_FOODS[code]
         if code in OPTIONAL:
             meta[str(code)]["x"] = 1
         if code not in keep:
@@ -619,6 +636,8 @@ def main(raw):
     # (owner, 7 Dec 2026): listed with an online price link only. Keys stay clear of PriceCatcher codes.
     for key, (g, en, ms, unit) in NOT_SURVEYED.items():
         meta[key] = {"n": en, "nm": ms, "u": unit, "g": g, "gr": None, "pc": None, "t": None, "np": 1, "ns": 1}
+        if key in ns_bf:
+            meta[key]["bf"] = ns_bf[key]
 
     os.makedirs(os.path.join(OUT, "shops"), exist_ok=True)
     summary = {
