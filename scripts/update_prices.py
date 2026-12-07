@@ -396,6 +396,17 @@ PANTANG = {
 NOT_SURVEYED = {
     "90001": ("pharmacy", "Folic acid tablets", "Tablet asid folik", "1 botol"),
     "90002": ("pharmacy", "Pregnancy test kit", "Alat ujian kehamilan", "1 kit"),
+    # more pharmacy items (owner, 7 Dec 2026: "add more pharmacy items like prenatal vitamins"), in stage order:
+    # trying for a baby -> pregnant -> after the birth. Keys = display order (the page lists them by key).
+    # No iron tablets: the klinik gives iron in pregnancy (site advice) - the section tip says so.
+    "90003": ("pharmacy", "Ovulation test kit", "Alat ujian ovulasi", "1 kotak"),
+    "90004": ("pharmacy", "Pregnancy multivitamin", "Multivitamin ibu hamil", "1 kotak (30 biji)"),
+    "90005": ("pharmacy", "Vitamin D tablets", "Tablet vitamin D", "1 botol"),
+    "90006": ("pharmacy", "Calcium tablets", "Tablet kalsium", "1 botol"),
+    "90007": ("pharmacy", "Maternity pads", "Tuala wanita bersalin", "1 paket"),
+    "90008": ("pharmacy", "Breast pads (disposable)", "Pad payudara pakai buang", "1 kotak"),
+    "90009": ("pharmacy", "Nipple cream (lanolin)", "Krim puting (lanolin)", "1 tiub"),
+    "90010": ("pharmacy", "Digital thermometer", "Termometer digital", "1 unit"),
 }
 
 # Clean display names (product names stay as sold in Malaysia).
@@ -535,7 +546,7 @@ def main(raw):
     # Not in the government survey at all (it has no pharmacy items), but wanted before pregnancy
     # (owner, 7 Dec 2026): listed with an online price link only. Keys stay clear of PriceCatcher codes.
     for key, (g, en, ms, unit) in NOT_SURVEYED.items():
-        meta[key] = {"n": en, "nm": ms, "u": unit, "g": g, "gr": None, "pc": None, "t": None, "np": 1}
+        meta[key] = {"n": en, "nm": ms, "u": unit, "g": g, "gr": None, "pc": None, "t": None, "np": 1, "ns": 1}
 
     os.makedirs(os.path.join(OUT, "shops"), exist_ok=True)
     summary = {

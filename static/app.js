@@ -1138,7 +1138,7 @@
           // groceries have no "per unit" price: leave that column out rather than fill it with dashes
           var hasUnit = codes.some(function (c) { return data.items[c]._unit; });
           html += '<section class="price-group" id="grp-' + g + '" data-g="' + g + '"><h2>' + esc(S.grp[g]) +
-            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
+            ((g === "infant" || g === "followon") ? " " + makeTip(tipLines(esc(S.bfNote))) : g === "pharmacy" && S.pharmNote ? " " + makeTip(tipLines(esc(S.pharmNote))) : "") + '</h2><div class="table-wrap"><table><thead><tr><th>' + esc(S.cProduct) +
             '</th><th class="num">' + esc(S.cTypical) + '</th><th class="num hide-sm">' + esc(S.cFrom) + "</th>" + (hasUnit ? '<th class="num">' + esc(S.cUnit) + "</th>" : "") +
             '<th class="num hide-sm">' + esc(S.cShops) + "</th></tr></thead><tbody>";
           codes.forEach(function (c) {
@@ -1157,7 +1157,7 @@
           noPrice.forEach(function (c) {
             var it = data.items[c], dash = '<td class="num"><span class="muted">–</span></td>';
             html += '<tr class="np-row" data-code="' + c + '" data-name="' + esc((it.n + " " + (it.nm || "") + " " + S.grp[g]).toLowerCase()) + '"><td class="prod"><div class="prod-row"><div>' +
-              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(it.u || "") + '</small><span class="np-note">' + esc(S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
+              '<span class="pname">' + esc(nameOf(it)) + "</span><small>" + esc(it.u || "") + '</small><span class="np-note">' + esc(it.ns && S.nsNote ? S.nsNote : S.npNote) + '</span><span class="row-btns"><a class="online" href="https://www.google.com/search?tbm=shop&amp;q=' +
               encodeURIComponent(nameOf(it) + " " + (it.u || "")) + '" target="_blank" rel="noopener">' + esc(S.online) + " ↗</a></span></div></div></td>" + dash +
               '<td class="num hide-sm"><span class="muted">–</span></td>' + (hasUnit ? dash : "") + '<td class="num hide-sm"><span class="muted">–</span></td></tr>';
           });
