@@ -1743,3 +1743,15 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .pr-search .search-x:hover { background: color-mix(in srgb, var(--brand) 18%, transparent); }
 .pr-search .search-x[hidden] { display: none; }
 .pick-nomatch { margin: 10px 0 0; }
+
+/* prices: the search box stands out like the list buttons (owner: "make the search box stand out more too", 7 Dec 2026) */
+.pr-search { margin: 2px 0 14px; }
+.pr-search input[type="search"] { min-height: 54px; border: 2px solid color-mix(in srgb, var(--brand) 55%, var(--line)); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font-size: 1.05rem; padding-left: 48px; padding-right: 52px;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--brand) 16%, transparent); }
+.pr-search input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
+.pr-search input[type="search"]:hover { border-color: var(--brand); }
+.pr-search input[type="search"]:focus { border-color: var(--brand); background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent), 0 3px 12px color-mix(in srgb, var(--brand) 16%, transparent); }
+.pr-search .search-ic { left: 17px; font-size: 1.15rem; opacity: 1; }
+.pr-search .search-x { right: 8px; width: 38px; height: 38px; }
