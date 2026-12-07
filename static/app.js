@@ -1573,7 +1573,7 @@
         var st = $("#pr-state"), di = $("#pr-district"), sh = $("#pr-shop"), so = $("#pr-sort");
         var parts = [(st && st.value ? shortName(st.value) + (di && di.value ? ", " + di.value : "") : S.allMy)];
         if (sh && sh.value && !sh.disabled) parts.push(sh.options[sh.selectedIndex].text);
-        areaTxt.innerHTML = "📍 " + esc(parts.join(" · ")) + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
+        areaTxt.innerHTML = '<span class="area-main">📍 ' + esc(parts.join(" · ")) + "</span>" + (so ? '<small class="area-sort">⇅ ' + esc(so.options[so.selectedIndex].text) + "</small>" : "");
       }
       if (areaDet) areaDet.addEventListener("change", function () { setTimeout(areaLine, 0); });
       areaLine();

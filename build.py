@@ -2556,6 +2556,7 @@ def p_prices(lang):
     <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🛒</span> {x("Groceries", "Dapur & rumah")}</button>
     <button type="button" data-list="pantang" aria-pressed="false"><span aria-hidden="true">🍲</span> {x("Pantang", "Pantang")}</button>
   </div>
+  <div class="pr-toprow">
   <form class="search-row pr-search" id="pr-search" role="search">
     <div class="search-box">
       <span class="search-ic" aria-hidden="true">🔍</span>
@@ -2563,18 +2564,6 @@ def p_prices(lang):
       <button type="button" class="search-x" id="pr-qx" aria-label="{x("Clear search", "Padam carian")}" hidden>✕</button>
     </div>
   </form>
-  <p class="shop-hint" id="pr-shophint" hidden></p>
-  <details class="pick" id="pr-pick">
-    <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
-    <div class="pick-panel">
-      <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
-      <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button><button type="button" class="link-btn muted" data-pick="reset">{x("Back to default", "Pilihan asal")}</button></p>
-      <p class="hint pick-nomatch" id="pr-picknone" hidden></p>
-      <div id="pr-picklist"></div>
-      <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
-    </div>
-  </details>
-  <div class="pr-total" id="pr-total" aria-live="polite"></div>
   <details class="pick area-pick" id="pr-area">
     <summary class="pick-btn"><span class="area-txt" id="pr-areatxt">📍 {x("All Malaysia", "Seluruh Malaysia")}</span><span class="area-edit">{x("Change", "Tukar")}</span></summary>
     <div class="pick-panel area-panel">
@@ -2593,6 +2582,19 @@ def p_prices(lang):
     </select></label>
     </div>
   </details>
+  </div>
+  <p class="shop-hint" id="pr-shophint" hidden></p>
+  <details class="pick" id="pr-pick">
+    <summary class="pick-btn"><span><span aria-hidden="true">☑️</span> {x("Choose items", "Pilih barang")}</span><span class="pick-count" id="pr-pickcount"></span></summary>
+    <div class="pick-panel">
+      <p class="hint">{x("Tick only what you buy - the list below shows just those, with a total.", "Tanda barang yang anda beli sahaja - senarai di bawah akan tunjuk barang itu sahaja, berserta jumlahnya.")}</p>
+      <p class="pick-actions"><button type="button" class="link-btn" data-pick="all">{x("Tick all", "Tanda semua")}</button><button type="button" class="link-btn muted" data-pick="none">{x("Clear all", "Kosongkan")}</button><button type="button" class="link-btn muted" data-pick="reset">{x("Back to default", "Pilihan asal")}</button></p>
+      <p class="hint pick-nomatch" id="pr-picknone" hidden></p>
+      <div id="pr-picklist"></div>
+      <button type="button" class="btn pick-done" data-pick="done">{x("Done", "Siap")}</button>
+    </div>
+  </details>
+  <div class="pr-total" id="pr-total" aria-live="polite"></div>
 </section>
 <div id="pr-shopres" class="shopres" aria-live="polite" hidden></div>
 <div id="pr-tables" aria-live="polite"><p class="muted">{x("Loading prices...", "Memuatkan harga...")}</p></div>

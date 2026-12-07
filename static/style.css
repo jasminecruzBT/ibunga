@@ -1767,3 +1767,32 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .area-pick, .area-pick[open] { display: block; }
 /* prices: when the tick list reaches its end, the page carries on scrolling (owner, 7 Dec 2026) */
 .pick-panel { overscroll-behavior: auto; }
+
+/* prices: search and area side by side; area choices open as a drop-down under the row (owner, 7 Dec 2026) */
+.pr-toprow { position: relative; display: flex; gap: 8px; align-items: stretch; margin: 2px 0 12px; }
+.pr-toprow .pr-search { flex: 1 1 auto; min-width: 0; margin: 0; }
+.pr-toprow .area-pick, .pr-toprow .area-pick[open] { display: block; flex: 0 1 260px; min-width: 0; margin: 0; }
+.pr-toprow .area-pick > .pick-btn { height: 100%; min-height: 54px; padding: 6px 14px 6px 16px; border-radius: 999px; }
+.pr-toprow .area-pick[open] > .pick-btn { border-radius: 999px; border-color: var(--brand); }
+.pr-toprow .area-txt { display: block; overflow: hidden; }
+.pr-toprow .area-main, .pr-toprow .area-sort { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-toprow .area-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; border: 1px solid var(--brand);
+  border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+@media (max-width: 600px) {
+  .pr-toprow .area-pick, .pr-toprow .area-pick[open] { flex: 0 1 40%; }
+  .pr-toprow .area-pick > .pick-btn { padding: 6px 10px 6px 12px; gap: 6px; }
+  .pr-toprow .area-edit { display: none; }
+  .pr-toprow .area-main { font-size: .88rem; }
+  .pr-toprow .area-sort { font-size: .74rem; }
+  .pr-search input[type="search"] { font-size: 1rem; padding-left: 40px; }
+  .pr-search .search-ic { left: 14px; }
+  /* shorter tick list on phones, tighter rows */
+  #pr-pick .pick-panel { max-height: 48vh; }
+  #pr-pick .pick-grp .check { padding: 5px 0; }
+  #pr-pick .pick-grp { margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  .pr-toprow .area-pick, .pr-toprow .area-pick[open] { flex: 0 0 auto; max-width: 46%; }
+  .pr-toprow .area-sort { display: none; }
+  .pr-toprow .area-main { font-size: .9rem; }
+}
