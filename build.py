@@ -2546,7 +2546,8 @@ def p_prices(lang):
 {page_head(x, "🍼", "t-prices", x("Prices", "Harga"), x("Milk, diapers & essentials", "Harga susu, lampin & barang keperluan"), lead=x("Official shop prices near you.", "Harga kedai rasmi berhampiran anda."), lead_id="pr-updated", extra=tip(x("Shop prices from the government's price survey: PriceCatcher by KPDN, published on data.gov.my. Typical = the middle price across shops. From = 1 in 10 shops charge this or less. Prices change often - check in store.",
                                                                          "Harga kedai daripada tinjauan harga kerajaan: PriceCatcher oleh KPDN, diterbitkan di data.gov.my. Biasa = harga pertengahan di semua kedai. Dari = 1 daripada 10 kedai mengenakan harga ini atau lebih rendah. Harga sering berubah - semak di kedai."), x))}
 <section class="filters">
-  <div class="seg pr-lists" id="pr-lists" role="group" aria-label="{x("Which list", "Senarai mana")}">
+  <p class="pr-lists-lbl" id="pr-lists-lbl">{x("What are you shopping for?", "Anda nak beli apa?")}</p>
+  <div class="seg pr-lists" id="pr-lists" role="group" aria-labelledby="pr-lists-lbl">
     <button type="button" data-list="baby" aria-pressed="true"><span aria-hidden="true">👶</span> {x("Baby", "Bayi")}</button>
     <button type="button" data-list="grocery" aria-pressed="false"><span aria-hidden="true">🛒</span> {x("Groceries", "Dapur & rumah")}</button>
     <button type="button" data-list="pantang" aria-pressed="false"><span aria-hidden="true">🍲</span> {x("Pantang", "Pantang")}</button>

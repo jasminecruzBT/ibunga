@@ -1723,3 +1723,11 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
 .pick-actions { flex-wrap: wrap; gap: 6px 16px; }
 .np-note { display: block; margin-top: 2px; font-size: .78rem; color: var(--muted); }
 tr.np-row .online { font-size: .82rem; padding-top: 4px; }
+
+/* prices: the three list buttons stand out more (owner: "make this a bit more seen", 7 Dec 2026) */
+.pr-lists-lbl { margin: 0 0 6px; font-weight: 700; font-size: .95rem; color: var(--ink); }
+.seg.pr-lists { background: var(--brand-soft); padding: 5px; gap: 5px; margin-bottom: 12px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent); }
+.seg.pr-lists button { min-height: 48px; font-size: .98rem; font-weight: 600; color: var(--brand); }
+.seg.pr-lists button:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.seg.pr-lists button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--brand) 35%, transparent); }
+@media (max-width: 400px) { .seg.pr-lists button { font-size: .88rem; } }
