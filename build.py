@@ -1075,7 +1075,8 @@ def write_page(lang, path, title, desc, body, data=None):
             page_ld["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
         ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "Organization", "@id": f"{B}/#org", "name": site, "url": f"{B}/", "logo": f"{B}/assets/icon-512.png"},
+            {"@type": "Organization", "@id": f"{B}/#org", "name": site, "url": f"{B}/", "logo": f"{B}/assets/icon-512.png",
+             **({"sameAs": config.SOCIAL_URLS} if getattr(config, "SOCIAL_URLS", None) else {})},
             {"@type": "WebSite", "@id": f"{B}/#website", "name": site, "alternateName": "ibunga.my", "url": f"{B}/",
              "inLanguage": ["en", "ms"], "publisher": {"@id": f"{B}/#org"}},
             page_ld]}

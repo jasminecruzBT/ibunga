@@ -9,6 +9,9 @@ SITE_NAME = "ibunga"
 # the old address now hands each visitor (and her saved data) over to this one - see moved/README.md.
 # Leave empty until then: canonical links, language alternates and sitemap.xml are skipped.
 BASE_URL = "https://ibunga.my"
+# The site's own social accounts (checked 8 Dec 2026: both exist, bio + link to ibunga.my, no posts yet).
+# Listed as "sameAs" in every page's schema.org labels so Google and AI tools connect them to the site.
+SOCIAL_URLS = ["https://www.tiktok.com/@ibunga.my", "https://www.instagram.com/ibunga.my/"]
 
 # Shown on the About / Privacy pages and on the "list your centre" buttons.
 # Leave empty to hide those buttons.
