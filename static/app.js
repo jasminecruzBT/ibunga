@@ -983,6 +983,49 @@
     try { navigator.serviceWorker.register(TM.root + "sw.js").catch(function () {}); } catch (e) {}
   }
 
+  // ---------- "Install the app" (only built when config.INSTALL_BUTTON is on; owner, 8 Dec 2026). [data-install] = the
+  // footer link and the home card, shown only on a phone that can install: Android Chrome / Samsung Internet fire
+  // beforeinstallprompt and get the browser's own prompt; iPhone / iPad have no prompt, so the button shows the 3 steps.
+  // Hidden when already installed, on computers, and in other browsers. "Not now" hides the home card for 60 days.
+  function installApp() {
+    var spots = $$("[data-install]"); if (!spots.length) return;
+    if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) return;
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    if (!ios && !android) return;
+    var bip = null, dlg = null, can = false;
+    var later = Date.now() - (+get("tm_inst_later", 0) || 0) < 60 * DAY;
+    function show() { spots.forEach(function (el) { el.hidden = !can || (later && el.id === "hm-install"); }); }
+    function steps() {
+      if (!window.HTMLDialogElement) { window.alert(S.instT + "\n\n1. " + S.instIos1 + "\n2. " + S.instIos2 + "\n3. " + S.instIos3); return; }
+      if (!dlg) {
+        dlg = document.createElement("dialog"); dlg.className = "sure inst-dlg";
+        dlg.innerHTML = '<p class="sure-q"></p><ol class="inst-steps"><li></li><li></li><li></li></ol><div class="sure-btns"><button type="button" class="btn"></button></div>';
+        document.body.appendChild(dlg);
+        $(".sure-q", dlg).textContent = S.instT;
+        var li = $$(".inst-steps li", dlg);
+        li[0].textContent = S.instIos1; li[1].textContent = S.instIos2; li[2].textContent = S.instIos3;
+        var ok = $(".sure-btns .btn", dlg); ok.textContent = S.instOk;
+        ok.addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });  // tap outside = close
+      }
+      dlg.showModal();
+    }
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest("[data-install-later]")) { set("tm_inst_later", Date.now()); later = true; show(); return; }
+      if (!e.target.closest("[data-install-go]")) return;
+      if (bip) {
+        var p = bip; bip = null; can = false; show();   // a prompt works once; Chrome sends a new one later if she says no
+        p.prompt();
+      } else if (ios) steps();
+    });
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); bip = e; can = true; show(); });
+    window.addEventListener("appinstalled", function () { bip = null; can = false; show(); });
+    if (ios) { can = true; show(); }
+  }
+
   // ---------- hospital bag
   function bag() {
     var boxes = $$("input[data-key]"); if (!boxes.length) return;
@@ -2690,5 +2733,5 @@
   freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
-  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); carSeatList(); bottomBar(); stageFromHash(); appWorker();
+  earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); carSeatList(); bottomBar(); stageFromHash(); appWorker(); installApp();
 })();

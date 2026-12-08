@@ -21,6 +21,11 @@ FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSewxoy7o94ZNm-SHx7
 FORUM_SUPABASE_URL = "https://qdkmkclossadonnykdyq.supabase.co"
 FORUM_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFka21rY2xvc3NhZG9ubnlrZHlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTY5NjUsImV4cCI6MjExMTU3Mjk2NX0._s_djYTwIcEEedwZI53KHfrfU_bYTey0I6r0SVobsMA"
 
+# "Install the app" button: a link in the footer of every page and a card on the home page. Android phones get the
+# browser's own install prompt; iPhones get 3 steps (Share > Add to Home Screen > Add). Owner, 8 Dec 2026: switch it on
+# TOGETHER WITH the move to the new web address - an icon installed on the old address would point at the wrong place.
+INSTALL_BUTTON = False
+
 # Google AdSense publisher id, e.g. "ca-pub-1234567890123456". Empty = no ads at all.
 ADSENSE_CLIENT = ""
 # Optional manual ad units (slot ids from your AdSense account). With none set,

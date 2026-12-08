@@ -611,6 +611,12 @@ JS_STR["en"].update({
     "hmMythTap": "Tap your answer", "hmMyth": "Myth", "hmFact": "Fact",
     "hmIsMyth": "Myth.", "hmRight": "Right - it's a myth.", "hmWrong": "Actually, it's a myth.", "hmCare": "It's not that simple.",
     "hmRead": "Read what doctors say", "hmAnother": "Another one",
+    # "Install the app" on iPhone (config.INSTALL_BUTTON): Safari has no install prompt, so we show the steps.
+    "instT": "Add to your home screen",
+    "instIos1": "Tap the Share button (a square with an arrow pointing up) in Safari. On newer iPhones, tap ⋯ first.",
+    "instIos2": "Scroll down and tap \"Add to Home Screen\".",
+    "instIos3": "Tap \"Add\". The icon appears on your home screen.",
+    "instOk": "OK",
 })
 JS_STR["ms"].update({
     "hmTri1": "Trimester pertama", "hmTri2": "Trimester kedua", "hmTri3": "Trimester ketiga",
@@ -626,6 +632,11 @@ JS_STR["ms"].update({
     "hmMythTap": "Pilih jawapan anda", "hmMyth": "Mitos", "hmFact": "Fakta",
     "hmIsMyth": "Mitos.", "hmRight": "Betul - itu mitos.", "hmWrong": "Sebenarnya, itu mitos.", "hmCare": "Tidak semudah itu.",
     "hmRead": "Baca kata doktor", "hmAnother": "Satu lagi",
+    "instT": "Tambah ke skrin utama",
+    "instIos1": "Tekan butang Kongsi (petak dengan anak panah ke atas) di Safari. Pada iPhone baharu, tekan ⋯ dahulu.",
+    "instIos2": "Tatal ke bawah dan tekan \"Tambah ke Skrin Utama\".",
+    "instIos3": "Tekan \"Tambah\". Ikon akan muncul di skrin utama anda.",
+    "instOk": "OK",
 })
 
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)
@@ -1158,7 +1169,7 @@ def write_page(lang, path, title, desc, body, data=None):
 <link rel="icon" href="{ICON}">
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Teman Mama">
+<meta name="apple-mobile-web-app-title" content="{esc(site)}">
 <script>try{{var t=JSON.parse(localStorage.getItem("tm_theme"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{root}assets/style.css?v={VER}">
@@ -1179,7 +1190,7 @@ def write_page(lang, path, title, desc, body, data=None):
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-  <p class="foot-links"><a href="{lroot}about.html">{x("About", "Tentang kami")}</a><a href="{lroot}privacy.html">{x("Privacy", "Privasi")}</a>{f'<a href="{lroot}feedback.html">{x("Suggest an improvement", "Hantar cadangan")}</a>' if config.FEEDBACK_FORM_URL else ""}</p>
+  <p class="foot-links"><a href="{lroot}about.html">{x("About", "Tentang kami")}</a><a href="{lroot}privacy.html">{x("Privacy", "Privasi")}</a>{f'<a href="{lroot}feedback.html">{x("Suggest an improvement", "Hantar cadangan")}</a>' if config.FEEDBACK_FORM_URL else ""}{f'<button type="button" class="link-btn muted inst-link" data-install data-install-go hidden>📲 {x("Install the app", "Pasang aplikasi")}</button>' if config.INSTALL_BUTTON else ""}</p>
   <p class="small">{x("General information only - not medical advice.", "Maklumat umum sahaja - bukan nasihat perubatan.")}
   {tip(x("Always follow your doctor, nurse or midwife. Some shop links are affiliate links: we may earn a small commission at no extra cost to you. We never earn from infant formula.",
          "Sentiasa ikut nasihat doktor, jururawat atau bidan anda. Sesetengah pautan kedai ialah pautan afiliasi: kami mungkin mendapat komisen kecil tanpa kos tambahan kepada anda. Kami tidak pernah mendapat komisen daripada susu formula bayi."), x)}
@@ -2042,6 +2053,19 @@ def p_home(lang):
   <ul class="hm-qs" id="hm-qs" hidden></ul>
   {forum_card}
 </section>''' if forum_card else "")
+    # "Install the app" card (config.INSTALL_BUTTON). app.js shows it only on phones that can install, and hides it
+    # for 60 days after "Not now".
+    sn = esc(config.SITE_NAME)
+    install_card = (f'''<section class="hm-sec" id="hm-install" data-install hidden>
+  <div class="card inst-card">
+    <span class="inst-ico" aria-hidden="true">📲</span>
+    <div class="inst-txt"><b>{x(f"Keep {sn} on your home screen", f"Simpan {sn} di skrin utama telefon")}</b>
+      <span class="muted">{x("Opens like an app - no app store, no sign-up. Your saved dates stay on your phone.",
+                             "Dibuka macam aplikasi - tanpa kedai aplikasi, tanpa daftar. Tarikh yang anda simpan kekal dalam telefon.")}</span></div>
+    <div class="inst-act"><button type="button" class="btn" data-install-go>{x("Install", "Pasang")}</button>
+      <button type="button" class="link-btn muted" data-install-later>{x("Not now", "Nanti dulu")}</button></div>
+  </div>
+</section>''' if config.INSTALL_BUTTON else "")
     body = f"""
 <section id="hm-today" class="hm-today-wrap" aria-live="polite" hidden></section>
 <section class="hero2 hm-hero" id="hm-hero">
@@ -2080,6 +2104,7 @@ def p_home(lang):
   <h2 class="hm-h">{x("Most-used tools", "Alat paling popular")}</h2>
   <div class="hm-tools">{tool_tiles}</div>
 </section>
+{install_card}
 <section class="hm-sec" id="hm-myth-sec" hidden>
   <div class="hm-sh"><h2 class="hm-h">{x("Myth or fact?", "Mitos atau fakta?")}</h2><a id="hm-myth-more" href="healthy-pregnancy.html#myths">{x("More myths", "Lagi mitos")} →</a></div>
   <div class="hm-myth" id="hm-myth"></div>
