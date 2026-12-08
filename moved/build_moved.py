@@ -62,7 +62,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibunga (dahulu Teman Mama)</title>
+<title>ibunga (dahulu Teman Mama)</title>
 {canon}<noscript><meta http-equiv="refresh" content="0;url={url}"></noscript>
 <script>{js}</script>
 <style>body{{font-family:system-ui,-apple-system,sans-serif;background:#fbf8f6;color:#2b2230;margin:0;padding:56px 24px;text-align:center;line-height:1.5}}
@@ -70,8 +70,8 @@ a{{color:#b8325e;font-weight:700}}p{{margin:0 0 10px}}.s{{color:#6f6475;font-siz
 </head>
 <body>
 <p style="font-size:2.2rem;margin:0 0 8px">🌸</p>
-<p>Teman Mama kini <b>Ibunga</b>. Membawa anda ke <a href="{url}">ibunga.my</a>...</p>
-<p class="s" lang="en">Teman Mama is now <b>Ibunga</b>. Taking you to <a href="{url}">ibunga.my</a>...</p>
+<p>Teman Mama kini <b>ibunga</b>. Membawa anda ke <a href="{url}">ibunga.my</a>...</p>
+<p class="s" lang="en">Teman Mama is now <b>ibunga</b>. Taking you to <a href="{url}">ibunga.my</a>...</p>
 </body>
 </html>
 """

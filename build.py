@@ -618,9 +618,9 @@ JS_STR["en"].update({
     "instIos3": "Tap \"Add\". The icon appears on your home screen.",
     "instOk": "OK",
     # one-time note after the move from the old address (moveIn / movedNote in app.js)
-    "movedT": "🌸 Teman Mama is now Ibunga - same free guide, new name and address (ibunga.my).",
+    "movedT": "🌸 Teman Mama is now ibunga - same free guide, new name and address (ibunga.my).",
     "movedData": "Your saved dates and lists came with you.",
-    "movedIcon": "If you had the old icon on your home screen, remove it and install Ibunga again.",
+    "movedIcon": "If you had the old icon on your home screen, remove it and install ibunga again.",
     "movedOk": "Got it",
 })
 JS_STR["ms"].update({
@@ -642,9 +642,9 @@ JS_STR["ms"].update({
     "instIos2": "Tatal ke bawah dan tekan \"Tambah ke Skrin Utama\".",
     "instIos3": "Tekan \"Tambah\". Ikon akan muncul di skrin utama anda.",
     "instOk": "OK",
-    "movedT": "🌸 Teman Mama kini dikenali sebagai Ibunga - panduan percuma yang sama, nama dan alamat baharu (ibunga.my).",
+    "movedT": "🌸 Teman Mama kini dikenali sebagai ibunga - panduan percuma yang sama, nama dan alamat baharu (ibunga.my).",
     "movedData": "Tarikh dan senarai yang anda simpan telah dibawa bersama.",
-    "movedIcon": "Jika ada ikon lama di skrin utama, padam dan pasang Ibunga semula.",
+    "movedIcon": "Jika ada ikon lama di skrin utama, padam dan pasang ibunga semula.",
     "movedOk": "Faham",
 })
 

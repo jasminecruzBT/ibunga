@@ -2,7 +2,8 @@
 
 # Site name. Was "Teman Mama" (working name) until 8 Dec 2026; "Ibunga" chosen after a name screen
 # (research/name-screen-2026-12-08-ibunga.md). Write it as ONE word: "BUNGA" alone is registered by others.
-SITE_NAME = "Ibunga"
+# Styled all small letters, "ibunga" (owner, 8 Dec 2026) - also at the start of a sentence.
+SITE_NAME = "ibunga"
 
 # Full web address, no trailing slash. Moved from https://jasminecruzbt.github.io/teman-mama on 8 Dec 2026;
 # the old address now hands each visitor (and her saved data) over to this one - see moved/README.md.

@@ -8,7 +8,7 @@ self.addEventListener("fetch", function (e) {
   e.respondWith(fetch(e.request).catch(function () {
     return new Response(
       '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>Ibunga</title></head><body style="font-family:system-ui,sans-serif;background:#fbf8f6;color:#2b2230;' +
+      '<title>ibunga</title></head><body style="font-family:system-ui,sans-serif;background:#fbf8f6;color:#2b2230;' +
       'margin:0;padding:48px 24px;text-align:center"><p style="font-size:2.4rem;margin:0">&#128246;</p>' +
       '<h1 style="font-size:1.3rem">Tiada sambungan internet</h1><p>Semak data atau Wi-Fi anda, kemudian cuba lagi.</p>' +
       '<p style="color:#6f6475">No internet connection - check your data or Wi-Fi, then try again.</p>' +
