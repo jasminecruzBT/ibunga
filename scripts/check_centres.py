@@ -4,7 +4,7 @@ Run by .github/workflows/check-centres.yml every 3 months (or by hand):
     pip install playwright && python -m playwright install chromium
     python scripts/check_centres.py
 
-For each centre in site-data/confinement.json and each hospital in site-data/delivery.json it opens source_url in a real (headless) browser
+For each centre in site-data/confinement.json, each hospital in site-data/delivery.json and each IVF centre in site-data/ivf.json it opens source_url in a real (headless) browser
 and looks for price_from_rm (and price_to_rm if set) on the page.
   - found     -> "checked" date is moved to today (the site then shows the new date)
   - not found -> date left alone and the centre is listed in centres-report.md so a person can update it
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 # (file in site-data/, list keys inside it) - every entry needs name, source_url and price_from_rm.
 # delivery.json entries with "auto_check": false (price only in a scanned PDF) are skipped.
-SOURCES = [("confinement.json", ["centres", "home_care"]), ("delivery.json", ["private", "university"])]
+SOURCES = [("confinement.json", ["centres", "home_care"]), ("delivery.json", ["private", "university"]), ("ivf.json", ["private"])]
 REPORT = os.path.join(HERE, "..", "centres-report.md")
 TODAY = datetime.date.today().isoformat()
 
@@ -74,7 +74,7 @@ def main():
     lines = [f"Automatic price check on {TODAY}.", "",
              f"Still correct ({len(ok)}): " + (", ".join(ok) if ok else "none") + ".", ""]
     if problems:
-        lines += ["Need a person to look (update `site-data/confinement.json` or `site-data/delivery.json`, or remove the entry):", ""] + problems
+        lines += ["Need a person to look (update `site-data/confinement.json`, `site-data/delivery.json` or `site-data/ivf.json`, or remove the entry):", ""] + problems
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))

@@ -1,0 +1,914 @@
+{
+  "_note": "IVF page data (8 Dec 2026). Private prices ONLY from each centre's own website (owner's rule, 26 Nov 2026). Government figures: Parliament answer 9 Apr 2019 (latest official). LPPKN BuAI page updated 9 Jun 2026. KWSP/LHDN/fatwa/MMC read 8 Dec 2026.",
+  "gov_tab_big": [
+    "~RM4,500",
+    "~RM4,500"
+  ],
+  "gov_tab_small": [
+    "per cycle",
+    "satu kitaran"
+  ],
+  "gov_intro": [
+    [
+      "💡",
+      "Government hospitals charge far less than private centres - about RM4,500 to RM5,000 a cycle, with the medicines paid by the government. But the Health Minister has told Parliament the waiting time is very long, so ask for a referral early.",
+      "Hospital kerajaan mengenakan caj jauh lebih rendah daripada pusat swasta - lebih kurang RM4,500 hingga RM5,000 satu kitaran, dan ubat ditanggung kerajaan. Tetapi Menteri Kesihatan memaklumkan Parlimen bahawa masa menunggu sangat lama, jadi minta surat rujukan awal."
+    ],
+    [
+      "📝",
+      "Start at your klinik kesihatan or a government doctor: ask for a referral letter to the hospital's O&G or fertility clinic.",
+      "Mulakan di klinik kesihatan atau doktor kerajaan: minta surat rujukan ke klinik O&G atau klinik kesuburan hospital."
+    ],
+    [
+      "🎁",
+      "On a lower income? LPPKN pays for IUI for eligible couples (the BuAI programme) - see the LPPKN card below.",
+      "Berpendapatan rendah? LPPKN membiayai rawatan IUI untuk pasangan yang layak (program BuAI) - lihat kad LPPKN di bawah."
+    ]
+  ],
+  "gov": [
+    {
+      "name": "Hospital kerajaan (KKM)",
+      "state": "Kedah · KL · Sabah · Terengganu",
+      "kind": [
+        "Government hospital",
+        "Hospital kerajaan"
+      ],
+      "ico": "🏛️",
+      "price_html_en": "about RM4,500–5,000",
+      "price_html_ms": "lebih kurang RM4,500–5,000",
+      "meta_en": "per IVF/ICSI cycle · medicines free",
+      "meta_ms": "satu kitaran IVF/ICSI · ubat percuma",
+      "detail": [
+        [
+          "💰",
+          "**About RM4,500 to RM5,000** for one IVF or ICSI cycle. That covers the procedures - the medicines are fully subsidised by the government.",
+          "**Lebih kurang RM4,500 hingga RM5,000** bagi satu kitaran IVF atau ICSI. Itu caj prosedur - ubat-ubatan disubsidi sepenuhnya oleh kerajaan."
+        ],
+        [
+          "🏥",
+          "Hospitals that did IVF in 2019: Hospital Sultanah Bahiyah (Alor Setar), Hospital Kuala Lumpur, Hospital Wanita dan Kanak-kanak Likas (Sabah) and Hospital Sultanah Nur Zahirah (Kuala Terengganu).",
+          "Hospital yang menjalankan IVF pada 2019: Hospital Sultanah Bahiyah (Alor Setar), Hospital Kuala Lumpur, Hospital Wanita dan Kanak-kanak Likas (Sabah) dan Hospital Sultanah Nur Zahirah (Kuala Terengganu)."
+        ],
+        [
+          "📊",
+          "About 19% to 28% of cycles ended in pregnancy on average - it depends on the wife's age, how long you've been trying, health and sperm quality.",
+          "Purata lebih kurang 19% hingga 28% kitaran berjaya hamil - bergantung pada umur isteri, berapa lama mencuba, kesihatan dan kualiti sperma."
+        ],
+        [
+          "⏳",
+          "The waiting time is very long, the Health Minister said. Get your tests done while you wait.",
+          "Masa menunggu sangat lama, kata Menteri Kesihatan. Buat ujian yang diperlukan sementara menunggu."
+        ],
+        [
+          "📅",
+          "These figures come from the Health Minister's answer in Parliament on 9 April 2019 - the latest official figures we could find. Ask the hospital for today's charges.",
+          "Angka ini daripada jawapan Menteri Kesihatan di Parlimen pada 9 April 2019 - angka rasmi terkini yang kami temui. Tanya hospital untuk caj semasa."
+        ]
+      ],
+      "source_url": "https://www.parlimen.gov.my/files/hindex/pdf/DR-09042019.pdf",
+      "link": [
+        "Parliament answer (2019)",
+        "Jawapan Parlimen (2019)"
+      ],
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "LPPKN - Klinik Subfertiliti",
+      "state": "KL · Johor · Pulau Pinang · Sarawak",
+      "kind": [
+        "Government agency",
+        "Agensi kerajaan"
+      ],
+      "ico": "👪",
+      "price_html_en": "RM40 – RM10,000",
+      "price_html_ms": "RM40 – RM10,000",
+      "meta_en": "depends on treatment · IUI subsidy",
+      "meta_ms": "ikut jenis rawatan · subsidi IUI",
+      "detail": [
+        [
+          "🎁",
+          "**BuAI subsidy:** LPPKN pays for IUI for eligible couples - at most 1 cycle a year and 2 in a lifetime, for one live birth only. Screening tests are not covered.",
+          "**Subsidi BuAI:** LPPKN membiayai rawatan IUI untuk pasangan yang layak - maksimum 1 kitaran setahun dan 2 kitaran seumur hidup, untuk satu kelahiran hidup sahaja. Kos ujian saringan tidak termasuk."
+        ],
+        [
+          "✅",
+          "**Who qualifies:** household income under RM10,000 a month; legally married; both husband and wife Malaysian; wife under 37 (by year of birth); no fertility aid from another agency. At least one tube must be open and the husband's sperm normal. The doctor makes the final call.",
+          "**Siapa layak:** pendapatan isi rumah kurang RM10,000 sebulan; pasangan sah berkahwin; kedua-dua suami isteri warganegara Malaysia; isteri bawah 37 tahun (ikut tahun lahir); tiada bantuan rawatan kesuburan daripada agensi lain. Sekurang-kurangnya satu tiub falopio tidak tersumbat dan sperma suami normal. Keputusan akhir oleh doktor."
+        ],
+        [
+          "🧫",
+          "LPPKN also offers counselling, IUI and IVF as paid services: RM40 to RM10,000 depending on the treatment. Bring both your ICs and any fertility reports you have.",
+          "LPPKN juga menawarkan kaunseling, IUI dan IVF secara berbayar: RM40 hingga RM10,000 bergantung pada jenis rawatan. Bawa kad pengenalan suami isteri dan laporan kesuburan jika ada."
+        ],
+        [
+          "📍",
+          "Klinik Subfertiliti: Kuala Lumpur (Jalan Raja Laut, 03-2604 0128), Johor (Skudai, 07-558 8204), Pulau Pinang (Bertam, Kepala Batas, 04-575 3630) and Sarawak (Kuching, 082-375 677). Paid-patient fertility clinic in KL: WhatsApp 011-6066 6021. Also Klinik Nur Sejahtera in Kuala Lumpur, Shah Alam and Kota Kinabalu.",
+          "Klinik Subfertiliti: Kuala Lumpur (Jalan Raja Laut, 03-2604 0128), Johor (Skudai, 07-558 8204), Pulau Pinang (Bertam, Kepala Batas, 04-575 3630) dan Sarawak (Kuching, 082-375 677). Klinik Fertiliti LPPKN (pesakit berbayar penuh) di KL: WhatsApp 011-6066 6021. Juga Klinik Nur Sejahtera di Kuala Lumpur, Shah Alam dan Kota Kinabalu."
+        ]
+      ],
+      "source_url": "https://www.lppkn.gov.my/lppkngateway/frontend/web/index.php?r=portal%2Farticle-full&menu=81&id=Y3Vkem9kVHVrTWN1dmQraWtPMC8vdz09",
+      "link": [
+        "LPPKN BuAI page",
+        "Laman BuAI LPPKN"
+      ],
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Hospital Pakar USM (HPUSM)",
+      "state": "Kelantan",
+      "kind": [
+        "University hospital",
+        "Hospital universiti"
+      ],
+      "ico": "🎓",
+      "meta_en": "IVF · IUI · fertility surgery",
+      "meta_ms": "IVF · IUI · pembedahan kesuburan",
+      "detail": [
+        [
+          "🧫",
+          "Has its own fertility centre: IVF, IUI, medicine to help you ovulate, and fertility surgery.",
+          "Mempunyai pusat kesuburan sendiri: IVF, IUI, ubat untuk membantu ovulasi, dan pembedahan kesuburan."
+        ],
+        [
+          "📞",
+          "No fees online - call the O&G department on 09-767 6341.",
+          "Tiada caj dalam talian - hubungi Jabatan O&G di 09-767 6341."
+        ]
+      ],
+      "source_url": "https://obgyn.kk.usm.my/index.php/services/fertility",
+      "link": [
+        "Hospital page",
+        "Laman hospital"
+      ],
+      "checked": "2026-12-08"
+    }
+  ],
+  "gov_ask": [],
+  "private": [
+    {
+      "name": "Pantai Hospital Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "area": "Bangsar, Kuala Lumpur",
+      "type": "IVF",
+      "price_from_rm": 13888,
+      "from": true,
+      "kind": [
+        "Private hospital",
+        "Hospital swasta"
+      ],
+      "meta_en": "freezing & frozen transfer extra",
+      "meta_ms": "pembekuan & pemindahan beku berasingan",
+      "detail": [
+        [
+          "✅",
+          "**Includes:** IVF lab charges, a day-ward stay for egg collection, and the consultation, procedure and anaesthetist fees.",
+          "**Termasuk:** caj makmal IVF, wad harian untuk pengambilan telur, serta yuran konsultasi, prosedur dan pakar bius."
+        ],
+        [
+          "➕",
+          "**Extra:** embryo freezing and frozen embryo transfer are charged separately. Medicines aren't listed - ask whether they're included.",
+          "**Caj tambahan:** pembekuan embrio dan pemindahan embrio beku dikenakan berasingan. Ubat tidak disenaraikan - tanya sama ada ia termasuk."
+        ]
+      ],
+      "valid_until": "2026-12-31",
+      "source_url": "https://www.pantai.com.my/kuala-lumpur/packages-promotions/ivf-package",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "University Malaya Specialist Centre (UMSC)",
+      "state": "Kuala Lumpur",
+      "area": "Lembah Pantai, Kuala Lumpur",
+      "type": "IVF",
+      "price_from_rm": 17999,
+      "from": false,
+      "kind": [
+        "University specialist centre",
+        "Pusat pakar universiti"
+      ],
+      "rows": [
+        [
+          [
+            "IVF package",
+            "Pakej IVF"
+          ],
+          17999
+        ],
+        [
+          [
+            "IUI package",
+            "Pakej IUI"
+          ],
+          2999
+        ]
+      ],
+      "meta_en": "Malaysians only · medicines included",
+      "meta_ms": "warganegara sahaja · termasuk ubat",
+      "detail": [
+        [
+          "✅",
+          "**IVF includes:** consultations and scans, egg collection and embryo transfer, lab fees (ICSI, growing embryos to day 5, EmbryoScope) and the stimulation and luteal-support medicines.",
+          "**IVF termasuk:** konsultasi dan imbasan, pengambilan telur dan pemindahan embrio, yuran makmal (ICSI, kultur embrio hingga hari ke-5, EmbryoScope) serta ubat rangsangan dan sokongan fasa luteal."
+        ],
+        [
+          "🇲🇾",
+          "Both packages are for Malaysian citizens only. Appointments: 03-7841 4000.",
+          "Kedua-dua pakej untuk warganegara Malaysia sahaja. Temujanji: 03-7841 4000."
+        ]
+      ],
+      "source_url": "https://umsc.my/wp-content/uploads/2026/01/IVF-Packages-2026.pdf.pdf",
+      "auto_check": false,
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Concept Fertility Centre",
+      "state": "Kuala Lumpur",
+      "area": "Damai Service Hospital, Kuala Lumpur",
+      "type": "IVF/ICSI",
+      "price_from_rm": 17000,
+      "from": true,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "IVF/ICSI, all medicines",
+            "IVF/ICSI, semua ubat"
+          ],
+          "RM17,000 – 18,000"
+        ],
+        [
+          [
+            "Frozen embryo transfer",
+            "Pemindahan embrio beku"
+          ],
+          4000
+        ],
+        [
+          [
+            "IUI",
+            "IUI"
+          ],
+          "RM1,600 – 1,800"
+        ],
+        [
+          [
+            "Embryo storage, per year",
+            "Simpanan embrio, setahun"
+          ],
+          1000
+        ]
+      ],
+      "meta_en": "prices as of 2024",
+      "meta_ms": "harga setakat 2024",
+      "detail": [
+        [
+          "✅",
+          "**IVF includes:** all IVF medicines, consultations and scans, the operation, anaesthetist and theatre, lab and ICSI, growing embryos to day 5, freezing up to 4 and the first year's storage.",
+          "**IVF termasuk:** semua ubat IVF, konsultasi dan imbasan, pembedahan, pakar bius dan dewan bedah, makmal dan ICSI, kultur embrio hingga hari ke-5, pembekuan sehingga 4 embrio dan simpanan tahun pertama."
+        ],
+        [
+          "➕",
+          "Embryo screening (PGS) is extra: RM3,500 per embryo.",
+          "Saringan embrio (PGS) dikenakan caj tambahan: RM3,500 bagi setiap embrio."
+        ],
+        [
+          "📅",
+          "The centre says these prices are as of 2024 and may change - confirm before you start.",
+          "Pusat ini menyatakan harga adalah setakat 2024 dan boleh berubah - sahkan sebelum memulakan rawatan."
+        ]
+      ],
+      "source_url": "https://conceptfertility.com.my/content/9/Cost-of-Treatment/22/What-is-the-Cost",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Mahkota Medical Centre (Mahkota IVF Centre)",
+      "state": "Melaka",
+      "area": "Melaka",
+      "type": "IVF",
+      "price_from_rm": 18888,
+      "from": false,
+      "kind": [
+        "Private hospital",
+        "Hospital swasta"
+      ],
+      "meta_en": "medicines & 1 year freezing included",
+      "meta_ms": "termasuk ubat & pembekuan 1 tahun",
+      "detail": [
+        [
+          "✅",
+          "**Includes:** IVF medicines, specialist consultations and scans, egg collection, lab fees, time-lapse embryo monitoring, growing embryos to day 5, a fresh embryo transfer and embryo freezing with 1 year's storage.",
+          "**Termasuk:** ubat IVF, konsultasi pakar dan imbasan, pengambilan telur, yuran makmal, pemantauan embrio time-lapse, kultur embrio hingga hari ke-5, pemindahan embrio segar dan pembekuan embrio dengan simpanan 1 tahun."
+        ],
+        [
+          "🧬",
+          "Embryo genetic testing (PGT) costs RM5,500 or more on top.",
+          "Ujian genetik embrio (PGT) tambahan RM5,500 atau lebih."
+        ],
+        [
+          "📞",
+          "The package poster says it was valid until June 2026 - call 06-285 2825 for the current price.",
+          "Poster pakej menyatakan sah sehingga Jun 2026 - hubungi 06-285 2825 untuk harga semasa."
+        ]
+      ],
+      "valid_until": "2026-06-30",
+      "source_url": "https://www.mahkotamedical.com/services/health-screening-packages/ivf-package",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Kensington Green Specialist Centre (KGSC)",
+      "state": "Johor",
+      "area": "Iskandar Puteri, Johor",
+      "type": "IVF/ICSI",
+      "price_from_rm": 19000,
+      "from": true,
+      "kind": [
+        "Private hospital",
+        "Hospital swasta"
+      ],
+      "rows": [
+        [
+          [
+            "IVF/ICSI",
+            "IVF/ICSI"
+          ],
+          [
+            "from RM19,000",
+            "dari RM19,000"
+          ]
+        ],
+        [
+          [
+            "Repeat cycle",
+            "Kitaran ulangan"
+          ],
+          [
+            "RM1,000 less",
+            "kurang RM1,000"
+          ]
+        ],
+        [
+          [
+            "IUI",
+            "IUI"
+          ],
+          [
+            "from RM2,600",
+            "dari RM2,600"
+          ]
+        ]
+      ],
+      "meta_en": "medicines up to 12 days included",
+      "meta_ms": "termasuk ubat sehingga 12 hari",
+      "detail": [
+        [
+          "✅",
+          "**IVF includes:** doctor's fees, medicines for up to 12 days, scans, anaesthetist, egg collection, theatre, IVF/ICSI, lab, a fresh embryo transfer, 6 months' embryo freezing and a pregnancy test.",
+          "**IVF termasuk:** yuran doktor, ubat sehingga 12 hari, imbasan, pakar bius, pengambilan telur, dewan bedah, IVF/ICSI, makmal, pemindahan embrio segar, pembekuan embrio 6 bulan dan ujian kehamilan."
+        ],
+        [
+          "📅",
+          "No date is shown with these prices - confirm before you start.",
+          "Tiada tarikh dinyatakan bersama harga ini - sahkan sebelum memulakan rawatan."
+        ]
+      ],
+      "source_url": "https://kgsc.com.my/fertilityivf-packages",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "KL Fertility Centre (KLFC)",
+      "state": "Kuala Lumpur",
+      "area": "Bukit Damansara, Kuala Lumpur",
+      "type": "IVF",
+      "price_from_rm": 20000,
+      "from": true,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "First IVF (estimate)",
+            "IVF pertama (anggaran)"
+          ],
+          "RM20,000 – 25,000"
+        ],
+        [
+          [
+            "IUI, per cycle",
+            "IUI, satu kitaran"
+          ],
+          [
+            "from RM2,000",
+            "dari RM2,000"
+          ]
+        ]
+      ],
+      "meta_en": "estimate for a first cycle",
+      "meta_ms": "anggaran kitaran pertama",
+      "detail": [
+        [
+          "💬",
+          "A rough figure from the centre: the real cost depends on the wife's age, hormone levels, weight and medicines, and is confirmed after the first consultation. The IUI price includes medicines and consultations.",
+          "Anggaran daripada pusat ini: kos sebenar bergantung pada umur isteri, tahap hormon, berat badan dan ubat, dan disahkan selepas konsultasi pertama. Harga IUI termasuk ubat dan konsultasi."
+        ]
+      ],
+      "source_url": "https://www.klfertility.com/ivf-from-abroad/",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Monash IVF KPJ Johor",
+      "state": "Johor",
+      "area": "Johor Bahru, Johor",
+      "type": "IVF",
+      "price_from_rm": 20000,
+      "from": true,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "IVF",
+            "IVF"
+          ],
+          [
+            "from RM20,000",
+            "dari RM20,000"
+          ]
+        ],
+        [
+          [
+            "IUI, per cycle",
+            "IUI, satu kitaran"
+          ],
+          [
+            "from RM2,500",
+            "dari RM2,500"
+          ]
+        ]
+      ],
+      "meta_en": "ICSI & extra transfers not included",
+      "meta_ms": "ICSI & pemindahan tambahan tidak termasuk",
+      "detail": [
+        [
+          "✅",
+          "**Includes:** stimulation medicines, scans, egg collection under sedation, lab work, growing embryos to day 5, one embryo transfer, embryo freezing and 1 year's storage.",
+          "**Termasuk:** ubat rangsangan, imbasan, pengambilan telur dengan ubat penenang, kerja makmal, kultur embrio hingga hari ke-5, satu pemindahan embrio, pembekuan embrio dan simpanan 1 tahun."
+        ],
+        [
+          "➕",
+          "**Not included:** ICSI, embryo testing (PGT-A), extra frozen embryo transfers and medicines beyond the standard course.",
+          "**Tidak termasuk:** ICSI, ujian embrio (PGT-A), pemindahan embrio beku tambahan dan ubat melebihi dos standard."
+        ]
+      ],
+      "source_url": "https://monashivfkpj.com/ivf-malaysia",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Sunway Fertility Centre (Sunway Medical Centre)",
+      "state": "Selangor",
+      "area": "Bandar Sunway, Selangor",
+      "type": "IVF/ICSI",
+      "price_from_rm": 24000,
+      "from": true,
+      "kind": [
+        "Private hospital",
+        "Hospital swasta"
+      ],
+      "rows": [
+        [
+          [
+            "IVF/ICSI",
+            "IVF/ICSI"
+          ],
+          [
+            "from RM24,000",
+            "dari RM24,000"
+          ]
+        ],
+        [
+          [
+            "Frozen embryo transfer",
+            "Pemindahan embrio beku"
+          ],
+          [
+            "from RM7,500",
+            "dari RM7,500"
+          ]
+        ],
+        [
+          [
+            "IUI",
+            "IUI"
+          ],
+          [
+            "from RM3,500",
+            "dari RM3,500"
+          ]
+        ]
+      ],
+      "meta_en": "medicines & blood tests included",
+      "meta_ms": "termasuk ubat & ujian darah",
+      "detail": [
+        [
+          "✅",
+          "All three prices include medicines, lab and theatre fees, the consultant's fees and blood tests.",
+          "Ketiga-tiga harga termasuk ubat, yuran makmal dan dewan bedah, yuran pakar dan ujian darah."
+        ],
+        [
+          "📍",
+          "Sunway Fertility Centre also has centres in Kota Bharu, Kuching and at Sunway Medical Centre Velocity (Cheras, KL). Its fertility website says IVF starts from RM20,000, depending on each case - ask the centre near you.",
+          "Sunway Fertility Centre juga ada di Kota Bharu, Kuching dan Sunway Medical Centre Velocity (Cheras, KL). Laman web kesuburannya menyatakan IVF bermula dari RM20,000, bergantung pada kes - tanya pusat berhampiran anda."
+        ]
+      ],
+      "source_url": "https://www.sunwaymedical.com/centres-of-excellence/fertility-centre",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Alhaya Fertility Centre",
+      "state": "Kuala Lumpur",
+      "area": "Damansara Specialist Hospital 2, Kuala Lumpur",
+      "type": "IVF",
+      "price_from_rm": 28000,
+      "from": false,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "IVF SINAR - lower income",
+            "IVF SINAR - pendapatan rendah"
+          ],
+          10988
+        ],
+        [
+          [
+            "IVF Hope - no age limit",
+            "IVF Hope - tiada had umur"
+          ],
+          28000
+        ],
+        [
+          [
+            "IVF Life - with embryo testing (PGT-A)",
+            "IVF Life - dengan ujian embrio (PGT-A)"
+          ],
+          35888
+        ],
+        [
+          [
+            "IUI",
+            "IUI"
+          ],
+          [
+            "about RM3,000",
+            "sekitar RM3,000"
+          ]
+        ]
+      ],
+      "meta_en": "lower-income package RM10,988",
+      "meta_ms": "pakej pendapatan rendah RM10,988",
+      "detail": [
+        [
+          "🌱",
+          "**IVF SINAR (RM10,988):** for Malaysian couples with a household income of RM5,800 or less and the wife under 35. Includes stimulation medicines, egg collection, Piezo-ICSI, a fresh embryo transfer, scans and consultations. The specialist decides who qualifies.",
+          "**IVF SINAR (RM10,988):** untuk pasangan warganegara Malaysia dengan pendapatan isi rumah RM5,800 dan ke bawah, dan isteri berumur bawah 35 tahun. Termasuk ubat rangsangan, pengambilan telur, Piezo-ICSI, pemindahan embrio segar, imbasan dan konsultasi. Tertakluk kepada penilaian pakar."
+        ],
+        [
+          "✅",
+          "**IVF Hope (RM28,000):** no age limit. Includes egg collection, Piezo-ICSI, growing embryos to day 5, a frozen embryo transfer, consultations, scans and IVF medicines.",
+          "**IVF Hope (RM28,000):** tiada had umur. Termasuk pengambilan telur, Piezo-ICSI, kultur embrio hingga hari ke-5, pemindahan embrio beku, konsultasi, imbasan dan ubat IVF."
+        ],
+        [
+          "💳",
+          "The centre says its packages can be paid with a KWSP withdrawal.",
+          "Pusat ini menyatakan pakejnya boleh dituntut melalui KWSP."
+        ]
+      ],
+      "source_url": "https://alhayafertility.com/ms/pakej/pakej-ivf-hope/",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Alpha IVF & Women's Specialists",
+      "state": "Selangor",
+      "area": "Kota Damansara, Petaling Jaya",
+      "type": "IVF",
+      "price_from_rm": 33888,
+      "from": false,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "AlphaPrime IVF",
+            "AlphaPrime IVF"
+          ],
+          33888
+        ],
+        [
+          [
+            "Two Lines of Hope - with 2 embryo tests (PGT-A)",
+            "Two Lines of Hope - dengan 2 ujian embrio (PGT-A)"
+          ],
+          35888
+        ]
+      ],
+      "meta_en": "Malaysian patients only",
+      "meta_ms": "pesakit tempatan sahaja",
+      "detail": [
+        [
+          "✅",
+          "**AlphaPrime IVF includes:** consultations with the specialist, medicines, egg collection, a frozen embryo transfer, assisted hatching and 1 year of embryo freezing. Testing 2 embryos (PGT-A) costs RM6,000 more.",
+          "**AlphaPrime IVF termasuk:** konsultasi pakar, ubat, pengambilan telur, pemindahan embrio beku, assisted hatching dan pembekuan embrio selama 1 tahun. Ujian 2 embrio (PGT-A) tambahan RM6,000."
+        ],
+        [
+          "🧬",
+          "**Two Lines of Hope** includes testing of 2 embryos (PGT-A).",
+          "**Two Lines of Hope** termasuk ujian 2 embrio (PGT-A)."
+        ],
+        [
+          "📍",
+          "The group also has clinics in Johor Bahru and Kota Kinabalu - these prices are for the Kota Damansara clinic.",
+          "Kumpulan ini juga ada klinik di Johor Bahru dan Kota Kinabalu - harga ini untuk klinik Kota Damansara."
+        ]
+      ],
+      "source_url": "https://www.alphafertilitycentre.com/8812/alphaprime-ivf-at-only-rm-33888.html",
+      "checked": "2026-12-08"
+    },
+    {
+      "name": "Sunfert International Fertility Centre",
+      "state": "Kuala Lumpur",
+      "area": "Bangsar South, Kuala Lumpur",
+      "type": "IVF ×3",
+      "price_from_rm": 60000,
+      "from": true,
+      "kind": [
+        "Private centre",
+        "Pusat swasta"
+      ],
+      "rows": [
+        [
+          [
+            "Wife 33 or under",
+            "Isteri 33 tahun ke bawah"
+          ],
+          60000
+        ],
+        [
+          [
+            "Wife 34–35",
+            "Isteri 34–35 tahun"
+          ],
+          63000
+        ],
+        [
+          [
+            "Wife 36–37",
+            "Isteri 36–37 tahun"
+          ],
+          67000
+        ],
+        [
+          [
+            "Wife 38–39",
+            "Isteri 38–39 tahun"
+          ],
+          71000
+        ]
+      ],
+      "meta_en": "up to 3 cycles · 70% back if no baby",
+      "meta_ms": "sehingga 3 kitaran · 70% dipulangkan jika tiada bayi",
+      "detail": [
+        [
+          "🛡️",
+          "**Fertility Cover:** one fixed fee for up to 3 IVF cycles with unlimited frozen embryo transfers. If there's no baby after all 3 cycles, 70% is refunded.",
+          "**Fertility Cover:** satu bayaran tetap untuk sehingga 3 kitaran IVF dengan pemindahan embrio beku tanpa had. Jika tiada bayi selepas ketiga-tiga kitaran, 70% dipulangkan."
+        ],
+        [
+          "✅",
+          "Includes doctors' fees, standard medicines, sedation, theatre, ICSI, embryo culture and freezing with 2 years' storage.",
+          "Termasuk yuran doktor, ubat standard, ubat penenang, dewan bedah, ICSI, kultur dan pembekuan embrio dengan simpanan 2 tahun."
+        ],
+        [
+          "📋",
+          "Only for Malaysian citizens, wife 39 or under, with an AMH of at least 5 pmol/l and a BMI of 18.5 to 29.9. The specialist decides.",
+          "Hanya untuk warganegara Malaysia, isteri 39 tahun ke bawah, dengan AMH sekurang-kurangnya 5 pmol/l dan BMI 18.5 hingga 29.9. Tertakluk kepada penilaian pakar."
+        ]
+      ],
+      "source_url": "https://www.sunfert.com/packages/fertility-cover",
+      "checked": "2026-12-08",
+      "multi_cycle": true
+    }
+  ],
+  "private_ask": [
+    {
+      "name": "Gleneagles Hospital Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "url": "https://gleneagles.com.my/kuala-lumpur/medical-specialties/reproductive-medicine"
+    },
+    {
+      "name": "KPJ Damansara Fertility Centre",
+      "state": "Selangor",
+      "url": "https://www.ivffertility.com.my/"
+    },
+    {
+      "name": "Thomson Fertility (Kota Damansara, Puchong, Ipoh, Johor Bahru)",
+      "state": "Selangor",
+      "url": "https://thomsonfertility.com.my/ivf/"
+    },
+    {
+      "name": "Sophea Fertility (Petaling Jaya, Bangi)",
+      "state": "Selangor",
+      "url": "https://www.sopheafertility.com/bm/pakej"
+    },
+    {
+      "name": "GenPrime Everlink (Shah Alam)",
+      "state": "Selangor",
+      "url": "https://genprimeeverlink.com/"
+    },
+    {
+      "name": "Subang Jaya Medical Centre",
+      "state": "Selangor",
+      "url": "https://subangjayamedicalcentre.com/highlights/promotions/fertility-treatment"
+    },
+    {
+      "name": "Alpha IVF & Women's Specialists Johor Bahru",
+      "state": "Johor",
+      "url": "https://www.alphafertilitycentre.com/alpha-ivf-womens-specialists-johor-bahru"
+    },
+    {
+      "name": "IVF Bridge Fertility Centre",
+      "state": "Johor",
+      "url": "https://ivfbridge.com.my/"
+    },
+    {
+      "name": "Genesis IVF & Women's Specialist Centre (George Town)",
+      "state": "Pulau Pinang",
+      "url": "https://genesisivf.com.my/"
+    },
+    {
+      "name": "iCare Fertility Centre, Island Hospital",
+      "state": "Pulau Pinang",
+      "url": "https://islandhospital.com/fertility-centre/"
+    },
+    {
+      "name": "LSC Fertility, Loh Guan Lye Specialists Centre",
+      "state": "Pulau Pinang",
+      "url": "https://www.lohguanlye.com/ms-fertility-unit.php"
+    },
+    {
+      "name": "Hospital Lam Wah Ee - IVF",
+      "state": "Pulau Pinang",
+      "url": "https://www.hlwe.com.my/ivf.php"
+    },
+    {
+      "name": "Putra Medical Centre (Alor Setar)",
+      "state": "Kedah",
+      "url": "https://pmck.com.my/ask-our-expert/navigating-fertility-treatment/"
+    },
+    {
+      "name": "Vistana Fertility Centre (Alor Setar)",
+      "state": "Kedah",
+      "url": "https://vistanafertility.com/"
+    },
+    {
+      "name": "Sunway Fertility Centre Kota Bharu",
+      "state": "Kelantan",
+      "url": "https://sunwayfertility.com.my/"
+    },
+    {
+      "name": "Sunway Fertility Centre Kuching",
+      "state": "Sarawak",
+      "url": "https://sunwayfertility.com.my/"
+    },
+    {
+      "name": "Alpha IVF & Women's Specialists Kota Kinabalu",
+      "state": "Sabah",
+      "url": "https://www.alphafertilitycentre.com/alpha-ivf-womens-specialists-kota-kinabalu"
+    }
+  ],
+  "help": [
+    [
+      "🏦",
+      "<strong>KWSP (EPF) - Akaun Sejahtera:</strong> withdraw for IUI, IVF or ICSI - up to the cost or your Akaun Sejahtera balance, whichever is lower. For legally married couples under 55; husband and wife can claim together. Malaysian clinics only, treatment from 1 January 2020. You need the LPP-2 medical report, receipts under a year old, your marriage certificate and an employer letter; apply with form KWSP 9D (AHL).",
+      "<strong>KWSP - Akaun Sejahtera:</strong> keluarkan simpanan untuk IUI, IVF atau ICSI - sehingga kos rawatan atau baki Akaun Sejahtera, mana yang lebih rendah. Untuk pasangan suami isteri yang sah, berumur 55 tahun ke bawah; suami dan isteri boleh memohon bersama. Hanya di institusi perubatan dalam negara, bagi rawatan mulai 1 Januari 2020. Perlu laporan perubatan LPP-2, resit kurang setahun, sijil perkahwinan dan surat majikan; mohon dengan borang KWSP 9D (AHL).",
+      [
+        "KWSP: fertility withdrawal",
+        "KWSP: pengeluaran rawatan kesuburan"
+      ],
+      [
+        "https://www.kwsp.gov.my/en/member/healthcare/fertility",
+        "https://www.kwsp.gov.my/ms/ahli/kesihatan/kesuburan"
+      ]
+    ],
+    [
+      "🎁",
+      "<strong>LPPKN BuAI:</strong> subsidised IUI if your household income is under RM10,000, the wife is under 37 and you're both Malaysian. Details in the Government tab.",
+      "<strong>LPPKN BuAI:</strong> subsidi IUI jika pendapatan isi rumah kurang RM10,000, isteri bawah 37 tahun dan kedua-duanya warganegara Malaysia. Butiran dalam tab Kerajaan.",
+      [
+        "LPPKN BuAI",
+        "LPPKN BuAI"
+      ],
+      "https://www.lppkn.gov.my/lppkngateway/frontend/web/index.php?r=portal%2Farticle-full&menu=81&id=Y3Vkem9kVHVrTWN1dmQraWtPMC8vdz09"
+    ],
+    [
+      "🧾",
+      "<strong>Income tax relief (LHDN):</strong> fertility treatment for you or your spouse counts under the medical expenses relief - up to RM10,000 a year, shared with serious illness, vaccination and dental costs. Keep every receipt.",
+      "<strong>Pelepasan cukai (LHDN):</strong> rawatan kesuburan untuk diri sendiri atau suami/isteri termasuk dalam pelepasan perbelanjaan perubatan - terhad RM10,000 setahun, dikongsi dengan penyakit serius, vaksin dan rawatan pergigian. Simpan semua resit.",
+      [
+        "LHDN: tax reliefs",
+        "LHDN: pelepasan cukai"
+      ],
+      [
+        "https://www.hasil.gov.my/en/individual/individual-life-cycle/how-to-declare-income/tax-reliefs/",
+        "https://www.hasil.gov.my/individu/pelepasan-cukai/"
+      ]
+    ],
+    [
+      "💼",
+      "<strong>Employer and insurance:</strong> ask HR and your insurer whether they cover any of it. If your employer pays part, KWSP lets you withdraw only the rest.",
+      "<strong>Majikan dan insurans:</strong> tanya bahagian sumber manusia dan syarikat insurans sama ada mereka menanggung sebahagian kos. Jika majikan membayar sebahagian, KWSP hanya membenarkan pengeluaran baki kos.",
+      "",
+      ""
+    ]
+  ],
+  "religion": {
+    "rows": [
+      [
+        "✅",
+        "IVF using the husband's sperm and the wife's egg, from a legal marriage, is permitted. A child born this way can be a wali and inherit (National Fatwa Committee, 1982).",
+        "IVF menggunakan sperma suami dan telur isteri yang sah berkahwin adalah sah di sisi Islam. Anak yang lahir boleh menjadi wali dan menerima pusaka (Jawatankuasa Fatwa Kebangsaan, 1982)."
+      ],
+      [
+        "🚫",
+        "Sperm, eggs or embryos from anyone other than the husband and wife are not permitted.",
+        "Sperma, telur atau embrio daripada sesiapa selain suami isteri itu tidak dibenarkan."
+      ],
+      [
+        "🚫",
+        "Surrogacy (ibu tumpang) is not permitted, even with the couple's own embryo.",
+        "Khidmat ibu tumpang tidak dibenarkan, walaupun menggunakan embrio suami isteri itu sendiri."
+      ],
+      [
+        "🚫",
+        "Stored sperm or embryos must not be used after the husband dies or after a divorce.",
+        "Sperma atau embrio yang disimpan tidak boleh digunakan selepas suami meninggal dunia atau selepas bercerai."
+      ],
+      [
+        "⚖️",
+        "For everyone, Muslim or not, the Malaysian Medical Council's rules say much the same: treatment only for legally married couples, no donors, no surrogacy, and no choosing the baby's sex except to avoid a serious inherited disease.",
+        "Untuk semua, Islam atau bukan Islam, peraturan Majlis Perubatan Malaysia hampir sama: rawatan hanya untuk pasangan yang sah berkahwin, tiada penderma, tiada ibu tumpang, dan tidak boleh memilih jantina bayi kecuali untuk mengelak penyakit keturunan yang serius."
+      ]
+    ],
+    "url": "https://www.muftiwp.gov.my/en/artikel/al-kafi-li-al-fatawi/2694-al-kafi-858-the-ruling-of-fertilizing-the-sperm-of-a-deceased-husband",
+    "label": [
+      "Federal Territories Mufti: Al-Kafi #858",
+      "Mufti Wilayah Persekutuan: Al-Kafi #858"
+    ]
+  },
+  "sources": [
+    {
+      "label": [
+        "Parliament: Health Minister's answer, 9 Apr 2019",
+        "Hansard Dewan Rakyat, 9 Apr 2019"
+      ],
+      "url": "https://www.parlimen.gov.my/files/hindex/pdf/DR-09042019.pdf"
+    },
+    {
+      "label": [
+        "LPPKN: BuAI programme",
+        "LPPKN: program BuAI"
+      ],
+      "url": "https://www.lppkn.gov.my/lppkngateway/frontend/web/index.php?r=portal%2Farticle-full&menu=81&id=Y3Vkem9kVHVrTWN1dmQraWtPMC8vdz09"
+    },
+    {
+      "label": [
+        "Malaysian Medical Council: Medically Assisted Reproduction (2025)",
+        "Majlis Perubatan Malaysia: Medically Assisted Reproduction (2025)"
+      ],
+      "url": "https://mmc.gov.my/wp-content/uploads/2025/09/Medically-Assisted-Reproduction.pdf"
+    },
+    {
+      "label": [
+        "KWSP: fertility withdrawal",
+        "KWSP: pengeluaran rawatan kesuburan"
+      ],
+      "url": "https://www.kwsp.gov.my/en/member/healthcare/fertility"
+    },
+    {
+      "label": [
+        "LHDN: tax reliefs",
+        "LHDN: pelepasan cukai"
+      ],
+      "url": "https://www.hasil.gov.my/individu/pelepasan-cukai/"
+    }
+  ]
+}

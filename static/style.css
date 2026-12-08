@@ -1917,3 +1917,11 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .moved-note p { margin: 0 0 6px; }
 .moved-t { font-weight: 700; }
 .moved-x { padding: 2px 0; }
+
+/* IVF page (8 Dec 2026): treatment cards + chances table */
+.ivf-tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.ivf-t { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.ivf-t h3 { margin: 0 0 6px; font-size: 1rem; }
+.ivf-t p { margin: 0 0 6px; }
+.ivf-succ { width: 100%; max-width: 420px; border-collapse: collapse; margin: 6px 0 8px; }
+.ivf-succ th, .ivf-succ td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }

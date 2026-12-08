@@ -24,6 +24,7 @@ from content import topics3 as t3
 from content import topics4 as t4
 from content import illus
 from content import photos as ph
+from content import ivf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site")
@@ -54,6 +55,8 @@ NAV = [
     ("fertility.html", "Fertile days", "Hari subur", "🌸", "t-fert"),
     ("early-signs.html", "Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan", "🧪", "t-signs"),
     ("planning.html", "Planning a pregnancy", "Persediaan hamil", "📝", "t-plan"),
+    # added 8 Dec 2026 (owner: "add ivf treatments ... price, place, how why what when") - own page, after planning
+    ("ivf.html", "IVF & fertility treatment", "IVF & rawatan kesuburan", "🧫", "t-plan"),
     ("#preg", "Pregnant", "Sedang hamil", "🤰", ""),
     # ordered by what a pregnant mum is most likely to need: her week and check-ups, "is this normal?",
     # staying healthy, then getting ready for the birth, names, and the money pages
@@ -113,6 +116,7 @@ GUIDE_DESC = {
     "labour.html": ("Count kicks, time contractions", "Kira tendangan, masa kontraksi"),
     "after-birth.html": ("Birth cert, MyKid, ASB & savings", "Sijil lahir, MyKid, ASB & simpanan"),
     "planning.html": ("Folic acid, checks & fertility help", "Asid folik, saringan & bantuan kesuburan"),
+    "ivf.html": ("What, when, steps, cost & where", "Apa, bila, langkah, kos & tempat"),
     "delivery-cost.html": ("Government, university & private", "Kerajaan, universiti & swasta"),
     "vaccines.html": ("Your baby's KKM vaccine dates", "Tarikh vaksin bayi (KKM)"),
     "breastmilk.html": ("Latch, supply, pumping & storage", "Pelekapan, bekalan, memerah & simpanan"),
@@ -149,7 +153,7 @@ for _h, _en, _ms, _ico, _cls in NAV:
 
 # "Up next" card at the end of each guide: the next page in a mum's journey (owner picked U4, 4 Dec 2026)
 NEXT_PAGE = {
-    "planning.html": "fertility.html", "fertility.html": "early-signs.html", "early-signs.html": "antenatal.html",
+    "planning.html": "fertility.html", "fertility.html": "early-signs.html", "early-signs.html": "antenatal.html", "ivf.html": "early-signs.html",
     "weeks/index.html": "antenatal.html", "antenatal.html": "pregnancy-body.html", "pregnancy-body.html": "healthy-pregnancy.html",
     "healthy-pregnancy.html": "delivery-cost.html", "delivery-cost.html": "confinement-cost.html", "confinement-cost.html": "budget.html",
     "budget.html": "names.html", "names.html": "hospital-bag.html", "hospital-bag.html": "newborn.html", "newborn.html": "pantang.html",
@@ -694,8 +698,10 @@ BOT_KW = {
                  "maternity package", "cost to give birth", "cost of giving birth", "hospital kerajaan", "government hospital",
                  "hospital swasta", "private hospital", "caesarean", "czer", "=fpp", "ppum", "hukm", "hctm", "=kelas"],
     "planning": ["asid folik", "folic", "sebelum hamil", "before pregnancy", "pre-pregnancy", "prakehamilan", "plan pregnancy",
-                 "planning pregnancy", "rancang hamil", "ujian hamil", "pregnancy test", "test hamil", "=upt", "=ivf", "=iui",
-                 "infertil", "kesuburan", "tak hamil", "susah hamil", "not getting pregnant", "lppkn"],
+                 "planning pregnancy", "rancang hamil", "ujian hamil", "pregnancy test", "test hamil", "=upt"],
+    "ivf": ["=ivf", "=iui", "=icsi", "tabung uji", "test tube", "rawatan kesuburan", "fertility treatment", "pusat kesuburan",
+            "fertility centre", "fertility center", "infertil", "kesuburan", "tak hamil", "susah hamil", "belum hamil",
+            "not getting pregnant", "lppkn", "embrio", "embryo"],
     "antenatal": ["antenatal", "check-up", "checkup", "pemeriksaan", "buku pink", "pink book", "=ogtt", "glukosa", "kencing manis hamil",
                   "gestational diabetes", "diabetes hamil", "=tdap", "batuk kokol", "whooping", "klinik ibu", "booking"],
     "healthy": ["makan apa", "what to eat", "pantang makan hamil", "boleh makan", "can i eat", "food to avoid", "makanan hamil",
@@ -799,6 +805,9 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "delivery": ("delivery-cost.html", "In a government hospital a normal delivery in a 3rd-class ward costs Malaysians about RM16 for 2 days. Private hospital packages are about RM2,300-5,500 for a normal delivery and RM5,700-12,000 for a caesarean.",
                  "Di hospital kerajaan, bersalin normal di wad kelas 3 berharga lebih kurang RM16 untuk 2 hari bagi warganegara. Pakej hospital swasta lebih kurang RM2,300-5,500 untuk bersalin normal dan RM5,700-12,000 untuk caesarean.",
                  "Compare delivery costs", "Banding kos bersalin"),
+    "ivf": ("ivf.html", "Not pregnant after a year of trying (or 6 months if you're 35 or older)? See a doctor together. The IVF guide explains IUI, IVF and ICSI, the steps, the chances, prices at government and private centres, and help from KWSP, LPPKN and tax relief.",
+            "Belum hamil selepas setahun mencuba (atau 6 bulan jika berumur 35 tahun ke atas)? Jumpa doktor bersama-sama. Panduan IVF menerangkan IUI, IVF dan ICSI, langkah-langkahnya, peluang berjaya, harga di pusat kerajaan dan swasta, serta bantuan KWSP, LPPKN dan pelepasan cukai.",
+            "Open the IVF guide", "Buka panduan IVF"),
     "planning": ("planning.html", "Planning a baby? KKM advises starting folic acid 3 months before pregnancy and a pre-pregnancy check at your klinik kesihatan. Most home pregnancy tests work from the day your period is due.",
                  "Merancang untuk hamil? KKM menasihatkan mula mengambil asid folik 3 bulan sebelum hamil dan pemeriksaan prakehamilan di klinik kesihatan. Kebanyakan ujian kehamilan di rumah boleh dibuat mulai hari haid dijangka.",
                  "Open the planning checklist", "Buka senarai persediaan"),
@@ -1923,7 +1932,8 @@ def p_planning(lang):
     ("🏦", x("EPF Akaun Sejahtera can pay for fertility treatment (IVF, IUI, ICSI)", "Akaun Sejahtera KWSP boleh digunakan untuk rawatan kesuburan (IVF, IUI, ICSI)")
      + ' <a href="https://www.kwsp.gov.my/en/member/healthcare/fertility" target="_blank" rel="noopener">KWSP ↗</a>'),
     ("🧾", x("IVF and IUI for you or your spouse count towards the medical expenses tax relief (up to RM10,000)", "Kos IVF dan IUI untuk anda atau pasangan boleh dituntut di bawah pelepasan cukai perbelanjaan perubatan (sehingga RM10,000)")),
-])}</aside>
+])}
+<p><a class="btn" href="ivf.html">{x("IVF guide: steps, cost & centres →", "Panduan IVF: langkah, kos & pusat rawatan →")}</a></p></aside>
 </div>
 {ad("in_content", x)}
 <p class="small muted">{x("Sources: KKM Pre-pregnancy Care guideline (Dec 2023), LPPKN, KWSP and LHDN websites, checked November 2026; MyGOV pre-pregnancy health page and NHS (folic acid dose), checked December 2026. General information only - follow your doctor's advice.",
@@ -1932,6 +1942,173 @@ def p_planning(lang):
     write_page(lang, "planning.html", x("Planning a pregnancy: checklist for Malaysian mums", "Persediaan sebelum hamil: senarai semak"),
                x("Before you try for a baby: folic acid, pre-pregnancy check at the klinik kesihatan, rubella and thalassaemia, when to test, and fertility help from LPPKN and EPF.",
                  "Sebelum mencuba untuk hamil: asid folik, pemeriksaan prakehamilan di klinik kesihatan, rubela dan talasemia, bila boleh uji, dan bantuan kesuburan LPPKN dan KWSP."),
+               body)
+
+
+def p_ivf(lang):
+    """IVF & fertility treatment (8 Dec 2026). Facts + sources: content/ivf.py docstring; places and prices: site-data/ivf.json
+    (prices only from each centre's OWN website - owner's rule of 26 Nov 2026; directories are for discovery only)."""
+    x = tr(lang)
+    with open(os.path.join(HERE, "site-data", "ivf.json"), encoding="utf-8") as f:
+        D = json.load(f)
+    today_iso = TODAY.isoformat()
+    priv = sorted(D["private"], key=lambda c: (c["price_from_rm"], c["name"]))
+    one = [c["price_from_rm"] for c in priv if not c.get("multi_cycle")]  # tab range = one-cycle prices (a 3-cycle plan would skew it)
+    lo, hi = (min(one), max(one)) if one else (0, 0)
+
+    def fold_list(rows):
+        return "<ul>" + "".join(f"<li>{esc(x(en, ms))}</li>" for en, ms in rows) + "</ul>"
+
+    # --- what ---
+    treat_cards = "".join(
+        f'<div class="ivf-t"><h3><span aria-hidden="true">{ico}</span> {esc(x(ne, nm))}</h3><p>{esc(x(we, wm))}</p>'
+        f'<p class="small muted"><strong>{x("When it's used", "Bila digunakan")}:</strong> {esc(x(fe, fm))}</p></div>'
+        for ico, ne, nm, we, wm, fe, fm in ivf.TREATMENTS)
+    succ_rows = "".join(f'<tr><td>{a}</td><td><strong>{p}%</strong></td><td>{b}%</td></tr>' for a, p, b in ivf.SUCCESS)
+    rel = D.get("religion", {})
+    rel_html = ""
+    if rel:
+        rel_html = (f'<section class="card" id="hukum"><h2><span aria-hidden="true">☪️</span> {x("Is IVF allowed in Islam?", "Adakah IVF dibenarkan dalam Islam?")}</h2>'
+                    + ico_list([(i, esc(x(e, m))) for i, e, m in rel["rows"]])
+                    + f'<p class="small muted">{x("Source", "Sumber")}: <a href="{esc(rel["url"])}" target="_blank" rel="noopener">{esc(x(*rel["label"]))}</a></p></section>')
+    what = f"""
+<section class="card"><h2><span aria-hidden="true">🧫</span> {x("What is IVF?", "Apa itu IVF?")}</h2>
+<p>{x("IVF (in vitro fertilisation) means the egg and sperm meet outside the body, in a lab. The embryo that forms is put back in the womb to grow. In Malay it's often called <em>bayi tabung uji</em>.",
+      "IVF (persenyawaan in vitro) bermaksud telur dan sperma bertemu di luar badan, di makmal. Embrio yang terbentuk dimasukkan semula ke dalam rahim untuk membesar. Ia juga dikenali sebagai <em>bayi tabung uji</em>.")}</p>
+<div class="ivf-tgrid">{treat_cards}</div></section>
+<section class="card"><h2><span aria-hidden="true">📊</span> {x("What are the chances?", "Berapa peluang berjaya?")}</h2>
+<p>{x("Age matters most. UK figures for one fresh embryo put back, using the woman's own eggs:", "Umur paling penting. Angka UK bagi satu embrio segar yang dimasukkan, menggunakan telur wanita itu sendiri:")}</p>
+<table class="ivf-succ"><thead><tr><th>{x("Woman's age", "Umur wanita")}</th><th>{x("Pregnant", "Hamil")}</th><th>{x("Baby born", "Bayi lahir")}</th></tr></thead><tbody>{succ_rows}</tbody></table>
+<p class="small muted">{x("HFEA (UK fertility regulator), 2022 data. Malaysian clinics' results differ - ask each clinic for its own figures for your age. Many couples need more than one try.",
+                          "HFEA (badan kawal selia kesuburan UK), data 2022. Keputusan klinik di Malaysia berbeza - minta angka klinik itu sendiri untuk umur anda. Ramai pasangan memerlukan lebih daripada satu percubaan.")}</p></section>
+{rel_html}"""
+
+    # --- when & why ---
+    when = f"""
+<section class="card"><h2><span aria-hidden="true">🩺</span> {x("When to see a doctor", "Bila perlu jumpa doktor")}</h2>
+{ico_list([(i, esc(x(e, m))) for i, e, m in ivf.WHEN])}
+<p class="small">{x("Around 1 in 7 couples have trouble getting pregnant. More than 8 in 10 couples, where the wife is under 40, get pregnant naturally within a year.",
+                   "Lebih kurang 1 daripada 7 pasangan sukar hamil. Lebih 8 daripada 10 pasangan, yang isterinya berumur bawah 40 tahun, hamil secara semula jadi dalam masa setahun.")}</p></section>
+<section class="card"><h2><span aria-hidden="true">❓</span> {x("Why it happens", "Kenapa ia berlaku")}</h2>
+{ico_list([(i, esc(x(e, m))) for i, e, m in ivf.CAUSES])}
+<p class="small">{x("The cause can be with the husband or the wife, or both.", "Puncanya boleh pada suami atau isteri, atau kedua-duanya.")}</p></section>
+<section class="card"><h2><span aria-hidden="true">🧭</span> {x("The usual path in Malaysia", "Laluan biasa di Malaysia")}</h2>
+{tl_list([
+    ("🏥", x("Start", "Mula"), esc(x("Your klinik kesihatan or a GP: basic checks, then a referral letter to a hospital fertility or O&G clinic", "Klinik kesihatan atau klinik swasta: pemeriksaan asas, kemudian surat rujukan ke klinik kesuburan atau O&G hospital"))),
+    ("🔎", x("Tests", "Ujian"), esc(x("Find the cause: hormone tests, a scan, a tube test for you and a semen test for your husband", "Cari punca: ujian hormon, imbasan, ujian tiub falopio untuk anda dan ujian air mani untuk suami"))),
+    ("💊", x("Simpler first", "Yang ringkas dahulu"), esc(x("Depending on the cause: medicine to help you ovulate, an operation, or IUI", "Bergantung pada punca: ubat untuk membantu ovulasi, pembedahan, atau IUI"))),
+    ("🧫", "IVF", esc(x("If those are unlikely to work or haven't worked - in a government, university or private centre (see the other tabs)", "Jika cara itu tidak sesuai atau tidak berjaya - di pusat kerajaan, universiti atau swasta (lihat tab lain)"))),
+])}
+<p class="small muted">{x("Not every couple goes through every step - your doctor may suggest IVF straight away, for example for blocked tubes.", "Tidak semua pasangan melalui setiap langkah - doktor mungkin mencadangkan IVF terus, contohnya bagi tiub tersumbat.")}</p></section>"""
+
+    # --- steps ---
+    urgent = (f'<aside class="box danger"><h2>{x("During or after treatment, call your clinic straight away if you have:", "Semasa atau selepas rawatan, hubungi klinik anda segera jika anda mengalami:")}</h2>'
+              + fold_list(ivf.URGENT_CLINIC)
+              + f'<p><strong>{x("Go to the emergency department or call 999 if you have:", "Pergi ke unit kecemasan atau hubungi 999 jika anda mengalami:")}</strong></p>'
+              + fold_list(ivf.URGENT_999)
+              + f'<p class="small">{x("These can be signs of OHSS or an ectopic pregnancy.", "Ini boleh menjadi tanda OHSS atau kehamilan luar rahim.")}</p></aside>')
+    steps = f"""
+<section class="card"><h2><span aria-hidden="true">👣</span> {x("One IVF cycle, step by step", "Satu kitaran IVF, langkah demi langkah")}</h2>
+<p class="small">{x("A full cycle takes about 3 to 6 weeks. Your clinic's plan may differ a little.", "Satu kitaran penuh mengambil masa lebih kurang 3 hingga 6 minggu. Pelan klinik anda mungkin sedikit berbeza.")}</p>
+{tl_list([(i, esc(x(we, wm)), esc(x(e, m))) for i, we, wm, e, m in ivf.STEPS])}</section>
+<section class="card"><h2><span aria-hidden="true">⚠️</span> {x("Risks to know", "Risiko yang perlu diketahui")}</h2>
+<p class="small">{x("IVF is generally safe and most women have no problems. But:", "IVF secara umumnya selamat dan kebanyakan wanita tidak mengalami masalah. Tetapi:")}</p>
+{ico_list([(i, esc(x(e, m))) for i, e, m in ivf.RISKS])}</section>
+{urgent}
+<section class="card"><h2><span aria-hidden="true">💛</span> {x("Look after your feelings too", "Jaga emosi anda juga")}</h2>
+{ico_list([
+    ("🗣️", esc(x("IVF can be hard on both of you, whatever the result. Ask your clinic about counselling - it's recommended for everyone having IVF", "IVF boleh memenatkan emosi suami isteri, apa pun keputusannya. Tanya klinik tentang kaunseling - ia disyorkan untuk semua yang menjalani IVF"))),
+    ("📞", x("Need to talk now? Talian HEAL 15555 (Ministry of Health)", "Perlu bercakap sekarang? Talian HEAL 15555 (Kementerian Kesihatan)")),
+])}</section>"""
+
+    # --- government & university ---
+    def place_card(c, kind, ico):
+        price = c.get("price_html_en") and x(c["price_html_en"], c["price_html_ms"]) or (
+            ((x("from ", "dari ") if c.get("from") else "") + _rm(c["price_from_rm"])) if c.get("price_from_rm") else x("ask the hospital", "tanya hospital"))
+        body_ = (pc_detail(x, c, note="what")
+                 + f'<p class="pc-actions"><a class="btn" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{esc(x(*c.get("link", ["Official page", "Laman rasmi"])))} ↗</a>'
+                   f'<span class="small muted">{x("checked", "disemak")} {_dmy(c["checked"], lang)}</span></p>')
+        return pcard(x, kind, ico, c["name"], c["state"], esc(x(c.get("meta_en", ""), c.get("meta_ms", ""))), price, body_, state=c["state"])
+    gov_cards = "".join(place_card(c, x(*c.get("kind", ["Government", "Kerajaan"])), c.get("ico", "🏛️")) for c in D["gov"])
+    gov_tab = f"""
+{ico_list([(i, esc(x(e, m))) for i, e, m in D["gov_intro"]])}
+<div class="pgrid">{gov_cards}</div>
+{('<details class="acc"><summary>' + x("Other public hospitals with a fertility service (no fees online - ask them)", "Hospital awam lain dengan perkhidmatan kesuburan (tiada caj dalam talian - tanya mereka)") + '</summary><ul>'
+  + "".join(f'<li><a href="{esc(u["url"])}" target="_blank" rel="noopener">{esc(u["name"])}</a> <span class="muted">· {esc(u["state"])}</span></li>' for u in D.get("gov_ask", []))
+  + '</ul></details>') if D.get("gov_ask") else ""}"""
+
+    # --- private ---
+    states = sorted({c["state"] for c in priv} | {u["state"] for u in D.get("private_ask", [])})  # like the confinement page: no-price-only states get a chip too
+    cards = []
+    for c in priv:
+        ended = c.get("valid_until") and today_iso > c["valid_until"]
+        frm = x("from ", "dari ") if c.get("from", True) else ""
+        valid = (f' · {x("offer ends", "tawaran tamat")} {_dmy(c["valid_until"], lang)}' if c.get("valid_until") and not ended else "")
+        rows = "".join(f'<div>{esc(x(*r[0]))}<strong>{esc(x(*r[1])) if isinstance(r[1], list) else esc(r[1]) if isinstance(r[1], str) else _rm(r[1])}</strong></div>'
+                       for r in c.get("rows", []))
+        body_ = ((f'<div class="pc-rows">{rows}</div>' if rows else "")
+                 + pc_detail(x, c, note="what")
+                 + (f'<p class="hosp-ended">{x("This offer may have ended - check the current price.", "Tawaran ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
+                 + f'<p class="pc-actions"><a class="btn" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre page", "Laman pusat")} ↗</a>'
+                   f'<span class="small muted">{x("checked", "disemak")} {_dmy(c["checked"], lang)}{valid}</span></p>')
+        price = f'{esc(c.get("type", "IVF"))} {frm}{_rm(c["price_from_rm"])}'
+        sort = {"price": c["price_from_rm"], "name": c["name"].lower(), "state": c["state"].lower()}
+        cards.append(pcard(x, x(*c.get("kind", ["Private centre", "Pusat swasta"])), "🧫", c["name"], c.get("area", c["state"]),
+                           esc(x(c.get("meta_en", ""), c.get("meta_ms", ""))), price, body_, state=c["state"], sort=sort))
+    pask = D.get("private_ask", [])
+    ask_html = ""
+    if pask:
+        lis = "".join(f'<li data-state="{esc(u["state"])}"><a href="{esc(u["url"])}" target="_blank" rel="noopener">{esc(u["name"])}</a> <span class="muted">· {esc(u["state"])}</span></li>' for u in pask)
+        ask_html = (f'<details class="acc" id="ivf-ask"><summary>{x(f"{len(pask)} more centres with no price online - call them", f"{len(pask)} lagi pusat tanpa harga dalam talian - hubungi mereka")}</summary><ul>{lis}</ul></details>')
+    chips = state_chips(x, "ivf-list", states).replace('data-for="ivf-list"', 'data-for="ivf-list" data-ask="ivf-ask"')
+    priv_tab = f"""
+<p class="dp-intro">{x("Centres that publish a price on their own website, cheapest first. A starting price is rarely the whole bill - see what to ask below.",
+                       "Pusat yang menyiarkan harga di laman web sendiri, paling murah dahulu. Harga permulaan jarang merupakan jumlah keseluruhan bil - lihat soalan untuk ditanya di bawah.")}</p>
+{chips}
+{sort_select(x, "ivf-list", [("price:asc", "Cheapest", "Paling murah"), ("price:desc", "Most expensive", "Paling mahal"), ("name:asc", "Name A-Z", "Nama A-Z"), ("state:asc", "State", "Negeri")])}
+<div class="pgrid" id="ivf-list">{"".join(cards)}</div>
+{ask_html}
+<section class="card"><h2><span aria-hidden="true">📝</span> {x("Ask before you pay", "Tanya sebelum membayar")}</h2>
+{ico_list([("✅", esc(x(e, m))) for e, m in ivf.ASK_CLINIC])}</section>"""
+
+    # --- money help --- (label/url may be [en, ms] so each language links to its own official page)
+    def _lx(v):
+        return x(*v) if isinstance(v, list) else v
+    help_tab = f"""
+{ico_list([(i, x(e, m) + (f' <a href="{esc(_lx(u))}" target="_blank" rel="noopener">{esc(_lx(lbl))} ↗</a>' if u else "")) for i, e, m, lbl, u in D["help"]])}
+<p class="small muted">{x("Rules change every year - check the official page before you apply or claim.", "Peraturan berubah setiap tahun - semak laman rasmi sebelum memohon atau menuntut.")}</p>"""
+
+    tabs = tabbar(x, "ivf", [
+        ("what", "🧫", "What is it", "Apa itu", x("IVF · ICSI · IUI", "IVF · ICSI · IUI"), "", "", False),
+        ("when", "🩺", "When & why", "Bila & kenapa", x("See a doctor?", "Perlu jumpa doktor?"), "", "", False),
+        ("steps", "👣", "Steps", "Langkah", x("3-6 weeks", "3-6 minggu"), "one cycle", "satu kitaran", False),
+        ("gov", "🏛️", "Government", "Kerajaan", esc(x(*D["gov_tab_big"])), *D["gov_tab_small"], False),
+        ("private", "🏥", "Private", "Swasta", (f'{_rm(lo)} – {_rm(hi)}' if priv else ""), f"{len(priv)} centres", f"{len(priv)} pusat", False),
+        ("help", "💵", "Help with cost", "Bantuan kos", "KWSP · LPPKN", "tax relief", "pelepasan cukai", False),
+    ], hash_ok=True, prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))
+
+    body = f"""
+{page_head(x, "🧫", "t-plan", x("Before pregnancy", "Sebelum hamil"), x("IVF & fertility treatment", "IVF & rawatan kesuburan"),
+           x("What IVF is, when to get help, the steps, and what it costs in Malaysia - government, university and private.",
+             "Apa itu IVF, bila perlu mendapatkan bantuan, langkah-langkahnya, dan kosnya di Malaysia - kerajaan, universiti dan swasta."),
+           extra=tip(x("General information, checked on official and centres' own websites in December 2026. Prices change and every couple's treatment is different - your doctor decides what suits you.",
+                       "Maklumat umum, disemak di laman rasmi dan laman pusat sendiri pada Disember 2026. Harga boleh berubah dan rawatan setiap pasangan berbeza - doktor akan menentukan yang sesuai untuk anda."), x))}
+{tabs}
+{tabpanel("ivf", "what", what)}
+{tabpanel("ivf", "when", when)}
+{tabpanel("ivf", "steps", steps)}
+{tabpanel("ivf", "gov", gov_tab)}
+{tabpanel("ivf", "private", priv_tab)}
+{tabpanel("ivf", "help", help_tab)}
+{ad("in_content", x)}
+{src_line(x, [("NHS: IVF", ivf.NHS_IVF), ("NHS: IUI", ivf.NHS_IUI), (x("NHS: infertility", "NHS: masalah kesuburan"), ivf.NHS_INFERTILITY),
+              ("HFEA: ICSI", ivf.HFEA_ICSI), (x("HFEA: risks", "HFEA: risiko"), ivf.HFEA_RISKS), (x("HFEA: key facts", "HFEA: fakta utama"), ivf.HFEA_FACTS)]
+             + [(x(*s["label"]), s["url"]) for s in D.get("sources", [])])}
+<p><a class="btn ghost" href="planning.html">{x("Planning checklist →", "Senarai persediaan hamil →")}</a> <a class="btn ghost" href="fertility.html">{x("Fertile days →", "Hari subur →")}</a></p>
+"""
+    write_page(lang, "ivf.html", x("IVF in Malaysia: cost, centres, steps & when to get help", "IVF di Malaysia: kos, pusat rawatan, langkah & bila perlu bantuan"),
+               x("IVF, ICSI and IUI explained for Malaysian couples: when to see a doctor, the steps, risks, success rates, government and private centre prices, KWSP, LPPKN and tax relief.",
+                 "IVF, ICSI dan IUI untuk pasangan di Malaysia: bila jumpa doktor, langkah, risiko, peluang berjaya, harga pusat kerajaan dan swasta, KWSP, LPPKN dan pelepasan cukai."),
                body)
 
 
@@ -5921,6 +6098,7 @@ def main():
         p_safety(lang)
         p_delivery(lang)
         p_planning(lang)
+        p_ivf(lang)
         p_early(lang)
         p_aid(lang)
         p_newborn_care(lang)
