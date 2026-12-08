@@ -873,7 +873,7 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "thanks": ("", "You're welcome! Take care.", "Sama-sama! Jaga diri.", "", ""),
 }
 BOT_UI = {
-    "en": {"open": "Ask Teman", "title": "Teman helper", "close": "Close", "placeholder": "Type a question...",
+    "en": {"open": "Ask Mum", "title": "Mum's helper", "close": "Close", "placeholder": "Type a question...",
            "send": "Send", "greet": "Hi! I'm a simple helper (not a doctor). Ask me about your pregnancy week, pantang, confinement costs, maternity leave, milk prices or taska.",
            "fallback": "Sorry, I didn't understand - I'm a simple helper. Try one of these topics, or tell us what's missing.",
            "note": "Not medical advice. Emergency: 999.",
@@ -882,7 +882,7 @@ BOT_UI = {
            "chips": [["Which week am I?", "which week"], ["Pantang", "pantang"], ["Confinement cost", "confinement cost"],
                      ["Hospital bag", "hospital bag"], ["Maternity leave", "maternity leave"], ["Milk & diaper prices", "milk price"],
                      ["Taska & tadika", "taska"], ["Warning signs", "warning sign"], ["Suggest an idea", "feedback"]]},
-    "ms": {"open": "Tanya Teman", "title": "Pembantu Teman", "close": "Tutup", "placeholder": "Taip soalan...",
+    "ms": {"open": "Tanya Ibu", "title": "Pembantu Ibu", "close": "Tutup", "placeholder": "Taip soalan...",
            "send": "Hantar", "greet": "Hai! Saya pembantu ringkas (bukan doktor). Tanya saya tentang minggu kehamilan, pantang, kos berpantang, cuti bersalin, harga susu atau taska.",
            "fallback": "Maaf, saya kurang faham - saya hanya pembantu ringkas. Cuba salah satu topik ini, atau beritahu kami apa yang tiada.",
            "note": "Bukan nasihat perubatan. Kecemasan: 999.",

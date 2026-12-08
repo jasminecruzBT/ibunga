@@ -14,8 +14,8 @@ BASE_URL = "https://ibunga.my"
 # Leave empty to hide those buttons.
 CONTACT_EMAIL = ""
 
-# Google Form for visitors' ideas ("Teman Mama feedback" in jasminecruz808@gmail.com's Drive;
-# answers go to the "Teman Mama feedback (Responses)" Google Sheet). Empty = no feedback page.
+# Google Form for visitors' ideas ("ibunga feedback" in jasminecruz808@gmail.com's Drive, renamed 8 Dec 2026;
+# answers go to the "ibunga feedback (Responses)" Google Sheet). Empty = no feedback page.
 FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSewxoy7o94ZNm-SHx7gfL28mLz7VyCFgVZvcX9OZTU3Kggq6A/viewform"
 
 # "Tanya ibu-ibu" forum: your Supabase project (Project Settings > API). The anon public key is meant

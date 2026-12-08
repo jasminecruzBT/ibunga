@@ -1221,7 +1221,7 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .menu-panel a.foot-link:hover { border-color: var(--brand); background: var(--brand-soft); }
 .menu-panel a.foot-link[aria-current="page"] { border-color: var(--brand); }
 
-/* "Ask Teman" helper button: solid rose so it is easy to find */
+/* "Tanya Ibu" helper button: solid rose so it is easy to find */
 .chat-fab { background: var(--brand) !important; color: var(--surface) !important; border: 0 !important; font-weight: 700;
   box-shadow: 0 4px 14px rgba(166, 61, 99, .28) !important; }
 .chat-fab:hover { filter: brightness(1.06); }
