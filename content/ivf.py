@@ -12,9 +12,22 @@ Medical facts (read 8 Dec 2026):
   either partner, no cause found in about a quarter; common causes (ovulation, semen, tubes, endometriosis);
   NHS infertility treatment page: IUI = washed sperm put in the womb through a thin tube; ask for a fully costed plan;
   no evidence that complementary therapies help.
-- NHS IUI page: sperm put in the womb when ovulating; tubes must be checked open; IUI unlikely to help with blocked
-  tubes, unexplained infertility, endometriosis or low/poor sperm (NICE view) - so the card says IVF 'usually has a better
-  chance' for those and 'your doctor will advise' (Malaysian clinics and LPPKN still offer IUI first).
+- NHS IUI page: sperm put in the womb when ovulating; tubes must be checked open. (Its 'IUI unlikely to help with
+  unexplained infertility / endometriosis' line follows the OLD NICE CG156 - superseded, see NG257 below.)
+- NICE NG257 'Fertility problems: assessment and treatment' (published 31 Mar 2026, replaced CG156), read 8 Dec 2026 -
+  basis of the SUITS card ("which treatment suits us", owner 8 Dec: "tell users when they should do iui, ivf etc"):
+  1.16.5 tests for both partners after 1 year; 1.16.8 refer at once if the woman is 36+ or a cause is known;
+  1.34.1-1.34.2 tubal surgery / catheterisation for mild or near-womb blockage; 1.34.3 remove or clip a hydrosalpinx
+  before IVF; 1.36.1-1.36.3 endometriosis: wait up to 2 years or surgery, then up to 4 cycles of IUI with gonadotrophins
+  (tubes open) or IVF, weighing age and ovarian reserve; 1.37.1 unstimulated IUI first when vaginal sex is impossible or
+  very difficult; 1.38.1-1.38.3 unexplained: try 2 years in total, ovarian stimulation alone does not help, then up to 4
+  stimulated IUI cycles or IVF; 1.39.2 ovarian reserve (AMH / antral follicle count) shapes the IVF talk; 1.24.2 hormone
+  or anti-oestrogen pills for poor semen only in trials (unless hypogonadotropic hypogonadism); 1.24.6 no supplements or
+  antioxidants for sperm DNA; 1.25 surgical sperm retrieval for azoospermia; 1.28.1 consider treating a varicocele with
+  reduced semen; 1.50.1-1.50.3 ICSI for surgically retrieved sperm, abnormal semen, or failed fertilisation - not when
+  semen is normal. PCOS recommendations were REMOVED from NG257 pending a PCOS guideline, so the ovulation row uses the
+  NHS infertility-treatment page (clomifene etc.; gonadotrophins; ovarian drilling if medicine has not worked). The NHS
+  now calls PCOS 'PMOS'; Malaysian clinics still say PCOS, so the site keeps PCOS.
 - HFEA ICSI page: about half of couples' problems are sperm-related; ICSI = one sperm injected into each egg, part of
   IVF; no evidence it helps when the sperm is normal (and it costs more).
 - HFEA risks page: main risk = multiple birth; OHSS; rare infection/bleeding/bowel injury; slightly higher pre-eclampsia,
@@ -32,14 +45,15 @@ NHS_IUI = "https://www.nhs.uk/tests-and-treatments/intrauterine-insemination-iui
 HFEA_ICSI = "https://www.hfea.gov.uk/treatments/explore-all-treatments/intracytoplasmic-sperm-injection-icsi/"
 HFEA_RISKS = "https://www.hfea.gov.uk/treatments/explore-all-treatments/risks-of-fertility-treatment/"
 HFEA_FACTS = "https://www.hfea.gov.uk/about-us/media-centre/key-facts-and-statistics/"
+NICE_NG257 = "https://www.nice.org.uk/guidance/ng257"
 
 # What: the treatments, simplest first. (icon, name_en, name_ms, what_en, what_ms, for_en, for_ms)
 TREATMENTS = [
     ("💉", "IUI (insemination)", "IUI (inseminasi)",
      "Washed, concentrated sperm is put straight into the womb through a thin tube on the day you ovulate.",
      "Sperma yang telah dicuci dan dipekatkan dimasukkan terus ke dalam rahim melalui tiub halus pada hari ovulasi.",
-     "The simplest and cheapest treatment. Your tubes must be open. For blocked tubes, endometriosis or poor sperm, IVF usually has a better chance - your doctor will advise.",
-     "Rawatan paling ringkas dan murah. Tiub falopio mesti terbuka. Bagi tiub tersumbat, endometriosis atau sperma yang lemah, IVF biasanya lebih berpeluang - doktor akan menasihati anda."),
+     "The simplest and cheapest treatment. Your tubes must be open. Used when sex is difficult, and sometimes for unexplained infertility or endometriosis (up to 4 rounds with fertility injections). For blocked tubes or poor sperm, IVF usually has a better chance.",
+     "Rawatan paling ringkas dan murah. Tiub falopio mesti terbuka. Digunakan apabila hubungan kelamin sukar, dan kadangkala bagi masalah kesuburan tanpa punca atau endometriosis (sehingga 4 pusingan bersama suntikan kesuburan). Bagi tiub tersumbat atau sperma yang lemah, IVF biasanya lebih berpeluang."),
     ("🧫", "IVF", "IVF (bayi tabung uji)",
      "Eggs are collected from the ovaries and mixed with sperm in a lab. An embryo is then put back in the womb.",
      "Telur diambil dari ovari dan dicampur dengan sperma di makmal. Embrio kemudian dimasukkan semula ke dalam rahim.",
@@ -77,6 +91,38 @@ CAUSES = [
     ("🌸", "Endometriosis", "Endometriosis"),
     ("🎂", "Age - fertility goes down with age, especially a woman's", "Umur - kesuburan menurun dengan umur, terutamanya bagi wanita"),
     ("❔", "No cause found in about 1 in 4 couples (\"unexplained\")", "Tiada punca ditemui dalam lebih kurang 1 daripada 4 pasangan (\"tidak dapat dijelaskan\")"),
+]
+
+# Which treatment suits us? The usual first choice for each situation - NICE NG257 (Mar 2026) + NHS (see docstring).
+# (icon, situation_en, situation_ms, usual_en, usual_ms)
+SUITS = [
+    ("🥚", "Periods irregular or missing (not ovulating, for example PCOS)",
+     "Haid tidak teratur atau tiada (tidak berlaku ovulasi, contohnya PCOS)",
+     "Usually medicine first to help you release an egg, such as clomifene tablets, then try at home at the right time. If that doesn't work: fertility injections, or a small keyhole operation on the ovary. IVF if these don't work.",
+     "Biasanya ubat dahulu untuk membantu telur dilepaskan, seperti pil clomifene, kemudian cuba di rumah pada masa yang sesuai. Jika tidak berkesan: suntikan kesuburan, atau pembedahan lubang kunci kecil pada ovari. IVF jika cara ini tidak berjaya."),
+    ("🚧", "Blocked or damaged tubes", "Tiub falopio tersumbat atau rosak",
+     "IUI won't help - the egg and sperm meet inside the tube. A mild blockage can sometimes be opened with a small procedure. Otherwise IVF is the usual answer, because it doesn't need the tubes. A swollen, fluid-filled tube is usually removed or clipped before IVF.",
+     "IUI tidak membantu - telur dan sperma bertemu di dalam tiub. Sumbatan yang ringan kadangkala boleh dibuka dengan prosedur kecil. Jika tidak, IVF ialah pilihan biasa kerana ia tidak memerlukan tiub. Tiub yang bengkak berisi cecair biasanya dibuang atau diklip sebelum IVF."),
+    ("🧬", "Sperm problems", "Masalah sperma",
+     "Depends how serious it is. Low count or weak movement: IVF with ICSI (one sperm injected into each egg). No sperm in the semen: a small operation may be able to collect sperm from the testicle for ICSI. Swollen veins in the scrotum (varicocele) with low sperm: treating them may help. Hormone pills for low sperm aren't recommended unless a hormone problem is found, and nor are supplements to repair sperm.",
+     "Bergantung pada tahap masalahnya. Bilangan rendah atau pergerakan lemah: IVF dengan ICSI (satu sperma disuntik ke dalam setiap telur). Tiada sperma dalam air mani: pembedahan kecil mungkin dapat mengambil sperma terus dari testis untuk ICSI. Urat bengkak di kantung testis (varikosel) dengan sperma rendah: merawatnya mungkin membantu. Pil hormon untuk sperma rendah tidak disyorkan kecuali ada masalah hormon, begitu juga suplemen untuk membaiki sperma."),
+    ("🌸", "Endometriosis", "Endometriosis",
+     "Two options to start: keep trying for up to 2 years in total, or keyhole surgery to remove it. Still not pregnant: up to 4 rounds of IUI with fertility injections (if your tubes are open), or IVF. Your age and egg reserve help decide.",
+     "Dua pilihan untuk bermula: terus mencuba sehingga 2 tahun kesemuanya, atau pembedahan lubang kunci untuk membuangnya. Masih belum hamil: sehingga 4 pusingan IUI bersama suntikan kesuburan (jika tiub terbuka), atau IVF. Umur dan simpanan telur anda membantu menentukan pilihan."),
+    ("❔", "No cause found (\"unexplained\")", "Tiada punca ditemui (\"tidak dapat dijelaskan\")",
+     "Keep trying for 2 years in total, counting the time before your tests. Fertility medicine on its own doesn't help. After that: up to 4 rounds of IUI with fertility injections, or IVF straight away.",
+     "Terus mencuba sehingga 2 tahun kesemuanya, termasuk tempoh sebelum ujian. Ubat kesuburan sahaja tidak membantu. Selepas itu: sehingga 4 pusingan IUI bersama suntikan kesuburan, atau terus IVF."),
+    ("🎂", "Wife 35 or older, or a low egg reserve", "Isteri berumur 35 tahun ke atas, atau simpanan telur rendah",
+     "Don't wait a full year: see a doctor after 6 months of trying, or straight away if you're 36 or older. A blood test (AMH) or a scan of your egg reserve helps the doctor judge your chances and how quickly to move. Every treatment, IVF too, works less well with age.",
+     "Jangan tunggu sehingga setahun: jumpa doktor selepas 6 bulan mencuba, atau terus jika anda berumur 36 tahun ke atas. Ujian darah (AMH) atau imbasan simpanan telur membantu doktor menilai peluang anda dan seberapa cepat perlu bertindak. Semua rawatan, termasuk IVF, kurang berkesan apabila umur meningkat."),
+    ("💞", "Sex is difficult or impossible (pain, vaginismus, a disability)",
+     "Hubungan kelamin sukar atau tidak dapat dilakukan (sakit, vaginismus, kecacatan)",
+     "IUI with your husband's sperm is usually tried first, before IVF.",
+     "IUI menggunakan sperma suami biasanya dicuba dahulu, sebelum IVF."),
+    ("🔁", "IUI hasn't worked, or eggs didn't fertilise in an earlier IVF",
+     "IUI tidak berjaya, atau telur tidak bersenyawa dalam IVF sebelum ini",
+     "After up to 4 rounds of IUI with fertility injections, the next step is IVF. If eggs didn't fertilise last time, ICSI is usually added.",
+     "Selepas sehingga 4 pusingan IUI bersama suntikan kesuburan, langkah seterusnya ialah IVF. Jika telur tidak bersenyawa kali lepas, ICSI biasanya ditambah."),
 ]
 
 # Steps of one IVF cycle. (icon, when_en, when_ms, en, ms)

@@ -17,7 +17,7 @@ It earns money from ads (Google AdSense) and from Shopee affiliate links on the 
 | Taska & tadika | Google Maps search near you or by district, what to check, registration and tax-relief notes |
 | About, Privacy | Disclaimer, sources, ads and affiliate disclosure |
 | Feedback | Embedded Google Form ("ibunga feedback", answers in a Google Sheet) |
-| Helper bot (every page) | "Tanya Ibu" / "Ask Mum" button (was "Tanya Teman"): keyword matching in EN/BM (`BOT_KW`/`BOT_ANS` in build.py), no AI; warning-sign words always get the go-to-hospital / 999 answer |
+| Quick answers in Cari (every page) | The search box shows a quick-answer card above the results and popular-topic chips when empty (8 Dec 2026: replaced the separate "Tanya Ibu" chat button). Keyword matching in EN/BM (`BOT_KW`/`BOT_ANS` in build.py, `quickAnswer()` in app.js), no AI; warning-sign words always get the red go-to-hospital / 999 card; "week 20" gives the baby-size answer; "which week" uses the saved due date. The bottom bar's 4th button is now Forum. |
 
 Product photos on the prices page come from Shopee's image server; the chosen photos are in `site-data/product-images.json`. Formula gets photos only - never shop links, ads or commission.
 

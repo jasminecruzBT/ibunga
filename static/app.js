@@ -1808,79 +1808,49 @@
   }
 
   // ---------- helper bot: keyword matching over a small list of topics, no AI, nothing leaves the phone
-  function bot() {
-    var B = S.bot, askB = $("#bb-ask");
-    if (!B) { if (askB) askB.hidden = true; return; }
+  // ---------- quick answers inside Cari (8 Dec 2026: the old "Tanya Ibu" chat helper was merged into the search box).
+  // Same keyword topics (BOT_KW/BOT_ANS in build.py, no AI). Returns the answer card's HTML, or "" when nothing matches.
+  // Warning-sign words always win and get the red go-to-hospital / 999 card.
+  function quickAnswer(q) {
+    var B = S.bot; if (!B) return "";
     var page = function (p) { return TM.root + LANG + "/" + p; };
-    var fab = document.createElement("button");
-    fab.type = "button"; fab.className = "chat-fab"; fab.setAttribute("aria-expanded", "false");
-    fab.innerHTML = '<span aria-hidden="true">💬</span> ' + esc(B.open);
-    var panel = document.createElement("section");
-    panel.className = "chat-panel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", B.title);
-    panel.innerHTML = '<header class="chat-head"><strong>' + esc(B.title) + '</strong><button type="button" class="chat-x" aria-label="' + esc(B.close) + '">✕</button></header>' +
-      '<div class="chat-log" aria-live="polite"></div>' +
-      '<div class="chat-chips">' + B.chips.map(function (c) { return '<button type="button" data-q="' + esc(c[1]) + '">' + esc(c[0]) + "</button>"; }).join("") + "</div>" +
-      '<form class="chat-form"><input type="text" maxlength="200" autocomplete="off" placeholder="' + esc(B.placeholder) + '" aria-label="' + esc(B.placeholder) +
-      '"><button type="submit" class="btn small-btn">' + esc(B.send) + "</button></form>" +
-      '<p class="chat-note">' + esc(B.note) + "</p>";
-    document.body.appendChild(fab); document.body.appendChild(panel);
-    var log = $(".chat-log", panel), input = $(".chat-form input", panel), started = false;
-
-    function say(text, who, link) {
-      var d = document.createElement("div");
-      d.className = "msg " + who;
-      d.innerHTML = esc(text) + (link ? '<a class="msg-link" href="' + esc(link[0]) + '">' + esc(link[1]) + " →</a>" : "");
-      log.appendChild(d); log.scrollTop = log.scrollHeight;
-    }
     function norm(t) { return " " + t.toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim() + " "; }
     function hits(text, kw) {
       if (kw.charAt(0) === "=") return text.indexOf(" " + kw.slice(1) + " ") >= 0;
       return text.indexOf(" " + kw) >= 0;  // start of a word or phrase
     }
-    function answer(q) {
-      var t = norm(q), byId = {};
-      B.intents.forEach(function (it) { byId[it.id] = it; });
-      var danger = byId.danger.k.some(function (k) { return hits(t, k); });
-      if (danger) return say(byId.danger.a, "bot");
-      var m = /(?:week|minggu)\s*(?:ke\s*)?(\d{1,2})\b/.exec(t);
-      if (m && +m[1] >= 4 && +m[1] <= 40 && TM.wk) {
-        return say(fill(B.weekAns, { w: m[1], size: TM.wk[m[1]] }), "bot", [page("weeks/" + m[1] + ".html"), fill(B.weekLink, { w: m[1] })]);
-      }
-      var best = null, bestScore = 0;
-      B.intents.forEach(function (it) {
-        if (it.id === "danger") return;
-        var s = 0;
-        it.k.forEach(function (k) { if (hits(t, k)) s += k.replace("=", "").length; });
-        if (s > bestScore) { best = it; bestScore = s; }
-      });
-      if (!best) return say(B.fallback, "bot", [page("feedback.html"), B.chips[B.chips.length - 1][0]]);
-      if (best.id === "week") {
-        var due = parseDate(get("tm_due", ""));
-        if (due) {
-          var ga = 280 - diffDays(today(), due), w = Math.floor(ga / 7);
-          if (ga >= 0 && w <= 44) {
-            var pw = Math.min(Math.max(w, 4), 40);
-            return say(fill(B.myWeek, { w: w, d: ga % 7 }) + " " + fill(B.weekAns, { w: pw, size: TM.wk[pw] }), "bot",
-              [page("weeks/" + pw + ".html"), fill(B.weekLink, { w: pw })]);
-          }
+    function card(text, link, danger) {
+      return '<div class="srch-ans' + (danger ? " danger" : "") + '"><p>' + esc(text) + "</p>" +
+        (link ? '<a href="' + esc(link[0]) + '">' + esc(link[1]) + " →</a>" : "") +
+        (danger ? "" : '<span class="srch-ans-note">' + esc(B.note) + "</span>") + "</div>"; // the red card already says it
+    }
+    var t = norm(q), byId = {};
+    B.intents.forEach(function (it) { byId[it.id] = it; });
+    if (byId.danger && byId.danger.k.some(function (k) { return hits(t, k); })) return card(byId.danger.a, null, true);
+    var m = /(?:week|minggu)\s*(?:ke\s*)?(\d{1,2})\b/.exec(t);
+    if (m && +m[1] >= 4 && +m[1] <= 40 && TM.wk) {
+      return card(fill(B.weekAns, { w: m[1], size: TM.wk[m[1]] }), [page("weeks/" + m[1] + ".html"), fill(B.weekLink, { w: m[1] })]);
+    }
+    var best = null, bestScore = 0;
+    B.intents.forEach(function (it) {
+      if (it.id === "danger") return;
+      var sc = 0;
+      it.k.forEach(function (k) { if (hits(t, k)) sc += k.replace("=", "").length; });
+      if (sc > bestScore) { best = it; bestScore = sc; }
+    });
+    if (!best || best.id === "hello" || best.id === "thanks") return "";
+    if (best.id === "week") {
+      var due = parseDate(get("tm_due", ""));
+      if (due) {
+        var ga = 280 - diffDays(today(), due), w = Math.floor(ga / 7);
+        if (ga >= 0 && w <= 44) {
+          var pw = Math.min(Math.max(w, 4), 40);
+          return card(fill(B.myWeek, { w: w, d: ga % 7 }) + " " + fill(B.weekAns, { w: pw, size: TM.wk[pw] }),
+            [page("weeks/" + pw + ".html"), fill(B.weekLink, { w: pw })]);
         }
       }
-      say(best.a, "bot", best.p ? [page(best.p), best.lt] : null);
     }
-    function ask(q) { q = q.trim(); if (!q) return; say(q, "me"); answer(q); }
-    function open(on) {
-      panel.hidden = !on; fab.setAttribute("aria-expanded", on ? "true" : "false");
-      if (on && !started) { started = true; say(B.greet, "bot"); }
-      if (askB) askB.setAttribute("aria-expanded", on ? "true" : "false");
-      if (on) input.focus(); else (fab.offsetParent || !askB ? fab : askB).focus();
-    }
-    fab.addEventListener("click", function () { open(panel.hidden); });
-    // phones: "Ask" in the bottom bar opens the same helper (the floating button is hidden there)
-    if (askB) askB.addEventListener("click", function () { open(panel.hidden); });
-    $(".chat-x", panel).addEventListener("click", function () { open(false); });
-    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
-    $(".chat-chips", panel).addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) ask(b.getAttribute("data-q")); });
-    $(".chat-form", panel).addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
+    return card(best.a, best.p ? [page(best.p), best.lt] : null);
   }
 
   // ---------- shared: baby's birth date typed on any page (vaccines, documents, aqiqah, growth, solids)
@@ -2512,7 +2482,11 @@
     }
     function run() {
       var raw = input.value.trim(), q = norm(raw);
-      if (q.length < 2) { list.innerHTML = '<p class="muted small">' + esc(S.srchHint) + "</p>"; return; }
+      if (q.length < 2) {
+        var chips = S.bot ? '<p class="srch-topics-h">' + esc(S.bot.topics) + '</p><div class="srch-topics">' +
+          S.bot.chips.map(function (c) { return '<button type="button" data-q="' + esc(c[1]) + '">' + esc(c[0]) + "</button>"; }).join("") + "</div>" : "";
+        list.innerHTML = chips + '<p class="muted small">' + esc(S.srchHint) + "</p>"; return;
+      }
       if (!idx) { list.innerHTML = '<p class="muted small">…</p>'; return; }
       var words = q.split(/\s+/).filter(Boolean);
       var res = idx.map(function (p) {
@@ -2525,7 +2499,7 @@
       }).filter(function (r) { return r.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
       var per = {};  // at most 3 results from one page (the page + 2 of its tabs)
       res = res.filter(function (r) { var k = r.p.u.split("#")[0]; per[k] = (per[k] || 0) + 1; return per[k] <= 3; }).slice(0, 12);
-      list.innerHTML = (res.length ? "<ul>" + res.map(function (r) {
+      list.innerHTML = quickAnswer(raw) + (res.length ? "<ul>" + res.map(function (r) {
         return '<li><a href="' + esc(href(r.p.u, raw)) + '"><strong>' + hl(r.p.t, words) + (r.p.pt ? ' <em class="srch-pt">· ' + esc(r.p.pt) + "</em>" : "") +
           "</strong><span>" + snip(r.p, words) + "</span></a></li>";
       }).join("") + "</ul>" : '<p class="muted">' + esc(fill(S.srchNone, { q: raw })) + "</p>") + more(raw);
@@ -2538,7 +2512,11 @@
       document.body.appendChild(panel);
       input = $("input", panel); list = $(".srch-list", panel);
       input.addEventListener("input", run);
-      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { var a = $(".srch-list a", panel); if (a) location.href = a.href; } });
+      list.addEventListener("click", function (e) {  // a topic chip types its words into the box
+        var b = e.target.closest(".srch-topics button"); if (!b) return;
+        input.value = b.getAttribute("data-q"); run(); input.focus();
+      });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { var a = $(".srch-ans a, .srch-list li a", panel); if (a) location.href = a.href; } });
       $(".srch-x", panel).addEventListener("click", close);
       panel.addEventListener("click", function (e) { if (e.target === panel) close(); });
     }
@@ -2740,8 +2718,9 @@
     });
   }
 
-  // ---------- phone bottom bar (Home · My week · Tools · Ask · Search): "My week" goes straight to her week when a due
-  // date is saved; "Search" opens the header search. "Ask" is wired in bot(). (owner picked U3, 4 Dec 2026)
+  // ---------- phone bottom bar (Home · My week · Tools · Forum · Search): "My week" goes straight to her week when a due
+  // date is saved; "Search" opens the header search (which now also gives the quick answers). The old "Ask" button
+  // became a link to the mums' forum on 8 Dec 2026. (owner picked U3, 4 Dec 2026)
   function bottomBar() {
     var bar = $(".bbar"); if (!bar) return;
     var wkA = $("#bb-week"), due = parseDate(get("tm_due", ""));
@@ -2780,7 +2759,7 @@
   }
 
   movedNote(); freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
-  themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
+  themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
   earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); carSeatList(); bottomBar(); stageFromHash(); appWorker(); installApp();
 })();

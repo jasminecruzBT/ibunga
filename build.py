@@ -881,25 +881,19 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
               "Hai! Tanya saya tentang minggu kehamilan, pantang, kos berpantang, cuti bersalin, harga susu atau taska.", "", ""),
     "thanks": ("", "You're welcome! Take care.", "Sama-sama! Jaga diri.", "", ""),
 }
-BOT_UI = {
-    "en": {"open": "Ask Mum", "title": "Mum's helper", "close": "Close", "placeholder": "Type a question...",
-           "send": "Send", "greet": "Hi! I'm a simple helper (not a doctor). Ask me about your pregnancy week, pantang, confinement costs, maternity leave, milk prices or taska.",
-           "fallback": "Sorry, I didn't understand - I'm a simple helper. Try one of these topics, or tell us what's missing.",
-           "note": "Not medical advice. Emergency: 999.",
+BOT_UI = {  # quick answers shown inside Cari (8 Dec 2026: the separate "Tanya Ibu" chat helper was merged into search)
+    "en": {"topics": "Popular topics", "note": "Not medical advice. Emergency: 999.",
            "weekAns": "At week {w}, your baby is about the size of {size}.", "weekLink": "Read week {w}",
            "myWeek": "From your saved due date, you are {w} weeks {d} days pregnant.",
            "chips": [["Which week am I?", "which week"], ["Pantang", "pantang"], ["Confinement cost", "confinement cost"],
-                     ["Hospital bag", "hospital bag"], ["Maternity leave", "maternity leave"], ["Milk & diaper prices", "milk price"],
-                     ["Taska & tadika", "taska"], ["Warning signs", "warning sign"], ["Suggest an idea", "feedback"]]},
-    "ms": {"open": "Tanya Ibu", "title": "Pembantu Ibu", "close": "Tutup", "placeholder": "Taip soalan...",
-           "send": "Hantar", "greet": "Hai! Saya pembantu ringkas (bukan doktor). Tanya saya tentang minggu kehamilan, pantang, kos berpantang, cuti bersalin, harga susu atau taska.",
-           "fallback": "Maaf, saya kurang faham - saya hanya pembantu ringkas. Cuba salah satu topik ini, atau beritahu kami apa yang tiada.",
-           "note": "Bukan nasihat perubatan. Kecemasan: 999.",
+                     ["IVF", "ivf"], ["Hospital bag", "hospital bag"], ["Maternity leave", "maternity leave"],
+                     ["Milk & diaper prices", "milk price"], ["Taska & tadika", "taska"], ["Warning signs", "warning sign"]]},
+    "ms": {"topics": "Topik popular", "note": "Bukan nasihat perubatan. Kecemasan: 999.",
            "weekAns": "Pada minggu ke-{w}, saiz bayi anda lebih kurang {size}.", "weekLink": "Baca minggu {w}",
            "myWeek": "Berdasarkan tarikh jangkaan yang disimpan, anda hamil {w} minggu {d} hari.",
            "chips": [["Minggu ke berapa?", "minggu ke berapa"], ["Pantang", "pantang"], ["Kos berpantang", "pusat berpantang"],
-                     ["Beg hospital", "beg hospital"], ["Cuti bersalin", "cuti bersalin"], ["Harga susu & lampin", "harga susu"],
-                     ["Taska & tadika", "taska"], ["Tanda bahaya", "tanda bahaya"], ["Beri cadangan", "cadangan"]]},
+                     ["IVF", "ivf"], ["Beg hospital", "beg hospital"], ["Cuti bersalin", "cuti bersalin"],
+                     ["Harga susu & lampin", "harga susu"], ["Taska & tadika", "taska"], ["Tanda bahaya", "tanda bahaya"]]},
 }
 for _lang in ("en", "ms"):
     _ui = dict(BOT_UI[_lang])
@@ -1159,12 +1153,15 @@ def write_page(lang, path, title, desc, body, data=None):
                  + '</span><span class="un-arr" aria-hidden="true">→</span></a>')
     cur_home = ' aria-current="page"' if path == "index.html" else ""
     cur_week = ' aria-current="page"' if path.startswith("weeks/") else ""
+    # 8 Dec 2026: the old "Ask" (chat helper) button is now the mums' forum; its quick answers live in Cari
+    cur_forum = ' aria-current="page"' if path == "forum.html" else ""
+    forum_bb = (f'  <a href="{lroot}forum.html"{cur_forum}><span aria-hidden="true">💬</span><span>Forum</span></a>' + "\n"
+                if config.FORUM_SUPABASE_URL and config.FORUM_SUPABASE_KEY else "")
     bbar = f"""<nav class="bbar" aria-label="{x("Quick links", "Pautan pantas")}">
   <a href="{lroot}index.html"{cur_home}><span aria-hidden="true">🏠</span><span>{x("Home", "Utama")}</span></a>
   <a href="{lroot}weeks/index.html" id="bb-week"{cur_week}><span aria-hidden="true">📅</span><span>{x("My week", "Minggu saya")}</span></a>
   <a href="{lroot}index.html#hm-tools"><span aria-hidden="true">🧰</span><span>{x("Tools", "Alat")}</span></a>
-  <button type="button" id="bb-ask" aria-expanded="false"><span aria-hidden="true">💬</span><span>{x("Ask", "Tanya")}</span></button>
-  <button type="button" id="bb-search"><span aria-hidden="true">🔍</span><span>{x("Search", "Cari")}</span></button>
+{forum_bb}  <button type="button" id="bb-search"><span aria-hidden="true">🔍</span><span>{x("Search", "Cari")}</span></button>
 </nav>"""
 
     tm = {"lang": lang, "root": root, "s": JS_STR[lang], "ver": VER,
@@ -1984,6 +1981,9 @@ def p_ivf(lang):
 {rel_html}"""
 
     # --- when & why ---
+    suits_cards = "".join(  # "which treatment suits us" (owner 8 Dec 2026): situation -> usual first choice, NICE NG257 + NHS
+        f'<div class="ivf-t"><h3><span aria-hidden="true">{ico}</span> {esc(x(se, sm))}</h3><p>{esc(x(ue, um))}</p></div>'
+        for ico, se, sm, ue, um in ivf.SUITS)
     when = f"""
 <section class="card"><h2><span aria-hidden="true">🩺</span> {x("When to see a doctor", "Bila perlu jumpa doktor")}</h2>
 {ico_list([(i, esc(x(e, m))) for i, e, m in ivf.WHEN])}
@@ -1992,6 +1992,11 @@ def p_ivf(lang):
 <section class="card"><h2><span aria-hidden="true">❓</span> {x("Why it happens", "Kenapa ia berlaku")}</h2>
 {ico_list([(i, esc(x(e, m))) for i, e, m in ivf.CAUSES])}
 <p class="small">{x("The cause can be with the husband or the wife, or both.", "Puncanya boleh pada suami atau isteri, atau kedua-duanya.")}</p></section>
+<section class="card" id="sesuai"><h2><span aria-hidden="true">🎯</span> {x("Which treatment suits us?", "Rawatan mana yang sesuai untuk kami?")}</h2>
+<p>{x("It depends on the cause, so tests for both of you come first. The usual first choice for each situation:", "Ia bergantung pada punca, jadi ujian untuk suami dan isteri dibuat dahulu. Pilihan biasa bagi setiap keadaan:")}</p>
+<div class="ivf-tgrid">{suits_cards}</div>
+<p class="small muted">{x("From the UK's NICE fertility guideline (March 2026) and the NHS. Every couple is different and Malaysian clinics may suggest another order - ask your doctor why they recommend a treatment, and what your chance of success is with it.",
+                          "Berdasarkan garis panduan kesuburan NICE UK (Mac 2026) dan NHS. Setiap pasangan berbeza dan klinik di Malaysia mungkin mencadangkan susunan lain - tanya doktor kenapa rawatan itu dicadangkan, dan berapa peluang anda berjaya dengannya.")}</p></section>
 <section class="card"><h2><span aria-hidden="true">🧭</span> {x("The usual path in Malaysia", "Laluan biasa di Malaysia")}</h2>
 {tl_list([
     ("🏥", x("Start", "Mula"), esc(x("Your klinik kesihatan or a GP: basic checks, then a referral letter to a hospital fertility or O&G clinic", "Klinik kesihatan atau klinik swasta: pemeriksaan asas, kemudian surat rujukan ke klinik kesuburan atau O&G hospital"))),
@@ -2102,7 +2107,8 @@ def p_ivf(lang):
 {tabpanel("ivf", "help", help_tab)}
 {ad("in_content", x)}
 {src_line(x, [("NHS: IVF", ivf.NHS_IVF), ("NHS: IUI", ivf.NHS_IUI), (x("NHS: infertility", "NHS: masalah kesuburan"), ivf.NHS_INFERTILITY),
-              ("HFEA: ICSI", ivf.HFEA_ICSI), (x("HFEA: risks", "HFEA: risiko"), ivf.HFEA_RISKS), (x("HFEA: key facts", "HFEA: fakta utama"), ivf.HFEA_FACTS)]
+              ("HFEA: ICSI", ivf.HFEA_ICSI), (x("HFEA: risks", "HFEA: risiko"), ivf.HFEA_RISKS), (x("HFEA: key facts", "HFEA: fakta utama"), ivf.HFEA_FACTS),
+              (x("NICE: fertility guideline (2026)", "NICE: garis panduan kesuburan (2026)"), ivf.NICE_NG257)]
              + [(x(*s["label"]), s["url"]) for s in D.get("sources", [])])}
 <p><a class="btn ghost" href="planning.html">{x("Planning checklist →", "Senarai persediaan hamil →")}</a> <a class="btn ghost" href="fertility.html">{x("Fertile days →", "Hari subur →")}</a></p>
 """

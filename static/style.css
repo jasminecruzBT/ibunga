@@ -312,24 +312,21 @@ tr.shops td { background: var(--faint); font-size: .86rem; }
 .ad-label { display: block; font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
 .ad-preview { border: 2px dashed var(--line); border-radius: 12px; color: var(--muted); padding: 34px 10px; font-size: .9rem; }
 
-/* ---------- helper bot */
-.chat-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 48px; padding: 10px 18px; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
-.chat-panel { position: fixed; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 21; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 110px));
-  display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border-radius: 20px; box-shadow: 0 16px 48px rgba(0, 0, 0, .25); overflow: hidden; }
-.chat-head, .chat-chips, .chat-form, .chat-note { flex: none; }
-.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.chat-x { background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; min-width: 36px; min-height: 36px; }
-.chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
-.msg { max-width: 88%; padding: 8px 12px; border-radius: 16px; font-size: .92rem; line-height: 1.45; }
-.msg.bot { background: var(--faint); align-self: flex-start; border-bottom-left-radius: 6px; }
-.msg.me { background: var(--brand); color: var(--brand-ink); align-self: flex-end; border-bottom-right-radius: 6px; }
-.msg-link { display: block; margin-top: 6px; font-weight: 600; }
-.chat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
-.chat-chips button { flex: none; font: inherit; font-size: .8rem; padding: 6px 12px; border-radius: 999px; border: 0; background: var(--faint); color: var(--ink); cursor: pointer; white-space: nowrap; }
-.chat-form { display: flex; gap: 8px; padding: 8px 12px; }
-.chat-form input { margin: 0; min-height: 42px; }
-.chat-note { margin: 0; padding: 0 12px 10px; font-size: .72rem; color: var(--muted); }
+/* ---------- quick answers + popular topics inside Cari (8 Dec 2026: replaced the separate Tanya Ibu chat helper) */
+.srch-ans { margin: 8px 8px 6px; padding: 12px 14px; border-radius: 12px; background: var(--brand-soft); border: 1px solid var(--line); }
+.srch-ans p { margin: 0 0 6px; line-height: 1.5; font-size: .95rem; }
+.srch-ans a { font-weight: 700; color: var(--brand); }
+.srch-ans-note { display: block; margin-top: 6px; font-size: .74rem; color: var(--muted); }
+.srch-ans.danger { background: #fdecec; border-color: #e5a3a3; }
+.srch-ans.danger p { color: #8a1c1c; font-weight: 600; }
+html[data-theme="dark"] .srch-ans.danger { background: #3a1717; border-color: #7a3030; }
+html[data-theme="dark"] .srch-ans.danger p { color: #ffc9c9; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .srch-ans.danger { background: #3a1717; border-color: #7a3030; }
+  html:not([data-theme="light"]) .srch-ans.danger p { color: #ffc9c9; } }
+.srch-topics-h { margin: 10px 8px 6px; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.srch-topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 8px 10px; }
+.srch-topics button { font: inherit; font-size: .86rem; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--faint); color: var(--ink); cursor: pointer; }
+.srch-topics button:hover, .srch-topics button:focus { background: var(--brand-soft); border-color: var(--brand); }
 
 /* ---------- footer */
 .foot { padding: 28px 0 32px; font-size: .85rem; color: var(--muted); }
@@ -410,7 +407,6 @@ html.pinned .menu-btn { display: none; }
 html.pinned .menu-panel { position: fixed; top: 59px; left: 0; bottom: 0; width: 260px; max-height: none; border-radius: 0; border: 0;
   border-right: 1px solid var(--line); box-shadow: none; background: var(--bg); padding: 16px 12px 24px; animation: none; }
 html.pinned main.wrap, html.pinned .foot .wrap { max-width: 900px; }
-html.pinned .chat-panel { right: 24px; }
 @media (max-width: 480px) {
   #quote-tool, #nu-compare { padding: 14px 12px; }
   .quotes { gap: 8px; }
@@ -1119,7 +1115,7 @@ h2, .card h2, .box h2 { font-weight: 600; }
 .menu-group { font-weight: 600; }
 
 /* surfaces: hairline borders, no drop shadows */
-.card, .acc, .due-box, .dtab, .price-list, .pcard, .icon-list li, .table-wrap, .tool-card, .trust span, .stage-tab, .chat-fab {
+.card, .acc, .due-box, .dtab, .price-list, .pcard, .icon-list li, .table-wrap, .tool-card, .trust span, .stage-tab {
   box-shadow: none !important; }
 .card, .acc, .due-box, .price-list, .pcard, .icon-list li, .table-wrap { border: 1px solid var(--line); }
 .dtab { box-shadow: inset 0 0 0 1px var(--line) !important; }
@@ -1147,8 +1143,6 @@ h2, .card h2, .box h2 { font-weight: 600; }
 .card h2 > span[aria-hidden], .fm-chips .chip-btn > span[aria-hidden], .acc.sym > summary > span[aria-hidden] { display: none; }
 .menu-panel a.mi, .menu-panel summary.mi { gap: 0; }
 
-/* the floating helper: quiet outline pill */
-.chat-fab { background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
 
 /* trust notes and footer: plain */
 .trust span { background: transparent; border: 0; width: 22px; height: 22px; }
@@ -1221,10 +1215,6 @@ html[lang="en"] label.field:has(> input[type="date"][data-optional].is-empty)::a
 .menu-panel a.foot-link:hover { border-color: var(--brand); background: var(--brand-soft); }
 .menu-panel a.foot-link[aria-current="page"] { border-color: var(--brand); }
 
-/* "Tanya Ibu" helper button: solid rose so it is easy to find */
-.chat-fab { background: var(--brand) !important; color: var(--surface) !important; border: 0 !important; font-weight: 700;
-  box-shadow: 0 4px 14px rgba(166, 61, 99, .28) !important; }
-.chat-fab:hover { filter: brightness(1.06); }
 
 /* today's date under each date box */
 .today-note { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: 6px; }
@@ -1680,8 +1670,6 @@ body.stg-preg .week-hero .wh-emoji { background: var(--tile) !important; }
   .bbar a > span[aria-hidden], .bbar button > span[aria-hidden] { font-size: 1.3rem; line-height: 1.15; }
   .bbar [aria-current="page"], .bbar [aria-expanded="true"] { color: var(--brand); background: var(--brand-soft); }
   body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
-  .chat-fab { display: none !important; }
-  .chat-panel { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); max-height: min(560px, calc(100vh - 150px)); }
   .menu-panel { max-height: calc(100vh - 160px); }
   /* search lives in the bottom bar here, which also stops long page names pushing the BM button off the screen */
   .top .srch-btn { display: none; }
