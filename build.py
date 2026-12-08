@@ -33,6 +33,7 @@ TODAY = datetime.date.today()
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 AD_PREVIEW = False
 WRITTEN = []  # (lang, path) for the sitemap
+PAGE_META = {}  # (lang, path) -> (title, description), for llms.txt (8 Dec 2026)
 
 
 def esc(s):
@@ -1060,6 +1061,26 @@ def write_page(lang, path, title, desc, body, data=None):
                f'<link rel="alternate" hreflang="ms" href="{url("ms")}">'
                f'<link rel="alternate" hreflang="x-default" href="{url("en")}">'
                f'<meta property="og:url" content="{url(lang)}">')
+        # Machine-readable labels (schema.org JSON-LD, 8 Dec 2026): who runs the site, the site, this page and its
+        # breadcrumb, so Google and AI search tools can tell what each page is. Breadcrumb items must be real pages
+        # (no #fragments), so it is Home > page, or Home > Week by week > Week N.
+        B = config.BASE_URL
+        page_ld = {"@type": "WebPage", "@id": url(lang) + "#webpage", "url": url(lang), "name": title,
+                   "description": desc, "inLanguage": lang, "isPartOf": {"@id": f"{B}/#website"}}
+        if path != "index.html":
+            crumbs = [(x("Home", "Utama"), f"{B}/{lang}/")]
+            if path.startswith("weeks/") and path != "weeks/index.html":
+                crumbs.append((x("Week by week", "Minggu demi minggu"), f"{B}/{lang}/weeks/"))
+            crumbs.append((title, url(lang)))
+            page_ld["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Organization", "@id": f"{B}/#org", "name": site, "url": f"{B}/", "logo": f"{B}/assets/icon-512.png"},
+            {"@type": "WebSite", "@id": f"{B}/#website", "name": site, "alternateName": "ibunga.my", "url": f"{B}/",
+             "inLanguage": ["en", "ms"], "publisher": {"@id": f"{B}/#org"}},
+            page_ld]}
+        seo += ('<script type="application/ld+json">'
+                + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
     ads = ""
     if config.ADSENSE_CLIENT:
         ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
@@ -1222,6 +1243,7 @@ def write_page(lang, path, title, desc, body, data=None):
     with open(dest, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     WRITTEN.append((lang, path))
+    PAGE_META[(lang, path)] = (title, desc)
 
 
 # Home page picture: baby clothes on a washing line with bunga raya. Drawn here (no licence issues),
@@ -5997,6 +6019,37 @@ if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')==
                     + "".join(urls) + "</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(robots)
+    if config.BASE_URL:  # llms.txt (8 Dec 2026): the menu's pages, grouped as in the menu, English + Malay links
+        def page_url(lg, pth):
+            u = f"{config.BASE_URL}/{lg}/{pth}"
+            return u[:-len("index.html")] if u.endswith("index.html") else u
+        out = [f"# {config.SITE_NAME}", "",
+               "> Free pregnancy, pantang (confinement) and parenting companion for mums in Malaysia, in English and "
+               "Bahasa Melayu: week-by-week pregnancy, antenatal check-ups, pantang planner and confinement costs, "
+               "breastfeeding, newborn care, vaccination dates, taska and tadika, everyday prices, car seats and IVF. "
+               "Medical content follows Malaysia's Ministry of Health (KKM) and other official sources, with links on "
+               "each page. General information, not medical advice; in an emergency call 999.", "",
+               "Every page exists in English (/en/) and Malay (/ms/).", ""]
+        section = "Main pages"
+        rows = {}
+        order = []
+        for href, en, ms, _ico, _cls in NAV:
+            if href.startswith("#"):
+                section = en
+                continue
+            meta = PAGE_META.get(("en", href))
+            if not meta:
+                continue
+            if section not in rows:
+                rows[section] = []
+                order.append(section)
+            rows[section].append(f"- [{meta[0]}]({page_url('en', href)}): {meta[1]} "
+                                 f"Malay: [{PAGE_META.get(('ms', href), (ms,))[0]}]({page_url('ms', href)})")
+        for sec in order:
+            out += [f"## {sec}", ""] + rows[sec] + [""]
+        out += ["## Optional", "", f"- [Sitemap of all pages]({config.BASE_URL}/sitemap.xml)", ""]
+        with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(out))
     if config.ADSENSE_CLIENT:
         pub = config.ADSENSE_CLIENT.replace("ca-", "")
         with open(os.path.join(OUT, "ads.txt"), "w", encoding="utf-8", newline="\n") as f:
