@@ -62,7 +62,7 @@ li { margin-bottom: .3em; }
 @supports not (background: color-mix(in srgb, red, blue)) { .top { background: var(--bg); } }
 .top-row { display: flex; align-items: center; gap: 10px; height: 58px; }
 .brand { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
-.logo { font-size: 1.3rem; }
+.logo { width: 30px; height: 30px; display: block; flex: none; border-radius: 8px; } /* ibunga logo (8 Dec 2026), was the 🤰 emoji */
 .lang { font-size: .82rem; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
 .lang:hover { color: var(--brand); border-color: var(--brand); }
 
@@ -674,7 +674,7 @@ html.pinned main.wrap, html.pinned .foot .wrap { max-width: 900px; }
 @media (max-width: 480px) {
   .top-row { gap: 8px; }
   .brand span:last-child { display: none; }
-  .brand .logo { font-size: 1.5rem; }
+  .brand .logo { width: 32px; height: 32px; }
   .menu-btn { max-width: 52vw; }
   .theme-btn { width: 36px; height: 36px; }
   .lang { padding: 7px 11px; }

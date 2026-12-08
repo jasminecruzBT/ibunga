@@ -912,8 +912,10 @@ THEME_ICONS = ('<svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" 
                '<svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
                'stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
 
-ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-        "%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%B0%3C/text%3E%3C/svg%3E")
+# Browser-tab icon = the ibunga logo (B3 "Pelukan", owner picked 8 Dec 2026; files made by brand/make_logo.py).
+# Real files, not a data: address, because Google search only shows a favicon it can fetch (48 px multiple).
+ICON_LINKS = ('<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">'
+              '<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">')
 
 
 # ---------------------------------------------------------------- helpers
@@ -1060,7 +1062,12 @@ def write_page(lang, path, title, desc, body, data=None):
                f'<link rel="alternate" hreflang="en" href="{url("en")}">'
                f'<link rel="alternate" hreflang="ms" href="{url("ms")}">'
                f'<link rel="alternate" hreflang="x-default" href="{url("en")}">'
-               f'<meta property="og:url" content="{url(lang)}">')
+               f'<meta property="og:url" content="{url(lang)}">'
+               f'<meta property="og:image" content="{config.BASE_URL}/assets/share.png">'
+               '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+               f'<meta property="og:image:alt" content="{esc(site)} - {x("Pregnancy & pantang companion", "Teman hamil & berpantang")}">'
+               f'<meta property="og:site_name" content="{esc(site)}">'
+               '<meta name="twitter:card" content="summary_large_image">')
         # Machine-readable labels (schema.org JSON-LD, 8 Dec 2026): who runs the site, the site, this page and its
         # breadcrumb, so Google and AI search tools can tell what each page is. Breadcrumb items must be real pages
         # (no #fragments), so it is Home > page, or Home > Week by week > Week N.
@@ -1203,7 +1210,7 @@ def write_page(lang, path, title, desc, body, data=None):
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
-<link rel="icon" href="{ICON}">
+{ICON_LINKS}
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="{esc(site)}">
@@ -1217,7 +1224,7 @@ def write_page(lang, path, title, desc, body, data=None):
 <header class="top">
   <div class="wrap top-row">
     {menu}
-    <a class="brand" href="{lroot}index.html"><span class="logo" aria-hidden="true">🤰</span><span>{esc(site)}</span></a>
+    <a class="brand" href="{lroot}index.html"><img class="logo" src="{root}assets/logo.svg" alt="" width="30" height="30"><span>{esc(site)}</span></a>
     <button type="button" class="theme-btn srch-btn" id="srch-btn" aria-label="{x("Search this site", "Cari dalam laman ini")}" title="{x("Search this site", "Cari dalam laman ini")}">{SEARCH_ICON}<span class="srch-lbl" aria-hidden="true">{x("Search", "Cari")}</span></button>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="{x("Switch light or dark mode", "Tukar mod cerah atau gelap")}">{THEME_ICONS}</button>
     <a class="lang" href="{root}{other}/{path}" hreflang="{other}" lang="{other}" title="{"Tukar ke Bahasa Melayu" if other == "ms" else "Switch to English"}">{GLOBE_ICON}<span>{"BM" if other == "ms" else "EN"}</span></a>
@@ -4637,7 +4644,7 @@ def p_jaundice_redirect(lang):
     page = f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(x("Jaundice & G6PD", "Kuning (jaundis) & G6PD"))} | {esc(config.SITE_NAME)}</title>{canon}
-<meta http-equiv="refresh" content="0; url={to}"><link rel="icon" href="{ICON}">
+<meta http-equiv="refresh" content="0; url={to}">{ICON_LINKS}
 <script>location.replace({json.dumps(to)})</script></head>
 <body><p><a href="{to}">{esc(x("This page has moved: Newborn care → Jaundice & G6PD", "Halaman ini telah berpindah: Penjagaan bayi baru lahir → Kuning & G6PD"))}</a></p></body></html>
 """
@@ -5995,7 +6002,7 @@ def p_about(lang):
 def root_files():
     chooser = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(config.SITE_NAME)}</title><link rel="icon" href="{ICON}">
+<title>{esc(config.SITE_NAME)}</title>{ICON_LINKS}
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 <script>var l;try{{l=localStorage.getItem('tm_lang')}}catch(e){{}}
 if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'}}location.replace(l+'/index.html'+location.hash);</script>
