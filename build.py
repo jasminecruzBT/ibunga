@@ -573,7 +573,7 @@ JS_STR["en"].update({
     "refEstimate": "- used for now; change it to the real birth date once your baby is born.", "refUse": "Use this date", "homeBorn": "Your baby was born on {d} - today is day {n}. Congratulations!",
     "homeBornHint": "Still pregnant? Enter your due date above and tap Show my week.", "calAdd": "Add {n} dates to my calendar", "calGoogle": "Using Google Calendar? Add them one at a time",
     "calHint": "Saves a calendar file with a reminder at 9am the day before. Opens in iPhone, Samsung, Outlook and Mac calendars.",
-    "calFoot": "From Teman Mama - general information, follow your klinik.",
+    "calFoot": f"From {config.SITE_NAME} - general information, follow your klinik.",
     "calVax": "Baby's vaccine: {x}", "calAnte": "Antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Baby: {x}",
     "calReg": "Last day to register baby's birth (JPN)",
     "shopCount": "{n} shops in {a}, cheapest first", "shopMore": "Show all ({n} more)",
@@ -586,7 +586,7 @@ JS_STR["ms"].update({
     "refEstimate": "- digunakan buat masa ini; tukar kepada tarikh lahir sebenar selepas bayi lahir.", "refUse": "Guna tarikh ini", "homeBorn": "Bayi anda lahir pada {d} - hari ini hari ke-{n}. Tahniah!",
     "homeBornHint": "Masih hamil? Masukkan tarikh jangkaan di atas dan tekan Tunjuk minggu saya.", "calAdd": "Tambah {n} tarikh ke kalendar saya", "calGoogle": "Guna Google Calendar? Tambah satu demi satu",
     "calHint": "Menyimpan fail kalendar dengan peringatan pukul 9 pagi sehari sebelum. Boleh dibuka dalam kalendar iPhone, Samsung, Outlook dan Mac.",
-    "calFoot": "Daripada Teman Mama - maklumat umum, ikut nasihat klinik.",
+    "calFoot": f"Daripada {config.SITE_NAME} - maklumat umum, ikut nasihat klinik.",
     "calVax": "Vaksin bayi: {x}", "calAnte": "Pemeriksaan antenatal: {x}", "calAq": "Aqiqah & cukur jambul: {x}", "calSol": "Bayi: {x}",
     "calReg": "Hari terakhir daftar kelahiran bayi (JPN)",
     "shopCount": "{n} kedai di {a}, paling murah dahulu", "shopMore": "Tunjuk semua ({n} lagi)",
@@ -617,6 +617,11 @@ JS_STR["en"].update({
     "instIos2": "Scroll down and tap \"Add to Home Screen\".",
     "instIos3": "Tap \"Add\". The icon appears on your home screen.",
     "instOk": "OK",
+    # one-time note after the move from the old address (moveIn / movedNote in app.js)
+    "movedT": "🌸 Teman Mama is now Ibunga - same free guide, new name and address (ibunga.my).",
+    "movedData": "Your saved dates and lists came with you.",
+    "movedIcon": "If you had the old icon on your home screen, remove it and install Ibunga again.",
+    "movedOk": "Got it",
 })
 JS_STR["ms"].update({
     "hmTri1": "Trimester pertama", "hmTri2": "Trimester kedua", "hmTri3": "Trimester ketiga",
@@ -637,6 +642,10 @@ JS_STR["ms"].update({
     "instIos2": "Tatal ke bawah dan tekan \"Tambah ke Skrin Utama\".",
     "instIos3": "Tekan \"Tambah\". Ikon akan muncul di skrin utama anda.",
     "instOk": "OK",
+    "movedT": "🌸 Teman Mama kini dikenali sebagai Ibunga - panduan percuma yang sama, nama dan alamat baharu (ibunga.my).",
+    "movedData": "Tarikh dan senarai yang anda simpan telah dibawa bersama.",
+    "movedIcon": "Jika ada ikon lama di skrin utama, padam dan pasang Ibunga semula.",
+    "movedOk": "Faham",
 })
 
 # ---------------------------------------------------------------- helper bot (no AI: keyword matching)
@@ -5783,7 +5792,7 @@ def root_files():
 <title>{esc(config.SITE_NAME)}</title><link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 <script>var l;try{{l=localStorage.getItem('tm_lang')}}catch(e){{}}
-if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'}}location.replace(l+'/index.html');</script>
+if(l!=='en'&&l!=='ms'){{l=(navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'}}location.replace(l+'/index.html'+location.hash);</script>
 </head><body><main class="wrap"><h1>{esc(config.SITE_NAME)}</h1>
 <p><a class="btn" href="ms/index.html">Bahasa Melayu</a> <a class="btn ghost" href="en/index.html">English</a></p></main></body></html>
 """

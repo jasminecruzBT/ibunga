@@ -1,4 +1,4 @@
--- Teman Mama forum ("Tanya ibu-ibu") - run ONCE in Supabase: Dashboard > SQL Editor > New query > paste all > Run.
+-- Ibunga (was Teman Mama) forum ("Tanya ibu-ibu") - run ONCE in Supabase: Dashboard > SQL Editor > New query > paste all > Run.
 -- Visitors never write to tables directly: every write goes through the functions below, which check lengths,
 -- block links / phone numbers / IC numbers, limit how often one device can post, and hide a post after 3 reports.
 -- Moderation: Dashboard > Table Editor > questions / answers. Set hidden = false (and reports = 0) to restore a post,

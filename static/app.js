@@ -1,4 +1,4 @@
-/* Teman Mama - small, dependency-free scripts for the tools.
+/* Ibunga - small, dependency-free scripts for the tools.
    Everything a visitor types is kept in localStorage on their own device only. */
 (function () {
   "use strict";
@@ -34,6 +34,39 @@
   function rm(n) { return "RM" + Number(n).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
 
+  // ---------- moving day (8 Dec 2026): Teman Mama at jasminecruzbt.github.io/teman-mama became Ibunga at ibunga.my.
+  // Phones keep saved data per web address, so each old page now sends the visitor here with her own saved data in the
+  // # part of the link (the # part is never sent to any server). We copy in only keys this phone doesn't have here yet
+  // (never overwrite), drop the # and reload, so every tool starts with her data. The old pages: moved/ in this repo.
+  if (/^#(.*&)?tm-move=/.test(location.hash)) { moveIn(); return; }
+  function moveIn() {
+    var p = new URLSearchParams(location.hash.slice(1)), raw = p.get("tm-move") || "", anchor = p.get("a") || "", n = 0;
+    function done() {
+      // the note shows once; an old bookmark used again later brings nothing new and shows nothing
+      try { if (n || localStorage.getItem("tm_moved_seen") === null) localStorage.setItem("tm_moved_note", JSON.stringify(n ? "d" : "n")); } catch (e) { /* private mode */ }
+      try { history.replaceState(null, "", location.pathname + location.search + (anchor ? "#" + anchor : "")); } catch (e) { /* old browser */ }
+      location.reload();
+    }
+    function save(json) {
+      try {
+        var d = JSON.parse(json);
+        Object.keys(d).forEach(function (k) {
+          if (!/^tm_[\w-]+$/.test(k) || typeof d[k] !== "string") return;
+          if (localStorage.getItem(k) === null) { localStorage.setItem(k, d[k]); n++; }
+        });
+      } catch (e) { /* bad or cut-off data: skip it - the old address still keeps her copy */ }
+      done();
+    }
+    try {
+      var kind = raw.charAt(0), bin = atob(raw.slice(1).replace(/-/g, "+").replace(/_/g, "/")), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      if (kind === "z" && window.DecompressionStream) {
+        new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(save, done);
+      } else if (kind === "j") save(new TextDecoder().decode(bytes));
+      else done();
+    } catch (e) { done(); }
+  }
+
   try { localStorage.setItem("tm_lang", JSON.stringify(LANG).replace(/"/g, "")); } catch (e) { /* ignore */ }
 
 
@@ -62,8 +95,9 @@
     var b = ev.target.closest && ev.target.closest(".cal-ics"); if (!b) return;
     var key = b.getAttribute("data-cal"), evs = CAL[key] || []; if (!evs.length) return;
     var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Teman Mama//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ibunga//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
     evs.forEach(function (e, i) {
+      // UID keeps "@temanmama" after the rename on purpose: a calendar treats a new UID as a new event (duplicates).
       L.push("BEGIN:VEVENT", "UID:tm-" + key + "-" + ymd(e.s) + "-" + i + "@temanmama", "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + ymd(e.s), "DTEND;VALUE=DATE:" + ymd(addDays(e.e || e.s, 1)),
         icsFold("SUMMARY:" + icsEsc(e.t)), icsFold("DESCRIPTION:" + icsEsc((e.d ? e.d + "\n\n" : "") + S.calFoot + " " + pageUrl())),
@@ -72,7 +106,7 @@
     L.push("END:VCALENDAR");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([L.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
-    a.download = "teman-mama-" + key + ".ics";
+    a.download = "ibunga-" + key + ".ics";
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   });
@@ -981,6 +1015,21 @@
   function appWorker() {
     if (!("serviceWorker" in navigator) || location.protocol !== "https:" && location.hostname !== "localhost") return;
     try { navigator.serviceWorker.register(TM.root + "sw.js").catch(function () {}); } catch (e) {}
+  }
+
+  // ---------- after moveIn(): a one-time note at the top of the page that Teman Mama is now Ibunga (and, if her saved data
+  // came across, that it did). Mentions the old home-screen icon, which still points at the old address.
+  function movedNote() {
+    var k = get("tm_moved_note", ""); if (!k) return;
+    try { localStorage.removeItem("tm_moved_note"); localStorage.setItem("tm_moved_seen", "1"); } catch (e) { /* private mode */ }
+    var main = $("#main"); if (!main) return;
+    var box = document.createElement("div"); box.className = "card moved-note"; box.setAttribute("role", "status");
+    box.innerHTML = '<p class="moved-t"></p><p class="muted moved-s"></p><button type="button" class="link-btn moved-x"></button>';
+    $(".moved-t", box).textContent = S.movedT;
+    $(".moved-s", box).textContent = (k === "d" ? S.movedData + " " : "") + S.movedIcon;
+    var x = $(".moved-x", box); x.textContent = S.movedOk;
+    x.addEventListener("click", function () { box.remove(); });
+    main.insertBefore(box, main.firstChild);
   }
 
   // ---------- "Install the app" (only built when config.INSTALL_BUTTON is on; owner, 8 Dec 2026). [data-install] = the
@@ -2730,7 +2779,7 @@
     document.querySelectorAll(".photo-fold").forEach(function (d) { d.addEventListener("toggle", function () { load(d); }); load(d); });
   }
 
-  freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
+  movedNote(); freshness(); tips(); menu(); homeToday(); dueTool(); homeTabs(); homeWeeks(); homeMyth(); homeAsks(); weekMarkers(); pantang(); quotes(); nurseryCompare(); bag(); leave(); prices(); nursery();
   themeSwitch(); vaccines(); afterBirth(); deliveryCost(); stateChips(); cardSort(); tabGroups(); milk(); names(); fertility(); labour(); bot();
   antenatal(); budget(); epds(); aqiqah(); solids(); growth(); babyLog(); weightGain();
   earlySigns(); strCalc(); forum(); openTarget(); emptyMarks(); todayNotes(); siteSearch(); photoFolds(); findHit(); myKlinik(); sureAsk(); carFit(); carSeatList(); bottomBar(); stageFromHash(); appWorker(); installApp();

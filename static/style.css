@@ -1,4 +1,4 @@
-/* Teman Mama - minimal, calm, mobile-first */
+/* Ibunga - minimal, calm, mobile-first */
 :root {
   --bg: #fbf8f6;
   --surface: #ffffff;
@@ -1912,3 +1912,8 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
   .pr-search .search-x { right: 4px; width: 30px; height: 30px; }
 }
 
+/* one-time "Teman Mama is now Ibunga" note after the move (movedNote in app.js) */
+.moved-note { margin: 14px 0 0; border-left: 4px solid var(--brand); }
+.moved-note p { margin: 0 0 6px; }
+.moved-t { font-weight: 700; }
+.moved-x { padding: 2px 0; }

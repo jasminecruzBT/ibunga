@@ -1,4 +1,4 @@
-# Teman Mama
+# Ibunga (was Teman Mama)
 
 Free pregnancy and pantang website for Malaysian families, in English and Bahasa Melayu.
 It's a static site (plain HTML, CSS and JS) that you can host free on GitHub Pages or Cloudflare Pages.
@@ -47,8 +47,8 @@ Files come from https://storage.data.gov.my/pricecatcher/ (`lookup_item.parquet`
 On GitHub, `.github/workflows/deploy.yml` publishes the site on every push and refreshes prices every Monday.
 
 ## Before going live (edit `config.py`)
-1. **Name**: "Teman Mama" is a working name. Check the trade mark register, the web address and social handles first.
-2. **Web address**: buy the domain, set `BASE_URL` (turns on the sitemap and search-engine tags).
+1. **Name**: "Ibunga" (chosen 8 Dec 2026; was the working name "Teman Mama"). Screen: `research/name-screen-2026-12-08-ibunga.md`.
+2. **Web address**: https://ibunga.my (bought 8 Dec 2026 at Shinjiru; ibunga.com too). The old address jasminecruzbt.github.io/teman-mama is served by the separate `teman-mama` repo, which hands visitors and their saved data over (see `moved/`).
 3. **Email**: set `CONTACT_EMAIL` (shows "get listed" buttons for confinement centres and taska).
 4. **Ads**: apply for Google AdSense with the live site, then set `ADSENSE_CLIENT` (and `AD_SLOTS` if you make manual ad units). `ads.txt` is generated for you.
 5. **Affiliate**: join the Shopee Affiliate Programme and paste your links into `AFFILIATE_LINKS`.

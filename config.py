@@ -1,11 +1,13 @@
 """Site settings. Edit these, then run `python build.py`."""
 
-# Working name - run a name check before buying a web address.
-SITE_NAME = "Teman Mama"
+# Site name. Was "Teman Mama" (working name) until 8 Dec 2026; "Ibunga" chosen after a name screen
+# (research/name-screen-2026-12-08-ibunga.md). Write it as ONE word: "BUNGA" alone is registered by others.
+SITE_NAME = "Ibunga"
 
-# Full web address once you have one, e.g. "https://temanmama.my" (no trailing slash).
+# Full web address, no trailing slash. Moved from https://jasminecruzbt.github.io/teman-mama on 8 Dec 2026;
+# the old address now hands each visitor (and her saved data) over to this one - see moved/README.md.
 # Leave empty until then: canonical links, language alternates and sitemap.xml are skipped.
-BASE_URL = "https://jasminecruzbt.github.io/teman-mama"
+BASE_URL = "https://ibunga.my"
 
 # Shown on the About / Privacy pages and on the "list your centre" buttons.
 # Leave empty to hide those buttons.
@@ -24,7 +26,7 @@ FORUM_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 # "Install the app" button: a link in the footer of every page and a card on the home page. Android phones get the
 # browser's own install prompt; iPhones get 3 steps (Share > Add to Home Screen > Add). Owner, 8 Dec 2026: switch it on
 # TOGETHER WITH the move to the new web address - an icon installed on the old address would point at the wrong place.
-INSTALL_BUTTON = False
+INSTALL_BUTTON = True
 
 # Google AdSense publisher id, e.g. "ca-pub-1234567890123456". Empty = no ads at all.
 ADSENSE_CLIENT = ""
