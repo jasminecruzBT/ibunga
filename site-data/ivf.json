@@ -1,23 +1,23 @@
 {
-  "_note": "IVF page data (8 Dec 2026). Private prices ONLY from each centre's own website (owner's rule, 26 Nov 2026). Government figures: Parliament answer 9 Apr 2019 (latest official). LPPKN BuAI page updated 9 Jun 2026. KWSP/LHDN/fatwa/MMC read 8 Dec 2026.",
+  "_note": "IVF page data updated 9 Dec 2026. Private prices only from centre-owned pages. KKM prices and medicine subsidy are historical (9 Apr 2019). KKM centre list is from 12 Dec 2023. BuAI announcement is from Budget 2027.",
   "gov_tab_big": [
-    "~RM4,500",
-    "~RM4,500"
+    "KKM · LPPKN",
+    "KKM · LPPKN"
   ],
   "gov_tab_small": [
-    "per cycle",
-    "satu kitaran"
+    "and university hospitals",
+    "dan hospital universiti"
   ],
   "gov_intro": [
     [
       "💡",
-      "Government hospitals charge far less than private centres - about RM4,500 to RM5,000 a cycle, with the medicines paid by the government. But the Health Minister has told Parliament the waiting time is very long, so ask for a referral early.",
-      "Hospital kerajaan mengenakan caj jauh lebih rendah daripada pusat swasta - lebih kurang RM4,500 hingga RM5,000 satu kitaran, dan ubat ditanggung kerajaan. Tetapi Menteri Kesihatan memaklumkan Parlimen bahawa masa menunggu sangat lama, jadi minta surat rujukan awal."
+      "Current KKM cycle fees, medicine subsidies and waiting times are unconfirmed. Ask the hospital for a written breakdown and the current wait before planning your budget.",
+      "Caj semasa bagi setiap kitaran IVF di KKM, subsidi ubat dan tempoh menunggu belum dapat disahkan. Minta hospital berikan pecahan caj bertulis dan tempoh menunggu semasa sebelum merancang bajet."
     ],
     [
       "📝",
-      "Start at your klinik kesihatan or a government doctor: ask for a referral letter to the hospital's O&G or fertility clinic.",
-      "Mulakan di klinik kesihatan atau doktor kerajaan: minta surat rujukan ke klinik O&G atau klinik kesuburan hospital."
+      "Ask your clinic for a referral letter. Hospital Tunku Azizah accepts letters from public or private health facilities for its Reproductive Medicine Clinic.",
+      "Minta surat rujukan daripada klinik anda. Klinik Perubatan Reproduktif Hospital Tunku Azizah menerima surat rujukan daripada fasiliti kesihatan kerajaan atau swasta."
     ],
     [
       "🎁",
@@ -28,41 +28,31 @@
   "gov": [
     {
       "name": "Hospital kerajaan (KKM)",
-      "state": "Kedah · KL · Sabah · Terengganu",
+      "state": "Kedah · KL · Perak · Sabah · Terengganu",
       "kind": [
         "Government hospital",
         "Hospital kerajaan"
       ],
       "ico": "🏛️",
-      "price_html_en": "about RM4,500–5,000",
-      "price_html_ms": "lebih kurang RM4,500–5,000",
-      "meta_en": "per IVF/ICSI cycle · medicines free",
-      "meta_ms": "satu kitaran IVF/ICSI · ubat percuma",
+      "price_html_en": "Current fee unconfirmed",
+      "price_html_ms": "Caj semasa belum disahkan",
+      "meta_en": "IVF and ICSI",
+      "meta_ms": "IVF dan ICSI",
       "detail": [
         [
           "💰",
-          "**About RM4,500 to RM5,000** for one IVF or ICSI cycle. That covers the procedures - the medicines are fully subsidised by the government.",
-          "**Lebih kurang RM4,500 hingga RM5,000** bagi satu kitaran IVF atau ICSI. Itu caj prosedur - ubat-ubatan disubsidi sepenuhnya oleh kerajaan."
+          "**Historical figure (9 April 2019).** The Health Minister told Parliament that an IVF or ICSI cycle cost about RM4,500 to RM5,000 for procedures and that the government covered the medicines at the time.",
+          "**Angka terdahulu (9 April 2019).** Menteri Kesihatan memaklumkan Parlimen bahawa caj prosedur satu kitaran IVF atau ICSI ketika itu sekitar RM4,500 hingga RM5,000, dan kos ubat ditanggung kerajaan."
         ],
         [
           "🏥",
-          "Hospitals that did IVF in 2019: Hospital Sultanah Bahiyah (Alor Setar), Hospital Kuala Lumpur, Hospital Wanita dan Kanak-kanak Likas (Sabah) and Hospital Sultanah Nur Zahirah (Kuala Terengganu).",
-          "Hospital yang menjalankan IVF pada 2019: Hospital Sultanah Bahiyah (Alor Setar), Hospital Kuala Lumpur, Hospital Wanita dan Kanak-kanak Likas (Sabah) dan Hospital Sultanah Nur Zahirah (Kuala Terengganu)."
+          "**Centres listed in Parliament on 12 December 2023.** Hospital Sultanah Bahiyah (Alor Setar), Hospital Tunku Azizah (Kuala Lumpur), Hospital Raja Permaisuri Bainun (Ipoh), Hospital Sultanah Nur Zahirah (Kuala Terengganu) and Hospital Wanita dan Kanak-kanak Sabah (Kota Kinabalu). Ask the centre if it is accepting new IVF referrals.",
+          "**Pusat yang disenaraikan di Parlimen pada 12 Disember 2023.** Hospital Sultanah Bahiyah (Alor Setar), Hospital Tunku Azizah (Kuala Lumpur), Hospital Raja Permaisuri Bainun (Ipoh), Hospital Sultanah Nur Zahirah (Kuala Terengganu) dan Hospital Wanita dan Kanak-kanak Sabah (Kota Kinabalu). Semak dengan pusat berkenaan sama ada rujukan baharu untuk IVF sedang diterima."
         ],
         [
-          "📊",
-          "About 19% to 28% of cycles ended in pregnancy on average - it depends on the wife's age, how long you've been trying, health and sperm quality.",
-          "Purata lebih kurang 19% hingga 28% kitaran berjaya hamil - bergantung pada umur isteri, berapa lama mencuba, kesihatan dan kualiti sperma."
-        ],
-        [
-          "⏳",
-          "The waiting time is very long, the Health Minister said. Get your tests done while you wait.",
-          "Masa menunggu sangat lama, kata Menteri Kesihatan. Buat ujian yang diperlukan sementara menunggu."
-        ],
-        [
-          "📅",
-          "These figures come from the Health Minister's answer in Parliament on 9 April 2019 - the latest official figures we could find. Ask the hospital for today's charges.",
-          "Angka ini daripada jawapan Menteri Kesihatan di Parlimen pada 9 April 2019 - angka rasmi terkini yang kami temui. Tanya hospital untuk caj semasa."
+          "📋",
+          "**Who can apply.** KKM's national policy limits assisted reproduction to legally married heterosexual couples. Ask the hospital about its current age, citizenship or income criteria.",
+          "**Siapa boleh memohon.** Dasar KKM mengehadkan rawatan reproduktif berbantu kepada pasangan lelaki dan wanita yang sah berkahwin. Semak dengan hospital tentang syarat umur, kewarganegaraan atau pendapatan yang terpakai."
         ]
       ],
       "source_url": "https://www.parlimen.gov.my/files/hindex/pdf/DR-09042019.pdf",
@@ -70,7 +60,7 @@
         "Parliament answer (2019)",
         "Jawapan Parlimen (2019)"
       ],
-      "checked": "2026-12-08"
+      "checked": "2026-12-09"
     },
     {
       "name": "LPPKN - Klinik Subfertiliti",
@@ -89,6 +79,11 @@
           "🎁",
           "**BuAI subsidy:** LPPKN pays for IUI for eligible couples - at most 1 cycle a year and 2 in a lifetime, for one live birth only. Screening tests are not covered.",
           "**Subsidi BuAI:** LPPKN membiayai rawatan IUI untuk pasangan yang layak - maksimum 1 kitaran setahun dan 2 kitaran seumur hidup, untuk satu kelahiran hidup sahaja. Kos ujian saringan tidak termasuk."
+        ],
+        [
+          "📅",
+          "**Budget 2027.** The government announced RM7 million for BuAI, with IUI subsidies targeted at 2,000 couples. Check LPPKN's programme page for application details.",
+          "**Belanjawan 2027.** Kerajaan mengumumkan RM7 juta untuk BuAI, dengan subsidi IUI disasarkan kepada 2,000 pasangan. Semak laman program LPPKN untuk maklumat permohonan."
         ],
         [
           "✅",
@@ -111,7 +106,7 @@
         "LPPKN BuAI page",
         "Laman BuAI LPPKN"
       ],
-      "checked": "2026-12-08"
+      "checked": "2026-12-09"
     },
     {
       "name": "Hospital Pakar USM (HPUSM)",
@@ -131,8 +126,8 @@
         ],
         [
           "📞",
-          "No fees online - call the O&G department on 09-767 6341.",
-          "Tiada caj dalam talian - hubungi Jabatan O&G di 09-767 6341."
+          "Contact the O&G department on 09-767 6341 to arrange a consultation and ask for the current IVF fee.",
+          "Hubungi Jabatan O&G di 09-767 6341 untuk membuat janji temu dan bertanya tentang caj IVF semasa."
         ]
       ],
       "source_url": "https://obgyn.kk.usm.my/index.php/services/fertility",
@@ -140,10 +135,35 @@
         "Hospital page",
         "Laman hospital"
       ],
-      "checked": "2026-12-08"
+      "checked": "2026-12-09"
     }
   ],
-  "gov_ask": [],
+  "gov_ask": [
+    {
+      "name": "Hospital Canselor Tuanku Muhriz UKM (ARC)",
+      "state": "Kuala Lumpur",
+      "url": "https://hctm.ukm.my/perkhidmatan-ibu-hamil-sakit-puan-dan-kesuburan/",
+      "note": ["IVF listed. Bring a referral letter from a clinic or hospital.", "IVF disenaraikan. Bawa surat rujukan daripada klinik atau hospital."]
+    },
+    {
+      "name": "Pusat Perubatan Universiti Malaya (PPUM / UMMC)",
+      "state": "Kuala Lumpur",
+      "url": "https://www.ummc.edu.my/services/senarai_infertility_IVF.asp",
+      "note": ["IVF listed. Ask the hospital how to book a fertility appointment.", "IVF disenaraikan. Tanya hospital cara membuat janji temu kesuburan."]
+    },
+    {
+      "name": "SASMEC @IIUM (TiARA)",
+      "state": "Pahang",
+      "url": "https://kulliyyah.iium.edu.my/kom/department-of-obstetrics-and-gynaecology/",
+      "note": ["IVF, ICSI and IUI listed. Ask the reproductive unit about appointments.", "IVF, ICSI dan IUI disenaraikan. Tanya unit reproduktif tentang janji temu."]
+    },
+    {
+      "name": "Hospital Al-Sultan Abdullah (HASA UiTM)",
+      "state": "Selangor",
+      "url": "https://hospital.uitm.edu.my/index.php/en/obstetrics-and-gynaeclogy",
+      "note": ["A fertility and reproductive service is listed. IVF availability is unconfirmed.", "Perkhidmatan kesuburan dan reproduktif disenaraikan. Perkhidmatan IVF belum dapat disahkan."]
+    }
+  ],
   "private": [
     {
       "name": "Pantai Hospital Kuala Lumpur",
@@ -647,7 +667,7 @@
       "name": "Sunfert International Fertility Centre",
       "state": "Kuala Lumpur",
       "area": "Bangsar South, Kuala Lumpur",
-      "type": "IVF ×3",
+      "type": "Fertility Cover",
       "price_from_rm": 60000,
       "from": true,
       "kind": [
@@ -701,14 +721,34 @@
           "📋",
           "Only for Malaysian citizens, wife 39 or under, with an AMH of at least 5 pmol/l and a BMI of 18.5 to 29.9. The specialist decides.",
           "Hanya untuk warganegara Malaysia, isteri 39 tahun ke bawah, dengan AMH sekurang-kurangnya 5 pmol/l dan BMI 18.5 hingga 29.9. Tertakluk kepada penilaian pakar."
+        ],
+        [
+          "📍",
+          "Sunfert also lists clinics in Ipoh, Kuching and Seremban. Ask your branch for its single-cycle fee and whether it offers this package.",
+          "Sunfert turut menyenaraikan klinik di Ipoh, Kuching dan Seremban. Tanya cawangan pilihan anda tentang caj satu kitaran dan sama ada pakej ini ditawarkan di sana."
         ]
       ],
       "source_url": "https://www.sunfert.com/packages/fertility-cover",
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "multi_cycle": true
     }
   ],
   "private_ask": [
+    {
+      "name": "Metro IVF (Klang)",
+      "state": "Selangor",
+      "url": "https://www.metro.com.my/guide-to-in-vitro-fertilization-ivf-in-malaysia/"
+    },
+    {
+      "name": "Avisena Women’s & Children’s Specialist Hospital",
+      "state": "Selangor",
+      "url": "https://www.awcsh.avisena.com.my/services/fertility-promotions/"
+    },
+    {
+      "name": "SabahCare Fertility & Specialist Centre",
+      "state": "Sabah",
+      "url": "https://sabahcare2.weebly.com/fertility-services-perkhidmatan-kesuburan.html"
+    },
     {
       "name": "Gleneagles Hospital Kuala Lumpur",
       "state": "Kuala Lumpur",
@@ -798,8 +838,8 @@
   "help": [
     [
       "🏦",
-      "<strong>KWSP (EPF) - Akaun Sejahtera:</strong> withdraw for IUI, IVF or ICSI - up to the cost or your Akaun Sejahtera balance, whichever is lower. For legally married couples under 55; husband and wife can claim together. Malaysian clinics only, treatment from 1 January 2020. You need the LPP-2 medical report, receipts under a year old, your marriage certificate and an employer letter; apply with form KWSP 9D (AHL).",
-      "<strong>KWSP - Akaun Sejahtera:</strong> keluarkan simpanan untuk IUI, IVF atau ICSI - sehingga kos rawatan atau baki Akaun Sejahtera, mana yang lebih rendah. Untuk pasangan suami isteri yang sah, berumur 55 tahun ke bawah; suami dan isteri boleh memohon bersama. Hanya di institusi perubatan dalam negara, bagi rawatan mulai 1 Januari 2020. Perlu laporan perubatan LPP-2, resit kurang setahun, sijil perkahwinan dan surat majikan; mohon dengan borang KWSP 9D (AHL).",
+      "<strong>KWSP (EPF) and Akaun Sejahtera.</strong> Eligible members below 55 can apply for IUI, IVF or ICSI at a Malaysian medical institution. You must be legally married and may apply individually or jointly with your spouse. For an individual withdrawal, the limit is the lower of the eligible treatment cost and your Akaun Sejahtera balance. Check the document checklist for form KWSP 9D (AHL), including the LPP-2 medical report.",
+      "<strong>KWSP dan Akaun Sejahtera.</strong> Ahli yang layak dan berumur bawah 55 tahun boleh memohon pengeluaran untuk IUI, IVF atau ICSI di institusi perubatan dalam negara. Anda mesti sah berkahwin dan boleh memohon sendiri atau bersama pasangan. Bagi pengeluaran individu, hadnya ialah kos rawatan yang layak atau baki Akaun Sejahtera, mengikut jumlah yang lebih rendah. Semak senarai dokumen dalam borang KWSP 9D (AHL), termasuk laporan perubatan LPP-2.",
       [
         "KWSP: fertility withdrawal",
         "KWSP: pengeluaran rawatan kesuburan"
@@ -844,8 +884,8 @@
     "rows": [
       [
         "✅",
-        "IVF using the husband's sperm and the wife's egg, from a legal marriage, is permitted. A child born this way can be a wali and inherit (National Fatwa Committee, 1982).",
-        "IVF menggunakan sperma suami dan telur isteri yang sah berkahwin adalah sah di sisi Islam. Anak yang lahir boleh menjadi wali dan menerima pusaka (Jawatankuasa Fatwa Kebangsaan, 1982)."
+        "The national fatwa committee's 1982 and 1983 decisions permit IVF using a legally married couple's own sperm and egg. A child conceived this way can be a wali and inherit.",
+        "Keputusan Muzakarah Jawatankuasa Fatwa Kebangsaan pada 1982 dan 1983 mengharuskan IVF menggunakan sperma suami dan telur isteri yang sah berkahwin. Anak yang lahir boleh menjadi wali dan mewarisi harta pusaka."
       ],
       [
         "🚫",
@@ -876,6 +916,30 @@
   },
   "sources": [
     {
+      "label": ["Parliament: KKM IVF centres (12 Dec 2023)", "Parlimen: pusat IVF KKM (12 Dis 2023)"],
+      "url": "https://www.parlimen.gov.my/files/hindex/pdf/DN-12122023.pdf#page=101"
+    },
+    {
+      "label": ["Hospital Tunku Azizah: referral FAQ", "Hospital Tunku Azizah: soalan lazim rujukan"],
+      "url": "https://hkl.moh.gov.my/hta/en-us/component/content/article/soalan-lazim?Itemid=101&catid=2"
+    },
+    {
+      "label": ["KKM: National Assisted Reproductive Technology Policy", "KKM: Dasar Teknologi Reproduktif Berbantu Kebangsaan"],
+      "url": "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/perkhidmatan-OG-dan-pediatrik/5._National_Assisted_Reproductive_Technology_ART_Policy_.pdf#page=7"
+    },
+    {
+      "label": ["Budget 2027: BuAI expansion", "Belanjawan 2027: peluasan BuAI"],
+      "url": "https://www.mof.gov.my/portal/en/news/speech/speech-the-fifth-madani-budget-2027"
+    },
+    {
+      "label": ["Parliament: 2027 BuAI funding and IUI target (27 Oct 2026)", "Parlimen: peruntukan BuAI dan sasaran IUI 2027 (27 Okt 2026)"],
+      "url": "https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-10-27"
+    },
+    {
+      "label": ["JAKIM: national IVF decisions (1982 and 1983)", "JAKIM: keputusan Muzakarah tentang bayi tabung uji (1982 dan 1983)"],
+      "url": "https://www.islam.gov.my/images/ePenerbitan/KOMPILASI_MUZAKARAH_MKI_2016.pdf#page=133"
+    },
+    {
       "label": [
         "Parliament: Health Minister's answer, 9 Apr 2019",
         "Hansard Dewan Rakyat, 9 Apr 2019"
@@ -902,6 +966,10 @@
         "KWSP: pengeluaran rawatan kesuburan"
       ],
       "url": "https://www.kwsp.gov.my/en/member/healthcare/fertility"
+    },
+    {
+      "label": ["KWSP: health withdrawal form (November 2026)", "KWSP: borang pengeluaran kesihatan (November 2026)"],
+      "url": "https://www.kwsp.gov.my/documents/d/guest/form_kwsp_9d_ahl_bm#page=1"
     },
     {
       "label": [

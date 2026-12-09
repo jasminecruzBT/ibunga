@@ -2068,8 +2068,8 @@ def p_ivf(lang):
     gov_tab = f"""
 {ico_list([(i, esc(x(e, m))) for i, e, m in D["gov_intro"]])}
 <div class="pgrid">{gov_cards}</div>
-{('<details class="acc"><summary>' + x("Other public hospitals with a fertility service (no fees online - ask them)", "Hospital awam lain dengan perkhidmatan kesuburan (tiada caj dalam talian - tanya mereka)") + '</summary><ul>'
-  + "".join(f'<li><a href="{esc(u["url"])}" target="_blank" rel="noopener">{esc(u["name"])}</a> <span class="muted">· {esc(u["state"])}</span></li>' for u in D.get("gov_ask", []))
+{('<details class="acc"><summary>' + x("Other university fertility services", "Perkhidmatan kesuburan di hospital universiti lain") + '</summary><ul>'
+  + "".join(f'<li><a href="{esc(u["url"])}" target="_blank" rel="noopener">{esc(u["name"])}</a> <span class="muted">· {esc(u["state"])}</span><br>{esc(x(*u["note"]))}</li>' for u in D.get("gov_ask", []))
   + '</ul></details>') if D.get("gov_ask") else ""}"""
 
     # --- private ---
@@ -2143,8 +2143,8 @@ def p_ivf(lang):
 <p><a class="btn ghost" href="planning.html">{x("Planning checklist →", "Senarai persediaan hamil →")}</a> <a class="btn ghost" href="fertility.html">{x("Fertile days →", "Hari subur →")}</a></p>
 """
     write_page(lang, "ivf.html", x("IVF in Malaysia: cost, centres, steps & when to get help", "IVF di Malaysia: kos, pusat rawatan, langkah & bila perlu bantuan"),
-               x("IVF, ICSI and IUI explained for Malaysian couples: when to see a doctor, the steps, risks, success rates, government and private centre prices, KWSP, LPPKN and tax relief.",
-                 "IVF, ICSI dan IUI untuk pasangan di Malaysia: bila jumpa doktor, langkah, risiko, peluang berjaya, harga pusat kerajaan dan swasta, KWSP, LPPKN dan pelepasan cukai."),
+               x("IVF, ICSI and IUI in Malaysia: when to see a doctor, how treatment works, KKM referrals, private centre prices, KWSP, LPPKN and tax relief.",
+                 "IVF, ICSI dan IUI di Malaysia: bila jumpa doktor, langkah rawatan, rujukan KKM, caj pusat swasta, KWSP, LPPKN dan pelepasan cukai."),
                body)
 
 
