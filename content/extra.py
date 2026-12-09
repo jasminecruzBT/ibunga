@@ -4,7 +4,8 @@ Sources (checked 26 Nov 2026):
 - Vaccines: KKM National Immunisation Programme (BCG + Hep B at birth; MMR at 9 & 12 months; pneumococcal at
   4 & 6 months + booster 15 months per KKM press statement 24 Nov 2020; 6-in-1 at 2, 3, 5 months + booster 18 months).
   Always defer to the child's health record book - ages can differ by state/clinic.
-- Breast milk storage: CDC home guidance and KKM nutrition guidance on separate freezer compartments and childcare.
+- Breast milk storage: KKM Bahagian Pemakanan guide for childcare centres (2012), Jadual 1 (normal baby), plus the
+  KKM poster for working mothers (cooler bag 24 h). Re-checked 9 Dec 2026.
 - After-birth documents (checked 26 Nov 2026 on the official sites):
   JPN normal birth registration: Peninsular within 60 days, free; late (>60 days) RM50 + extra forms;
   Sabah and Sarawak within 14 days (late after 42 days). Documents: JPN.LM01, hospital Birth Confirmation Form,
@@ -40,13 +41,14 @@ VACCINES = [
 ]
 
 # (key, icon, place EN, place MS, temperature, hours (for the use-by calculator), how long EN, how long MS)
-MILK = [
-    ("room", "🌡️", "Room", "Suhu bilik", "≤25°C", 4, "Up to 4 hours", "Sehingga 4 jam"),
-    ("cooler", "🧊", "Insulated cooler with frozen ice packs", "Beg berpenebat dengan pek ais beku", "", 24, "Up to 24 hours", "Sehingga 24 jam"),
-    ("chiller", "🧺", "Fridge (chiller)", "Peti sejuk (bahagian dingin)", "≤4°C", 96, "Up to 4 days", "Sehingga 4 hari"),
-    ("freezer", "🥶", "Freezer compartment inside a one-door fridge", "Ruang sejuk beku dalam peti sejuk satu pintu", "", 336, "Up to 2 weeks", "Sehingga 2 minggu"),
-    ("separate", "🥶", "Freezer with a separate door", "Ruang sejuk beku dengan pintu berasingan", "", 2160, "Up to 3 months", "Sehingga 3 bulan"),
-    ("deep", "🧊", "Deep freezer", "Peti sejuk beku (deep freezer)", "≤−18°C", 4320, "About 6 months", "Kira-kira 6 bulan"),
+MILK = [  # KKM Bahagian Pemakanan childcare guide, Jadual 1 (normal baby) + KKM poster for working mothers (cooler bag)
+    ("room", "🌡️", "Room", "Suhu bilik", "25-37°C", 4, "4 hours", "4 jam"),
+    ("aircond", "❄️", "Air-conditioned room", "Bilik berhawa dingin", "15-25°C", 8, "8 hours", "8 jam"),
+    ("cooler", "🧊", "Cooler bag with frozen ice packs", "Beg penyejuk dengan pek ais beku", "4°C", 24, "24 hours", "24 jam"),
+    ("chiller", "🧺", "Fridge (chiller)", "Peti sejuk (bahagian dingin)", "2-4°C", 72, "3-5 days", "3-5 hari"),
+    ("freezer", "🥶", "Freezer of a 1-door fridge", "Bahagian sejuk beku peti sejuk 1 pintu", "", 336, "2 weeks", "2 minggu"),
+    ("separate", "🥶", "Freezer of a 2-door fridge", "Bahagian sejuk beku peti sejuk 2 pintu", "", 2160, "3 months", "3 bulan"),
+    ("deep", "🧊", "Deep freezer", "Peti sejuk beku (deep freezer)", "-20°C", 4320, "6 months", "6 bulan"),
 ]
 
 # Newborn essentials (key, EN, MS, affiliate key in config.AFFILIATE_LINKS or None)

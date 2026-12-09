@@ -1109,15 +1109,16 @@
   // ---------- leave calculator
   function leave() {
     var box = $("#leave-tool"); if (!box) return;
-    var birth = $("#lv-birth"), ms = $("#lv-mstart"), out = $("#lv-result");
+    var birth = $("#lv-birth"), ms = $("#lv-mstart"), ps = $("#lv-pstart"), out = $("#lv-result");
     var st = get("tm_leave", {});
     birth.value = sharedDate("birth") || st.birth || "";
-    ms.value = st.ms || "";
+    ms.value = st.ms || ""; ps.value = st.ps || "";
     function run() {
       var b = parseDate(birth.value);
       if (!b) { out.innerHTML = '<p class="err">' + esc(S.lvNeed) + "</p>"; return; }
-      set("tm_leave", { birth: birth.value, ms: ms.value });
-      var m = parseDate(ms.value) || b, offset = diffDays(b, m);
+      set("tm_leave", { birth: birth.value, ms: ms.value, ps: ps.value });
+      saveShared("birth", birth.value);
+      var m = parseDate(ms.value) || b, p = parseDate(ps.value) || b, offset = diffDays(b, m);
       if (offset < -30 || offset > 1) {
         out.innerHTML = '<p class="err">' + esc(S.lvInvalidStart) + "</p>"; return;
       }
@@ -1138,7 +1139,7 @@
       var h = '<div class="stats lv-stats">' + first +
         tile(S.lvMatEnds, fmt(addDays(m, 97)), fill(dayNo > 98 ? S.lvDone : S.lvLast, { n: 98 }), "t2") +
         tile(S.lvBackLbl, fmt(addDays(m, 98)), S.lvBackNote, "t3") +
-        tile(S.lvPatEnds, fmt(addDays(b, 6)), fill(S.lvPatSmall, { a: fmt(b), n: 7 }), "") + "</div>";
+        tile(S.lvPatEnds, fmt(addDays(p, 6)), fill(S.lvPatSmall, { a: fmt(p), n: 7 }), "") + "</div>";
       out.innerHTML = h;
     }
     $("#lv-go").addEventListener("click", run);

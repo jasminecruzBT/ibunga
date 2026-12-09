@@ -795,8 +795,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "feedback": ("feedback.html", "Thank you! Tell us what to fix or add - it takes a minute.",
                  "Terima kasih! Beritahu kami apa yang perlu dibaiki atau ditambah - hanya seminit.",
                  "Suggest an improvement", "Hantar cadangan"),
-    "milkstore": ("breastmilk.html", "Freshly expressed milk keeps up to 4 hours at 25°C or cooler and up to 4 days in a fridge at 4°C or cooler. Chill it promptly in a warmer room. Childcare and hospitals can have stricter rules.",
-                  "Susu yang baru diperah tahan sehingga 4 jam pada suhu 25°C atau lebih sejuk dan sehingga 4 hari dalam peti sejuk pada suhu 4°C atau lebih sejuk. Simpan segera di tempat sejuk jika bilik lebih panas. TASKA dan hospital mungkin ada peraturan yang lebih ketat.",
+    "milkstore": ("breastmilk.html", "KKM says expressed milk keeps 4 hours at room temperature, 8 hours in an air-conditioned room, 3-5 days in the fridge, 2 weeks in the freezer of a 1-door fridge, 3 months in a 2-door fridge's freezer and 6 months in a deep freezer.",
+                  "KKM: susu perahan tahan 4 jam pada suhu bilik, 8 jam dalam bilik berhawa dingin, 3-5 hari dalam peti sejuk, 2 minggu dalam bahagian sejuk beku peti sejuk 1 pintu, 3 bulan dalam peti sejuk 2 pintu dan 6 bulan dalam peti sejuk beku.",
                   "Breast milk storage guide", "Panduan simpan susu ibu"),
     "names": ("names.html", "Browse Malay, Chinese and Indian baby names with their meanings, and save your favourites.",
               "Lihat nama bayi Melayu, Cina dan India beserta maksud, dan simpan pilihan kegemaran anda.", "Browse baby names", "Lihat nama bayi"),
@@ -1600,10 +1600,10 @@ def p_breastmilk(lang):
            x("From the first feeds to going back to work - from KKM's guidance.", "Dari susuan pertama hingga kembali bekerja - berdasarkan panduan KKM."))}
 {tabs}
 {tabpanel("bf", "start", bf_start)}\n{tabpanel("bf", "problems", bf_problems)}\n{tabpanel("bf", "myths", breastfeeding_myths(x))}
-{tabpanel("bf", "pump", bf_pump)}\n{tabpanel("bf", "work", bf_work)}\n{tabpanel("bf", "store", f'''<p class="dp-intro">{x("These times apply to freshly expressed milk for healthy, full-term babies at home. Chill milk promptly above 25°C. KKM's childcare guidance uses a 48-hour limit for chilled milk at 0–2°C, so ask your taska about its rules.", "Tempoh ini untuk susu yang baru diperah bagi bayi cukup bulan yang sihat di rumah. Sejukkan susu dengan segera jika suhu melebihi 25°C. Panduan KKM untuk pusat jagaan menetapkan had 48 jam bagi susu dingin pada suhu 0–2°C. Semak peraturan TASKA anda.")}
+{tabpanel("bf", "pump", bf_pump)}\n{tabpanel("bf", "work", bf_work)}\n{tabpanel("bf", "store", f'''<p class="dp-intro">{x("How long expressed milk keeps for a healthy baby, from KKM's nutrition division. A taska may be stricter: KKM's childcare guide says milk from home is kept in a 0–2°C fridge and used within 48 hours.", "Berapa lama susu perahan tahan untuk bayi yang sihat, berdasarkan panduan Bahagian Pemakanan KKM. TASKA mungkin lebih ketat: panduan KKM untuk pusat jagaan menetapkan susu dari rumah disimpan dalam peti sejuk 0–2°C dan digunakan dalam masa 48 jam.")}
 {tip(x("Ask your klinik if your baby is premature or unwell - times can be shorter.", "Tanya klinik jika bayi pramatang atau kurang sihat - tempohnya mungkin lebih singkat."), x)}</p>
 <ul class="milk-list">{rows}</ul>
-<p>{x("Use refrigerated thawed milk within 24 hours of when it fully thawed. Once milk is warmed or reaches room temperature, use it within 2 hours. Never refreeze thawed milk.", "Gunakan susu yang dicairkan dalam peti sejuk dalam tempoh 24 jam selepas ia cair sepenuhnya. Selepas susu dipanaskan atau mencapai suhu bilik, gunakannya dalam masa 2 jam. Jangan bekukan semula susu yang telah cair.")}</p>
+<p>{x("Thawed milk: use within 24 hours, and never freeze it again. Milk left out in the air for more than 2 hours, or left over from a feed, should be thrown away.", "Susu beku yang telah dicairkan: gunakan dalam masa 24 jam, dan jangan bekukan semula. Buang susu yang terdedah kepada udara lebih daripada 2 jam atau baki susu selepas menyusu.")}</p>
 <section class="card" id="milk-tool">
   <h2><span aria-hidden="true">🏷️</span> {x("Label calculator", "Kalkulator label")}</h2>
   <div class="q-fields fert-fields">
@@ -1616,7 +1616,7 @@ def p_breastmilk(lang):
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM),
               (x("KKM milk-handling guide for childcare", "Panduan KKM pengendalian susu di pusat jagaan"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/panduan_pengendalian_dan_pemberian_susu_yang_selamat_di_pusat_jagaan_dan_taska.pdf#page=4"),
-              (x("CDC milk storage at home", "CDC: penyimpanan susu di rumah"), "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"),
+              (x("KKM breastfeeding poster (working mums)", "Poster penyusuan KKM (ibu bekerja)"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/Poster-Penyusuan-Susu-Ibu-Ibu-Bekerja-1-1.pdf"),
               ("NHS: mastitis", "https://www.nhs.uk/conditions/mastitis/"),
               ("NHS: breastfeeding", "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/"), ("NHS: sterilising", "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/sterilising-baby-bottles/")])}
 """
@@ -2803,7 +2803,7 @@ def p_leave(lang):
 <section class="card" id="leave-tool">
   <label class="field">{x("When was your baby born, or when are they due?", "Bila bayi lahir, atau bila tarikh jangkaan?")}<small class="field-hint">{x("If your baby isn't born yet, use the due date from your clinic or doctor.", "Jika bayi belum lahir, guna tarikh jangkaan yang diberi oleh klinik atau doktor.")}</small><input type="date" id="lv-birth"></label>
   <label class="field">{x("When does maternity leave start?", "Bila cuti bersalin bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born. It can start up to 30 days before the birth.", "Biar kosong jika cuti bermula pada hari bayi lahir. Cuti boleh bermula paling awal 30 hari sebelum bersalin.")}</small><input type="date" id="lv-mstart" data-optional></label>
-  <p class="hint">{x("The paternity leave estimate starts on the birth date you enter.", "Anggaran cuti paterniti bermula pada tarikh kelahiran yang anda masukkan.")}</p>
+  <label class="field">{x("When does dad's paternity leave start?", "Bila cuti paterniti bapa bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born. In Sabah and Sarawak it starts on the birth date.", "Biar kosong jika cuti bermula pada hari bayi lahir. Di Sabah dan Sarawak, cuti ini bermula pada tarikh bersalin.")}</small><input type="date" id="lv-pstart" data-optional></label>
   <button type="button" class="btn" id="lv-go">{x("Calculate", "Kira")}</button>
   <div id="lv-result" aria-live="polite"></div>
 </section>
@@ -2812,14 +2812,14 @@ def p_leave(lang):
 {ico_list([
     ("🤱", "<strong>" + x("98 consecutive days", "98 hari berturut-turut") + "</strong> " + x("of maternity leave. In Peninsular Malaysia and Labuan, maternity allowance requires at least 90 days of employment with the employer in the 9 months before birth and employment with that employer at some point in the 4 months before birth. The Act excludes the allowance if you have five or more surviving children at the time of birth.", "untuk cuti bersalin. Di Semenanjung Malaysia dan Labuan, elaun bersalin memerlukan sekurang-kurangnya 90 hari bekerja dengan majikan dalam 9 bulan sebelum bersalin dan pernah bekerja dengan majikan itu pada bila-bila masa dalam 4 bulan sebelum bersalin. Akta ini mengecualikan elaun jika anda mempunyai lima atau lebih anak yang masih hidup pada masa bersalin.")),
     ("📅", x("Can start up to 30 days before the birth - and no later than the day after", "Boleh bermula sehingga 30 hari sebelum bersalin - dan tidak lewat daripada sehari selepas bersalin")),
-    ("👨", "<strong>" + x("7 consecutive days", "7 hari berturut-turut") + "</strong> " + x("of paid paternity leave from the birth date for eligible married employees. Under the Employment Act, you need 12 months with the same employer, you must give notice at least 30 days before the expected birth or as early as possible after it, and the entitlement covers up to five births.", "untuk cuti paterniti bergaji mulai tarikh bersalin bagi pekerja lelaki berkahwin yang layak. Di bawah Akta Kerja, anda perlu bekerja sekurang-kurangnya 12 bulan dengan majikan yang sama dan memaklumkan majikan sekurang-kurangnya 30 hari sebelum tarikh jangkaan bersalin atau seawal mungkin selepas kelahiran. Kelayakan terhad kepada lima kelahiran.")),
-    ("🏛️", x("Sabah and Sarawak provide the same 98-day and 7-day entitlements under their amended Labour Ordinances from 1 May 2025. Check the local eligibility rules.", "Sabah dan Sarawak turut memperuntukkan cuti 98 hari dan 7 hari di bawah Ordinan Buruh masing-masing yang dipinda mulai 1 Mei 2025. Semak syarat kelayakan negeri.")),
+    ("👨", "<strong>" + x("7 consecutive days", "7 hari berturut-turut") + "</strong> " + x("of paid paternity leave for each birth, for eligible married employees. Under the Employment Act, you need 12 months with the same employer, you must give notice at least 30 days before the expected birth or as early as possible after it, and the entitlement covers up to five births.", "untuk cuti paterniti bergaji bagi setiap kelahiran, untuk pekerja lelaki berkahwin yang layak. Di bawah Akta Kerja, anda perlu bekerja sekurang-kurangnya 12 bulan dengan majikan yang sama dan memaklumkan majikan sekurang-kurangnya 30 hari sebelum tarikh jangkaan bersalin atau seawal mungkin selepas kelahiran. Kelayakan terhad kepada lima kelahiran.")),
+    ("🏛️", x("Sabah and Sarawak give the same 98 days and 7 days under their amended Labour Ordinances, from 1 May 2025. There, dad's 7 days start on the day the baby is born. Check the local eligibility rules.", "Sabah dan Sarawak turut memberi cuti 98 hari dan 7 hari di bawah Ordinan Buruh masing-masing yang dipinda, mulai 1 Mei 2025. Di sana, cuti 7 hari bapa bermula pada tarikh bayi lahir. Semak syarat kelayakan negeri.")),
 ])}</details>
 <p class="hint">{x("Federal public service officers follow separate JPA rules. From 1 January 2027, the usual maternity leave range is 60 to 98 days per birth, with up to 490 days of fully paid maternity leave over the course of service. See JPA for the transition and early-return rules.", "Pegawai perkhidmatan awam Persekutuan tertakluk pada peraturan JPA. Mulai 1 Januari 2027, tempoh cuti bersalin lazim ialah 60 hingga 98 hari bagi setiap kelahiran, dengan sehingga 490 hari cuti bersalin bergaji penuh sepanjang perkhidmatan. Rujuk JPA untuk peraturan peralihan dan kembali bertugas awal.")}</p>
 {src_line(x, [("JTKSM", "https://jtksm.mohr.gov.my/sites/default/files/2023-06/BPP2023%20-%20Cuti.pdf"),
               (x("Employment Act 1955", "Akta Kerja 1955"), "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20%28Akta%20265%29.pdf"),
               ("JPA", "https://docs.jpa.gov.my/docs/se/2026/se17112026_JLD.7%289%29_FAQ.pdf"),
-              ("JTK Sabah", "https://www.jtksabah.gov.my/images/warta_2025/SOALAN_LAZIM.pdf"),
+              ("JTK Sabah", "https://www.jtksabah.gov.my/utama/pusat-bantuan/soalan-lazim-faq/"),
               ("JTK Sarawak", "https://www2.jtkswk.gov.my/index.php/ms/soalan-lazim/pindaan-ordinan-buruh-sarawak-bab-76")])}
 """
     write_page(lang, "leave.html", x("Maternity leave calculator Malaysia (98 days)", "Kalkulator cuti bersalin Malaysia (98 hari)"),
@@ -6098,7 +6098,7 @@ def p_about(lang):
 <li>{x("Leave rules: Employment Act 1955 (amended 2023).", "Peraturan cuti: Akta Kerja 1955 (dipinda 2023).")}</li>
 <li>{x("Baby sizes are rough averages from common pregnancy references.", "Saiz bayi ialah anggaran purata daripada rujukan kehamilan biasa.")}</li>
 <li>{x("Vaccination dates: KKM National Immunisation Programme.", "Tarikh vaksin: Program Imunisasi Kebangsaan KKM.")}</li>
-<li>{x("Breast milk storage: KKM nutrition guidance for childcare and CDC guidance for home use.", "Penyimpanan susu ibu: panduan pemakanan KKM untuk pusat jagaan dan panduan CDC untuk kegunaan di rumah.")}</li>
+<li>{x("Breast milk storage: KKM nutrition division (Bahagian Pemakanan) guide and poster.", "Simpan susu ibu: panduan dan poster Bahagian Pemakanan KKM.")}</li>
 </ul>
 {email}
 """
