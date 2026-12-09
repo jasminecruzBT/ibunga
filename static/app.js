@@ -304,15 +304,17 @@
     }
     function summary(c) {
       var p = parseFloat(val(c, "price").value), d = parseInt(val(c, "days").value, 10), sum = $(".q-sum", c);
-      if (p > 0 && d > 0) {
-        sum.innerHTML = "<strong>" + rm(p).replace(".00", "") + "</strong> · " + d + " " + esc(S.qDays) + " · <strong>" + rm(p / d).replace(".00", "") + "</strong>" + esc(S.qPerDay);
-        sum.hidden = false;
-      } else sum.hidden = true;
+      if (p > 0) {
+        sum.innerHTML = "<strong>" + rm(p).replace(".00", "") + "</strong>" +
+          (d > 0 ? " · " + d + " " + esc(S.qDays) + " · <strong>" + rm(p / d).replace(".00", "") + "</strong>" + esc(S.qPerDay)
+                 : " · " + esc(S.qNeedDays));
+      }
+      sum.hidden = !(p > 0);
     }
     function applyPreset(c, p) {
       val(c, "name").value = p.name;
       val(c, "price").value = p.price_from_rm;
-      val(c, "days").value = p.days || 28;
+      val(c, "days").value = p.days_unstated ? "" : (p.days || "");
       val(c, "ratio").value = p.babies_per_nurse || "";
       var inc = p.includes || {};
       $$('input[name="inc"]', c).forEach(function (cb) { cb.checked = inc[cb.value] === true; });
@@ -386,7 +388,7 @@
     $("#q-clear").addEventListener("click", function () {
       cards.forEach(function (c, i) {
         ["name", "price", "ratio"].forEach(function (n) { val(c, n).value = ""; });
-        val(c, "days").value = 28; val(c, "preset").value = ""; setTip(c, null);
+        val(c, "days").value = ""; val(c, "preset").value = ""; setTip(c, null);
         $$('input[type="checkbox"]', c).forEach(function (cb) { cb.checked = false; });
         $(".q-edit", c).open = false;
         c.hidden = i > 1;

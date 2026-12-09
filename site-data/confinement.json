@@ -202,7 +202,7 @@
       "state": "Selangor",
       "price_from_rm": 22888,
       "price_to_rm": null,
-      "days": 28,
+      "days": null,
       "days_unstated": true,
       "babies_per_nurse": null,
       "includes": {
@@ -215,13 +215,13 @@
       "halal": null,
       "source_url": "https://byond28.com.my/",
       "checked": "2026-11-26",
-      "caveat_en": "The stay length isn't stated next to the price - confirm it's 28 days.",
-      "caveat_ms": "Tempoh penginapan tidak dinyatakan bersama harga - sahkan sama ada 28 hari.",
+      "caveat_en": "The stay length isn't stated next to the price - ask the centre how many days the package covers.",
+      "caveat_ms": "Tempoh penginapan tidak dinyatakan bersama harga - tanya pusat berapa hari yang termasuk dalam pakej.",
       "detail": [
         [
           "❔",
-          "The stay length isn't stated next to the price - confirm it's 28 days",
-          "Tempoh penginapan tidak dinyatakan bersama harga - sahkan sama ada 28 hari"
+          "The stay length isn't stated next to the price - ask the centre how many days the package covers",
+          "Tempoh penginapan tidak dinyatakan bersama harga - tanya pusat berapa hari yang termasuk dalam pakej"
         ]
       ]
     },
@@ -289,7 +289,7 @@
       "state": "Pulau Pinang",
       "price_from_rm": 9399,
       "price_to_rm": 11399,
-      "days": 28,
+      "days": null,
       "days_unstated": true,
       "babies_per_nurse": null,
       "includes": {

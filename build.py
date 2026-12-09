@@ -297,6 +297,7 @@ JS_STR = {
         "nuTaska": "Taska in {area}", "nuTadika": "Tadika in {area}",
         "nuArea": "your area",
         "qDays": "days", "qPerDay": "/day", "qOneMore": "Add one more quote to compare.",
+        "qNeedDays": "Enter the stay length to compare this quote by daily price.",
         "wcWeek": "You're {w} weeks {d} days pregnant", "wcWeek0": "You're {w} weeks pregnant", "wcBar": "{w} of 40 weeks",
         "pEndsLbl": "Pantang ends", "pDaysN": "Last day of a {n}-day pantang", "pTodayLbl": "Today", "pDayOf": "Day {d} of {n}",
         "pDayBar": "Day {d} of {n} of pantang", "pLeft": "{n} days to go · started {date}", "pDone": "Already over - last day of a {n}-day pantang",
@@ -419,6 +420,7 @@ JS_STR = {
         "nuTaska": "Taska di {area}", "nuTadika": "Tadika di {area}",
         "nuArea": "kawasan anda",
         "qDays": "hari", "qPerDay": "/hari", "qOneMore": "Tambah satu lagi sebut harga untuk dibandingkan.",
+        "qNeedDays": "Masukkan tempoh penginapan untuk membandingkan sebut harga ini mengikut harga sehari.",
         "wcWeek": "Anda hamil {w} minggu {d} hari", "wcWeek0": "Anda hamil {w} minggu", "wcBar": "{w} daripada 40 minggu",
         "pEndsLbl": "Pantang tamat", "pDaysN": "Hari terakhir pantang {n} hari", "pTodayLbl": "Hari ini", "pDayOf": "Hari ke-{d} daripada {n}",
         "pDayBar": "Hari ke-{d} daripada {n} hari pantang", "pLeft": "{n} hari lagi sebelum tamat · bermula {date}", "pDone": "Sudah tamat - hari terakhir pantang {n} hari",
@@ -2566,7 +2568,7 @@ def p_cost(lang):
     <div class="q-fields">
       <label class="field q-name">{x("Name", "Nama")}<input type="text" name="name" maxlength="60" autocomplete="off"></label>
       <label class="field">{x("Total (RM)", "Jumlah (RM)")}<input type="number" name="price" min="0" step="1" inputmode="decimal"></label>
-      <label class="field">{x("Days", "Hari")}<input type="number" name="days" min="1" max="120" value="28" inputmode="numeric"></label>
+      <label class="field">{x("Days", "Hari")}<input type="number" name="days" min="1" max="120" inputmode="numeric"></label>
       <label class="field">{x("Babies per nurse", "Bayi/jururawat")}<input type="number" name="ratio" min="1" max="20" inputmode="numeric"></label>
     </div>
     <div class="chips">{chips}</div>
@@ -2601,15 +2603,19 @@ def p_cost(lang):
     for i in order:
         c = CD["centres"][i]
         ended = c.get("valid_until") and today_iso > c["valid_until"]
-        days = c.get("days") or 28
-        per_day = round(c["price_from_rm"] / days)
+        days = c.get("days") if not c.get("days_unstated") else None
+        per_day = round(c["price_from_rm"] / days) if days else None
+        stay = f'{days} {x("days", "hari")}' if days else x("Stay length not stated", "Tempoh tidak dinyatakan")
         price_rng = _rm(c["price_from_rm"]) + (f' – {_rm(c["price_to_rm"])}' if c.get("price_to_rm") else "")
+        price = f'{x("From", "Dari")} {_rm(c["price_from_rm"])}'
+        if per_day is not None:
+            price += f'<small>{_rm(per_day)}{x("/day", "/hari")}</small>'
         incs = "".join(
             f'<li class="{"yes" if v is True else "no" if v is False else "ask"}">{"✓ " if v is True else "✗ " if v is False else "? "}{esc(x(*inc_names[k]))}</li>'
             for k, v in c.get("includes", {}).items() if k in inc_names)
         rows = (f'<div>{x("Price", "Harga")}<strong>{price_rng}</strong></div>'
-                f'<div>{x("Stay", "Tempoh")}<strong>{x("not stated", "tidak dinyatakan") if c.get("days_unstated") else str(days) + " " + x("days", "hari")}</strong></div>'
-                f'<div>{x("Per day from", "Sehari dari")}<strong>{_rm(per_day)}</strong></div>'
+                f'<div>{x("Stay", "Tempoh")}<strong>{stay}</strong></div>'
+                + (f'<div>{x("Per day from", "Sehari dari")}<strong>{_rm(per_day)}</strong></div>' if per_day is not None else "")
                 + (f'<div>{x("Babies per nurse", "Bayi setiap jururawat")}<strong>{c["babies_per_nurse"]}</strong></div>' if c.get("babies_per_nurse") else "")
                 + (f'<div>{x("Food", "Makanan")}<strong>{x("Halal", "Halal") if c["halal"] else x("Not halal", "Tidak halal")}</strong></div>' if c.get("halal") is not None else ""))
         body_ = (f'<div class="pc-rows">{rows}</div>'
@@ -2619,10 +2625,9 @@ def p_cost(lang):
                  + f'<p class="pc-actions"><button type="button" class="btn" data-compare="c{i}">+ {x("Add to comparison", "Tambah ke perbandingan")}</button>'
                    f'<a class="btn ghost" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre website", "Laman pusat")} ↗</a>'
                    f'<span class="small muted">{x("checked", "disemak")} {_dmy(c["checked"], lang)}</span></p>')
-        csort = {"price": c["price_from_rm"], "perday": per_day, "name": c["name"].lower(), "state": c["state"].lower()}
+        csort = {"price": c["price_from_rm"], "perday": per_day if per_day is not None else 999999, "name": c["name"].lower(), "state": c["state"].lower()}
         centre_cards.append(pcard(x, x("Confinement centre", "Pusat berpantang"), "🏨", c["name"], f'{c["area"]}, {c["state"]}',
-                                  x("days not stated", "tempoh tidak dinyatakan") if c.get("days_unstated") else f'{days} {x("days", "hari")}',
-                                  f'{x("From", "Dari")} {_rm(c["price_from_rm"])}<small>{_rm(per_day)}{x("/day", "/hari")}</small>', body_, state=c["state"], sort=csort))
+                                  stay, price, body_, state=c["state"], sort=csort))
     c_ask = CD.get("centres_ask", [])
     c_states = sorted({c["state"] for c in CD["centres"]} | {a["state"] for a in c_ask})
     c_ask_html = ""
