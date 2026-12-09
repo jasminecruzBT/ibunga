@@ -1916,3 +1916,6 @@ tr.np-row .online { font-size: .82rem; padding-top: 4px; }
 .ivf-t li + li { margin-top: 0.45em; }
 .ivf-succ { width: 100%; max-width: 420px; border-collapse: collapse; margin: 6px 0 8px; }
 .ivf-succ th, .ivf-succ td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+/* late talking (speech.html, 9 Dec 2026) */
+.t-speech .mi-ico, .t-speech .tool-ico, .t-speech .ph-ico { background: #ece6fb; }
+table.sp-age th[scope="row"] { vertical-align: top; text-align: left; text-transform: none; letter-spacing: 0; font-size: inherit; color: var(--ink); min-width: 6.5em; }

@@ -94,6 +94,8 @@ NAV = [
     # first foods at 6 months, common illnesses, the daily log, childcare when leave ends, then safety
     ("baby-health.html", "Baby health: when to see the klinik", "Kesihatan bayi: bila ke klinik", "🩺", "t-bhealth"),
     ("growth.html", "Baby's growth", "Tumbesaran bayi", "📈", "t-growth"),
+    # added 9 Dec 2026 (owner: "Do the speech-delay page") - next to growth, where the milestones are
+    ("speech.html", "Late talking", "Lambat bercakap", "🗣️", "t-speech"),
     ("solids.html", "Baby's first foods", "Pengenalan makanan pejal", "🥣", "t-solids"),
     ("illnesses.html", "Common childhood illnesses", "Penyakit biasa kanak-kanak", "🤒", "t-ill"),
     ("baby-log.html", "Baby's daily log", "Rekod harian bayi", "📝", "t-log"),
@@ -131,6 +133,7 @@ GUIDE_DESC = {
     "feelings.html": ("Private postnatal depression check", "Semakan kemurungan selepas bersalin"),
     "aqiqah.html": ("7th, 14th & 21st day dates", "Tarikh hari ke-7, 14 & 21"),
     "growth.html": ("WHO chart, milestones & sleep", "Carta WHO, perkembangan & tidur"),
+    "speech.html": ("When to worry & where to get help", "Bila perlu risau & tempat dapatkan bantuan"),
     "solids.html": ("Starting food at 6 months", "Mula makanan pada 6 bulan"),
     "baby-log.html": ("Tap to log feeds, nappies & sleep", "Rekod susuan, lampin & tidur"),
     "pregnancy-body.html": ("Is it normal? Symptoms, weight, HB", "Normalkah? Simptom, berat, HB"),
@@ -164,7 +167,7 @@ NEXT_PAGE = {
     "pantang.html": "birth.html", "birth.html": "labour.html", "labour.html": "newborn-care.html",
     "newborn-care.html": "breastmilk.html", "breastmilk.html": "vaccines.html", "vaccines.html": "recovery.html",
     "recovery.html": "feelings.html", "feelings.html": "aqiqah.html", "aqiqah.html": "after-birth.html", "after-birth.html": "leave.html",
-    "leave.html": "aid.html", "aid.html": "baby-health.html", "baby-health.html": "growth.html", "growth.html": "prices.html",
+    "leave.html": "aid.html", "aid.html": "baby-health.html", "baby-health.html": "growth.html", "growth.html": "speech.html", "speech.html": "prices.html",
     "prices.html": "solids.html", "solids.html": "illnesses.html", "illnesses.html": "baby-log.html", "baby-log.html": "nursery.html",
     "nursery.html": "safety.html", "safety.html": "klinik.html", "klinik.html": "antenatal.html",
 }
@@ -720,6 +723,9 @@ BOT_KW = {
     "jaundice": ["kuning", "jaundice", "jaundis", "=g6pd", "bilirubin", "phototherapy", "fototerapi", "jemur", "ubat gegat", "mothball", "susu kambing", "goat", "chuen lin", "huang lian", "madu", "honey", "air daun", "mandi herba", "petua"],
     "growth": ["berat bayi", "baby weight", "tinggi bayi", "panjang bayi", "growth", "tumbesaran", "percentile", "persentil", "milestone",
                "perkembangan", "merangkak", "crawl", "first steps", "mula berjalan", "mula bercakap", "first words", "tidur bayi", "baby sleep", "how much sleep"],
+    "speech": ["lambat bercakap", "lewat bercakap", "lambat cakap", "belum bercakap", "tak bercakap", "tidak bercakap",
+               "belum pandai bercakap", "speech delay", "late talk", "not talking", "not speaking", "speech therap",
+               "terapi pertuturan", "tongue tie", "tongue-tie", "lidah terikat", "pertuturan"],
     "solids": ["makanan pejal", "solid food", "solids", "first food", "makanan pertama", "=mpasi", "bubur bayi", "baby porridge", "puree",
                "madu", "honey"],
     "feedgear": ["avent", "philips avent", "pigeon", "tommee", "medela", "spectra", "botol susu", "baby bottle", "feeding bottle",
@@ -838,6 +844,9 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "growth": ("growth.html", "Check your baby's weight and length on the WHO chart (0-2 years), see milestones by month and how much sleep babies need.",
                "Semak berat dan panjang bayi pada carta WHO (0-2 tahun), perkembangan mengikut bulan dan berapa banyak tidur yang bayi perlukan.",
                "Open baby's growth", "Buka tumbesaran bayi"),
+    "speech": ("speech.html", "Most children say their first words around 12 months and use about 50 words by 2 years. Not trying to communicate by 12 months, fewer than about 50 words or no words put together by 2 years, or losing words at any age: see your klinik kesihatan. They can refer your child for speech therapy - ask about a hearing test too.",
+               "Kebanyakan kanak-kanak menyebut perkataan pertama sekitar 12 bulan dan menggunakan kira-kira 50 perkataan pada umur 2 tahun. Tidak cuba berkomunikasi pada 12 bulan, kurang daripada kira-kira 50 perkataan atau belum menggabungkan perkataan pada 2 tahun, atau hilang perkataan pada bila-bila umur: pergi ke klinik kesihatan. Klinik boleh merujuk anak untuk terapi pertuturan - tanya juga tentang ujian pendengaran.",
+               "Late talking guide", "Panduan lambat bercakap"),
     "solids": ("solids.html", "KKM: start other food at 6 months and keep breastfeeding to 2 years. No salt, sugar, juice or honey before 1 year.",
                "KKM: mula beri makanan lain pada 6 bulan dan teruskan menyusu hingga 2 tahun. Tiada garam, gula, jus atau madu sebelum 1 tahun.",
                "Baby's first foods", "Pengenalan makanan pejal"),
@@ -4405,7 +4414,7 @@ def growth_myths(x):
 <p>{x("Everyone compares babies. Here's what doctors say about the common beliefs on growing and learning, and why. Tap a source to read it yourself.", "Semua orang suka membandingkan bayi. Ini kata doktor tentang kepercayaan yang biasa didengar tentang tumbesaran dan pembelajaran, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("If something worries you, ask your klinik early.", "Jika ada yang membimbangkan, tanya klinik lebih awal.")}</strong></p>
-<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🚶 {x("Baby walkers, teething & more", "Baby walker, tumbuh gigi & lain-lain")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("Solid food beliefs", "Kepercayaan tentang makanan pejal")} →</a></p></section>"""
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🚶 {x("Baby walkers, teething & more", "Baby walker, tumbuh gigi & lain-lain")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("Solid food beliefs", "Kepercayaan tentang makanan pejal")} →</a> <a class="btn ghost" href="speech.html#myths">🗣️ {x("Late talking beliefs", "Kepercayaan tentang lambat bercakap")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):
@@ -4829,6 +4838,7 @@ def p_growth(lang):
 {tabpanel("gr", "milestones", f'''{ico_list([
     ("👶", x("Things most children (3 in 4) can do by each age", "Perkara yang kebanyakan kanak-kanak (3 daripada 4) boleh buat pada setiap umur")),
     ("🩺", "<strong>" + x("Can't yet, lost skills they had, or you're worried? Don't wait - talk to your klinik or doctor", "Belum boleh, hilang kemahiran yang pernah ada, atau anda risau? Jangan tunggu - berbincang dengan klinik atau doktor") + "</strong>"),
+    ("🗣️", f'<a href="speech.html">{x("Worried about talking? See the late talking guide", "Risau anak lambat bercakap? Lihat panduan lambat bercakap")} →</a>'),
 ])}
 <div class="acc-list">{ms}</div>
 {src_line(x, [("CDC Learn the Signs. Act Early.", "https://www.cdc.gov/act-early/milestones/index.html")])}''')}
@@ -4844,6 +4854,173 @@ def p_growth(lang):
                x("Check your baby's weight and length on the WHO growth chart (0-2 years), see milestones by month, and how much sleep babies need.",
                  "Semak berat dan panjang bayi pada carta tumbesaran WHO (0-2 tahun), perkembangan mengikut bulan, dan berapa banyak tidur yang bayi perlukan."),
                body, {"who": {"w": W["weight"], "l": W["length"]}})
+
+
+def speech_myths(x):
+    """Late talking > 'Myths & facts' tab (9 Dec 2026). Sources + quotes in content/topics4.py above MYGOV_CHILD.
+    Not in HOME_MYTH_PAGES: the two-languages and cartoons beliefs are already on the growth card, so the home
+    'Myth or fact?' card would show them twice."""
+    S = {
+        "hd": (x("healthdirect (Australian Government): speech development", "healthdirect (Kerajaan Australia): perkembangan pertuturan"), t4.HEALTHDIRECT_SPEECH),
+        "talk": (x("NHS: help your baby learn to talk", "NHS: bantu bayi belajar bercakap"), t4.NHS_TALK),
+        "who": (x("WHO: activity, screens and sleep for under-5s", "WHO: aktiviti, skrin dan tidur kanak-kanak bawah 5 tahun"), t4.WHO_UNDER5),
+        "kkm": (x("MyGOV: child health (KKM)", "MyGOV: kesihatan bayi dan kanak-kanak (KKM)"), t4.MYGOV_CHILD),
+    }
+    rows = [
+        ("⏳", "no", x("'Just wait - they'll talk when they're ready'", "'Tunggu sajalah - nanti pandailah dia bercakap'"),
+         x("Every child learns to talk at their own pace, but some signs mean your child should be checked: not trying to communicate by 12 months, or fewer than about 50 words by 2 years. KKM says to bring your child to the klinik if their development is late.",
+           "Setiap anak belajar bercakap mengikut kadar sendiri, tetapi ada tanda yang bermaksud anak perlu diperiksa: tidak cuba berkomunikasi pada umur 12 bulan, atau kurang daripada kira-kira 50 perkataan pada umur 2 tahun. KKM menasihatkan ibu bapa membawa anak ke klinik jika perkembangannya lewat."),
+         ["hd", "kkm"]),
+        ("🗣️", "no", x("'Two languages at home make children talk late'", "'Dua bahasa di rumah buat anak lambat bercakap'"),
+         x("Hearing more than one language at home does not cause speech or language delay. Talk to your child in the language you're most comfortable with - children adapt very well, even when each parent uses a different language.",
+           "Mendengar lebih daripada satu bahasa di rumah tidak menyebabkan kelewatan pertuturan atau bahasa. Bercakaplah dengan anak dalam bahasa yang paling selesa bagi anda - kanak-kanak boleh menyesuaikan diri dengan sangat baik, walaupun ibu dan ayah menggunakan bahasa yang berbeza."),
+         ["hd", "talk"]),
+        ("📺", "no", x("'Cartoons and videos help children learn to talk'", "'Kartun dan video bantu anak cepat bercakap'"),
+         x("WHO says screen time isn't recommended for babies under 1 or for 1-year-olds, and no more than 1 hour a day at age 2 - less is better. A TV on in the background makes it harder for your child to listen to you. Talking, playing and reading together help much more.",
+           "WHO menyatakan masa skrin tidak disyorkan untuk bayi bawah 1 tahun atau kanak-kanak berumur 1 tahun, dan tidak lebih daripada 1 jam sehari pada umur 2 tahun - lebih kurang lebih baik. TV yang terpasang di latar belakang menyukarkan anak mendengar suara anda. Bercakap, bermain dan membaca bersama jauh lebih membantu."),
+         ["who", "talk"]),
+        ("👅", "info", x("'Tongue-tie is why my child talks late'", "'Anak lambat bercakap sebab lidah terikat (tongue-tie)'"),
+         x("Tongue-tie may affect some children's speech, but there isn't enough clear evidence that it causes speech problems, and research is still going on. If you're worried, ask the doctor about a speech therapist and a hearing check.",
+           "Lidah terikat mungkin menjejaskan pertuturan sesetengah kanak-kanak, tetapi belum ada bukti yang cukup jelas bahawa ia menyebabkan masalah pertuturan, dan kajian masih dijalankan. Jika anda risau, tanya doktor tentang rujukan kepada ahli terapi pertuturan dan ujian pendengaran."),
+         ["hd"]),
+        ("❓", "no", x("'Keep asking \"what's this?\" so they practise'", "'Selalu tanya \"ini apa?\" supaya dia berlatih'"),
+         x("Testing your child puts them under pressure, and children learn better without it. Instead, name things as you go - 'Look, a cat' - and if they say a word wrong, just say it back the right way without telling them off.",
+           "Menguji anak memberi tekanan kepadanya, dan kanak-kanak belajar lebih baik tanpa tekanan. Sebaliknya, sebut nama benda semasa anda bercakap - 'Tengok, kucing' - dan jika dia tersalah sebut, ulang perkataan itu dengan betul tanpa memarahinya."),
+         ["hd", "talk"]),
+        ("✅", "yes", x("What does help", "Yang benar-benar membantu"),
+         x("Lots of talking, singing, playing and looking at books together, every day. If something worries you, bring your child and the health record book to your klinik kesihatan - the klinik checks development and can refer your child for speech therapy. Ask about a hearing test too.",
+           "Banyak bercakap, menyanyi, bermain dan melihat buku bersama, setiap hari. Jika ada yang membimbangkan, bawa anak dan buku rekod kesihatannya ke klinik kesihatan - klinik memeriksa perkembangan anak dan boleh merujuknya untuk terapi pertuturan. Tanya juga tentang ujian pendengaran."),
+         ["kkm", "hd", "talk"]),
+    ]
+    return f"""<section class="card"><h2>🧐 {x("Talking beliefs: what doctors say", "Kepercayaan tentang bercakap: apa kata doktor")}</h2>
+<p>{x("Everyone has advice about late talkers. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat tentang anak yang lambat bercakap. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<ul class="petua">{petua_items(x, S, rows)}</ul>
+<p class="petua-go"><strong>{x("If something worries you, ask your klinik early.", "Jika ada yang membimbangkan, tanya klinik lebih awal.")}</strong></p>
+<p class="tool-links"><a class="btn ghost" href="growth.html#myths">📈 {x("Growth beliefs", "Kepercayaan tentang tumbesaran")} →</a></p></section>"""
+
+
+def p_speech(lang):
+    """Late talking / speech delay (9 Dec 2026, owner: 'Do the speech-delay page'). Plain guide, no tool, nothing saved.
+    Sources and quotes in content/topics4.py above MYGOV_CHILD (KKM via MyGOV, the child health record book, healthdirect,
+    NHS, WHO, CDC). No prices: no provider price was read."""
+    x = tr(lang)
+    # (age EN, age MS, EN, MS) - healthdirect, except the 18-month row (CDC, worded as on the growth page)
+    ages = [
+        ("1-4 months", "1-4 bulan", "Cries and makes cooing sounds", "Menangis dan mengagah"),
+        ("4-8 months", "4-8 bulan", "Babbles and copies sounds", "Berceloteh dan meniru bunyi"),
+        ("Around 12 months", "Sekitar 12 bulan", "Often says first words, like 'mama' or 'dada'",
+         "Selalunya menyebut perkataan pertama, seperti 'mama' atau 'papa'"),
+        ("18 months", "18 bulan", "Tries to say three or more words besides 'mama' or 'dada', and points to show you something interesting",
+         "Cuba menyebut tiga perkataan atau lebih selain 'mama' atau 'papa', dan menunjuk untuk menunjukkan sesuatu yang menarik"),
+        ("18 months to 2 years", "18 bulan hingga 2 tahun", "Uses about 50 words and starts putting 2 words together",
+         "Menggunakan kira-kira 50 perkataan dan mula menggabungkan 2 perkataan"),
+        ("2-3 years", "2-3 tahun", "Short sentences of 2 or 3 words, names everyday things, starts saying 'I', 'me', 'he' and 'she'",
+         "Ayat pendek 2 atau 3 perkataan, menamakan benda biasa, dan mula menggunakan kata ganti seperti 'saya' dan 'dia'"),
+        ("3-5 years", "3-5 tahun", "Conversations get longer and more complex", "Perbualan semakin panjang dan rumit"),
+        ("By 5 years", "Menjelang 5 tahun", "Usually speaks in full sentences and asks lots of 'why?', 'what?' and 'who?' questions",
+         "Biasanya bercakap dalam ayat penuh dan banyak bertanya 'kenapa?', 'apa?' dan 'siapa?'"),
+    ]
+    age_rows = "".join(f'<tr><th scope="row">{esc(x(ae, am))}</th><td>{esc(x(e, m))}</td></tr>' for ae, am, e, m in ages)
+    lbl = lambda en, ms: "<strong>" + esc(x(en, ms)) + ":</strong> "
+    flags = ico_list([
+        ("1️⃣", lbl("By 12 months", "Pada umur 12 bulan")
+         + esc(x("not trying to tell you things with sounds, gestures or words - especially when they want something or need help",
+                 "tidak cuba memberitahu anda sesuatu dengan bunyi, isyarat tangan atau perkataan - terutamanya apabila dia mahukan sesuatu atau perlukan bantuan"))),
+        ("2️⃣", lbl("By 2 years", "Pada umur 2 tahun")
+         + esc(x("not saying about 50 words, or not yet putting words together", "belum menyebut kira-kira 50 perkataan, atau belum menggabungkan perkataan"))),
+        ("↩️", lbl("At any age", "Pada bila-bila umur")
+         + esc(x("stops saying words or loses skills they used to have", "berhenti menyebut perkataan atau hilang kemahiran yang pernah ada"))),
+        ("👂", esc(x("You think your child may not hear well, or they keep getting ear infections",
+                     "Anda rasa anak mungkin kurang mendengar, atau dia kerap mendapat jangkitan telinga"))),
+        ("💭", esc(x("Something else about their talking worries you", "Ada perkara lain tentang pertuturannya yang membimbangkan anda"))),
+    ])
+    check = f"""<section class="card"><h2>🗓️ {x("What most children say, by age", "Apa yang kebanyakan kanak-kanak sebut, mengikut umur")}</h2>
+<p class="small">{x("Every child learns to talk at their own pace, but most follow a similar pattern.", "Setiap anak belajar bercakap mengikut kadar sendiri, tetapi kebanyakannya melalui peringkat yang sama.")}</p>
+<div class="table-wrap"><table class="sp-age"><thead><tr><th>{x("Age", "Umur")}</th><th>{x("Most children", "Kebanyakan kanak-kanak")}</th></tr></thead><tbody>{age_rows}</tbody></table></div></section>
+<section class="card" id="sp-when"><h2>🩺 {x("When to see your klinik", "Bila perlu ke klinik")}</h2>
+{flags}
+<p><strong>{x("Bring your child to your klinik kesihatan - KKM advises this whenever a child's development is late. You don't need to wait for the next check-up date.",
+               "Bawa anak ke klinik kesihatan - KKM menasihatkan ibu bapa berbuat demikian apabila perkembangan anak lewat. Tidak perlu menunggu tarikh pemeriksaan seterusnya.")}</strong></p></section>
+{src_line(x, [(x("healthdirect (Australian Government): speech development", "healthdirect (Kerajaan Australia): perkembangan pertuturan"), t4.HEALTHDIRECT_SPEECH),
+              ("CDC Learn the Signs. Act Early.", t4.CDC_MILESTONES), (x("MyGOV: child health (KKM)", "MyGOV: kesihatan bayi dan kanak-kanak (KKM)"), t4.MYGOV_CHILD)])}
+<p class="tool-links"><a class="btn ghost" href="growth.html#milestones">🧩 {x("All milestones", "Semua perkembangan")} →</a> <a class="btn ghost" href="klinik.html#record-book">📘 {x("Record book & check-up schedule", "Buku rekod & jadual pemeriksaan")} →</a></p>"""
+
+    steps = tl_list([
+        ("🩺", esc(x("1. Start at your klinik kesihatan", "1. Mula di klinik kesihatan")),
+         esc(x("Bring your child's health record book. The klinik checks growth and development at every check-up, and screens for early signs of autism (M-CHAT) at 18 months, 2 years and 3 years. Tell the nurse or doctor exactly what worries you.",
+               "Bawa buku rekod kesihatan anak. Klinik memeriksa tumbesaran dan perkembangan pada setiap pemeriksaan, dan membuat saringan tanda awal autisme (M-CHAT) pada umur 18 bulan, 2 tahun dan 3 tahun. Beritahu jururawat atau doktor apa sebenarnya yang membimbangkan anda."))),
+        ("👂", esc(x("2. Ask about a hearing test", "2. Tanya tentang ujian pendengaran")),
+         esc(x("Children need to hear sounds clearly to learn to talk, and hearing loss can delay speech. Repeated ear infections and 'glue ear' (fluid behind the eardrum) are common causes of hearing problems in young children, and they can be treated.",
+               "Kanak-kanak perlu mendengar bunyi dengan jelas untuk belajar bercakap, dan masalah pendengaran boleh melambatkan pertuturan. Jangkitan telinga yang berulang dan 'glue ear' (cecair di belakang gegendang telinga) ialah punca biasa masalah pendengaran dalam kalangan kanak-kanak kecil, dan boleh dirawat."))),
+        ("🗣️", esc(x("3. Referral to speech therapy", "3. Rujukan ke terapi pertuturan")),
+         esc(x("KKM offers speech therapy for communication, language and speech problems. The klinik doctor can refer your child to a family medicine specialist, a paediatrician or a speech therapist, and to KKM's early intervention programme for babies and children at risk.",
+               "KKM menyediakan terapi pertuturan untuk masalah komunikasi, bahasa dan pertuturan. Doktor klinik boleh merujuk anak kepada pakar perubatan keluarga, pakar pediatrik atau ahli terapi pertuturan, dan kepada Program Intervensi Awal KKM untuk bayi dan kanak-kanak berisiko."))),
+        ("🤝", esc(x("4. Community rehabilitation (PDK)", "4. Pemulihan Dalam Komuniti (PDK)")),
+         esc(x("JKM's PDK programme runs in local communities for children and teenagers with disabilities, and language development is one of its activities. Apply through the voluntary welfare organisation (PSK) that runs the PDK centre near your home.",
+               "Program PDK oleh JKM dijalankan dalam komuniti setempat untuk kanak-kanak dan remaja OKU, dan perkembangan bahasa ialah salah satu aktivitinya. Mohon melalui pertubuhan kebajikan sukarela (PSK) yang mengendalikan pusat PDK berhampiran rumah anda."))),
+    ])
+    help_tab = f"""<section class="card"><h2>👣 {x("Getting help in Malaysia, step by step", "Mendapatkan bantuan di Malaysia, langkah demi langkah")}</h2>
+{steps}</section>
+<section class="card"><h2>📝 {x("Before the klinik visit", "Sebelum ke klinik")}</h2>
+{ico_list([
+    ("✍️", esc(x("Write down the words your child says, and how they let you know what they want - pointing, pulling your hand, sounds or words",
+                 "Catat perkataan yang anak sebut, dan cara dia memberitahu apa yang dia mahu - menunjuk, menarik tangan anda, bunyi atau perkataan"))),
+    ("📅", esc(x("Note when you first noticed, and any words they used to say but have stopped", "Catat bila anda mula perasan, dan perkataan yang pernah dia sebut tetapi sudah berhenti"))),
+    ("📘", esc(x("Bring the health record book", "Bawa buku rekod kesihatan"))),
+])}</section>
+<section class="card"><h2>💳 {x("If you go private", "Jika anda pilih swasta")}</h2>
+{ico_list([
+    ("💬", esc(x("Private speech therapy centres charge fees. Ask the price per session and how many sessions they expect before you start.",
+                 "Pusat terapi pertuturan swasta mengenakan bayaran. Tanya harga setiap sesi dan berapa sesi yang dijangka sebelum bermula."))),
+    ("🏠", esc(x("Ask what to practise at home between sessions", "Tanya apa yang perlu dilatih di rumah antara sesi"))),
+])}</section>
+<p class="hint">⏳ {x("Waiting for an appointment? Keep talking, reading and playing together every day.", "Menunggu temu janji? Teruskan bercakap, membaca dan bermain bersama setiap hari.")} <a href="#home">{x("Ideas for home", "Idea untuk di rumah")} →</a></p>
+{src_line(x, [(x("MyGOV: child health record book", "MyGOV: buku rekod kesihatan bayi dan kanak-kanak"), t4.RECORD_BOOK),
+              (x("MyGOV: child health (KKM)", "MyGOV: kesihatan bayi dan kanak-kanak (KKM)"), t4.MYGOV_CHILD),
+              (x("MyGOV: KKM rehabilitation services", "MyGOV: perkhidmatan rehabilitasi KKM"), t4.MYGOV_OKU),
+              (x("MyGOV: PDK", "MyGOV: PDK"), x(t4.MYGOV_PDK_EN, t4.MYGOV_PDK_MS)),
+              (x("healthdirect: hearing and speech", "healthdirect: pendengaran dan pertuturan"), t4.HEALTHDIRECT_SPEECH)])}"""
+
+    home = f"""<section class="card"><h2>🏠 {x("Everyday ways to help your child talk", "Cara harian membantu anak bercakap")}</h2>
+{ico_list([
+    ("💬", esc(x("Talk about what you're doing as you feed, bathe, cook or tidy up", "Ceritakan apa yang anda sedang buat semasa menyusu, memandikan, memasak atau mengemas"))),
+    ("👉", esc(x("Name and point to things you both see: 'Look, a cat.' Later add more: 'Look, a black cat.'", "Sebut dan tunjuk benda yang anda berdua nampak: 'Tengok, kucing.' Kemudian tambah: 'Tengok, kucing hitam.'"))),
+    ("📖", esc(x("Look at picture books together - you don't need to read the words, just talk about the pictures", "Lihat buku bergambar bersama - tak perlu baca perkataannya, cukup bercerita tentang gambarnya"))),
+    ("🎵", esc(x("Sing songs with actions, and play peek-a-boo", "Nyanyikan lagu kanak-kanak yang ada gerakan tangan, dan main ci-luk-ba"))),
+    ("➕", esc(x("Build on what they say: if they say 'sock off', reply 'Yes, we're taking your sock off'", "Tambah pada apa yang dia sebut: jika dia kata 'stokin buka', jawab 'Ya, kita buka stokin'"))),
+    ("✅", esc(x("If they say a word wrong, say it back the right way - 'Yes, it's a cat' - without criticising or telling them off", "Jika dia tersalah sebut, ulang dengan betul - 'Ya, itu kucing' - tanpa mengkritik atau memarahinya"))),
+    ("⏳", esc(x("Let your child lead, and give them plenty of time to answer", "Biar anak memulakan perbualan, dan beri dia masa yang cukup untuk menjawab"))),
+    ("🙅", esc(x("Don't quiz them with 'what's this?' - children learn better without pressure", "Jangan uji dia dengan 'ini apa?' - kanak-kanak belajar lebih baik tanpa tekanan"))),
+    ("📺", esc(x("Switch off the TV and radio in the background. WHO: no screen time for babies under 1 or for 1-year-olds, and no more than 1 hour a day at age 2",
+                 "Tutup TV dan radio yang terpasang di latar belakang. WHO: tiada masa skrin untuk bayi bawah 1 tahun atau kanak-kanak berumur 1 tahun, dan tidak lebih daripada 1 jam sehari pada umur 2 tahun"))),
+    ("🍭", esc(x("Give the dummy (puting) only at sleep time, and aim to stop by 12 months", "Beri puting hanya pada waktu tidur, dan cuba hentikan menjelang umur 12 bulan"))),
+    ("🗣️", esc(x("Talk in the language you're most comfortable with - more than one language at home is fine", "Bercakap dalam bahasa yang paling selesa bagi anda - lebih daripada satu bahasa di rumah tidak mengapa"))),
+])}</section>
+{src_line(x, [(x("NHS: help your baby learn to talk", "NHS: bantu bayi belajar bercakap"), t4.NHS_TALK),
+              (x("healthdirect (Australian Government)", "healthdirect (Kerajaan Australia)"), t4.HEALTHDIRECT_SPEECH),
+              (x("WHO: screens for under-5s", "WHO: skrin untuk kanak-kanak bawah 5 tahun"), t4.WHO_UNDER5)])}"""
+
+    tabs = tabbar(x, "sp", [
+        ("check", "📋", "Is it late?", "Lambatkah?", x("By age", "Ikut umur"), "", "", False),
+        ("help", "🩺", "Get help", "Dapatkan bantuan", x("Klinik & therapy", "Klinik & terapi"), "", "", False),
+        ("home", "🏠", "Help at home", "Bantu di rumah", x("Everyday tips", "Tip harian"), "", "", False),
+        ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
+    ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
+    body = f"""
+{page_head(x, "🗣️", "t-speech", x("Mum & kids", "Ibu & anak"), x("Late talking", "Anak lambat bercakap"),
+           x("What most children say at each age, when to see your klinik, and how to help at home.",
+             "Apa yang kebanyakan kanak-kanak boleh sebut pada setiap umur, bila perlu ke klinik, dan cara membantu di rumah."))}
+{tabs}
+{tabpanel("sp", "check", check)}
+{tabpanel("sp", "help", help_tab)}
+{tabpanel("sp", "home", home)}
+{tabpanel("sp", "myths", speech_myths(x))}
+{ad("in_content", x)}
+"""
+    write_page(lang, "speech.html", x("Late talking & speech delay in children: when to worry & where to get help", "Anak lambat bercakap: bila perlu risau & di mana dapatkan bantuan"),
+               x("What most children say from birth to 5 years, the signs that mean a klinik check, hearing tests, speech therapy and PDK in Malaysia, and everyday ways to help your child talk.",
+                 "Apa yang kebanyakan kanak-kanak boleh sebut dari lahir hingga 5 tahun, tanda yang perlu diperiksa di klinik, ujian pendengaran, terapi pertuturan dan PDK di Malaysia, serta cara harian membantu anak bercakap."),
+               body)
 
 
 def p_solids(lang):
@@ -6309,6 +6486,7 @@ def main():
         p_aqiqah(lang)
         p_jaundice_redirect(lang)
         p_growth(lang)
+        p_speech(lang)
         p_solids(lang)
         p_babylog(lang)
         p_body(lang)

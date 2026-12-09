@@ -541,3 +541,41 @@ CHECKUPS = [
         ("Growth and development check", "Pemeriksaan tumbesaran dan perkembangan"),
         ("Food advice", "Nasihat pemakanan")]),
 ]
+
+# ---- Late talking page (speech.html, 9 Dec 2026, owner: "Do the speech-delay page"). All read 9 Dec 2026.
+# The KKM MyHEALTH portal (myhealth.gov.my / myhealth.moh.gov.my) did not load that day, and its web-archive copies
+# had no article text, so KKM's advice is taken from the MyGOV pages below (MyGOV cites "Portal MyHealth").
+# - MyGOV 'Kesihatan Bayi dan Kanak-kanak' (KKM): "Bawa anak anda klinik berhampiran sekiranya berlaku kelewatan
+#   perkembangan." KKM services: saringan perkembangan di Klinik Kesihatan; Program Intervensi Awal untuk bayi dan
+#   kanak-kanak berisiko; rujukan kepada pakar perubatan keluarga, pakar pediatrik, terapi carakerja, fisioterapi, terapi
+#   pertuturan; kaunseling dan bimbingan kepada ibu bapa. Preschool health checks include pendengaran (hearing).
+MYGOV_CHILD = "https://www.malaysia.gov.my/my/categories/kesihatan/kesihatan-bayi-dan-kanak-kanak"
+# - MyGOV 'Kesihatan OKU' (KKM rehabilitation services): "Terapi pertuturan - Untuk masalah komunikasi, bahasa dan
+#   pertuturan"; services at Klinik Kesihatan with physio and occupational therapy units, district and specialist hospitals
+#   (e.g. Hospital Rehabilitasi Cheras), and rehabilitation specialist clinics in the KKM hospital network. The page does
+#   not say speech therapy itself is at klinik kesihatan, so the guide only says the klinik refers.
+MYGOV_OKU = "https://www.malaysia.gov.my/my/categories/kesihatan/kesihatan-oku"
+# - MyGOV 'Community-Based Rehabilitation Programme (PDK)': JKM with local communities, for all categories of OKU,
+#   particularly children and adolescents; activities include language development; parents apply through the voluntary
+#   welfare organisation (PSK) running the PDK centre near their home. No fee stated - the guide says nothing about cost.
+MYGOV_PDK_EN = "https://www.malaysia.gov.my/en/categories/aid-welfare-and-assistance/welfare-institution/community-based-rehabilitation-programme-pdk"
+MYGOV_PDK_MS = "https://www.malaysia.gov.my/my/categories/bantuan-kebajikan--kemudahan/institusi-kebajikan/program-pemulihan-dalam-komuniti-pdk"
+# - healthdirect (Australian Government), 'Speech development in children' (last reviewed March 2026): 1-4 months cry and
+#   coo; 4-8 months babble and copy sounds; around 12 months often first words like 'mama' or 'dada'; 18 months to 2 years
+#   about 50 words and start linking 2 words; 2-3 years short sentences of 2 or 3 words, name common objects, start using
+#   'I', 'me', 'he', 'she'; 3-5 years longer, more complex conversations; by 5 years full sentences, lots of why/what/who
+#   questions. More than one language at home does not cause speech or language delays. Hearing loss can delay speech;
+#   repeated middle ear infections and glue ear are common, treatable causes. See a doctor if: by 12 months not trying to
+#   communicate (sounds, gestures or words), especially when they want something or need help; by 2 years not saying about
+#   50 words or not putting words into short sentences. Not enough clear evidence that tongue-tie causes speech problems.
+#   Worried: ask for a speech therapist referral and a hearing check. Avoid testing ('what's this?') - children learn better
+#   without pressure; don't criticise a wrong word, repeat it correctly ('Yes, it's a cat'); let the child lead, give time
+#   to answer; limit screen time.
+HEALTHDIRECT_SPEECH = "https://www.healthdirect.gov.au/speech-development-in-children"
+# - NHS 'Help your baby learn to talk' (NHS_TALK above, reviewed 26 Apr 2023) also: chat about what you're doing as you feed,
+#   change and bathe; name and point ('Look, a cat', then 'Look, a black cat'); books - talk about the pictures; action songs,
+#   peek-a-boo; build sentences ('sock off' -> 'yes, we're taking your sock off'); switch off TV and radio - background
+#   noise makes it harder to listen.
+# - CDC 'Learn the Signs. Act Early.' milestones (the growth page source): 18 months - tries to say three or more words
+#   besides 'mama' or 'dada', points to show something interesting. Lost skills -> talk to the doctor (growth page wording).
+CDC_MILESTONES = "https://www.cdc.gov/act-early/milestones/index.html"
