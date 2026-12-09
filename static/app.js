@@ -548,7 +548,7 @@
         var key = it[0], a = it[1], b = it[2]; if (key === "kicks" || done[key]) return false;
         var start = addDays(lmp, a * 7), end = addDays(lmp, b * 7 + (b > a ? -1 : 0)); if (t > end) return false;
         var when = key === "booking" ? fill(S.anteBefore, { d: fmt(addDays(lmp, 12 * 7)) }) : (a === b ? fmt(start) : fmt(start) + " – " + fmt(end));
-        var lbl = key === "post" ? S.antePost : a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
+        var lbl = a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
         ups.push({ ico: it[3], t: it[4], s: lbl + " · " + when, href: "antenatal.html", now: t >= start });
         return true;
       });
@@ -1938,7 +1938,7 @@
         else when = fmt(start) + " – " + fmt(end);
         if (!done && k !== "kicks") cal.push(k === "booking" ? { t: fill(S.calAnte, { x: it[4] }), s: addDays(lmp, 10 * 7), e: addDays(lmp, 12 * 7 - 1), d: when }
                                                             : { t: fill(S.calAnte, { x: it[4] }), s: start, e: end > start ? end : null, d: when });
-        var label = k === "post" ? S.antePost : a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
+        var label = a === 0 ? fill(S.anteBeforeWk, { b: b }) : a === b ? fill(S.anteWeek, { a: a }) : fill(S.anteWeeks, { a: a, b: b });
         if (!done) {
           if (t >= start && t <= end && k !== "kicks") cls = "now";
           else if (t > end) cls = "late";
@@ -1949,7 +1949,7 @@
         else if (k !== "kicks") {
           if (/\bnow\b/.test(cls)) status = fill(S.anteNowRow, { d: fmt(end) });
           else if (/\bnext\b/.test(cls)) status = fill(S.anteNextRow, { w: soon(diffDays(t, start)) });
-          else if (/\blate\b/.test(cls) && k !== "post" && k !== "due") status = S.anteLate;
+          else if (/\blate\b/.test(cls) && k !== "due") status = S.anteLate;
         }
         html += '<li class="' + cls + '"><label class="vax-check"><input type="checkbox" data-k="' + esc(k) + '"' + (done ? " checked" : "") + ' aria-label="' + esc(it[4]) + '"></label>' +
           '<div class="vax-main"><span class="vax-age">' + esc(label) + "</span><strong>" + esc(it[3] + " " + it[4]) + "</strong>" +

@@ -63,7 +63,7 @@ TAX_RELIEFS = [
 # Early pregnancy signs (NHS)
 EARLY_SIGNS = [
     ("📅", "A missed period", "Haid lewat atau tidak datang"),
-    ("🩸", "Very light bleeding or spotting around the time your period is due (implantation bleeding)", "Pendarahan atau tompok darah yang sangat sedikit sekitar waktu haid sepatutnya datang (pendarahan implantasi)"),
+    ("🩸", "Some people have light spotting. If you could be pregnant and notice bleeding, get medical advice as described above.", "Sesetengah orang mengalami tompok darah ringan. Jika anda mungkin hamil dan mengalami pendarahan, dapatkan nasihat doktor seperti yang diterangkan di atas."),
     ("🤢", "Feeling or being sick - at any time of the day or night", "Loya atau muntah - pada bila-bila masa, siang atau malam"),
     ("😴", "Feeling extremely tired after your usual activities", "Terlalu letih selepas aktiviti harian biasa"),
     ("🤱", "Sore, larger or tender breasts", "Payudara sakit, membesar atau sensitif"),

@@ -1,10 +1,9 @@
 """Content for the topic pages added 26 Nov 2026 (English + Bahasa Melayu).
 
 Sources (checked 26 Nov 2026):
-- Antenatal visits: KKM Perinatal Care Manual 4th ed. (2020, released 2023) - routine visits <12, 16-20, 24-26,
-  28-30 weeks, foetal checks from 28 weeks, delivery plan ~36 weeks; MyHEALTH antenatal care - monthly to 28 weeks,
-  every 2 weeks 28-35, weekly from 36. GDM: KKM CPG Management of Diabetes in Pregnancy (75 g OGTT; women 25+
-  screened at 24-28 weeks). Tdap: KKM guideline Jan 2025 + press statement - free at KKM clinics from 26 May 2025,
+- Antenatal visits: KKM Perinatal Care Manual 4th ed. (released May 2023), table 2.1. GDM: KKM CPG
+  Management of Diabetes in Pregnancy (75 g OGTT; timing depends on age and risk factors).
+  Tdap: KKM vaccination guideline and circular - free at KKM clinics from 26 May 2025,
   one dose at 28-32 weeks in every pregnancy. HIV/syphilis screening: KKM PMTCT guideline 2021.
 - Food: MyHEALTH "Pemakanan Semasa Hamil", "Mengidam Semasa Hamil"; KKM nutrition sheet (caffeine); KKM teen
   pregnancy booklet (raw food, mercury, alcohol, herbs).
@@ -28,29 +27,25 @@ Sources (checked 26 Nov 2026):
 ANTENATAL = [
     ("booking", 0, 12, "📒", "Register at your klinik kesihatan (booking visit) and get your pink book",
      "Daftar di klinik kesihatan (lawatan pendaftaran) dan dapatkan buku pink",
-     "Go as soon as you know you're pregnant - before 12 weeks. You'll have blood tests (including HIV and syphilis screening) and a urine test.",
-     "Pergi sebaik sahaja tahu hamil - sebelum 12 minggu. Anda akan menjalani ujian darah (termasuk saringan HIV dan sifilis) dan ujian air kencing.", ""),
+     "Call as soon as you know you're pregnant. Aim for a first visit before 12 weeks. The clinic includes blood and urine tests in the first assessment.",
+     "Hubungi klinik sebaik sahaja tahu anda hamil. Sebaik-baiknya, hadir sebelum 12 minggu. Pemeriksaan pertama termasuk ujian darah dan air kencing.", "buku-pink.html"),
     ("v16", 16, 20, "🩺", "Check-up", "Pemeriksaan",
-     "Until 28 weeks, check-ups are usually once a month.", "Sehingga 28 minggu, pemeriksaan biasanya sebulan sekali.", ""),
-    ("ogtt", 24, 28, "🧪", "Glucose test (OGTT) for diabetes in pregnancy", "Ujian glukosa (OGTT) untuk diabetes semasa hamil",
-     "KKM tests mums aged 25 and above, and those with risk factors (some get it earlier, at booking). You fast overnight, then drink a sugar drink and give blood twice.",
-     "KKM menguji ibu berumur 25 tahun ke atas dan yang ada faktor risiko (ada yang lebih awal, semasa pendaftaran). Anda berpuasa semalaman, minum air gula, dan diambil darah dua kali.", ""),
+     "", "", ""),
+    ("ogtt", 24, 28, "🧪", "Glucose test (OGTT), if indicated", "Ujian glukosa (OGTT), jika diperlukan",
+     "KKM recommends testing at 24–28 weeks if you are 25 or older with no other risk factors. If you have risk factors, testing starts at booking and is repeated at 24–28 weeks if the first result is normal. Follow your clinic's fasting instructions.",
+     "KKM mengesyorkan ujian pada 24–28 minggu jika anda berumur 25 tahun ke atas tanpa faktor risiko lain. Jika ada faktor risiko, ujian dibuat semasa pendaftaran dan diulang pada 24–28 minggu jika keputusan pertama normal. Ikut arahan klinik tentang puasa.", ""),
     ("v24", 24, 26, "🩺", "Check-up", "Pemeriksaan", "", "", ""),
     ("tdap", 28, 32, "💉", "Tdap vaccine (whooping cough) - free at KKM clinics", "Vaksin Tdap (batuk kokol) - percuma di klinik KKM",
-     "Given in every pregnancy since 26 May 2025, so your baby is protected before their own first vaccine at 2 months.",
-     "Diberi pada setiap kehamilan sejak 26 Mei 2025, supaya bayi dilindungi sebelum vaksin pertamanya pada umur 2 bulan.", "vaccines.html"),
-    ("v28", 28, 30, "🩺", "Check-up - visits now every 2 weeks", "Pemeriksaan - kini setiap 2 minggu",
-     "From 28 weeks the klinik also checks baby's growth and heartbeat at each visit.",
-     "Mulai 28 minggu, klinik juga memeriksa tumbesaran dan degupan jantung bayi setiap lawatan.", ""),
+     "KKM recommends one dose in each pregnancy to help protect your baby from whooping cough before their own pertussis vaccinations.",
+     "KKM mengesyorkan satu dos setiap kehamilan untuk membantu melindungi bayi daripada batuk kokol sebelum bayi menerima vaksin pertusis sendiri.", "vaccines.html"),
+    ("v28", 28, 30, "🩺", "Check-up", "Pemeriksaan", "", "", ""),
     ("kicks", 28, 40, "👣", "Get to know your baby's movements", "Kenali pergerakan bayi anda",
-     "If baby moves less than usual, go to the klinik or hospital the same day.", "Jika bayi kurang bergerak daripada biasa, pergi ke klinik atau hospital pada hari yang sama.", "labour.html"),
-    ("plan", 36, 37, "📋", "Delivery plan - where you'll give birth - visits now every week", "Pelan bersalin - di mana anda akan bersalin - kini setiap minggu",
-     "Pack your hospital bag now.", "Siapkan beg hospital sekarang.", "hospital-bag.html"),
+     "If your baby's movements slow down, stop or change, contact your maternity team immediately.", "Jika pergerakan bayi berkurang, terhenti atau berubah, hubungi pasukan penjagaan kehamilan anda dengan segera.", "labour.html"),
+    ("v32", 32, 34, "🩺", "Check-up", "Pemeriksaan", "", "", ""),
+    ("plan", 35, 36, "📋", "Check-up and birth plan", "Pemeriksaan dan rancangan bersalin",
+     "Ask your clinic when to return and confirm where to go for the birth.", "Tanya klinik bila perlu datang semula dan sahkan tempat bersalin.", "hospital-bag.html"),
     ("due", 40, 40, "🎉", "Due date - if labour hasn't started, your klinik will plan the next step", "Tarikh jangkaan - jika belum bersalin, klinik akan merancang langkah seterusnya",
      "", "", ""),
-    ("post", 46, 46, "🤱", "Your postnatal check (about 6 weeks after birth)", "Pemeriksaan postnatal anda (sekitar 6 minggu selepas bersalin)",
-     "If you had diabetes in pregnancy, you'll be offered another glucose test after delivery.",
-     "Jika anda menghidap diabetes semasa hamil, anda akan ditawarkan ujian glukosa sekali lagi selepas bersalin.", "pantang.html"),
 ]
 
 FOOD_AVOID = [

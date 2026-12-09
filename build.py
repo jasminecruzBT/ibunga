@@ -63,6 +63,7 @@ NAV = [
     # staying healthy, then getting ready for the birth, names, and the money pages
     ("weeks/index.html", "Week by week", "Minggu demi minggu", "📅", "t-weeks"),
     ("antenatal.html", "Antenatal check-ups", "Pemeriksaan antenatal", "🩺", "t-ante"),
+    ("buku-pink.html", "Open your buku pink", "Buka buku pink", "📕", "t-ante"),
     ("pregnancy-body.html", "Body changes & symptoms", "Perubahan badan & simptom", "🤰", "t-body"),
     ("healthy-pregnancy.html", "Healthy pregnancy", "Penjagaan kesihatan semasa hamil", "🥗", "t-healthy"),
     ("birth.html", "Signs of labour & giving birth", "Tanda bersalin & proses bersalin", "👣", "t-birth"),
@@ -123,6 +124,7 @@ GUIDE_DESC = {
     "breastmilk.html": ("Latch, supply, pumping & storage", "Pelekapan, bekalan, memerah & simpanan"),
     "newborn.html": ("What to buy before baby", "Apa perlu dibeli sebelum bayi"),
     "antenatal.html": ("Klinik visits, tests & Tdap - dated", "Lawatan klinik, ujian & Tdap - bertarikh"),
+    "buku-pink.html": ("First visit & documents", "Lawatan pertama & dokumen"),
     "healthy-pregnancy.html": ("Food, fasting & flying", "Makanan, puasa & terbang"),
     "budget.html": ("Add up baby's first year", "Kira kos tahun pertama bayi"),
     "feelings.html": ("Private postnatal depression check", "Semakan kemurungan selepas bersalin"),
@@ -465,7 +467,7 @@ JS_STR["en"].update({
         "anteNextLbl": "Coming up next", "anteNowBig": "Now", "anteSoon": "in {n} days", "anteTmr": "tomorrow", "anteNoneAhead": "Nothing left ahead in this list",
         "anteNowRow": "Now · until {d}", "anteNextRow": "Next · {w}", "anteDone": "Done",
         "anteLate": "This window has passed - tick it if it's done, or tell your klinik at your next visit.", "anteBefore": "before {d}",
-    "antePost": "About 6 weeks after birth", "anteOpen": "Open", "anteMissed": "Missed it? Tell your klinik at your next visit.",
+    "anteOpen": "Open", "anteMissed": "Missed it? Tell your klinik at your next visit.",
     "budDeliv": "Giving birth", "budConf": "Confinement", "budDiaper": "Diapers ({n} a day for a year)", "budMilk": "Formula milk (12 months)",
     "budItems": "Baby items", "budCare": "Childcare ({m} months)", "budVax": "Vaccines at klinik kesihatan", "budFree": "Free",
     "budTotal": "First year, about", "budMonth": "about {rm} a month",
@@ -490,7 +492,7 @@ JS_STR["ms"].update({
         "anteNextLbl": "Seterusnya", "anteNowBig": "Sekarang", "anteSoon": "{n} hari lagi", "anteTmr": "esok", "anteNoneAhead": "Tiada lagi yang akan datang dalam senarai ini",
         "anteNowRow": "Sekarang · sehingga {d}", "anteNextRow": "Seterusnya · {w}", "anteDone": "Sudah dibuat",
         "anteLate": "Tempoh sudah lepas - tandakan jika sudah dibuat, atau beritahu klinik pada lawatan seterusnya.", "anteBefore": "sebelum {d}",
-    "antePost": "Lebih kurang 6 minggu selepas bersalin", "anteOpen": "Buka", "anteMissed": "Terlepas? Beritahu klinik pada lawatan seterusnya.",
+    "anteOpen": "Buka", "anteMissed": "Terlepas? Beritahu klinik pada lawatan seterusnya.",
     "budDeliv": "Bersalin", "budConf": "Berpantang", "budDiaper": "Lampin ({n} sehari selama setahun)", "budMilk": "Susu formula (12 bulan)",
     "budItems": "Barang bayi", "budCare": "Taska ({m} bulan)", "budVax": "Vaksin di klinik kesihatan", "budFree": "Percuma",
     "budTotal": "Tahun pertama, lebih kurang", "budMonth": "lebih kurang {rm} sebulan",
@@ -539,8 +541,8 @@ JS_STR["ms"].update({
 })
 
 JS_STR["en"].update({
-    "esTest": "Earliest reliable test", "esTestNow": "You can test now", "esBook": "See a klinik before", "esBookSmall": "12 weeks of pregnancy",
-    "esDue": "Due date if you're pregnant", "esDaysSince": "Day {n} since your last period started", "esIfPreg": "If you're pregnant: about {w} weeks {d} days",
+    "esTest": "Suggested test date", "esTestNow": "You can test now", "esBook": "Aim to see a klinik before", "esBookSmall": "12 weeks of pregnancy",
+    "esDue": "Estimated due date if pregnant", "esDaysSince": "Day {n} since your last period started", "esIfPreg": "If you're pregnant: about {w} weeks {d} days",
         "esFrom": "since {d}", "esBookLate": "Already passed - see a klinik as soon as you can", "esWeeks": "about {w} weeks {d} days today", "esSave": "Save as my due date", "esSaved": "Saved - your week now shows on the home page.",
     "esBad": "Enter a date within the last 10 months.",
     "strYear": "STR 2026", "strYearSmall": "a year", "strSara": "SARA credit", "strSaraSmall": "RM100 a month, cashless (RM200 if listed in eKasih)",
@@ -556,8 +558,8 @@ JS_STR["en"].update({
     "fmErr_not_found": "This question isn't available any more.",
 })
 JS_STR["ms"].update({
-    "esTest": "Ujian paling tepat mulai", "esTestNow": "Anda boleh buat ujian sekarang", "esBook": "Jumpa klinik sebelum", "esBookSmall": "12 minggu kehamilan",
-    "esDue": "Tarikh jangkaan jika hamil", "esDaysSince": "Hari ke-{n} sejak haid terakhir bermula", "esIfPreg": "Jika hamil: lebih kurang {w} minggu {d} hari",
+    "esTest": "Tarikh ujian yang disarankan", "esTestNow": "Anda boleh buat ujian sekarang", "esBook": "Sebaik-baiknya ke klinik sebelum", "esBookSmall": "12 minggu kehamilan",
+    "esDue": "Anggaran tarikh bersalin jika hamil", "esDaysSince": "Hari ke-{n} sejak haid terakhir bermula", "esIfPreg": "Jika hamil: lebih kurang {w} minggu {d} hari",
         "esFrom": "sejak {d}", "esBookLate": "Sudah lepas - jumpa klinik secepat mungkin", "esWeeks": "hari ini lebih kurang {w} minggu {d} hari", "esSave": "Simpan sebagai tarikh jangkaan saya", "esSaved": "Disimpan - minggu anda kini dipaparkan di halaman utama.",
     "esBad": "Masukkan tarikh dalam tempoh 10 bulan yang lalu.",
     "strYear": "STR 2026", "strYearSmall": "setahun", "strSara": "Kredit SARA", "strSaraSmall": "RM100 sebulan, tanpa tunai (RM200 jika tersenarai dalam eKasih)",
@@ -812,8 +814,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "planning": ("planning.html", "Planning a baby? KKM advises starting folic acid 3 months before pregnancy and a pre-pregnancy check at your klinik kesihatan. Most home pregnancy tests work from the day your period is due.",
                  "Merancang untuk hamil? KKM menasihatkan mula mengambil asid folik 3 bulan sebelum hamil dan pemeriksaan prakehamilan di klinik kesihatan. Kebanyakan ujian kehamilan di rumah boleh dibuat mulai hari haid dijangka.",
                  "Open the planning checklist", "Buka senarai persediaan"),
-    "antenatal": ("antenatal.html", "Register at your klinik kesihatan before 12 weeks. You'll have a glucose test (OGTT) at 24-28 weeks and a free Tdap vaccine at 28-32 weeks. Enter your due date to see your own dates.",
-                  "Daftar di klinik kesihatan sebelum 12 minggu. Anda akan menjalani ujian glukosa (OGTT) pada 24-28 minggu dan menerima vaksin Tdap percuma pada 28-32 minggu. Masukkan tarikh jangkaan untuk melihat tarikh anda.",
+    "antenatal": ("antenatal.html", "Book your first visit as early as possible, ideally before 12 weeks. Your clinic will tell you when you need a glucose test. KKM offers free Tdap at 28–32 weeks.",
+                  "Buat janji temu pertama seawal mungkin, sebaik-baiknya sebelum 12 minggu. Klinik akan memaklumkan bila anda perlu menjalani ujian glukosa. KKM menawarkan Tdap percuma pada 28–32 minggu.",
                   "See your check-up dates", "Lihat tarikh pemeriksaan anda"),
     "healthy": ("healthy-pregnancy.html", "Eat a variety, drink plain water, and avoid raw or undercooked food, unpasteurised milk and too much caffeine. We also cover fasting in Ramadan and airline rules for flying while pregnant.",
                 "Makan pelbagai, minum air kosong, dan elakkan makanan mentah atau separa masak, susu tidak dipasteur dan kafein berlebihan. Kami juga menerangkan puasa Ramadan dan peraturan syarikat penerbangan untuk ibu hamil.",
@@ -1028,10 +1030,10 @@ def fit_link(x):
 def danger(x):
     items_en = ["Bleeding from the vagina", "Fluid leaking from the vagina",
                 "A bad headache, blurred vision, or sudden swelling of the face or hands",
-                "Severe tummy pain", "Fever", "Your baby moving less than usual (after 28 weeks)", "Fits"]
+                "Severe tummy pain", "Fever", "Your baby moving less than usual", "Fits"]
     items_ms = ["Pendarahan dari faraj", "Air keluar dari faraj",
                 "Sakit kepala teruk, pandangan kabur, atau bengkak mengejut pada muka atau tangan",
-                "Sakit perut yang teruk", "Demam", "Bayi kurang bergerak daripada biasa (selepas 28 minggu)", "Sawan"]
+                "Sakit perut yang teruk", "Demam", "Bayi kurang bergerak daripada biasa", "Sawan"]
     lis = "".join(f"<li>{esc(i)}</li>" for i in (items_ms if x("", "x") else items_en))
     return (f'<aside class="box danger"><h2>{x("Go to a clinic or hospital straight away if you have:", "Pergi segera ke klinik atau hospital jika anda mengalami:")}</h2>'
             f'<ul>{lis}</ul><p><strong>{x("Emergency: call 999.", "Kecemasan: hubungi 999.")}</strong></p></aside>')
@@ -2011,9 +2013,10 @@ def p_ivf(lang):
 {rel_html}"""
 
     # --- when & why ---
-    suits_cards = "".join(  # "which treatment suits us" (owner 8 Dec 2026): situation -> usual first choice, NICE NG257 + NHS
-        f'<div class="ivf-t"><h3><span aria-hidden="true">{ico}</span> {esc(x(se, sm))}</h3><p>{esc(x(ue, um))}</p></div>'
-        for ico, se, sm, ue, um in ivf.SUITS)
+    suits_cards = "".join(
+        f'<div class="ivf-t"><h3><span aria-hidden="true">{ico}</span> {esc(x(se, sm))}</h3>'
+        + '<ul>' + "".join(f'<li>{esc(x(en, ms))}</li>' for en, ms in points) + '</ul></div>'
+        for ico, se, sm, points in ivf.SUITS)
     when = f"""
 <section class="card"><h2><span aria-hidden="true">🩺</span> {x("When to see a doctor", "Bila perlu jumpa doktor")}</h2>
 {ico_list([(i, esc(x(e, m))) for i, e, m in ivf.WHEN])}
@@ -3129,27 +3132,97 @@ def p_antenatal(lang):
     body = f"""
 {page_head(x, "🩺", "t-ante", x("Pregnant", "Sedang hamil"), x("Antenatal check-ups", "Pemeriksaan antenatal"),
            x("Your klinik visits, tests and vaccines - with dates.", "Lawatan klinik, ujian dan vaksin anda - beserta tarikh."))}
+<p class="tool-links"><a class="btn ghost" href="buku-pink.html">{x("First visit? How to open your buku pink", "Lawatan pertama? Cara buka buku pink")} →</a></p>
 <section class="card" id="ante-tool">
-  <div class="due-row"><label class="field grow">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}<small class="field-hint">{x("The date your baby is expected, as given by your clinic or doctor. Each check-up is counted from this date.", "Tarikh bayi dijangka lahir, seperti yang diberi oleh klinik atau doktor. Setiap pemeriksaan dikira dari tarikh ini.")}</small><input type="date" id="ante-due"></label></div>
+  <div class="due-row"><label class="field grow">{x("When is your due date?", "Bila tarikh jangkaan bersalin anda?")}<small class="field-hint">{x("Use the due date your clinic gave you. These dates are for planning. Follow the appointments in your buku pink.", "Gunakan tarikh jangkaan bersalin yang diberi oleh klinik. Tarikh di sini sebagai panduan. Ikut janji temu dalam buku pink anda.")}</small><input type="date" id="ante-due"></label></div>
   <div id="ante-result" aria-live="polite"></div>
   <h3 class="ante-h">{x("How often", "Kekerapan")}</h3>
-  {tl_list([("🗓️", x("Until 28 weeks", "Sehingga 28 minggu"), x("Once a month", "Sebulan sekali")),
-            ("🗓️", x("28 to 35 weeks", "28 hingga 35 minggu"), x("Every 2 weeks", "Setiap 2 minggu")),
-            ("🗓️", x("From 36 weeks", "Dari 36 minggu"), x("Every week", "Setiap minggu"))])}
+  <p>{x("For an uncomplicated pregnancy, KKM suggests visits before 12 weeks and at 16–20, 24–26, 28–30, 32–34 and 35–36 weeks. From 37 weeks onward, the suggested visits differ for first and later pregnancies. Your clinic may schedule more visits if you need closer monitoring.",
+        "Bagi kehamilan tanpa komplikasi, KKM mencadangkan pemeriksaan sebelum 12 minggu serta pada 16–20, 24–26, 28–30, 32–34 dan 35–36 minggu. Mulai minggu ke-37, jadual yang disarankan berbeza antara kehamilan pertama dan seterusnya. Klinik mungkin menjadualkan lebih banyak lawatan jika anda perlu dipantau dengan lebih rapi.")}</p>
   <p class="hint">✅ {x("Tick each one when it's done - saved on this phone.", "Tandakan setiap satu apabila selesai - disimpan dalam telefon ini.")}</p>
   <p class="hint">📘 {x("After the birth, your baby gets their own health record book, with check-ups from birth to 6 years.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri, dengan jadual pemeriksaan dari lahir hingga 6 tahun.")}
   <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
 </section>
+<section class="card">
+  <h2>{x("After the birth", "Selepas bersalin")}</h2>
+  <p>{x("KKM schedules a clinic check around day 30 after birth. If you had gestational diabetes, KKM recommends a follow-up glucose test around 6 weeks after birth. Confirm both dates with your clinic.",
+        "KKM menjadualkan pemeriksaan di klinik sekitar hari ke-30 selepas bersalin. Jika anda menghidap diabetes semasa hamil, KKM mengesyorkan ujian glukosa susulan sekitar 6 minggu selepas bersalin. Sahkan kedua-dua tarikh dengan klinik.")}</p>
+  <p><a href="recovery.html">{x("Recovery and postnatal care", "Pemulihan dan penjagaan selepas bersalin")} →</a></p>
+</section>
 {danger(x)}
 {ad("in_content", x)}
-{src_line(x, [("KKM Perinatal Care Manual", "https://hq.moh.gov.my/bpkk/images/PERINATAL_CARE_MANUAL_4th_Edition_2020_11Mei2023.pdf"),
-              ("MyHEALTH", "http://www.myhealth.gov.my/en/antenal-care/"),
-              (x("KKM Tdap vaccine", "Vaksin Tdap KKM"), "https://www.moh.gov.my/images/kenyataan-media/2023/KENYATAAN_MEDIA_KKM_28_OGOS_2023_-_VAKSIN_TDAP_UNTUK_IBU_HAMIL.pdf")])}
+{src_line(x, [("KKM Perinatal Care Manual", "https://hq.moh.gov.my/bpkk/images/PERINATAL_CARE_MANUAL_4th_Edition_2020_11Mei2023.pdf#page=77"),
+              (x("KKM diabetes in pregnancy guideline", "Panduan KKM diabetes semasa hamil"), "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/Management%20Of%20Diabetes%20n%20Pregnancy.pdf"),
+              (x("KKM postnatal care", "Penjagaan postnatal KKM"), "https://hq.moh.gov.my/bpkk/index.php/perkhidmatan-yang-disediakan/postnatal/objektif"),
+              (x("KKM Tdap circular", "Pekeliling vaksin Tdap KKM"), "https://hq.moh.gov.my/bpkk/images/Penerbitan/Surat_Pekeliling_KPK_berkaitan_Pelaksanaan_Pemberian_Vaksin_Tdap_kepada_Ibu_Hamil.pdf#page=2"),
+              (x("NHS: baby's movements", "NHS: pergerakan bayi"), "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/")])}
 """
     write_page(lang, "antenatal.html", x("Antenatal check-up schedule Malaysia (KKM)", "Jadual pemeriksaan antenatal (KKM)"),
-               x("When to see your klinik kesihatan in pregnancy: booking before 12 weeks, glucose test at 24-28 weeks, free Tdap vaccine at 28-32 weeks and more - with your dates.",
-                 "Bila perlu ke klinik kesihatan semasa hamil: daftar sebelum 12 minggu, ujian glukosa 24-28 minggu, vaksin Tdap percuma 28-32 minggu dan lain-lain - beserta tarikh anda."),
+               x("Plan your antenatal visits in Malaysia, from opening your buku pink to glucose screening when indicated and free Tdap at 28–32 weeks.",
+                 "Rancang lawatan antenatal di Malaysia, daripada membuka buku pink hingga ujian glukosa jika diperlukan dan vaksin Tdap percuma pada 28–32 minggu."),
                body, {"ante": items})
+
+
+def p_buku_pink(lang):
+    x = tr(lang)
+    clinic_directory = "https://www.moh.gov.my/component/content/category/fasiliti-kesihatan-kkm/klinik-kesihatan"
+    clinic_checklist = "https://jknjohor.moh.gov.my/pkdsegamat/klinik-kesihatan-ibu-dan-anak/"
+    body = f"""
+{page_head(x, "📕", "t-ante", x("Pregnant", "Sedang hamil"),
+           x("How to open your buku pink", "Cara buka buku pink"),
+           x("Call your Klinik Kesihatan as soon as you know you're pregnant. KKM recommends a first antenatal visit as early as possible, preferably before 12 weeks. If you're already past 12 weeks, call now to book your first visit.",
+             "Hubungi Klinik Kesihatan sebaik sahaja anda tahu anda hamil. KKM menggalakkan pemeriksaan antenatal pertama dibuat seawal mungkin, sebaik-baiknya sebelum 12 minggu. Jika kandungan sudah melebihi 12 minggu, hubungi klinik sekarang untuk buat janji temu pertama."))}
+<section class="card" id="appointment">
+  <h2>{x("How to book your first visit", "Cara buat janji temu pertama")}</h2>
+  <ol>
+    <li>{x("Look up a Klinik Kesihatan near your home in the KKM directory.",
+           "Cari Klinik Kesihatan berhampiran rumah anda dalam direktori KKM.")}</li>
+    <li>{x("Call and say you want to register your pregnancy and open a buku pink. Give your home address and ask which clinic covers it.",
+           "Telefon dan beritahu anda mahu daftar kehamilan dan buka buku pink. Berikan alamat rumah dan tanya klinik mana yang menjaga kawasan anda.")}</li>
+    <li>{x("Ask how to book, which session to attend and which documents to bring. If you've already had a scan or check-up elsewhere, tell the clinic when you call.",
+           "Tanya cara buat janji temu, sesi yang perlu dihadiri dan dokumen yang perlu dibawa. Jika anda sudah buat imbasan atau pemeriksaan di tempat lain, maklumkan kepada klinik semasa menelefon.")}</li>
+  </ol>
+  <p><a class="btn ghost" href="{clinic_directory}" target="_blank" rel="noopener">{x("Find a Klinik Kesihatan", "Cari Klinik Kesihatan")} ↗</a></p>
+</section>
+<section class="card" id="documents">
+  <h2>{x("What to bring", "Apa yang perlu dibawa")}</h2>
+  <p>{x("Bring your own ID and confirm the rest with your clinic. As an example, the Segamat District Health Office lists these documents for its first visit.",
+        "Bawa kad pengenalan anda dan semak dokumen lain dengan klinik. Sebagai contoh, Pejabat Kesihatan Daerah Segamat menyenaraikan dokumen ini untuk lawatan pertama.")}</p>
+  <ul>
+    <li>{x("Your identity card.", "Kad pengenalan anda.")}</li>
+    <li>{x("A recent electricity or water bill to confirm your home address.",
+           "Bil elektrik atau air terkini untuk mengesahkan alamat rumah.")}</li>
+    <li>{x("A copy of your husband's identity card or your marriage certificate, where applicable. Segamat's guidance says single mums can skip this item.",
+           "Salinan kad pengenalan suami atau sijil nikah, jika berkenaan. Panduan Segamat menyatakan ibu tunggal tidak perlu membawa dokumen ini.")}</li>
+    <li>{x("A referral letter from another doctor or clinic, if you have one.",
+           "Surat rujukan daripada doktor atau klinik lain, jika ada.")}</li>
+  </ul>
+  <p><a href="{clinic_checklist}" target="_blank" rel="noopener">{x("Segamat's first-visit checklist", "Senarai dokumen lawatan pertama di Segamat")} ↗</a></p>
+  <p>{x("If you don't have a document, call the clinic to ask what they can accept. If you remember it, note the first day of your last period for the nurse.",
+        "Jika ada dokumen yang tiada, telefon klinik dan tanya apa yang boleh diterima sebagai ganti. Jika ingat, catat tarikh hari pertama haid terakhir untuk diberitahu kepada jururawat.")}</p>
+</section>
+<section class="card" id="first-visit">
+  <h2>{x("What happens at the first visit?", "Apa berlaku semasa lawatan pertama?")}</h2>
+  <p>{x("The clinic asks about your health and any previous pregnancies. It checks your blood pressure, height and weight. The first visit also includes urine and blood tests. Ask the clinic when any scan or extra checks will be done.",
+        "Pihak klinik akan bertanya tentang kesihatan dan sejarah kehamilan anda. Tekanan darah, tinggi dan berat badan akan diperiksa. Lawatan pertama juga melibatkan ujian air kencing dan darah. Tanya klinik bila imbasan atau pemeriksaan tambahan akan dibuat.")}</p>
+  <p>{x("Your buku pink is your copy of the Maternal Health Record. Bring it to pregnancy appointments at government or private clinics and hospitals. Before you leave, check when your next visit is and save the clinic's number.",
+        "Buku pink ialah salinan Rekod Kesihatan Ibu untuk simpanan anda. Bawa buku ini setiap kali mendapatkan pemeriksaan kehamilan di klinik atau hospital kerajaan atau swasta. Sebelum pulang, semak tarikh janji temu seterusnya dan simpan nombor telefon klinik.")}</p>
+  <p class="tool-links"><a class="btn ghost" href="antenatal.html">{x("See the antenatal check-up schedule", "Lihat jadual pemeriksaan antenatal")} →</a></p>
+</section>
+{danger(x)}
+{src_line(x, [(x("KKM Perinatal Care Manual (first visit)", "Manual Penjagaan Perinatal KKM (lawatan pertama)"),
+              "https://hq.moh.gov.my/bpkk/images/PERINATAL_CARE_MANUAL_4th_Edition_2020_11Mei2023.pdf#page=78"),
+             (x("MyGovernment pregnancy registration", "Pendaftaran kehamilan MyGovernment"),
+              x("https://www.malaysia.gov.my/en/categories/health/maternal-and-womens-health/registering-pregnancy",
+                "https://www.malaysia.gov.my/my/personas/ibu-hamil/fasa-kehamilan/mendaftar-kehamilan")),
+             (x("KKM maternal health record guide", "Panduan rekod kesihatan ibu KKM"),
+              "https://hq.moh.gov.my/bpkk/images/3.Penerbitan/2.Orang_Awam/6.Kesihatan_Ibu/PDF/3.GARIS_PANDUAN/4_buku_panduan_penggunaan_pengisian_buku_rekod_kesihatan_ibu_hamil_2020.pdf#page=9")])}
+"""
+    write_page(lang, "buku-pink.html",
+               x("How to open your buku pink at Klinik Kesihatan", "Cara buka buku pink di Klinik Kesihatan"),
+               x("When to open your buku pink in Malaysia, how to book a Klinik Kesihatan appointment, what documents to ask about and what happens at the first visit.",
+                 "Bila perlu buka buku pink, cara buat janji temu di Klinik Kesihatan, dokumen yang perlu disemak dan apa berlaku semasa lawatan pertama."),
+               body)
 
 
 def p_healthy(lang):
@@ -5342,12 +5415,12 @@ def es_test(x):
 {ico_list([
     ("📅", "<strong>" + x("Most tests work from the first day of your missed period", "Kebanyakan ujian boleh digunakan mulai hari pertama haid lewat") + "</strong> - " + x("some very sensitive ones a few days earlier", "sesetengah ujian yang sangat sensitif beberapa hari lebih awal")),
     ("🕐", x("Any time of the day - it doesn't have to be the first pee of the morning", "Bila-bila masa - tidak semestinya air kencing pertama pada waktu pagi")),
-    ("📦", x("Follow the box exactly - every brand is a little different. The result shows in a few minutes", "Ikut arahan pada kotak dengan tepat - setiap jenama sedikit berbeza. Keputusan keluar dalam beberapa minit")),
+    ("📦", x("Follow the kit instructions and read the result at the time shown on the package", "Ikut arahan kit dan baca keputusan pada masa yang dinyatakan pada bungkusan")),
     ("💊", x("The contraceptive pill doesn't stop a test from working", "Pil perancang tidak menjejaskan keputusan ujian")),
 ])}
 <h2>{x("Reading the result", "Membaca keputusan")}</h2>
 {ico_list([
-    ("➕", x("Positive: almost certainly right", "Positif: hampir pasti betul")),
+    ("➕", x("A positive result is almost certainly correct if you followed the instructions", "Keputusan positif hampir pasti betul jika anda mengikut arahan ujian")),
     ("➖", x("Negative: less reliable, especially if you tested too early", "Negatif: kurang tepat, terutamanya jika ujian dibuat terlalu awal")),
     ("🔁", x("Negative but still no period? Test again in a few days. Still negative and no period: see a doctor", "Negatif tetapi haid masih belum datang? Uji semula selepas beberapa hari. Masih negatif dan tiada haid: jumpa doktor")),
 ])}
@@ -5360,7 +5433,7 @@ def p_early(lang):
     tabs = tabbar(x, "es", [
         ("signs", "🤔", "Early signs", "Tanda awal", x("From about 4-6 weeks", "Sekitar 4-6 minggu"), "", "", False),
         ("test", "🧪", "Doing a test", "Buat ujian", x("From your missed period", "Dari hari haid lewat"), "", "", False),
-        ("next", "🩺", "It's positive!", "Keputusan positif!", x("Klinik before 12 weeks", "Klinik sebelum 12 minggu"), "", "", False),
+        ("next", "🩺", "It's positive!", "Keputusan positif!", x("Book your first visit", "Buat janji temu pertama"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
     body = f"""
 {page_head(x, "🧪", "t-signs", x("Before pregnancy", "Sebelum hamil"), x("Early signs & pregnancy tests", "Tanda awal hamil & ujian kehamilan"),
@@ -5374,8 +5447,8 @@ def p_early(lang):
   <p class="hint cyc-hint">{x("Cycle length = the number of days from the first day of one period to the first day of the next (28 days on average).", "Panjang kitaran = bilangan hari dari hari pertama satu haid hingga hari pertama haid berikutnya (purata 28 hari).")}</p>
   {lmp_hint(x)}
   <div id="es-result" aria-live="polite"></div>
-  <p class="hint">{x("Saved only on this phone. Not sure of your dates? Test at least 21 days after you last had sex without contraception.",
-                     "Disimpan dalam telefon ini sahaja. Tidak pasti tarikh? Buat ujian sekurang-kurangnya 21 hari selepas kali terakhir bersama tanpa perancang.")}</p>
+  <p class="hint">{x("Dates are estimates, saved only on this phone. If you don't know when your next period is due, test at least 21 days after you last had sex without contraception.",
+                     "Tarikh ini anggaran dan disimpan dalam telefon ini sahaja. Jika anda tidak pasti bila haid seterusnya dijangka, buat ujian sekurang-kurangnya 21 hari selepas kali terakhir bersama tanpa perancang.")}</p>
 </section>
 {lmp_explainer(x, fold=True)}
 <aside class="box danger"><h2>{x("Might be pregnant? Go to hospital now, or call 999, if you have:", "Mungkin hamil? Pergi ke hospital sekarang, atau hubungi 999, jika anda mengalami:")}</h2>
@@ -5385,20 +5458,21 @@ def p_early(lang):
 <ul><li>{x("Pain low down on one side of your tummy", "Sakit di sebelah bahagian bawah perut")}</li>
 <li>{x("Bleeding, or watery brown discharge", "Keluar darah, atau lelehan perang yang cair")}</li>
 <li>{x("Pain at the tip of your shoulder", "Sakit di hujung bahu")}</li></ul>
-<p class="small">{x("These can be signs of an ectopic pregnancy (a pregnancy outside the womb), which usually shows between weeks 4 and 12.", "Ini mungkin tanda kehamilan luar rahim (ektopik), yang biasanya berlaku antara minggu ke-4 hingga ke-12.")}</p></aside>
+<p class="small">{x("These can be signs of an ectopic pregnancy (a pregnancy outside the womb). Symptoms usually appear between weeks 4 and 12. Get medical advice even if you haven't had a positive test.", "Ini mungkin tanda kehamilan luar rahim (ektopik). Gejala biasanya muncul antara minggu ke-4 hingga ke-12. Dapatkan nasihat doktor walaupun ujian kehamilan belum menunjukkan keputusan positif.")}</p></aside>
+<p class="tool-links"><a class="btn ghost" href="buku-pink.html">{x("How to open your buku pink", "Cara buka buku pink")} →</a></p>
 {tabs}
 {tabpanel("es", "signs", f'''<p class="dp-intro">{x("Signs usually start at around 4 to 6 weeks of pregnancy. Not everyone gets all of them - and some are also signs that your period is coming.", "Tanda-tanda biasanya bermula sekitar 4 hingga 6 minggu kehamilan. Tidak semua orang mengalami kesemuanya - dan sesetengahnya juga tanda haid akan datang.")}</p>
 <ul class="icon-list">{signs}</ul>''')}
 {tabpanel("es", "test", es_test(x))}
-{tabpanel("es", "next", f'''<section class="card"><h2>{x("Register at a klinik before 12 weeks", "Daftar di klinik sebelum 12 minggu")}</h2>
+{tabpanel("es", "next", f'''<section class="card"><h2>{x("Book your first antenatal visit", "Buat janji temu antenatal pertama")}</h2>
 {ico_list([
-    ("🗓️", x("KKM asks every mum to come for her first antenatal check (booking) before 12 weeks", "KKM menggalakkan setiap ibu datang untuk pemeriksaan antenatal pertama (pendaftaran) sebelum 12 minggu")),
+    ("🗓️", x("KKM recommends booking as early as possible, ideally before 12 weeks. If you're past 12 weeks, contact the clinic now to arrange your first visit.", "KKM mengesyorkan pendaftaran seawal mungkin, sebaik-baiknya sebelum 12 minggu. Jika kandungan sudah melebihi 12 minggu, hubungi klinik sekarang untuk membuat janji temu pertama.")),
     ("🩺", x("At the klinik kesihatan they check your health and blood", "Di klinik kesihatan, kesihatan dan darah anda akan diperiksa")),
     ("📕", x("You get your pink book (Rekod Kesihatan Ibu) - bring it to every visit", "Anda akan diberi buku pink (Rekod Kesihatan Ibu) - bawa setiap kali lawatan")),
 ])}
 <div class="btn-row"><a class="btn" id="es-near-klinik" href="https://www.google.com/maps/search/?api=1&amp;query={quote_plus("klinik kesihatan near me")}" target="_blank" rel="noopener">📍 {x("Klinik kesihatan near me", "Klinik kesihatan berhampiran")}</a>
 {tip(x("Opens Google Maps, which uses your phone's location. It shows each klinik's distance, star rating, opening hours and directions.", "Membuka Google Maps, yang menggunakan lokasi telefon anda. Ia menunjukkan jarak, penilaian bintang, waktu buka dan arah ke setiap klinik."), x)}</div>
-<p class="small muted">{x("Pick one near your home - you'll go back many times, and its nurses visit you at home after the birth. Star ratings are Google reviews from the public, not from KKM.", "Pilih klinik yang dekat dengan rumah - anda akan ke sana berkali-kali, dan jururawatnya akan melawat anda di rumah selepas bersalin. Penilaian bintang ialah ulasan orang ramai di Google, bukan daripada KKM.")}</p>
+<p class="small muted">{x("Call the clinic to check which address areas it covers and how to book.", "Telefon klinik untuk menyemak kawasan yang dijaga dan cara membuat janji temu.")}</p>
 <p class="tool-links"><a class="btn ghost" href="antenatal.html">🩺 {x("Your check-up dates", "Tarikh pemeriksaan anda")} →</a> <a class="btn ghost" href="index.html">📅 {x("Which week am I?", "Minggu ke berapa saya?")} →</a></p></section>
 <section class="card"><h2>{x("In the first weeks", "Pada minggu-minggu awal")}</h2>
 <p>{x("Morning sickness, tiredness and peeing more are normal. Our guides cover what to eat, what's normal and the warning signs.", "Alahan, letih dan kerap kencing adalah normal. Panduan kami merangkumi makanan, apa yang normal dan tanda bahaya.")}</p>
@@ -5410,8 +5484,8 @@ def p_early(lang):
               (x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t3.PCM)])}
 """
     write_page(lang, "early-signs.html", x("Early signs of pregnancy & when to do a pregnancy test", "Tanda awal hamil & bila perlu buat ujian kehamilan"),
-               x("The first signs of pregnancy, when a pregnancy test works, ectopic pregnancy warning signs, and registering at a klinik kesihatan before 12 weeks.",
-                 "Tanda-tanda awal kehamilan, bila ujian kehamilan boleh dibuat, tanda bahaya kehamilan luar rahim, dan mendaftar di klinik kesihatan sebelum 12 minggu."),
+               x("Early pregnancy signs, when to take a pregnancy test, ectopic pregnancy warning signs and how to book your first Klinik Kesihatan visit.",
+                 "Tanda awal kehamilan, bila boleh buat ujian kehamilan, tanda bahaya kehamilan luar rahim dan cara buat janji temu pertama di Klinik Kesihatan."),
                body)
 
 
@@ -6150,6 +6224,7 @@ def main():
         p_newborn(lang)
         p_afterbirth(lang)
         p_antenatal(lang)
+        p_buku_pink(lang)
         p_healthy(lang)
         p_budget(lang)
         p_feelings(lang)
