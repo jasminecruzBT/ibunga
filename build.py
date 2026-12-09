@@ -1469,6 +1469,15 @@ def p_labour(lang):
 def p_vaccines(lang):
     x = tr(lang)
     vax = [[m, x(ve, vm), x(ne, nm), region[0] if region else ""] for m, ve, vm, ne, nm, *region in extra.VACCINES]
+    # Visible age-by-age schedule from the same KKM list, so it shows before a birth date is typed (and to search engines).
+    sched = {}
+    for m, ve, vm, ne, nm, *region in extra.VACCINES:
+        sched.setdefault(m, []).append((x(ve, vm).replace(" (Sabah only)", "").replace(" (Sabah sahaja)", ""), region[0] if region else ""))
+    reg_tag = {"sabah": x("Sabah only", "Sabah sahaja"), "sarawak": x("Sarawak only", "Sarawak sahaja")}
+    sched_rows = "".join(
+        f'<tr><th scope="row">{x("At birth", "Semasa lahir") if m == 0 else x(f"{m} months", f"{m} bulan")}</th><td>'
+        + "<br>".join(esc(n) + (f' <span class="badge">{reg_tag[r]}</span>' if r else "") for n, r in sched[m]) + "</td></tr>"
+        for m in sorted(sched))
     body = f"""
 {page_head(x, "💉", "t-vax", x("New mum", "Ibu baharu"), x("Vaccination dates", "Jadual imunisasi"),
            x("Your baby's free KKM vaccines, with dates.", "Vaksin percuma KKM untuk bayi anda, beserta tarikh."), extra=tip(x("Based on KKM's National Immunisation Programme. Ages can differ by state and clinic, so always follow your baby's health record book and your klinik kesihatan. Vaccines in the programme are free at government clinics.",
@@ -1482,6 +1491,11 @@ def p_vaccines(lang):
   <p class="hint">{x("Tick each vaccine when it's done - saved on this phone.", "Tandakan setiap vaksin yang sudah diambil - disimpan dalam telefon ini.")}</p>
   <p class="hint">📘 {x("Ages can differ a little by state and klinik - always follow the dates in your baby's health record book.", "Umur boleh berbeza sedikit mengikut negeri dan klinik - sentiasa ikut tarikh dalam buku rekod kesihatan bayi.")}
   <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>
+</section>
+<section class="card" id="vax-schedule">
+  <h2>{x("KKM vaccine schedule by age", "Jadual imunisasi KKM mengikut umur")}</h2>
+  <div class="table-wrap"><table class="vax-sched"><thead><tr><th>{x("Age", "Umur")}</th><th>{x("Vaccines", "Vaksin")}</th></tr></thead><tbody>{sched_rows}</tbody></table></div>
+  <p class="hint">{x("Missed a vaccine? Go to your klinik kesihatan - they will catch your baby up.", "Terlepas vaksin? Pergi ke klinik kesihatan - mereka akan menyusun semula jadual.")}</p>
 </section>
 {ad("in_content", x)}
 <details class="acc"><summary>{x("After a vaccine", "Selepas vaksin")}</summary><ul>
@@ -1893,7 +1907,7 @@ def p_delivery(lang):
 <p><a class="btn ghost" href="hospital-bag.html">{x("Hospital bag checklist →", "Senarai beg hospital →")}</a> <a class="btn ghost" href="confinement-cost.html">{x("Confinement cost →", "Kos berpantang →")}</a></p>
 """
     gov_js = {"d": gov["delivery"], "w": gov["ward_per_day"], "t": gov["treatment_per_day"], "room": gov["room_c1"]}
-    write_page(lang, "delivery-cost.html", x("Delivery cost in Malaysia: government, university & private hospitals", "Kos bersalin di Malaysia: hospital kerajaan, universiti & swasta"),
+    write_page(lang, "delivery-cost.html", x("Delivery cost & maternity packages in Malaysia: government, university & private hospitals", "Kos & pakej bersalin di Malaysia: hospital kerajaan, universiti & swasta"),
                x("How much giving birth costs in Malaysia: government hospital rates by ward class, FPP, university hospitals (UiTM, HCTM UKM) and private hospital maternity packages, from official price lists.",
                  "Berapa kos bersalin di Malaysia: kadar hospital kerajaan mengikut kelas wad, FPP, hospital universiti (UiTM, HCTM UKM) dan pakej bersalin hospital swasta, daripada senarai harga rasmi."),
                body, {"gov": gov_js})
@@ -3001,12 +3015,41 @@ def p_nursery(lang):
 </section>"""
     type_rows = [
         ("🧸", "Taska", "Taska", "Under 4", "Bawah 4 tahun", "JKM", "JKM", "Private: varies by area", "Swasta: berbeza ikut kawasan"),
-        ("🎒", "Tadika", "Tadika", "4 - 6", "4 - 6 tahun", "KPM", "KPM", "Private: varies by area", "Swasta: berbeza ikut kawasan"),
-        ("🏫", "Government preschool", "Prasekolah kerajaan", "4 - 6", "4 - 6 tahun", "KEMAS · PERPADUAN · KPM", "KEMAS · PERPADUAN · KPM",
-         "Usually low", "Biasanya rendah"),
+        ("🎒", "Tadika (private)", "Tadika swasta", "4 - 6", "4 - 6 tahun", "KPM", "KPM", "Varies by area", "Berbeza ikut kawasan"),
+        ("🏫", "Tabika (government)", "Tabika (kerajaan)", "4 - 6", "4 - 6 tahun", "KEMAS · Perpaduan", "KEMAS · Perpaduan", "Usually low", "Biasanya rendah"),
+        ("🏫", "Prasekolah KPM", "Prasekolah KPM", "5 - 6", "5 - 6 tahun", "KPM (government schools)", "KPM (sekolah kerajaan)", "Usually low", "Biasanya rendah"),
     ]
+    # What the words mean - MyGOV early-childhood pages, updated 13 Mar 2026.
+    type_words = ico_list([
+        ("🧸", x("<strong>Taska</strong> (taman asuhan kanak-kanak): care for babies and children under 4. By law (Act 308), every taska must be registered with JKM.",
+                 "<strong>Taska</strong> (taman asuhan kanak-kanak): penjagaan untuk bayi dan kanak-kanak bawah 4 tahun. Mengikut undang-undang (Akta 308), setiap taska wajib berdaftar dengan JKM.")),
+        ("🎒", x("<strong>Tadika</strong>: a private kindergarten for ages 4 to 6, registered with the Ministry of Education (KPM). A tadika that teaches a religious curriculum must also register with the state Islamic religious department or council.",
+                 "<strong>Tadika</strong>: tadika swasta untuk kanak-kanak 4 hingga 6 tahun, berdaftar dengan Kementerian Pendidikan (KPM). Tadika yang mengajar kurikulum agama juga perlu berdaftar dengan Jabatan atau Majlis Agama Islam Negeri.")),
+        ("🏫", x("<strong>Tabika</strong> (taman bimbingan kanak-kanak): the government's own preschools for ages 4 to 6. Tabika KEMAS gives priority to lower-income (B40) families and rural areas; Tabika Perpaduan is run by the National Unity Department. Both follow the national preschool curriculum.",
+                 "<strong>Tabika</strong> (taman bimbingan kanak-kanak): prasekolah kerajaan untuk kanak-kanak 4 hingga 6 tahun. Tabika KEMAS mengutamakan keluarga B40 dan kawasan luar bandar; Tabika Perpaduan dikendalikan oleh Jabatan Perpaduan Negara dan Integrasi Nasional. Kedua-duanya mengikut Kurikulum Standard Prasekolah Kebangsaan.")),
+        ("🏫", x('<strong>Prasekolah KPM</strong>: preschool classes in government primary schools for ages 5 and 6. Apply online at <a href="https://eprasekolah.moe.gov.my/" target="_blank" rel="noopener">e-Prasekolah</a> from 1 March to 30 April of the year before.',
+                 '<strong>Prasekolah KPM</strong>: kelas prasekolah di sekolah rendah kerajaan untuk kanak-kanak 5 dan 6 tahun. Mohon dalam talian melalui <a href="https://eprasekolah.moe.gov.my/" target="_blank" rel="noopener">e-Prasekolah</a> dari 1 Mac hingga 30 April tahun sebelumnya.')),
+    ])
+    mygov_ecce = "https://www.malaysia.gov.my/my/personas/ibu-bapa-kepada-anak-kecil-0-6-tahun/menghantar-anak-ke-pusat-jagaan/pendidikan-awal-kanak-kanak-di-malaysia"
+    mygov_taska = "https://www.malaysia.gov.my/my/personas/ibu-bapa-kepada-anak-kecil-0-6-tahun/menghantar-anak-ke-pusat-jagaan/taman-asuhan-kanak-kanak-taska"
+    reg_card = f"""<section class="card" id="nu-registered">
+  <h2>✅ {x("Is it registered? Check the official lists", "Adakah ia berdaftar? Semak senarai rasmi")}</h2>
+  <p>{x("By law, every taska must be registered with JKM (Child Care Centre Act 1984). On JKM's list, choose your state and district: each taska shows its registration number and the dates the registration is valid.",
+        "Mengikut undang-undang, setiap taska wajib berdaftar dengan JKM (Akta Taman Asuhan Kanak-Kanak 1984). Dalam senarai JKM, pilih negeri dan daerah: setiap taska menunjukkan nombor pendaftaran dan tempoh sah pendaftarannya.")}</p>
+  <div class="btn-row">
+    <a class="btn" href="https://www.jkm.gov.my/main/taska" target="_blank" rel="noopener">{x("JKM registered taska", "Taska berdaftar JKM")} ↗</a>
+    <a class="btn ghost" href="https://www.kemas.gov.my/taska/" target="_blank" rel="noopener">Taska KEMAS ↗</a>
+    <a class="btn ghost" href="https://www.jpnin.gov.my/web/taska-perpaduan" target="_blank" rel="noopener">Taska Perpaduan ↗</a>
+  </div>
+  <ul>
+    <li>{x("Not on the list, or the dates have passed? Ask the taska to show its JKM certificate. To report an unregistered taska, call Talian Kasih 15999 or your nearest welfare office.",
+           "Tiada dalam senarai, atau tempohnya sudah tamat? Minta taska menunjukkan sijil JKM. Untuk melaporkan taska tidak berdaftar, hubungi Talian Kasih 15999 atau pejabat kebajikan masyarakat terdekat.")}</li>
+    <li>{x("Private tadika: ask to see its registration with the Ministry of Education (KPM).", "Tadika swasta: minta untuk melihat pendaftarannya dengan Kementerian Pendidikan (KPM).")}</li>
+  </ul>
+  <p class="hint">{x("Source", "Sumber")}: <a href="{mygov_taska}" target="_blank" rel="noopener">MyGOV</a> ({x("updated 13 Mar 2026", "dikemas kini 13 Mac 2026")})</p>
+</section>"""
     type_table = ('<div class="table-wrap"><table class="types"><thead><tr><th>' + x("Type", "Jenis") + "</th><th>" + x("Ages", "Umur") +
-                  "</th><th>" + x("Registered with", "Berdaftar dengan") + '</th><th class="hide-sm">' + x("Fees", "Yuran") + "</th></tr></thead><tbody>" +
+                  "</th><th>" + x("Overseen by", "Di bawah seliaan") + '</th><th class="hide-sm">' + x("Fees", "Yuran") + "</th></tr></thead><tbody>" +
                   "".join(f'<tr><td><span aria-hidden="true">{ic}</span> <strong>{esc(x(te, tm))}</strong></td><td>{esc(x(ae, am))}</td>'
                           f'<td>{esc(x(re, rm_))}</td><td class="hide-sm">{esc(x(fe, fm))}</td></tr>'
                           for ic, te, tm, ae, am, re, rm_, fe, fm in type_rows) + "</tbody></table></div>")
@@ -3059,6 +3102,7 @@ def p_nursery(lang):
     <a class="btn ghost" id="nu-tadika" href="#" target="_blank" rel="noopener"></a>
   </div>
 </section>
+{reg_card}
 </div>
 <div class="dpanel" role="tabpanel" id="tp-nu-compare" aria-labelledby="tb-nu-compare" data-group="nu" data-tab="compare">
 {nu_compare}
@@ -3067,15 +3111,13 @@ def p_nursery(lang):
 {nu_help}
 </div>
 <div class="dpanel" role="tabpanel" id="tp-nu-guide" aria-labelledby="tb-nu-guide" data-group="nu" data-tab="guide">
-<h2>{x("Taska, tadika or preschool?", "Taska, tadika atau prasekolah?")}</h2>
+<h2>{x("Taska, tadika, tabika or prasekolah?", "Taska, tadika, tabika atau prasekolah?")}</h2>
 {type_table}
+{type_words}
+<p class="hint">{x("Source", "Sumber")}: <a href="{mygov_ecce}" target="_blank" rel="noopener">MyGOV</a> ({x("updated 13 Mar 2026", "dikemas kini 13 Mac 2026")})</p>
 <div class="acc-list">
 <details class="acc"><summary>{x("Check before you choose", "Semak sebelum memilih")}</summary><ol>{ql}</ol></details>
-<details class="acc"><summary>{x("Registration, complaints & tax relief", "Pendaftaran, aduan & pelepasan cukai")}</summary><ul>
-<li>{x("The government's official list of registered taska:", "Senarai rasmi taska berdaftar:")}
-<a href="https://www.malaysia.gov.my/my/personas/ibu-bapa-kepada-anak-kecil-0-6-tahun/menghantar-anak-ke-pusat-jagaan/taman-asuhan-kanak-kanak-taska" target="_blank" rel="noopener">MyGOV</a>.</li>
-<li>{x("To report an unregistered taska, call Talian Kasih 15999 or your nearest welfare office.",
-       "Untuk melaporkan taska tidak berdaftar, hubungi Talian Kasih 15999 atau pejabat kebajikan masyarakat terdekat.")}</li>
+<details class="acc"><summary>{x("Tax relief for fees", "Pelepasan cukai yuran")}</summary><ul>
 <li>{x("For assessment year 2026, the RM3,000 childcare relief covers eligible registered taska, tadika, day care and transit centres for children aged 12 or under.",
        "Bagi tahun taksiran 2026, pelepasan RM3,000 merangkumi yuran taska, tadika, pusat jagaan harian dan pusat transit berdaftar yang layak bagi anak berumur 12 tahun ke bawah.")}
 <a href="{t3.HASIL_CHILDCARE_2026}" target="_blank" rel="noopener">HASiL ↗</a></li>
@@ -3086,8 +3128,8 @@ def p_nursery(lang):
 {contact_cta(x, "Run a taska or tadika? Ask us about being listed here.", "Mengusahakan taska atau tadika? Tanya kami tentang penyenaraian di sini.")}
 """
     write_page(lang, "nursery.html", x("Find a taska or tadika near you", "Cari taska atau tadika berhampiran"),
-               x("Find a taska (childcare centre) or tadika (kindergarten) near you in Malaysia, and the questions to ask before you choose.",
-                 "Cari taska atau tadika berhampiran anda, dan soalan yang perlu ditanya sebelum memilih."),
+               x("Find a taska (childcare centre) or tadika (kindergarten) near you in Malaysia, check it is registered with JKM, compare fees, and the questions to ask before you choose.",
+                 "Cari taska atau tadika berhampiran anda, semak sama ada ia berdaftar dengan JKM, banding yuran, dan soalan yang perlu ditanya sebelum memilih."),
                body, {"nu": NU})
 
 

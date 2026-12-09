@@ -364,6 +364,7 @@ html[data-theme="dark"] .srch-ans.danger p { color: #ffc9c9; }
 }
 .muted-flag { color: var(--muted) !important; }
 table.types td { vertical-align: middle; }
+table.vax-sched th[scope="row"] { white-space: nowrap; vertical-align: top; text-align: left; text-transform: none; letter-spacing: 0; font-size: inherit; color: var(--ink); }
 
 /* ---------- home */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
