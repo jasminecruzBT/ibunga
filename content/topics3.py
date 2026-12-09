@@ -18,7 +18,7 @@ Every fact below was re-read on the official page or document on 26 Nov 2026:
   rupture -> 999), signs that labour has begun (show, waters, call when contractions every 5 min; urgent list),
   caesarean (planned usually from 39 weeks; reasons), washing and bathing your baby, BCG after-care,
   diarrhoea and vomiting, cough (> 3 weeks -> doctor).
-- HASiL individual tax reliefs table, YA2025 (hasil.gov.my/individu/pelepasan-cukai/).
+- HASiL resident individual tax reliefs, YA2026 (updated 1 December 2026), and Public Ruling 5/2026.
 - Budget 2027 tax measures (belanjawan.mof.gov.my ... langkah-cukai.pdf) Lampiran 4: PROPOSED from YA2027 -
   postnatal care by a care centre or qualified individual up to RM3,000 inside a renamed RM10,000 health relief.
 - LHDN STR 2026 FAQ (issued 24/10/2025): rates table, SARA monthly credit, applications all year from 13 Oct 2025.
@@ -34,6 +34,8 @@ EPF i-Suri, PERKESO plans.
 PCM = "https://jknselangor.moh.gov.my/documents/pdf/2016/garis_panduan/kesihatan_ibu/article11.pdf"
 PAHANG_EPIDURAL = "https://jknpahang.moh.gov.my/hoshas/images/pain_free/latest_brochure_obstetrik_analgesia_pfp.pdf"
 HASIL_RELIEF = "https://www.hasil.gov.my/individu/pelepasan-cukai/"
+HASIL_RELIEF_2026 = "https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf"
+HASIL_CHILDCARE_2026 = "https://www.hasil.gov.my/wp-content/uploads/20261104-PR-5_Taxation-Of-A-Resident-Individualpart-I-Gifts-Or-Contributions-And-Allowable-Deductions.pdf#page=41"
 BUDGET27_TAX = "https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/langkah-cukai.pdf"
 STR_FAQ = "https://bantuantunai.hasil.gov.my/FAQ/FAQ%20SUMBANGAN%20TUNAI%20RAHMAH%20(STR)%202026.pdf"
 STR_PORTAL = "https://bantuantunai.hasil.gov.my/"
@@ -47,17 +49,17 @@ DENGUE_WHO = "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe
 # STR 2026 (LHDN FAQ). Household income band -> amount by number of children [0, 1-2, 3-4, 5+]
 STR_2026 = {"1": [700, 1200, 1700, 2200], "2": [200, 450, 700, 950]}
 
-# HASiL YA2025 reliefs that matter to parents: (amount label, English, Malay)
+# HASiL YA2026 reliefs that matter to parents: (amount label, English, Malay)
 TAX_RELIEFS = [
     ("RM2,000", "Each child under 18", "Setiap anak bawah 18 tahun"),
     ("RM2,000", "Child 18+ in A-Level, matriculation, certificate or pre-university studies", "Anak 18 tahun ke atas di peringkat A-Level, matrikulasi, sijil atau pra-universiti"),
     ("RM8,000", "Child 18+ at diploma level or higher in Malaysia (degree or higher abroad)", "Anak 18 tahun ke atas di peringkat diploma ke atas di Malaysia (ijazah ke atas di luar negara)"),
     ("RM8,000", "Child with a disability (another RM8,000 if 18+ and studying at diploma level or higher)", "Anak kurang upaya (tambahan RM8,000 jika 18 tahun ke atas dan belajar di peringkat diploma ke atas)"),
-    ("RM1,000", "Breastfeeding equipment for a child aged 2 or under - once every 2 years", "Peralatan penyusuan ibu untuk anak berumur 2 tahun ke bawah - sekali setiap 2 tahun"),
-    ("RM3,000", "Fees at a registered taska or tadika, child aged 6 or under", "Yuran taska atau tadika berdaftar, anak berumur 6 tahun ke bawah"),
+    ("RM1,000", "Breastfeeding equipment for a child aged 2 or under. For eligible mothers, once every two assessment years.", "Peralatan penyusuan ibu untuk anak berumur 2 tahun ke bawah. Untuk ibu yang layak, sekali setiap dua tahun taksiran."),
+    ("RM3,000", "Fees for eligible registered taska, tadika, day care or transit centres for children aged 12 or under. A single limit applies across all eligible children.", "Yuran taska, tadika, pusat jagaan harian atau pusat transit berdaftar yang layak bagi anak berumur 12 tahun ke bawah. Had ini dikira untuk semua anak yang layak."),
     ("RM8,000", "Net savings in SSPN (deposits minus withdrawals in the year)", "Simpanan bersih dalam SSPN (simpanan tolak pengeluaran dalam tahun itu)"),
-    ("RM10,000", "Medical: fertility treatment, serious illness, vaccinations (up to RM1,000), full check-ups (up to RM1,000) - for you, your spouse or child", "Perubatan: rawatan kesuburan, penyakit serius, pemvaksinan (had RM1,000), pemeriksaan penuh (had RM1,000) - untuk diri, pasangan atau anak"),
-    ("RM6,000", "Learning-disability assessment or early intervention for a child 18 or under (within the RM10,000 medical limit)", "Penilaian atau intervensi awal kurang upaya pembelajaran untuk anak 18 tahun ke bawah (dalam had perubatan RM10,000)"),
+    ("RM10,000", "Combined medical limit. Fertility treatment is for you or your spouse. Eligible expenses for you, your spouse or child include treatment of serious illness, vaccinations, dental care and health checks. Vaccinations, dental care and health checks each have a RM1,000 sublimit.", "Had gabungan perubatan. Rawatan kesuburan adalah untuk diri sendiri atau pasangan. Perbelanjaan yang layak untuk diri, pasangan atau anak termasuk rawatan penyakit serius, vaksinasi, rawatan pergigian dan pemeriksaan kesihatan. Vaksinasi, pergigian dan pemeriksaan kesihatan masing-masing terhad kepada RM1,000."),
+    ("RM10,000", "Eligible assessment, early intervention or rehabilitation for a child aged 18 or under with a learning disability, within the combined medical limit.", "Penilaian, intervensi awal atau pemulihan yang layak bagi anak kurang upaya pembelajaran berumur 18 tahun ke bawah, dalam had gabungan perubatan."),
 ]
 
 # Early pregnancy signs (NHS)

@@ -464,27 +464,27 @@
       "name_ms": "Pelepasan cukai pendapatan",
       "amount_en": "Up to RM3,000 a year",
       "amount_ms": "Sehingga RM3,000 setahun",
-      "who_en": "Parents who pay income tax · child 6 or under",
-      "who_ms": "Ibu bapa pembayar cukai · anak 6 tahun ke bawah",
-      "note_en": "Fees you pay to a registered taska or tadika for a child aged 6 and below can be claimed - up to RM3,000 a year in total, not per child (Year of Assessment 2025). Only the parent who paid can claim. Keep your receipts.",
-      "note_ms": "Yuran yang anda bayar kepada TASKA atau TADIKA berdaftar untuk anak berumur 6 tahun ke bawah boleh dituntut - sehingga RM3,000 setahun keseluruhannya, bukan bagi setiap anak (Tahun Taksiran 2025). Hanya ibu atau bapa yang membayar boleh menuntut. Simpan resit anda.",
-      "source_url": "https://www.hasil.gov.my/en/individu/pelepasan-cukai/",
-      "checked": "2026-11-26",
+      "who_en": "Eligible parents · child aged 12 or under",
+      "who_ms": "Ibu bapa yang layak · anak berumur 12 tahun ke bawah",
+      "note_en": "For assessment year 2026, eligible fees include registered taska, tadika, day care and transit centres. The RM3,000 limit is shared across eligible children. Keep proof of birth and fee receipts. If you and your spouse are assessed separately, the parent who paid can claim. HASiL gives separate rules for divorced parents who both paid.",
+      "note_ms": "Bagi tahun taksiran 2026, yuran yang layak merangkumi TASKA, tadika, pusat jagaan harian dan pusat transit berdaftar. Had RM3,000 dikira untuk semua anak yang layak. Simpan bukti kelahiran dan resit yuran. Jika anda dan pasangan ditaksir berasingan, ibu atau bapa yang membuat bayaran boleh menuntut. HASiL menetapkan peraturan berasingan jika ibu bapa bercerai dan kedua-duanya membayar.",
+      "source_url": "https://www.hasil.gov.my/wp-content/uploads/20261104-PR-5_Taxation-Of-A-Resident-Individualpart-I-Gifts-Or-Contributions-And-Allowable-Deductions.pdf#page=41",
+      "checked": "2026-12-09",
       "detail": [
         [
           "🧾",
-          "Fees paid to a registered taska or tadika, for a child aged 6 and below",
-          "Yuran kepada TASKA atau TADIKA berdaftar, untuk anak berumur 6 tahun ke bawah"
+          "Eligible fees for registered taska, tadika, day care or transit centres for a child aged 12 or under",
+          "Yuran yang layak untuk TASKA, tadika, pusat jagaan harian atau pusat transit berdaftar bagi anak berumur 12 tahun ke bawah"
         ],
         [
           "💰",
-          "Up to RM3,000 a year in total - not per child (Year of Assessment 2025)",
-          "Sehingga RM3,000 setahun keseluruhannya - bukan bagi setiap anak (Tahun Taksiran 2025)"
+          "Up to RM3,000 in total for assessment year 2026",
+          "Sehingga RM3,000 keseluruhannya bagi tahun taksiran 2026"
         ],
         [
           "🙋",
-          "Only the parent who paid can claim",
-          "Hanya ibu atau bapa yang membayar boleh menuntut"
+          "For spouses assessed separately, the parent who paid can claim. See HASiL for rules after divorce.",
+          "Bagi pasangan yang ditaksir berasingan, ibu atau bapa yang membayar boleh menuntut. Rujuk HASiL untuk peraturan selepas perceraian."
         ],
         [
           "📁",

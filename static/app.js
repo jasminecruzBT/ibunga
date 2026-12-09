@@ -270,7 +270,7 @@
     var cards = $$(".quote", box), out = $("#q-result"), addBtn = $("#q-add");
     var saved = get("tm_quotes", []), presets = {}, presetsReady = false, pendingAdd = null;
     function val(c, n) { return c.querySelector('[name="' + n + '"]'); }
-    // "+ Add to comparison" on a centre card / typical price: fill the next empty quote and open the Compare tab
+    // A centre card can fill the next empty quote and open the Compare tab.
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-compare]"); if (!b) return;
       var id = b.getAttribute("data-compare");
@@ -295,7 +295,6 @@
     });
     function noteFor(p) {
       if (!p) return "";
-      if (p.kind === "typical") return tipLines(esc((LANG === "ms" ? p.note_ms : p.note_en) + " " + S.preTypicalNote));
       var price = rm(p.price_from_rm).replace(".00", "") + (p.price_to_rm ? " - " + rm(p.price_to_rm).replace(".00", "") : "");
       var cav = p["caveat_" + LANG] || p.caveat_en || "";
       var expired = p.valid_until && iso(today()) > p.valid_until ? " " + S.promoEnded : "";
@@ -311,25 +310,21 @@
       } else sum.hidden = true;
     }
     function applyPreset(c, p) {
-      val(c, "name").value = p.kind === "typical" ? (LANG === "ms" ? p.ms : p.en) : p.name;
-      val(c, "price").value = p.kind === "typical" ? p.price : p.price_from_rm;
+      val(c, "name").value = p.name;
+      val(c, "price").value = p.price_from_rm;
       val(c, "days").value = p.days || 28;
-      var ratio = p.kind === "typical" ? p.ratio : p.babies_per_nurse;
-      val(c, "ratio").value = ratio || "";
-      var inc = (p.kind === "typical" ? p.inc : p.includes) || {};
+      val(c, "ratio").value = p.babies_per_nurse || "";
+      var inc = p.includes || {};
       $$('input[name="inc"]', c).forEach(function (cb) { cb.checked = inc[cb.value] === true; });
     }
     function setTip(c, p) { $(".q-tip", c).innerHTML = p ? makeTip(noteFor(p)) : ""; }
     fetch(TM.root + "data/confinement.json?v=" + TM.ver).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
-      var html = '<optgroup label="' + esc(S.preTypical) + '">' + d.typical.map(function (t) {
-        presets[t.id] = Object.assign({ kind: "typical" }, t);
-        return '<option value="' + esc(t.id) + '">' + esc(LANG === "ms" ? t.ms : t.en) + "</option>";
-      }).join("") + "</optgroup>";
+      var html = "";
       var byState = {};
       (d.centres || []).forEach(function (c, i) {
         var id = "c" + i;
-        presets[id] = Object.assign({ kind: "centre" }, c);
+        presets[id] = c;
         (byState[c.state] = byState[c.state] || []).push('<option value="' + id + '">' +
           esc(c.name + " · " + S.qFrom + " " + rm(c.price_from_rm).replace(".00", "")) + "</option>");
       });
@@ -633,9 +628,15 @@
   // ---------- vaccination dates from the baby's birth date (ticks saved on this phone)
   function vaccines() {
     var box = $("#vax-tool"); if (!box) return;
-    var input = $("#vax-birth"), out = $("#vax-result"), st = get("tm_vax", { birth: "", done: {} });
+    var input = $("#vax-birth"), region = $("#vax-region"), out = $("#vax-result"), st = get("tm_vax", { birth: "", done: {} });
     input.value = sharedDate("birth") || st.birth || "";
-    function addMonths(d, m) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + m); return x; }
+    region.value = st.region || "";
+    var doses = (TM.vax || []).map(function (dose, index) { return { dose: dose, index: index }; });
+    doses.sort(function (a, b) { return a.dose[0] - b.dose[0]; });
+    function addMonths(d, m) {
+      var lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m + 1, 0)).getUTCDate();
+      return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, Math.min(d.getUTCDate(), lastDay)));
+    }
     function ageText(b, t) {  // "3 bulan 1 hari"
       var m = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + t.getUTCMonth() - b.getUTCMonth();
       if (addMonths(b, m) > t) m--;
@@ -646,10 +647,15 @@
     function when(n) { return n === 0 ? S.vaxToday : n === 1 ? S.vaxTomorrow : fill(S.vaxInDays, { n: n }); }
     function render() {
       var b = parseDate(input.value);
+      st.region = region.value;
+      if (b) st.birth = input.value;
+      set("tm_vax", st);
       if (!b) { out.innerHTML = ""; return; }
-      st.birth = input.value; set("tm_vax", st); saveShared("birth", input.value);
+      saveShared("birth", input.value);
       var t = today(), next = null, html = '<ol class="vax-list">', cal = [];
-      (TM.vax || []).forEach(function (v, i) {
+      doses.forEach(function (entry) {
+        var v = entry.dose, i = entry.index;
+        if (v[3] && v[3] !== st.region) return;
         var due = addMonths(b, v[0]), done = !!st.done[i], cls = "", status = "";
         if (done) { cls = "done"; status = S.vaxDone; }
         else {
@@ -673,6 +679,7 @@
       out.innerHTML = tiles + html + "</ol>" + calBar("vaksin", cal);
     }
     input.addEventListener("change", render);
+    region.addEventListener("change", render);
     out.addEventListener("change", function (e) {
       var cb = e.target.closest("input[data-i]"); if (!cb) return;
       st.done[cb.getAttribute("data-i")] = cb.checked; set("tm_vax", st); render();
@@ -1099,16 +1106,18 @@
   // ---------- leave calculator
   function leave() {
     var box = $("#leave-tool"); if (!box) return;
-    var birth = $("#lv-birth"), ms = $("#lv-mstart"), ps = $("#lv-pstart"), out = $("#lv-result");
+    var birth = $("#lv-birth"), ms = $("#lv-mstart"), out = $("#lv-result");
     var st = get("tm_leave", {});
     birth.value = sharedDate("birth") || st.birth || "";
-    ms.value = st.ms || ""; ps.value = st.ps || "";
+    ms.value = st.ms || "";
     function run() {
       var b = parseDate(birth.value);
       if (!b) { out.innerHTML = '<p class="err">' + esc(S.lvNeed) + "</p>"; return; }
-      set("tm_leave", { birth: birth.value, ms: ms.value, ps: ps.value });
-      saveShared("birth", birth.value);
-      var m = parseDate(ms.value) || b, p = parseDate(ps.value) || b;
+      set("tm_leave", { birth: birth.value, ms: ms.value });
+      var m = parseDate(ms.value) || b, offset = diffDays(b, m);
+      if (offset < -30 || offset > 1) {
+        out.innerHTML = '<p class="err">' + esc(S.lvInvalidStart) + "</p>"; return;
+      }
       // three stat tiles: mum's leave, back to work, dad's leave
       function tile(label, big, small, cls) {
         return '<div class="stat ' + (cls || "") + '"><p class="stat-label">' + esc(label) + '</p><p class="stat-big">' + esc(big) + "</p>" +
@@ -1126,8 +1135,7 @@
       var h = '<div class="stats lv-stats">' + first +
         tile(S.lvMatEnds, fmt(addDays(m, 97)), fill(dayNo > 98 ? S.lvDone : S.lvLast, { n: 98 }), "t2") +
         tile(S.lvBackLbl, fmt(addDays(m, 98)), S.lvBackNote, "t3") +
-        tile(S.lvPatEnds, fmt(addDays(p, 6)), fill(S.lvPatSmall, { a: fmt(p), n: 7 }), "") + "</div>";
-      if (diffDays(m, b) > 30) h += '<p class="err">' + esc(S.lvEarly) + "</p>";
+        tile(S.lvPatEnds, fmt(addDays(b, 6)), fill(S.lvPatSmall, { a: fmt(b), n: 7 }), "") + "</div>";
       out.innerHTML = h;
     }
     $("#lv-go").addEventListener("click", run);
@@ -1986,6 +1994,15 @@
     var box = $("#bud-tool"); if (!box) return;
     var out = $("#bud-result"), st = get("tm_budget", {});
     var fields = $$("select[name], input[name]", box);
+    if (["7000", "10500", "15000"].indexOf(st.conf) >= 0) {
+      st.conf_rm = st.conf;
+      st.conf = "custom";
+    }
+    var delivery = $('select[name="deliv"]', box);
+    if (Number(st.deliv) > 0 && !Array.from(delivery.options).some(function (option) { return option.value === st.deliv; })) {
+      st.deliv_rm = st.deliv;
+      st.deliv = "custom";
+    }
     fields.forEach(function (f) { if (st[f.name] !== undefined && st[f.name] !== null) f.value = st[f.name]; });
     function num(name) { var f = $('[name="' + name + '"]', box), v = parseFloat(f && f.value); return isFinite(v) && v > 0 ? v : 0; }
     function pick(name) {

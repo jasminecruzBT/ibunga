@@ -8,6 +8,7 @@ Price data comes from site-data/ (made by scripts/update_prices.py).
 """
 import argparse
 import datetime
+import statistics
 import html
 import json
 import os
@@ -254,7 +255,7 @@ JS_STR = {
         "lvLast": "Last day of {n} days' maternity leave", "lvDone": "Already over - last day of {n} days' maternity leave",
         "lvPatSmall": "{n} days for dad, starting {a}",
         "lvRange": "{a} to {b}", "lvBack": "Back at work on {d} (or your next working day).",
-        "lvEarly": "Note: under the Employment Act, maternity leave can't start more than 30 days before the birth.",
+        "lvInvalidStart": "Enter a maternity leave start date from 30 days before the birth through the day after.",
         "grp": {"mum": "Milk for mums (pregnancy & breastfeeding)", "infant": "Infant formula (Step 1)",
                 "followon": "Follow-on formula (Step 2)", "growing": "Growing-up milk (1 year and above)",
                 "diaper": "Diapers", "babycare": "Baby care & pharmacy (fever, blocked nose, nappy rash)", "food": "Baby food",
@@ -321,9 +322,9 @@ JS_STR = {
         "bfNote": "Breast milk is the best food for babies - the Ministry of Health and WHO recommend only breast milk for the first 6 months. If you use formula, ask your doctor or nurse which type suits your baby. We don't sell or advertise infant formula.",
         "online": "Check online prices (Google Shopping)",
         "noMatch": "No products match \"{q}\" here.", "clearSearch": "Show all products", "noMatchFeed": "Bottles, teats and breast pumps (e.g. Philips Avent, Pigeon, Medela, Spectra) aren't in the government price survey, so we can't show shop prices for them.",
-        "preTypical": "Typical packages (anywhere in Malaysia)", "preCentres": "Confinement centres - {state}", "qFrom": "from",
+        "preCentres": "Confinement centres - {state}", "qFrom": "from",
         "preCentreNote": "Published price for {d} days: {price}. Checked {date}. Prices change - confirm with the centre.",
-        "preSource": "Centre's website", "preTypicalNote": "Typical price - change it to match your quote.",
+        "preSource": "Centre's website",
         "preCentreNoteNoDays": "Published price: {price} (stay length not stated). Checked {date}. Prices change - confirm with the centre.", "qAdded": "Added ✓",
         "dRegBy": "Register the birth by", "dDayOf": "Day {d} of {n}", "dDayBar": "Day {d} of the {n} days to register", "dLeft": "{n} days left · free", "dLastDay": "Today is the last day · free",
         "dLatePen": "Now a late registration - go to your nearest JPN office soon (RM50 fee in Peninsular Malaysia).",
@@ -376,7 +377,7 @@ JS_STR = {
         "lvLast": "Hari terakhir cuti bersalin {n} hari", "lvDone": "Sudah tamat - hari terakhir cuti bersalin {n} hari",
         "lvPatSmall": "{n} hari untuk bapa, bermula {a}",
         "lvRange": "{a} hingga {b}", "lvBack": "Kembali bekerja pada {d} (atau hari bekerja berikutnya).",
-        "lvEarly": "Nota: di bawah Akta Kerja, cuti bersalin tidak boleh bermula lebih awal daripada 30 hari sebelum bersalin.",
+        "lvInvalidStart": "Masukkan tarikh mula cuti bersalin dari 30 hari sebelum kelahiran hingga sehari selepas kelahiran.",
         "grp": {"mum": "Susu untuk ibu (hamil & menyusu)", "infant": "Rumusan bayi (Langkah 1)",
                 "followon": "Rumusan susulan (Langkah 2)", "growing": "Susu pertumbuhan (1 tahun ke atas)",
                 "diaper": "Lampin pakai buang", "babycare": "Penjagaan & farmasi bayi (demam, hidung tersumbat, ruam lampin)", "food": "Makanan bayi",
@@ -443,9 +444,9 @@ JS_STR = {
         "bfNote": "Susu ibu ialah makanan terbaik untuk bayi - Kementerian Kesihatan dan WHO mengesyorkan susu ibu sahaja untuk 6 bulan pertama. Jika anda menggunakan susu formula, tanya doktor atau jururawat jenis yang sesuai. Kami tidak menjual atau mengiklankan susu formula bayi.",
         "online": "Semak harga dalam talian (Google Shopping)",
         "noMatch": "Tiada produk sepadan dengan \"{q}\" di sini.", "clearSearch": "Tunjuk semua produk", "noMatchFeed": "Botol susu, puting botol dan pam susu (cth. Philips Avent, Pigeon, Medela, Spectra) tiada dalam tinjauan harga kerajaan, jadi kami tidak dapat menunjukkan harga kedai.",
-        "preTypical": "Pakej biasa (seluruh Malaysia)", "preCentres": "Pusat berpantang - {state}", "qFrom": "dari",
+        "preCentres": "Pusat berpantang - {state}", "qFrom": "dari",
         "preCentreNote": "Harga yang diterbitkan untuk {d} hari: {price}. Disemak {date}. Harga boleh berubah - sahkan dengan pusat.",
-        "preSource": "Laman web pusat", "preTypicalNote": "Harga biasa - ubah supaya sama dengan sebut harga anda.",
+        "preSource": "Laman web pusat",
         "preCentreNoteNoDays": "Harga yang diterbitkan: {price} (tempoh tidak dinyatakan). Disemak {date}. Harga boleh berubah - sahkan dengan pusat.", "qAdded": "Ditambah ✓",
         "dRegBy": "Daftar kelahiran sebelum", "dDayOf": "Hari ke-{d} daripada {n}", "dDayBar": "Hari ke-{d} daripada {n} hari untuk mendaftar", "dLeft": "{n} hari lagi · percuma", "dLastDay": "Hari ini hari terakhir · percuma",
         "dLatePen": "Kini pendaftaran lewat - pergi ke pejabat JPN terdekat segera (bayaran RM50 di Semenanjung).",
@@ -762,8 +763,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "pantang": ("pantang.html", "The pantang planner gives you a dated timeline for Malay (44 days), Chinese (30) or Indian (40) traditions, safety tips, and what doctors say about common pantang rules (water, food, bathing, bertungku, jamu).",
                 "Perancang pantang memberi jadual bertarikh untuk tradisi Melayu (44 hari), Cina (30) atau India (40), tip keselamatan, dan kata doktor tentang pantang larang biasa (minum air, makanan, mandi, bertungku, jamu).",
                 "Open pantang planner", "Buka perancang pantang"),
-    "cost": ("confinement-cost.html", "Confinement nannies are about RM5,000-9,000 for 28 days; mid-range centres about RM12,000-18,000. You can compare your quotes per day here.",
-             "Pengasuh berpantang lebih kurang RM5,000-9,000 untuk 28 hari; pusat pertengahan lebih kurang RM12,000-18,000. Anda boleh banding sebut harga sehari di sini.",
+    "cost": ("confinement-cost.html", "See published provider prices for confinement centres and home care. Enter your quotes to compare cost per day.",
+             "Lihat harga yang diterbitkan oleh pusat berpantang dan penyedia penjagaan di rumah. Masukkan sebut harga untuk membandingkan kos sehari.",
              "Compare confinement costs", "Banding kos berpantang"),
     "bag": ("hospital-bag.html", "Pack by about 36 weeks. Our checklist covers documents, mum, baby and your partner, and saves your ticks on this phone.",
             "Siapkan sebelum lebih kurang 36 minggu. Senarai semak kami merangkumi dokumen, ibu, bayi dan pasangan, dan menyimpan tanda anda dalam telefon ini.",
@@ -792,8 +793,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "feedback": ("feedback.html", "Thank you! Tell us what to fix or add - it takes a minute.",
                  "Terima kasih! Beritahu kami apa yang perlu dibaiki atau ditambah - hanya seminit.",
                  "Suggest an improvement", "Hantar cadangan"),
-    "milkstore": ("breastmilk.html", "KKM says expressed milk keeps 4 hours at room temperature, 8 hours in an air-conditioned room, 3-5 days in the fridge and 6 months in a deep freezer.",
-                  "KKM: susu perahan tahan 4 jam pada suhu bilik, 8 jam dalam bilik berhawa dingin, 3-5 hari dalam peti sejuk dan 6 bulan dalam peti sejuk beku.",
+    "milkstore": ("breastmilk.html", "Freshly expressed milk keeps up to 4 hours at 25°C or cooler and up to 4 days in a fridge at 4°C or cooler. Chill it promptly in a warmer room. Childcare and hospitals can have stricter rules.",
+                  "Susu yang baru diperah tahan sehingga 4 jam pada suhu 25°C atau lebih sejuk dan sehingga 4 hari dalam peti sejuk pada suhu 4°C atau lebih sejuk. Simpan segera di tempat sejuk jika bilik lebih panas. TASKA dan hospital mungkin ada peraturan yang lebih ketat.",
                   "Breast milk storage guide", "Panduan simpan susu ibu"),
     "names": ("names.html", "Browse Malay, Chinese and Indian baby names with their meanings, and save your favourites.",
               "Lihat nama bayi Melayu, Cina dan India beserta maksud, dan simpan pilihan kegemaran anda.", "Browse baby names", "Lihat nama bayi"),
@@ -805,8 +806,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "essentials": ("newborn.html", "Our newborn checklist covers sleeping, feeding, bathing, diapers, clothes and going out.",
                    "Senarai semak bayi baru lahir merangkumi tidur, menyusu, mandi, lampin, pakaian dan keluar rumah.",
                    "Open newborn checklist", "Buka senarai barang bayi"),
-    "delivery": ("delivery-cost.html", "In a government hospital a normal delivery in a 3rd-class ward costs Malaysians about RM16 for 2 days. Private hospital packages are about RM2,300-5,500 for a normal delivery and RM5,700-12,000 for a caesarean.",
-                 "Di hospital kerajaan, bersalin normal di wad kelas 3 berharga lebih kurang RM16 untuk 2 hari bagi warganegara. Pakej hospital swasta lebih kurang RM2,300-5,500 untuk bersalin normal dan RM5,700-12,000 untuk caesarean.",
+    "delivery": ("delivery-cost.html", "See government delivery and ward charges and prices published by individual hospitals. Ask the hospital what its quote includes.",
+                 "Lihat caj bersalin dan wad kerajaan serta harga yang diterbitkan oleh hospital. Semak dengan hospital tentang perkara yang termasuk dalam sebut harga.",
                  "Compare delivery costs", "Banding kos bersalin"),
     "ivf": ("ivf.html", "Not pregnant after a year of trying (or 6 months if you're 35 or older)? See a doctor together. The IVF guide explains IUI, IVF and ICSI, the steps, the chances, prices at government and private centres, and help from KWSP, LPPKN and tax relief.",
             "Belum hamil selepas setahun mencuba (atau 6 bulan jika berumur 35 tahun ke atas)? Jumpa doktor bersama-sama. Panduan IVF menerangkan IUI, IVF dan ICSI, langkah-langkahnya, peluang berjaya, harga di pusat kerajaan dan swasta, serta bantuan KWSP, LPPKN dan pelepasan cukai.",
@@ -853,8 +854,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "babyhealth": ("baby-health.html", "A baby under 3 months with a temperature of 38°C or more needs a klinik or hospital now. Our guide covers fever, colic, pale poo, nappy rash and teething - and never shake a baby.",
                    "Bayi bawah 3 bulan dengan suhu 38°C atau lebih perlu ke klinik atau hospital sekarang. Panduan kami merangkumi demam, kolik, najis pucat, ruam lampin dan tumbuh gigi - dan jangan sekali-kali menggoncang bayi.",
                    "When to see the klinik", "Bila perlu ke klinik"),
-    "safety": ("safety.html", "Since 2020, children under 12, under 36 kg and under 136 cm must use a car seat (JPJ). Never leave a child alone in a car. Our page also covers home safety and choking first aid.",
-               "Sejak 2020, kanak-kanak bawah 12 tahun, kurang 36 kg dan kurang 136 cm wajib menggunakan kerusi keselamatan (JPJ). Jangan tinggalkan anak seorang diri dalam kereta. Halaman kami juga merangkumi keselamatan rumah dan pertolongan cemas tercekik.",
+    "safety": ("safety.html", "JPJ lists all three thresholds for mandatory child restraints in private vehicles: under 12 years old, under 36 kg and under 136 cm. Never leave a child alone in a car.",
+               "JPJ menyenaraikan ketiga-tiga syarat penggunaan kerusi keselamatan dalam kenderaan persendirian: bawah 12 tahun, bawah 36 kg dan bawah 136 cm. Jangan tinggalkan anak seorang diri dalam kereta.",
                "Child safety", "Keselamatan kanak-kanak"),
     "earlysigns": ("early-signs.html", "Most pregnancy tests work from the first day of a missed period, at any time of day. Sudden severe tummy pain or fainting in early pregnancy: go to hospital or call 999.",
                    "Kebanyakan ujian kehamilan boleh dibuat mulai hari pertama haid lewat, pada bila-bila masa. Sakit perut teruk yang mengejut atau pengsan pada awal kehamilan: pergi ke hospital atau hubungi 999.",
@@ -862,8 +863,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "aid": ("aid.html", "STR 2026 pays households earning RM5,000 or less up to RM2,200 a year, plus SARA credit. Parents can also claim tax relief (RM2,000 per child, breastfeeding equipment, taska fees, SSPN). Sarawak gives RM450 to new mums.",
             "STR 2026 dibayar kepada isi rumah berpendapatan RM5,000 ke bawah, sehingga RM2,200 setahun, serta kredit SARA. Ibu bapa juga boleh menuntut pelepasan cukai (RM2,000 seorang anak, peralatan penyusuan, yuran taska, SSPN). Sarawak memberi RM450 kepada ibu yang bersalin.",
             "Aid & tax relief", "Bantuan & pelepasan cukai"),
-    "newborncare": ("newborn-care.html", "The cord usually drops off in 1-2 weeks - keep it clean, dry and uncovered. Don't bath baby in the first 6 hours. The BCG blister is normal. Most newborn rashes go away by themselves.",
-                    "Tali pusat biasanya tanggal dalam 1-2 minggu - pastikan bersih, kering dan tidak ditutup. Jangan mandikan bayi dalam 6 jam pertama. Lepuh BCG adalah normal. Kebanyakan ruam bayi baru lahir hilang sendiri.",
+    "newborncare": ("newborn-care.html", "Keep the cord clean and dry. WHO recommends waiting at least 24 hours before the first bath. Ask your maternity team about your baby's care.",
+                    "Pastikan tali pusat bersih dan kering. WHO mengesyorkan menunggu sekurang-kurangnya 24 jam sebelum memandikan bayi buat kali pertama. Tanya pasukan bersalin tentang penjagaan bayi anda.",
                     "Caring for your newborn", "Penjagaan bayi baru lahir"),
     "newbornnormal": ("newborn-care.html#normal", "Many newborn worries are normal: sticky eyes, blue-grey spots, a small belly-button bulge, swollen breasts, hiccups and sneezing. Our 'Is this normal?' tab explains each one, with drawings, and when to see a doctor.",
                       "Banyak kebimbangan tentang bayi baru lahir sebenarnya normal: mata bertahi, tompok biru-kelabu, pusat terjojol, payudara bengkak, tersedu dan bersin. Tab 'Normal atau tidak?' menerangkan setiap satu, dengan lukisan, dan bila perlu jumpa doktor.",
@@ -1465,13 +1466,16 @@ def p_labour(lang):
 
 def p_vaccines(lang):
     x = tr(lang)
-    vax = [[m, (vm if lang == "ms" else ve), (nm if lang == "ms" else ne)] for m, ve, vm, ne, nm in extra.VACCINES]
+    vax = [[m, x(ve, vm), x(ne, nm), region[0] if region else ""] for m, ve, vm, ne, nm, *region in extra.VACCINES]
     body = f"""
 {page_head(x, "💉", "t-vax", x("New mum", "Ibu baharu"), x("Vaccination dates", "Jadual imunisasi"),
            x("Your baby's free KKM vaccines, with dates.", "Vaksin percuma KKM untuk bayi anda, beserta tarikh."), extra=tip(x("Based on KKM's National Immunisation Programme. Ages can differ by state and clinic, so always follow your baby's health record book and your klinik kesihatan. Vaccines in the programme are free at government clinics.",
                                                                                                                                   "Berdasarkan Program Imunisasi Kebangsaan KKM. Umur boleh berbeza mengikut negeri dan klinik, jadi sentiasa ikut buku rekod kesihatan bayi dan klinik kesihatan anda. Vaksin dalam program ini percuma di klinik kerajaan."), x))}
 <section class="card" id="vax-tool">
   <div class="due-row"><label class="field grow">{x("When was your baby born?", "Bila bayi anda lahir?")}<small class="field-hint">{x("Each vaccine date is counted from your baby's birth date.", "Tarikh setiap vaksin dikira dari tarikh lahir bayi.")}</small><input type="date" id="vax-birth"></label></div>
+  <label class="field">{x("Where will your child get their vaccines?", "Di mana anak anda akan menerima vaksin?")}
+    <select id="vax-region"><option value="">{x("Malaysia outside Sabah and Sarawak", "Malaysia selain Sabah dan Sarawak")}</option><option value="sabah">Sabah</option><option value="sarawak">Sarawak</option></select>
+  </label>
   <div id="vax-result" aria-live="polite"></div>
   <p class="hint">{x("Tick each vaccine when it's done - saved on this phone.", "Tandakan setiap vaksin yang sudah diambil - disimpan dalam telefon ini.")}</p>
   <p class="hint">📘 {x("Ages can differ a little by state and klinik - always follow the dates in your baby's health record book.", "Umur boleh berbeza sedikit mengikut negeri dan klinik - sentiasa ikut tarikh dalam buku rekod kesihatan bayi.")}
@@ -1483,6 +1487,8 @@ def p_vaccines(lang):
 <li>{x("Get medical help straight away for a high fever, fits, a floppy or unusually sleepy baby, or trouble breathing.", "Dapatkan rawatan segera jika demam tinggi, sawan, bayi lembik atau terlalu mengantuk, atau sukar bernafas.")}</li>
 <li>{x("Missed a date? Go to your klinik kesihatan - they will catch your baby up.", "Terlepas tarikh? Pergi ke klinik kesihatan - mereka akan menyusun semula jadual.")}</li>
 </ul></details>{vaccine_myths(x)}
+{src_line(x, [(x("KKM national immunisation schedule", "Jadual Imunisasi Kebangsaan KKM"),
+              "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/perkhidmatan-OG-dan-pediatrik/pediatrik/FA_-_Paediatric_Protocols_5th_Edition_MOH_PDF_1-compressed.pdf#page=25")])}
 """
     write_page(lang, "vaccines.html", x("Baby vaccination schedule Malaysia (KKM)", "Jadual imunisasi bayi Malaysia (KKM)"),
                x("Malaysia's baby vaccination schedule (KKM National Immunisation Programme) with your baby's dates - BCG, Hepatitis B, 6-in-1, pneumococcal and MMR.",
@@ -1535,9 +1541,9 @@ def bf_tabs(x):
 <section class="card"><h2>{x("Mastitis", "Mastitis (radang payudara)")}</h2>
 {chip_row([x("Breast hot, red and tender", "Payudara panas, merah dan sakit"), x("Feels like flu", "Rasa seperti demam selsema")])}
 {ico_list([
-    ("💧", x("Keep the milk flowing - too painful to feed? Express that side", "Pastikan susu terus keluar - terlalu sakit untuk menyusu? Perah sebelah itu")),
+    ("💧", x("Keep breastfeeding if you can. If it hurts too much, hand express just enough to feed your baby.", "Teruskan menyusu jika mampu. Jika terlalu sakit, perah dengan tangan sekadar cukup untuk bayi.")),
     ("🩺", x("Feeling worse, or not better in 12-24 hours: see a doctor", "Semakin teruk, atau tidak pulih dalam 12-24 jam: jumpa doktor")),
-    ("🔄", x("An abscess? Keep feeding from the other breast", "Ada abses? Teruskan menyusu dari payudara sebelah lagi")),
+    ("🧊", x("Try a cold compress. Avoid firm pressure and expressing extra milk.", "Cuba tuam sejuk. Elakkan tekanan kuat dan memerah susu melebihi keperluan bayi.")),
 ])}</section>'''
     pump = f'''<section class="card"><h2>{x("Expressing by hand", "Memerah dengan tangan")}</h2>
 {tl_list([
@@ -1592,9 +1598,10 @@ def p_breastmilk(lang):
            x("From the first feeds to going back to work - from KKM's guidance.", "Dari susuan pertama hingga kembali bekerja - berdasarkan panduan KKM."))}
 {tabs}
 {tabpanel("bf", "start", bf_start)}\n{tabpanel("bf", "problems", bf_problems)}\n{tabpanel("bf", "myths", breastfeeding_myths(x))}
-{tabpanel("bf", "pump", bf_pump)}\n{tabpanel("bf", "work", bf_work)}\n{tabpanel("bf", "store", f'''<p class="dp-intro">{x("How long expressed milk keeps, from KKM's nutrition division poster for working mothers.", "Berapa lama susu perahan tahan, daripada poster Bahagian Pemakanan KKM untuk ibu bekerja.")}
+{tabpanel("bf", "pump", bf_pump)}\n{tabpanel("bf", "work", bf_work)}\n{tabpanel("bf", "store", f'''<p class="dp-intro">{x("These times apply to freshly expressed milk for healthy, full-term babies at home. Chill milk promptly above 25°C. KKM's childcare guidance uses a 48-hour limit for chilled milk at 0–2°C, so ask your taska about its rules.", "Tempoh ini untuk susu yang baru diperah bagi bayi cukup bulan yang sihat di rumah. Sejukkan susu dengan segera jika suhu melebihi 25°C. Panduan KKM untuk pusat jagaan menetapkan had 48 jam bagi susu dingin pada suhu 0–2°C. Semak peraturan TASKA anda.")}
 {tip(x("Ask your klinik if your baby is premature or unwell - times can be shorter.", "Tanya klinik jika bayi pramatang atau kurang sihat - tempohnya mungkin lebih singkat."), x)}</p>
 <ul class="milk-list">{rows}</ul>
+<p>{x("Use refrigerated thawed milk within 24 hours of when it fully thawed. Once milk is warmed or reaches room temperature, use it within 2 hours. Never refreeze thawed milk.", "Gunakan susu yang dicairkan dalam peti sejuk dalam tempoh 24 jam selepas ia cair sepenuhnya. Selepas susu dipanaskan atau mencapai suhu bilik, gunakannya dalam masa 2 jam. Jangan bekukan semula susu yang telah cair.")}</p>
 <section class="card" id="milk-tool">
   <h2><span aria-hidden="true">🏷️</span> {x("Label calculator", "Kalkulator label")}</h2>
   <div class="q-fields fert-fields">
@@ -1606,7 +1613,9 @@ def p_breastmilk(lang):
 <details class="acc"><summary>{x("Good habits", "Amalan baik")}</summary>{bf_habits}</details>''')}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t2.PCM),
-              (x("KKM breastfeeding poster (working mums)", "Poster penyusuan KKM (ibu bekerja)"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/Poster-Penyusuan-Susu-Ibu-Ibu-Bekerja-1-1.pdf"),
+              (x("KKM milk-handling guide for childcare", "Panduan KKM pengendalian susu di pusat jagaan"), "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/panduan_pengendalian_dan_pemberian_susu_yang_selamat_di_pusat_jagaan_dan_taska.pdf#page=4"),
+              (x("CDC milk storage at home", "CDC: penyimpanan susu di rumah"), "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html"),
+              ("NHS: mastitis", "https://www.nhs.uk/conditions/mastitis/"),
               ("NHS: breastfeeding", "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/"), ("NHS: sterilising", "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/sterilising-baby-bottles/")])}
 """
     write_page(lang, "breastmilk.html", x("Breastfeeding guide: latch, supply, pumping & storage (KKM)", "Panduan penyusuan susu ibu: pelekapan, bekalan, memerah & simpanan (KKM)"),
@@ -1733,8 +1742,10 @@ def p_delivery(lang):
         D = json.load(f)
     gov, fpp, priv = D["gov"], D["fpp"], sorted(D["private"], key=lambda h: (h["price_from_rm"], h["name"]))
     today_iso = TODAY.isoformat()
-    lo_n, hi_n = min(h["price_from_rm"] for h in priv), max(h["price_from_rm"] for h in priv)
-    cs = [h["csec_rm"] for h in priv if h.get("csec_rm")]
+    active = [h for h in priv if h.get("valid_until", today_iso) >= today_iso]
+    normal_prices = [h["price_from_rm"] for h in active]
+    normal_range = f'{_rm(min(normal_prices))} – {_rm(max(normal_prices))}' if normal_prices else ""
+    cs = [h["csec_rm"] for h in active if h.get("csec_rm")]
     gov_min = gov["delivery"]["normal"]["c3"] + 2 * gov["ward_per_day"]["c3"][0]
     hctm = next(u for u in D["university"] if u.get("fees"))
     uni_min = hctm["fees"]["normal"] + 2 * (hctm["fees"]["ward_per_day"] + hctm["fees"]["care_per_day"])
@@ -1762,10 +1773,12 @@ def p_delivery(lang):
                  f'<div>{x("Caesarean", "Caesarean")}<strong>{csec}</strong></div></div>'
                  + (ico_list([("🗓️", f'<strong>{esc(stay)}</strong>')]) if stay else "")
                  + pc_detail(x, h)
-                 + (f'<p class="hosp-ended">{x("This offer may have ended - check the current price.", "Tawaran ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
+                 + (f'<p class="hosp-ended">{x("The advertised offer period has ended. Ask for the current price.", "Tempoh tawaran yang diiklankan telah tamat. Tanya harga semasa.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Hospital page", "Laman hospital")} ↗</a>'
                    f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}{valid}</span></p>')
         price = (f'{x("Normal", "Normal")} {normal}' + (f'<small>{x("Caesarean", "Caesarean")} {csec}</small>' if h.get("csec_rm") else ""))
+        if ended:
+            price = f'{x("Previous offer", "Tawaran terdahulu")}<small>{price}</small>'
         hsort = {"normal": h["price_from_rm"], "csec": h.get("csec_rm") or 999999, "name": h["name"].lower(), "state": h["state"].lower()}
         cards.append(pcard(x, x("Private hospital", "Hospital swasta"), "🏥", h["name"], h["state"], esc(stay.split(" · ")[0]) if stay else "",
                            price, body_, state=h["state"], sort=hsort))
@@ -1803,7 +1816,7 @@ def p_delivery(lang):
     deliv_tabs = tabbar(x, "deliv", [
         ("gov", "🏛️", "Government", "Kerajaan", f'{x("from", "dari")} {_rm(gov_min)}', "normal, class 3 ward, 2 days", "normal, wad kelas 3, 2 hari", False),
         ("uni", "🎓", "University", "Universiti", f'{_rm(uni_min)} – {_rm(hasa["exec_normal_rm"])}', "normal: public ward to private wing", "normal: wad biasa hingga wad swasta", False),
-        ("private", "🏥", "Private", "Swasta", f'{_rm(lo_n)} – {_rm(hi_n)}', f"normal packages · {len(priv)} hospitals", f"pakej normal · {len(priv)} hospital", False),
+        ("private", "🏥", "Private", "Swasta", normal_range, f"normal packages · {len(active)} hospitals", f"pakej normal · {len(active)} hospital", False),
     ], hash_ok=True, prompt=x("Where do you plan to give birth? Tap one:", "Di mana anda merancang untuk bersalin? Pilih satu:"))
     body = f"""
 {page_head(x, "🏥", "t-deliv", x("Pregnant", "Sedang hamil"), x("Delivery cost", "Kos bersalin"),
@@ -1855,8 +1868,8 @@ def p_delivery(lang):
 </div>
 
 <div class="dpanel" role="tabpanel" id="tp-deliv-private" aria-labelledby="tb-deliv-private" data-group="deliv" data-tab="private">
-<p class="dp-intro">{x(f"Hospitals that publish a price on their own website, cheapest first. Caesarean packages: {_rm(min(cs))} – {_rm(max(cs))}.",
-                       f"Hospital yang menyiarkan harga di laman web sendiri, paling murah dahulu. Pakej caesarean: {_rm(min(cs))} – {_rm(max(cs))}.")}</p>
+<p class="dp-intro">{x("Hospitals with prices on their own websites, cheapest first.", "Hospital yang menyiarkan harga di laman web sendiri, paling murah dahulu.")}
+{x(f"Caesarean packages: {_rm(min(cs))} – {_rm(max(cs))}.", f"Pakej caesarean: {_rm(min(cs))} – {_rm(max(cs))}.") if cs else ""}</p>
 {chips_html}
 {sort_select(x, "hosp-list", [("normal:asc", "Normal: cheapest", "Normal: paling murah"),
                                ("normal:desc", "Normal: most expensive", "Normal: paling mahal"),
@@ -1982,7 +1995,8 @@ def p_ivf(lang):
         D = json.load(f)
     today_iso = TODAY.isoformat()
     priv = sorted(D["private"], key=lambda c: (c["price_from_rm"], c["name"]))
-    one = [c["price_from_rm"] for c in priv if not c.get("multi_cycle")]  # tab range = one-cycle prices (a 3-cycle plan would skew it)
+    active = [c for c in priv if c.get("valid_until", today_iso) >= today_iso]
+    one = [c["price_from_rm"] for c in active if not c.get("multi_cycle")]
     lo, hi = (min(one), max(one)) if one else (0, 0)
 
     def fold_list(rows):
@@ -2086,10 +2100,12 @@ def p_ivf(lang):
                        for r in c.get("rows", []))
         body_ = ((f'<div class="pc-rows">{rows}</div>' if rows else "")
                  + pc_detail(x, c, note="what")
-                 + (f'<p class="hosp-ended">{x("This offer may have ended - check the current price.", "Tawaran ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
+                 + (f'<p class="hosp-ended">{x("The advertised offer period has ended. Ask for the current price.", "Tempoh tawaran yang diiklankan telah tamat. Tanya harga semasa.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><a class="btn" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre page", "Laman pusat")} ↗</a>'
                    f'<span class="small muted">{x("checked", "disemak")} {_dmy(c["checked"], lang)}{valid}</span></p>')
         price = f'{esc(c.get("type", "IVF"))} {frm}{_rm(c["price_from_rm"])}'
+        if ended:
+            price = f'{x("Previous offer", "Tawaran terdahulu")}<small>{price}</small>'
         sort = {"price": c["price_from_rm"], "name": c["name"].lower(), "state": c["state"].lower()}
         cards.append(pcard(x, x(*c.get("kind", ["Private centre", "Pusat swasta"])), "🧫", c["name"], c.get("area", c["state"]),
                            esc(x(c.get("meta_en", ""), c.get("meta_ms", ""))), price, body_, state=c["state"], sort=sort))
@@ -2121,7 +2137,7 @@ def p_ivf(lang):
         ("when", "🩺", "When & why", "Bila & kenapa", x("See a doctor?", "Perlu jumpa doktor?"), "", "", False),
         ("steps", "👣", "Steps", "Langkah", x("3-6 weeks", "3-6 minggu"), "one cycle", "satu kitaran", False),
         ("gov", "🏛️", "Government", "Kerajaan", esc(x(*D["gov_tab_big"])), *D["gov_tab_small"], False),
-        ("private", "🏥", "Private", "Swasta", (f'{_rm(lo)} – {_rm(hi)}' if priv else ""), f"{len(priv)} centres", f"{len(priv)} pusat", False),
+        ("private", "🏥", "Private", "Swasta", (f'{_rm(lo)} – {_rm(hi)}' if one else ""), f"{len(active)} centres", f"{len(active)} pusat", False),
         ("help", "💵", "Help with cost", "Bantuan kos", "KWSP · LPPKN", "tax relief", "pelepasan cukai", False),
     ], hash_ok=True, prompt=x("Tap what you need:", "Pilih apa yang anda perlukan:"))
 
@@ -2411,6 +2427,7 @@ def p_week(lang, n):
   </div>
 </header>
 <p class="wk-bar">{bar} <span id="you-here" class="pill" hidden>{x("You are here", "Anda di sini")}</span></p>
+<p class="small muted">{x("The size comparison and measurements are approximate. Your antenatal team assesses your baby's growth using your own scans and check-ups.", "Perbandingan saiz dan ukuran ini ialah anggaran. Pasukan antenatal menilai tumbesaran bayi anda berdasarkan imbasan dan pemeriksaan anda sendiri.")}</p>
 <div class="progress wk-progress" role="progressbar" aria-label="{bar}" aria-valuemin="0" aria-valuemax="40" aria-valuenow="{n}"><span style="width:{round(n / 40 * 100)}%"></span></div>
 {tabbar(x, "wk", [("baby", "👶", "Your baby", "Bayi anda", "", "", "", False), ("mum", "🤰", "Your body", "Badan anda", "", "", "", False),
                     ("todo", "✅", "To do", "Perlu buat", "", "", "", False)])}
@@ -2419,6 +2436,10 @@ def p_week(lang, n):
 {tabpanel("wk", "todo", f'<section class="card todo-card"><h2><span aria-hidden="true">✅</span> {x("To do this week", "Perlu dibuat minggu ini")}</h2><p>{esc(d["todo"])}</p></section>')}
 {ad("in_content", x)}
 {danger(x)}
+{src_line(x, [(x("NHS week-by-week pregnancy guide", "Panduan kehamilan mingguan NHS"),
+              "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/"),
+             (x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"),
+              "https://hq.moh.gov.my/bpkk/images/PERINATAL_CARE_MANUAL_4th_Edition_2020_11Mei2023.pdf")])}
 <nav class="pager" aria-label="{x("Weeks", "Minggu")}">{prev_l}{next_l}</nav>
 """
     write_page(lang, f"weeks/{n}.html", x(f"Pregnancy week {n}: baby the size of {d['size']}", f"Kehamilan minggu ke-{n}: bayi sebesar {d['size']}"),
@@ -2611,10 +2632,6 @@ def p_cost(lang):
         c_ask_html = (f'<details class="acc" id="centre-ask"><summary>{x(f"{len(c_ask)} more centres with no price online - call them", f"{len(c_ask)} lagi pusat tanpa harga dalam talian - hubungi mereka")}</summary>'
                       f'<ul>{lis}</ul></details>')
     c_min = min(c["price_from_rm"] for c in CD["centres"])
-    typ = {t["id"]: t for t in CD["typical"]}
-    def typ_row(tid, en, ms, rng):
-        return (f'<li><span>{esc(x(en, ms))}</span><strong>{rng}</strong>'
-                f'<button type="button" class="link-btn" data-compare="{tid}">+ {x("Compare", "Banding")}</button></li>')
     home_cards = []
     for h in CD.get("home_care", []):
         per = h.get("per_days", 7)
@@ -2631,7 +2648,7 @@ def p_cost(lang):
                  f'<div class="pgrid">{"".join(home_cards)}</div>') if home_cards else ""
     cost_tabs = tabbar(x, "cost", [
         ("centres", "🏨", "Centres", "Pusat berpantang", f'{x("from", "dari")} {_rm(c_min)}', f"{len(CD['centres'])} centres with published prices", f"{len(CD['centres'])} pusat dengan harga diterbitkan", False),
-        ("nanny", "👩‍🍼", "Nanny at home", "Pengasuh di rumah", "RM5,000 – 9,000", "typical, live-in, 28 days", "biasa, tinggal bersama, 28 hari", False),
+        ("nanny", "👩‍🍼", "Nanny at home", "Pengasuh di rumah", x("Published packages", "Pakej diterbitkan"), "", "", False),
         ("compare", "⚖️", "Compare quotes", "Banding sebut harga", x("Price per day", "Harga sehari"), "rank your own quotes", "susun sebut harga anda", False),
     ], hash_ok=True, prompt=x("What are you looking for? Tap one:", "Apa yang anda cari? Pilih satu:"))
     nanny_qs = [
@@ -2657,37 +2674,25 @@ def p_cost(lang):
 <aside class="box note"><h2>{x("Other states", "Negeri lain")}</h2>
 {chip_row([esc(s) for s in ["Kedah", "Perlis", "Perak", "Kelantan", "Terengganu", "Pahang", "Negeri Sembilan", "Melaka", "Sabah", "Sarawak"]])}
 {ico_list([
-    ("🔎", x("We checked again in November 2026: no confinement centre publishes its price online", "Kami menyemak semula pada November 2026: tiada pusat berpantang yang menyiarkan harga dalam talian")),
+    ("🔎", x("Ask centres in your area for a written quote if their prices are unavailable here.", "Minta sebut harga bertulis daripada pusat berhampiran jika harga tiada di sini.")),
     ("🏠", x("Home pantang services with published prices do cover several of these states", "Perkhidmatan pantang di rumah dengan harga diterbitkan meliputi beberapa negeri ini")
      + f' - <a href="#nanny">{x("see Nanny at home", "lihat Pengasuh di rumah")} →</a>'),
 ])}</aside>
-<section><h2>{x("Typical prices for 28 days", "Harga biasa untuk 28 hari")} {tip(x("Rough 2026 ranges from price guides (malaysia4u.com). Prices differ a lot by city and by what's included - always get a written quote.",
-                                                                              "Anggaran julat 2026 daripada panduan harga (malaysia4u.com). Harga sangat berbeza mengikut bandar dan apa yang termasuk - sentiasa minta sebut harga bertulis."), x)}</h2>
-<ul class="price-list typ-list">
-  {typ_row("t-budget", "Centre - budget (outside central KL)", "Pusat - bajet (luar pusat KL)", "RM9,000 – 12,000")}
-  {typ_row("t-mid", "Centre - mid-range", "Pusat - pertengahan", "RM12,000 – 18,000")}
-  {typ_row("t-lux", "Centre - luxury", "Pusat - mewah", "RM20,000 – 40,000+")}
-</ul></section>
 <p class="maps-row"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query={maps_q}" target="_blank" rel="noopener">🔎 {x("More centres near you (Google Maps)", "Lagi pusat berhampiran (Google Maps)")} ↗</a>
-<a class="btn ghost" href="https://www.happypreggie.com/listing/confinement-centre" target="_blank" rel="noopener">📋 {x("300+ centres on HappyPreggie", "300+ pusat di HappyPreggie")} ↗</a>
-{tip(x("Smaller local centres are often cheaper but don't publish prices online. Ask them for a quote, then add it in 'Compare quotes'.",
-       "Pusat kecil berhampiran selalunya lebih murah tetapi tidak menerbitkan harga dalam talian. Minta sebut harga, kemudian masukkan dalam 'Banding sebut harga'."), x)}</p>
+<a class="btn ghost" href="https://www.happypreggie.com/listing/confinement-centre" target="_blank" rel="noopener">📋 {x("Find centres on HappyPreggie", "Cari pusat di HappyPreggie")} ↗</a></p>
 """)}
 {tabpanel("cost", "nanny", f"""
-<div class="card nanny-card"><div class="pc-rows">
-  <div>{x("Live-in confinement nanny", "Pengasuh berpantang tinggal bersama")}<strong>RM5,000 – 9,000</strong></div>
-  <div>{x("Usual length", "Tempoh biasa")}<strong>28 {x("days", "hari")}</strong></div>
-  <div>{x("Per day", "Sehari")}<strong>~RM179 – 321</strong></div></div>
-  <p class="small muted">{x("Typical 2026 range from price guides (malaysia4u.com) - agencies and freelance nannies vary a lot.", "Julat biasa 2026 daripada panduan harga (malaysia4u.com) - agensi dan pengasuh bebas sangat berbeza.")}</p>
-  <p class="pc-actions"><button type="button" class="btn" data-compare="t-nanny">+ {x("Add a typical nanny to comparison", "Tambah pengasuh biasa ke perbandingan")}</button>
+<div class="card nanny-card">
+  <p>{x("Ask a live-in carer for a written quote that states the working hours, number of days and what is included.", "Minta sebut harga bertulis daripada pengasuh yang tinggal bersama anda. Semak waktu kerja, bilangan hari dan perkhidmatan yang termasuk.")}</p>
+  <p class="pc-actions"><a class="btn ghost" href="#compare">{x("Compare your own quotes", "Bandingkan sebut harga anda")} →</a>
   <a class="btn ghost" href="https://www.happypreggie.com/listing/pantang" target="_blank" rel="noopener">{x("Find pantang carers (HappyPreggie)", "Cari penjaga pantang (HappyPreggie)")} ↗</a></p></div>
 {home_html}
 <details class="acc" open><summary>{x("Ask a nanny before you book", "Tanya pengasuh sebelum menempah")}</summary><ol>{"".join(f"<li>{esc(q)}</li>" for q in nanny_qs)}</ol></details>
 """)}
 {tabpanel("cost", "compare", f"""
 <section class="card" id="quote-tool">
-  <h2>{x("Compare quotes", "Banding sebut harga")} {tip(x("Pick a centre or a typical package and the rest fills in. Change anything to match what you were offered. Saved only on this phone.",
-                                                        "Pilih pusat atau pakej biasa dan yang lain diisi sendiri. Ubah apa-apa supaya sama dengan tawaran anda. Disimpan dalam telefon ini sahaja."), x)}</h2>
+  <h2>{x("Compare quotes", "Banding sebut harga")} {tip(x("Pick a centre with a published package or enter your own quote. Change anything to match what you were offered. Saved only on this phone.",
+                                                        "Pilih pusat yang menyiarkan harga pakej atau masukkan sebut harga anda sendiri. Ubah butiran supaya sepadan dengan tawaran anda. Disimpan dalam telefon ini sahaja."), x)}</h2>
   <div class="quotes">{"".join(quotes)}</div>
   <div class="q-actions">
     <button type="button" class="link-btn" id="q-add">+ {x("Add another quote", "Tambah sebut harga")}</button>
@@ -2786,18 +2791,24 @@ def p_leave(lang):
 <section class="card" id="leave-tool">
   <label class="field">{x("When was your baby born, or when are they due?", "Bila bayi lahir, atau bila tarikh jangkaan?")}<small class="field-hint">{x("If your baby isn't born yet, use the due date from your clinic or doctor.", "Jika bayi belum lahir, guna tarikh jangkaan yang diberi oleh klinik atau doktor.")}</small><input type="date" id="lv-birth"></label>
   <label class="field">{x("When does maternity leave start?", "Bila cuti bersalin bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born. It can start up to 30 days before the birth.", "Biar kosong jika cuti bermula pada hari bayi lahir. Cuti boleh bermula paling awal 30 hari sebelum bersalin.")}</small><input type="date" id="lv-mstart" data-optional></label>
-  <label class="field">{x("When does dad's paternity leave start?", "Bila cuti paterniti bapa bermula?")}<small class="field-hint">{x("Leave empty if it starts on the day your baby is born.", "Biar kosong jika cuti bermula pada hari bayi lahir.")}</small><input type="date" id="lv-pstart" data-optional></label>
+  <p class="hint">{x("The paternity leave estimate starts on the birth date you enter.", "Anggaran cuti paterniti bermula pada tarikh kelahiran yang anda masukkan.")}</p>
   <button type="button" class="btn" id="lv-go">{x("Calculate", "Kira")}</button>
   <div id="lv-result" aria-live="polite"></div>
 </section>
 {ad("in_content", x)}
 <details class="acc"><summary>{x("The rules in short", "Peraturan secara ringkas")}</summary>
 {ico_list([
-    ("🤱", "<strong>" + x("98 days", "98 hari") + "</strong> " + x("paid maternity leave in a row - Employment Act 1955 (amended 2023)", "cuti bersalin bergaji berturut-turut - Akta Kerja 1955 (dipinda 2023)")),
+    ("🤱", "<strong>" + x("98 consecutive days", "98 hari berturut-turut") + "</strong> " + x("of maternity leave. In Peninsular Malaysia and Labuan, maternity allowance requires at least 90 days of employment with the employer in the 9 months before birth and employment with that employer at some point in the 4 months before birth. The Act excludes the allowance if you have five or more surviving children at the time of birth.", "untuk cuti bersalin. Di Semenanjung Malaysia dan Labuan, elaun bersalin memerlukan sekurang-kurangnya 90 hari bekerja dengan majikan dalam 9 bulan sebelum bersalin dan pernah bekerja dengan majikan itu pada bila-bila masa dalam 4 bulan sebelum bersalin. Akta ini mengecualikan elaun jika anda mempunyai lima atau lebih anak yang masih hidup pada masa bersalin.")),
     ("📅", x("Can start up to 30 days before the birth - and no later than the day after", "Boleh bermula sehingga 30 hari sebelum bersalin - dan tidak lewat daripada sehari selepas bersalin")),
-    ("👨", "<strong>" + x("7 days", "7 hari") + "</strong> " + x("paid paternity leave in a row for married fathers - conditions apply, e.g. 12 months with the employer and telling them early", "cuti paterniti bergaji berturut-turut untuk bapa yang berkahwin - syarat dikenakan, cth. 12 bulan dengan majikan dan memaklumkan awal")),
-    ("🏛️", x("Civil servants, and workers in Sabah and Sarawak, have their own rules - check with HR", "Penjawat awam, serta pekerja di Sabah dan Sarawak, ada peraturan sendiri - semak dengan HR")),
+    ("👨", "<strong>" + x("7 consecutive days", "7 hari berturut-turut") + "</strong> " + x("of paid paternity leave from the birth date for eligible married employees. Under the Employment Act, you need 12 months with the same employer, you must give notice at least 30 days before the expected birth or as early as possible after it, and the entitlement covers up to five births.", "untuk cuti paterniti bergaji mulai tarikh bersalin bagi pekerja lelaki berkahwin yang layak. Di bawah Akta Kerja, anda perlu bekerja sekurang-kurangnya 12 bulan dengan majikan yang sama dan memaklumkan majikan sekurang-kurangnya 30 hari sebelum tarikh jangkaan bersalin atau seawal mungkin selepas kelahiran. Kelayakan terhad kepada lima kelahiran.")),
+    ("🏛️", x("Sabah and Sarawak provide the same 98-day and 7-day entitlements under their amended Labour Ordinances from 1 May 2025. Check the local eligibility rules.", "Sabah dan Sarawak turut memperuntukkan cuti 98 hari dan 7 hari di bawah Ordinan Buruh masing-masing yang dipinda mulai 1 Mei 2025. Semak syarat kelayakan negeri.")),
 ])}</details>
+<p class="hint">{x("Federal public service officers follow separate JPA rules. From 1 January 2027, the usual maternity leave range is 60 to 98 days per birth, with up to 490 days of fully paid maternity leave over the course of service. See JPA for the transition and early-return rules.", "Pegawai perkhidmatan awam Persekutuan tertakluk pada peraturan JPA. Mulai 1 Januari 2027, tempoh cuti bersalin lazim ialah 60 hingga 98 hari bagi setiap kelahiran, dengan sehingga 490 hari cuti bersalin bergaji penuh sepanjang perkhidmatan. Rujuk JPA untuk peraturan peralihan dan kembali bertugas awal.")}</p>
+{src_line(x, [("JTKSM", "https://jtksm.mohr.gov.my/sites/default/files/2023-06/BPP2023%20-%20Cuti.pdf"),
+              (x("Employment Act 1955", "Akta Kerja 1955"), "https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20%28Akta%20265%29.pdf"),
+              ("JPA", "https://docs.jpa.gov.my/docs/se/2026/se17112026_JLD.7%289%29_FAQ.pdf"),
+              ("JTK Sabah", "https://www.jtksabah.gov.my/images/warta_2025/SOALAN_LAZIM.pdf"),
+              ("JTK Sarawak", "https://www2.jtkswk.gov.my/index.php/ms/soalan-lazim/pindaan-ordinan-buruh-sarawak-bab-76")])}
 """
     write_page(lang, "leave.html", x("Maternity leave calculator Malaysia (98 days)", "Kalkulator cuti bersalin Malaysia (98 hari)"),
                x("Calculate your 98 days of maternity leave and 7 days of paternity leave under Malaysia's Employment Act.",
@@ -2956,7 +2967,7 @@ def p_nursery(lang):
 {state_chips(x, "help-list", help_states)}
 <div class="pgrid" id="help-list">{"".join(help_cards)}</div>
 <aside class="box note">{ico_list([
-    ("🔎", x("We checked every state in November 2026: only Selangor and Sarawak publish their own fee help online", "Kami menyemak setiap negeri pada November 2026: hanya Selangor dan Sarawak menyiarkan bantuan yuran negeri dalam talian")),
+    ("🔎", x("See the state schemes listed here for local childcare fee help", "Lihat skim negeri yang disenaraikan di sini untuk bantuan yuran penjagaan anak")),
     ("🇲🇾", x("Elsewhere, use the national subsidy and tax relief above", "Di negeri lain, gunakan subsidi kebangsaan dan pelepasan cukai di atas")),
     ("🏢", x("Ask your state assemblyman's (ADUN) office about local aid", "Tanya pejabat ADUN anda tentang bantuan setempat")),
 ])}</aside>"""
@@ -3053,8 +3064,9 @@ def p_nursery(lang):
 <a href="https://www.malaysia.gov.my/my/personas/ibu-bapa-kepada-anak-kecil-0-6-tahun/menghantar-anak-ke-pusat-jagaan/taman-asuhan-kanak-kanak-taska" target="_blank" rel="noopener">MyGOV</a>.</li>
 <li>{x("To report an unregistered taska, call Talian Kasih 15999 or your nearest welfare office.",
        "Untuk melaporkan taska tidak berdaftar, hubungi Talian Kasih 15999 atau pejabat kebajikan masyarakat terdekat.")}</li>
-<li>{x("Fees paid to a registered taska or tadika for a child aged 6 or below get income tax relief of up to RM3,000 a year (Year of Assessment 2025) - see 'Help with fees'.",
-       "Yuran taska atau tadika berdaftar untuk anak berumur 6 tahun ke bawah layak pelepasan cukai pendapatan sehingga RM3,000 setahun (Tahun Taksiran 2025) - lihat 'Bantuan yuran'.")}</li>
+<li>{x("For assessment year 2026, the RM3,000 childcare relief covers eligible registered taska, tadika, day care and transit centres for children aged 12 or under.",
+       "Bagi tahun taksiran 2026, pelepasan RM3,000 merangkumi yuran taska, tadika, pusat jagaan harian dan pusat transit berdaftar yang layak bagi anak berumur 12 tahun ke bawah.")}
+<a href="{t3.HASIL_CHILDCARE_2026}" target="_blank" rel="noopener">HASiL ↗</a></li>
 </ul></details>
 </div>
 </div>
@@ -3286,8 +3298,9 @@ def p_budget(lang):
     with open(os.path.join(HERE, "site-data", "delivery.json"), encoding="utf-8") as f:
         DD = json.load(f)
     gov_min = DD["gov"]["delivery"]["normal"]["c3"] + 2 * DD["gov"]["ward_per_day"]["c3"][0]
-    privs = sorted(h["price_from_rm"] for h in DD["private"])
-    priv_mid = privs[len(privs) // 2]
+    today_iso = TODAY.isoformat()
+    privs = [h["price_from_rm"] for h in DD["private"] if h.get("valid_until", today_iso) >= today_iso]
+    priv_mid = round(statistics.median(privs)) if privs else None
     hctm = next(u for u in DD["university"] if u.get("fees"))
     uni = hctm["fees"]["normal"] + 2 * (hctm["fees"]["ward_per_day"] + hctm["fees"]["care_per_day"])
     try:
@@ -3295,10 +3308,13 @@ def p_budget(lang):
             PS = json.load(f)
         my = PS["areas"]["MY"]
         dp = sorted(my[c][0] / it["pc"] for c, it in PS["items"].items() if it["g"] == "diaper" and it.get("pc") and c in my)
-        per_diaper = round(dp[len(dp) // 2], 2) if dp else 0.5
+        per_diaper = round(statistics.median(dp), 2) if dp else None
         tins = sorted(my[c][0] for c, it in PS["items"].items() if it["g"] == "infant" and c in my)
     except (OSError, ValueError, KeyError):
-        per_diaper, tins = 0.5, []
+        per_diaper, tins = None, []
+    diaper_hint = (x(f"The default of {_rm(per_diaper)} per diaper uses the median across tracked packs in the national KPDN survey.",
+                    f"Anggaran {_rm(per_diaper)} selampin menggunakan median bagi pek yang dipantau dalam tinjauan kebangsaan KPDN.")
+                   if per_diaper is not None else x("Enter the price you pay per diaper.", "Masukkan harga yang anda bayar bagi setiap lampin."))
     tin_hint = (x(f"A tin of Step 1 formula costs about {_rm(round(tins[0]))}-{_rm(round(tins[-1]))} in shops (KPDN survey).",
                   f"Setin susu formula Langkah 1 berharga lebih kurang {_rm(round(tins[0]))}-{_rm(round(tins[-1]))} di kedai (tinjauan KPDN).") if tins else "")
     def opt(v, en, ms):
@@ -3311,25 +3327,21 @@ def p_budget(lang):
     <label class="field">{x("Giving birth", "Bersalin")}<select name="deliv">
       {opt(gov_min, f"Government hospital, 3rd class - {_rm(gov_min)}", f"Hospital kerajaan, kelas 3 - {_rm(gov_min)}")}
       {opt(uni, f"University hospital, public ward - about {_rm(uni)}", f"Hospital universiti, wad awam - lebih kurang {_rm(uni)}")}
-      {opt(priv_mid, f"Private hospital package - about {_rm(priv_mid)}", f"Pakej hospital swasta - lebih kurang {_rm(priv_mid)}")}
+      {opt(priv_mid, f"Private hospital package - about {_rm(priv_mid)}", f"Pakej hospital swasta - lebih kurang {_rm(priv_mid)}") if priv_mid is not None else ""}
       {opt("custom", "My own amount", "Jumlah sendiri")}</select></label>
     <label class="field">{x("Confinement", "Berpantang")}<select name="conf">
       {opt(0, "At home with family - RM0", "Di rumah dengan keluarga - RM0")}
-      {opt(7000, "Live-in nanny - about RM7,000", "Pengasuh tinggal bersama - lebih kurang RM7,000")}
-      {opt(10500, "Budget centre - about RM10,500", "Pusat bajet - lebih kurang RM10,500")}
-      {opt(15000, "Mid-range centre - about RM15,000", "Pusat pertengahan - lebih kurang RM15,000")}
       {opt("custom", "My own amount", "Jumlah sendiri")}</select></label>
     <label class="field bud-custom" data-for="deliv" hidden>{x("Birth cost (RM)", "Kos bersalin (RM)")}<input type="number" name="deliv_rm" min="0" inputmode="decimal"></label>
     <label class="field bud-custom" data-for="conf" hidden>{x("Confinement cost (RM)", "Kos berpantang (RM)")}<input type="number" name="conf_rm" min="0" inputmode="decimal"></label>
     <label class="field">{x("Diapers a day", "Lampin sehari")}<input type="number" name="dpd" min="0" max="15" value="6" inputmode="numeric"></label>
-    <label class="field">{x("Price per diaper (RM)", "Harga selampin (RM)")}<input type="number" name="dprice" min="0" step="0.01" value="{per_diaper}" inputmode="decimal"></label>
+    <label class="field">{x("Price per diaper (RM)", "Harga selampin (RM)")}<input type="number" name="dprice" min="0" step="0.01" value="{per_diaper if per_diaper is not None else ''}" inputmode="decimal"></label>
     <label class="field">{x("Formula milk per month (RM, 0 if breastfeeding)", "Susu formula sebulan (RM, 0 jika menyusu badan)")}<input type="number" name="milk" min="0" value="0" inputmode="decimal"></label>
     <label class="field">{x("Baby items - cot, car seat, clothes (RM)", "Barang bayi - katil, kerusi kereta, pakaian (RM)")}<input type="number" name="items" min="0" value="0" inputmode="decimal"></label>
     <label class="field">{x("Childcare per month (RM)", "Taska sebulan (RM)")}<input type="number" name="care" min="0" value="0" inputmode="decimal"></label>
     <label class="field">{x("Months of childcare in year 1", "Bulan taska dalam tahun pertama")}<input type="number" name="care_m" min="0" max="12" value="9" inputmode="numeric"></label>
   </div>
-  <p class="hint">{x(f"Diaper price {_rm(per_diaper)} = middle price per size-M diaper in Malaysian shops (KPDN survey). Vaccines are free at klinik kesihatan.",
-                     f"Harga lampin {_rm(per_diaper)} = harga pertengahan selampin saiz M di kedai Malaysia (tinjauan KPDN). Vaksin percuma di klinik kesihatan.")} {esc(tin_hint)}</p>
+  <p class="hint">{esc(diaper_hint)} {esc(tin_hint)} <a href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noopener">KPDN PriceCatcher ↗</a></p>
   <div id="bud-result" aria-live="polite"></div>
 </section>
 <p class="tool-links"><a class="btn ghost" href="delivery-cost.html">🏥 {x("Delivery cost", "Kos bersalin")} →</a> <a class="btn ghost" href="confinement-cost.html">💰 {x("Confinement cost", "Kos berpantang")} →</a>
@@ -3622,8 +3634,8 @@ def breastfeeding_myths(x):
            "KKM menyatakan ini mitos. Payudara bengkak dan terlalu penuh ialah tanda kedudukan atau pelekapan yang salah, atau bayi tidak cukup kerap menyusu. Susukan mengikut kehendak bayi - sekurang-kurangnya 8 hingga 12 kali sehari, termasuk waktu malam. Tip untuk payudara bengkak ada dalam tab Masalah biasa."),
          ["kkm"]),
         ("🤒", "no", x("'Stop breastfeeding when you're sick'", "'Berhenti menyusu bila ibu sakit'"),
-         x("Not true for most infections, such as a cold. Your body passes antibodies to the infection into your milk, which helps stop your baby getting ill. With mastitis, keep the milk flowing too. Ask your doctor if you're unsure.",
-           "Tidak benar bagi kebanyakan jangkitan, seperti selsema. Badan ibu menghantar antibodi terhadap jangkitan itu ke dalam susu, dan ini membantu bayi daripada jatuh sakit. Jika ada mastitis pun, pastikan susu terus keluar. Tanya doktor jika tidak pasti."),
+         x("Not true for most infections, such as a cold. Your body passes antibodies to the infection into your milk, which helps stop your baby getting ill. With mastitis, keep breastfeeding if you can. Ask your doctor if you're unsure.",
+           "Tidak benar bagi kebanyakan jangkitan, seperti selsema. Badan ibu menghantar antibodi terhadap jangkitan itu ke dalam susu, dan ini membantu bayi daripada jatuh sakit. Jika ada mastitis, teruskan menyusu jika mampu. Tanya doktor jika tidak pasti."),
          ["hse"]),
         ("💊", "no", x("'You can't take any medicine while breastfeeding'", "'Tak boleh makan ubat langsung semasa menyusu'"),
          x("Very few medicines aren't safe while breastfeeding, and most pass into milk only in very small amounts. Always tell the doctor or pharmacist that you're breastfeeding, so they can choose one that's safe.",
@@ -3896,8 +3908,8 @@ def babyhealth_myths(x):
            "Jangan sekali-kali masukkan apa-apa ke dalam mulut anak semasa sawan, dan jangan cuba memegangnya supaya diam atau menyejukkannya dengan air sejuk. Apabila sawan berhenti, baringkan dia mengiring dan pastikan pernafasannya kembali normal. Sawan kali pertama mesti diperiksa di hospital. Sawan demam memang menakutkan tetapi tidak mungkin meninggalkan kesan berpanjangan - dan parasetamol tidak dapat mencegahnya."),
          ["fits"]),
         ("🦷", "info", x("'Teething causes fever and diarrhoea'", "'Tumbuh gigi menyebabkan demam dan cirit-birit'"),
-         x("Teething can cause a mild temperature of up to 38°C. A higher fever may mean an infection - teething usually happens between 6 and 24 months, when babies also pick up lots of infections - so don't put it down to teething. There's no evidence that teething causes diarrhoea.",
-           "Tumbuh gigi boleh menyebabkan suhu naik sedikit, sehingga 38°C. Demam yang lebih tinggi mungkin tanda jangkitan - tumbuh gigi biasanya berlaku antara umur 6 hingga 24 bulan, iaitu ketika bayi juga mudah dijangkiti penyakit - jadi jangan anggap ia disebabkan tumbuh gigi. Tiada bukti tumbuh gigi menyebabkan cirit-birit."),
+         x("Teething may come with a slightly raised temperature below 38°C. If the temperature is 38°C or higher, follow the fever guidance. There's no evidence that teething causes diarrhoea.",
+           "Semasa tumbuh gigi, suhu mungkin naik sedikit tetapi masih di bawah 38°C. Jika suhu 38°C atau lebih, ikut panduan demam. Tiada bukti tumbuh gigi menyebabkan cirit-birit."),
          ["teeth", "pbb"]),
         ("💊", "no", x("'Antibiotics will clear up a cold or cough faster'", "'Antibiotik cepat sembuhkan selesema atau batuk'"),
          x("Colds and most coughs are caused by viruses, and antibiotics don't work on viruses - they won't ease the symptoms or speed up recovery. Taking them when they aren't needed can stop them working when your child really needs them. Most colds get better in 1 to 2 weeks.",
@@ -4094,8 +4106,8 @@ def vaccine_myths(x):
            "Jabatan Mufti Wilayah Persekutuan menyatakan vaksin yang dihasilkan daripada bahan halal adalah harus digunakan untuk mencegah penyakit, dan vaksin kini satu keperluan masyarakat, bukan sekadar pilihan. Ia turut menyebut kebimbangan KKM dan JAKIM bahawa khabar angin tentang bahan haram mendedahkan kanak-kanak kepada jangkitan berbahaya. Ada soalan tentang sesuatu vaksin? Tanya klinik kesihatan anda."),
          ["mufti"]),
         ("🤧", "no", x("'Wait until baby's runny nose is completely gone'", "'Tunggu sampai hingus bayi betul-betul hilang'"),
-         x("A minor illness without a fever, like a runny nose, is no reason to put off a vaccine. If your baby has a fever of 38.5°C or higher, or is quite unwell, the vaccine can wait until they're better - tell your klinik, and go back as soon as you can.",
-           "Sakit ringan tanpa demam, seperti hidung berair, bukan sebab untuk menangguhkan vaksin. Jika bayi demam 38.5°C atau lebih, atau agak teruk sakitnya, vaksin boleh ditangguhkan sehingga dia sembuh - maklumkan kepada klinik, dan kembali secepat mungkin."),
+         x("A mild illness such as a runny nose usually does not require postponing vaccination. If your baby is feverish or quite unwell, contact the clinic for advice. A baby under 3 months with a temperature of 38°C or higher needs urgent assessment.",
+           "Sakit ringan seperti hidung berair biasanya tidak memerlukan vaksin ditangguhkan. Jika bayi demam atau agak tidak sihat, hubungi klinik untuk nasihat. Bayi bawah 3 bulan dengan suhu 38°C atau lebih perlu diperiksa segera."),
          ["hd"]),
         ("💊", "no", x("'Give paracetamol before the jab, just in case'", "'Beri parasetamol sebelum suntikan, untuk berjaga-jaga'"),
          x("There's no need to give paracetamol before a vaccine 'just in case'. If your baby has pain where the jab went in, or a fever afterwards, ask your doctor about paracetamol - and don't give it under 2 months old unless a doctor tells you to.",
@@ -5335,7 +5347,7 @@ def sf_tabs(x):
     ("📅", x("Compulsory in private cars since 1 January 2020", "Wajib dalam kenderaan persendirian sejak 1 Januari 2020")),
     ("🏷️", x("The seat must meet UN Regulation R44 or R129 - look for the label", "Kerusi mesti mematuhi Peraturan PBB R44 atau R129 - cari labelnya")),
 ])}
-<h2>{x("Every child passenger who is", "Setiap penumpang kanak-kanak yang")}</h2>
+<h2>{x("JPJ’s rule applies when all three criteria are met", "Peraturan JPJ terpakai apabila ketiga-tiga syarat dipenuhi")}</h2>
 {chip_row([x("Under 12 years old", "Bawah 12 tahun"), x("Under 36 kg", "Kurang 36 kg"), x("Under 136 cm", "Kurang 136 cm")])}
 <h2>{x("Fitting it", "Cara memasang")}</h2>
 {ico_list([
@@ -5347,7 +5359,7 @@ def sf_tabs(x):
 {carseat_fit(x)}
 {carseat_shop_list(x)}
 <aside class="box danger"><h2>{x("Never leave a child alone in a car", "Jangan sekali-kali tinggalkan kanak-kanak seorang diri dalam kereta")}</h2><ul>
-<li>{x("Not directly behind the driver's seat - it's a blind spot", "Jangan letak bayi betul-betul di belakang kerusi pemandu - ia titik buta")}</li>
+<li>{x("Install the seat in a rear position approved by both the vehicle and the seat manufacturer.", "Pasang kerusi di tempat duduk belakang yang dibenarkan oleh pengeluar kenderaan dan pengeluar kerusi.")}</li>
 <li>{x("Handbag or phone in the back, baby's bag on the front seat - as a reminder", "Beg tangan atau telefon di belakang, beg keperluan bayi di kerusi hadapan - sebagai peringatan")}</li>
 <li>{x("See a child left alone in a car? Report it straight away", "Nampak kanak-kanak ditinggalkan dalam kereta? Laporkan segera")}</li></ul></aside>'''
     home = f'''<section class="card"><h2>{x("Falls", "Jatuh")}</h2>
@@ -5374,10 +5386,11 @@ def sf_tabs(x):
     ("🔋", "<strong>" + x("Button batteries can cause severe internal burns - think one was swallowed? Hospital immediately", "Bateri butang boleh menyebabkan lecur dalaman yang teruk - rasa ia tertelan? Ke hospital segera") + "</strong>"),
 ])}</section>'''
     choke = f'''<section class="card"><h2>{x("If a baby under 1 is choking", "Jika bayi bawah 1 tahun tercekik")}</h2>
+<p>{x("If your baby can cough strongly, let them cough and watch closely. If they cannot cough effectively, cry or breathe, start the steps below. Remove an object only if you can see it clearly and grasp it easily.", "Jika bayi boleh batuk dengan kuat, biarkan bayi batuk dan perhatikan dengan teliti. Jika bayi tidak boleh batuk dengan berkesan, menangis atau bernafas, mulakan langkah di bawah. Keluarkan objek hanya jika anda dapat melihatnya dengan jelas dan mengambilnya dengan mudah.")}</p>
 {tl_list([
-    ("✋", x("1. Back blows", "1. Tepukan belakang"), x("Baby face down along your thigh or forearm, head supported. Up to 5 firm blows between the shoulder blades", "Tiarapkan bayi di atas paha atau lengan, sokong kepalanya. Sehingga 5 tepukan kuat di antara tulang belikat")),
-    ("👆", x("2. Chest thrusts", "2. Tekanan dada"), x("Baby face up. 2 fingers in the middle of the chest, just below the nipple line - up to 5 sharp pushes", "Telentangkan bayi. 2 jari di tengah dada, betul-betul di bawah garisan puting - sehingga 5 tekanan pantas")),
-    ("🔁", x("3. Repeat", "3. Ulang"), x("Object not coming out? Call 999", "Benda itu tidak keluar? Hubungi 999")),
+    ("✋", x("1. Back blows", "1. Tepukan belakang"), x("Support your baby face down on your forearm or thigh with the head lower than the chest. Give up to 5 firm blows between the shoulder blades. Stop if the object comes out.", "Sokong bayi dalam keadaan meniarap di atas lengan atau paha, dengan kepala lebih rendah daripada dada. Beri sehingga 5 tepukan kuat di antara tulang belikat. Berhenti jika objek keluar.")),
+    ("👆", x("2. Chest thrusts", "2. Tekanan dada"), x("If the object is still stuck, turn your baby face up with the head lower than the chest. Use two fingers on the lower half of the breastbone for up to 5 sharp pushes.", "Jika objek masih tersekat, telentangkan bayi dengan kepala lebih rendah daripada dada. Gunakan dua jari pada bahagian bawah tulang dada untuk memberi sehingga 5 tekanan pantas.")),
+    ("🔁", x("3. Call 999 and repeat", "3. Hubungi 999 dan ulang"), x("If the object is still stuck, call 999 and alternate back blows and chest thrusts while the baby is responsive.", "Jika objek masih tersekat, hubungi 999 dan selang-selikan tepukan belakang dengan tekanan dada selagi bayi masih memberi respons.")),
 ])}
 <p><strong>🆘 {x("Baby becomes unresponsive: call 999 and start CPR.", "Bayi tidak memberi respons: hubungi 999 dan mulakan CPR.")}</strong></p>
 <p class="small muted">{x("A first aid course teaches you this hands-on - worth doing before your baby starts eating solids.", "Kursus pertolongan cemas mengajar cara ini secara praktikal - elok dihadiri sebelum bayi mula makan makanan pejal.")}</p></section>'''
@@ -5399,8 +5412,8 @@ def p_safety(lang):
 {tabs}
 {tabpanel("sf", "car", sf_car)}\n{tabpanel("sf", "home", sf_home)}\n{tabpanel("sf", "choke", sf_choke)}\n{tabpanel("sf", "myths", safety_myths(x))}
 {ad("in_content", x)}
-{src_line(x, [("JPJ", "https://www.jpj.gov.my/en/child-restraint-system-crs/"), ("KPWKM", "https://www.kpwkm.gov.my/uploads/content-downloads/file_20250105145431.pdf"),
-              ("NHS: baby safety", "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"), ("NHS: choking", "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"),
+{src_line(x, [("JPJ", x("https://www.jpj.gov.my/en/child-restraint-system-crs/", "https://www.jpj.gov.my/sistem-kekangan-kanak-kanak-crs/")), ("KPWKM", "https://www.kpwkm.gov.my/uploads/content-downloads/file_20250105145431.pdf"),
+              ("NHS: baby safety", "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/"), (x("KKM: infant choking", "KKM: bayi tercekik"), "https://www.moh.gov.my/images/04-penerbitan/garis-panduan-kkm/BLS%20TRAINING%20MANUAL%20Second%20Edition%20PDF%202023.pdf#page=67"),
               (x("NHS: burns", "NHS: melecur"), t4.NHS_BURNS), (x("NHS: poisoning", "NHS: keracunan"), t4.NHS_POISONING), (x("NHS: head injury", "NHS: kecederaan kepala"), t4.NHS_HEAD_INJURY)])}
 """
     write_page(lang, "safety.html", x("Child car seat law Malaysia, home safety & choking", "Undang-undang kerusi keselamatan kanak-kanak, keselamatan rumah & tercekik"),
@@ -5505,6 +5518,9 @@ def p_aid(lang):
            x("Help you may be able to get as a family - checked on official sites.", "Bantuan yang mungkin anda layak sebagai keluarga - disemak di laman rasmi."))}
 {tabs}
 {tabpanel("ad", "str", f'''<section class="card" id="str-tool">
+  <aside class="box"><h2>STR &amp; SARA 2027</h2><p>{x("Budget 2027 announced SARA of up to RM150 a month for STR recipients. Check the official STR portal for 2027 applications and payment details. The calculator below uses the published 2026 household rates.",
+       "Belanjawan 2027 mengumumkan SARA sehingga RM150 sebulan bagi penerima STR. Semak portal rasmi STR untuk butiran permohonan dan bayaran 2027. Kalkulator di bawah menggunakan kadar isi rumah 2026 yang diterbitkan.")}
+  <a href="{t3.STR_PORTAL}" target="_blank" rel="noopener">{x("Official STR portal", "Portal rasmi STR")} ↗</a></p></aside>
   <h2>{x("Sumbangan Tunai Rahmah (STR) 2026", "Sumbangan Tunai Rahmah (STR) 2026")}</h2>
   <div class="q-fields gr-fields">
     <label class="field">{x("Household income a month", "Pendapatan isi rumah sebulan")}<select id="str-inc">
@@ -5518,7 +5534,7 @@ def p_aid(lang):
       ("📅", x("Applications are open all year", "Permohonan dibuka sepanjang tahun")),
       ("💰", x("The amount can depend on when in the year your application is approved", "Jumlah bayaran bergantung pada fasa permohonan anda diluluskan")),
   ])}
-  <a class="btn" href="{t3.STR_PORTAL}" target="_blank" rel="noopener">{x("Apply or check status", "Mohon atau semak status")} ↗</a>
+  <a class="btn" href="{t3.STR_PORTAL}" target="_blank" rel="noopener">{x("Open the STR portal", "Buka portal STR")} ↗</a>
 </section>
 <div class="table-wrap"><table><thead><tr><th>{x("Household income", "Pendapatan isi rumah")}</th><th class="num">{x("No children", "Tiada anak")}</th><th class="num">1–2</th><th class="num">3–4</th><th class="num">5+</th></tr></thead><tbody>{str_rows}</tbody></table></div>
 <section class="card"><h2>🛒 SARA</h2>
@@ -5527,7 +5543,7 @@ def p_aid(lang):
     ("💳", "<strong>RM100</strong> " + x("a month (RM1,200 a year)", "sebulan (RM1,200 setahun)")),
     ("💳", "<strong>RM200</strong> " + x("a month (RM2,400 a year) if listed as poor or hardcore poor in eKasih", "sebulan (RM2,400 setahun) jika berstatus miskin atau miskin tegar dalam eKasih")),
 ])}</section>''')}
-{tabpanel("ad", "tax", f'''<p class="dp-intro">{x("Income tax reliefs for year of assessment 2025 (income earned in 2025, declared in 2026) that matter to parents. Each amount is the maximum you can claim.", "Pelepasan cukai pendapatan bagi tahun taksiran 2025 (pendapatan tahun 2025, diisytihar pada 2026) yang berkaitan dengan ibu bapa. Setiap amaun ialah had maksimum yang boleh dituntut.")}</p>
+{tabpanel("ad", "tax", f'''<p class="dp-intro">{x("Selected tax reliefs for parents for assessment year 2026 (income earned in 2026, filed in 2027). Each amount is a maximum and eligibility rules apply.", "Pelepasan cukai terpilih untuk ibu bapa bagi tahun taksiran 2026 (pendapatan tahun 2026, difailkan pada 2027). Setiap amaun ialah had maksimum dan tertakluk pada syarat kelayakan.")}</p>
 <ul class="price-list">{tax}</ul>
 <aside class="box"><h2>{x("Proposed in Budget 2027", "Dicadangkan dalam Belanjawan 2027")}</h2>
 {ico_list([
@@ -5538,6 +5554,8 @@ def p_aid(lang):
 <p class="tool-links"><a class="btn ghost" href="{t3.HASIL_RELIEF}" target="_blank" rel="noopener">HASiL ↗</a> <a class="btn ghost" href="after-birth.html#savings">🐷 {x("SSPN & savings for baby", "SSPN & simpanan bayi")} →</a> <a class="btn ghost" href="nursery.html#help">🧸 {x("Help with taska fees", "Bantuan yuran taska")} →</a></p>''')}
 {tabpanel("ad", "state", f'''<div class="cards2">
 <section class="card"><h2>🌺 {x("Sarawak: Bantuan Ibu Bersalin", "Sarawak: Bantuan Ibu Bersalin")}</h2>
+<p><strong>{x("Application pause, 10–31 December 2026.", "Permohonan digantung pada 10–31 Disember 2026.")}</strong>
+{x("KPWK says applications resume on 1 January 2027. If your three-month deadline falls during the pause, contact the programme office.", "Menurut KPWK, permohonan dibuka semula pada 1 Januari 2027. Jika tempoh tiga bulan anda tamat ketika permohonan digantung, hubungi urus setia program.")}</p>
 <p class="big-num">RM450</p>
 {ico_list([
     ("🍲", x("Cash for every mum who gives birth to a Sarawak child - for healthy food and self-care in confinement", "Tunai untuk setiap ibu yang melahirkan anak Sarawak - untuk pemakanan sihat dan penjagaan diri semasa berpantang")),
@@ -5554,12 +5572,11 @@ def p_aid(lang):
     ("⏰", "<strong>" + x("Apply within 1 year of the birth", "Mohon dalam tempoh 1 tahun selepas kelahiran") + "</strong> " + x("on the Sarawak Gov Portal - you need your baby's MyKid number", "di Sarawak Gov Portal - perlu nombor MyKid bayi")),
 ])}
 <a class="btn ghost" href="{t3.SWK_EFS}" target="_blank" rel="noopener">KPWK ↗</a></section></div>
-<aside class="box"><p>{x("Other states: we couldn't confirm a current newborn payment on an official state website. Ask at your state government office or your ADUN's service centre - and tell us if you find one.",
-                       "Negeri lain: kami tidak dapat mengesahkan bantuan bayi baru lahir yang terkini di laman web rasmi kerajaan negeri. Tanya di pejabat kerajaan negeri atau pusat khidmat ADUN anda - dan beritahu kami jika anda menemuinya.")}</p></aside>''')}
+<aside class="box"><p>{x("Negeri Sembilan also lists a newborn assistance scheme in the Ihsan MADANI directory. Check the listed eligibility and application steps with the state.", "Negeri Sembilan turut menyenaraikan Bantuan Kelahiran Baharu dalam direktori Ihsan MADANI. Semak kelayakan dan langkah permohonan dengan pihak negeri.")}
+<a href="https://ihsanmadani.gov.my/inisiatif/umum/negeri-sembilan-bantuan-kelahiran-baharu" target="_blank" rel="noopener">Ihsan MADANI ↗</a></p></aside>''')}
 <p class="tool-links"><a class="btn ghost" href="leave.html">🗓️ {x("Maternity leave (98 days)", "Cuti bersalin (98 hari)")} →</a> <a class="btn ghost" href="after-birth.html">📄 {x("Birth registration & documents", "Daftar kelahiran & dokumen")} →</a></p>
 {ad("in_content", x)}
-<p class="small muted src-line">{x("Sources", "Sumber")}: <a href="{t3.STR_FAQ}" target="_blank" rel="noopener">LHDN STR 2026 FAQ</a> · <a href="{t3.HASIL_RELIEF}" target="_blank" rel="noopener">HASiL</a> · <a href="{t3.BUDGET27_TAX}" target="_blank" rel="noopener">{x("Budget 2027 tax measures", "Langkah cukai Belanjawan 2027")}</a> · <a href="{t3.SWK_BIB}" target="_blank" rel="noopener">KPWK Sarawak</a>.
-{x("Checked 26 Nov 2026. Rules change - always check the official page before you apply.", "Disemak 26 Nov 2026. Peraturan boleh berubah - sentiasa semak laman rasmi sebelum memohon.")}</p>
+<p class="small muted src-line">{x("Sources", "Sumber")}: <a href="{t3.STR_FAQ}" target="_blank" rel="noopener">LHDN STR 2026 FAQ</a> · <a href="{t3.HASIL_RELIEF_2026}" target="_blank" rel="noopener">HASiL 2026</a> · <a href="https://www.mof.gov.my/portal/en/news/speech/speech-the-fifth-madani-budget-2027" target="_blank" rel="noopener">{x("Budget 2027 speech", "Ucapan Belanjawan 2027")}</a> · <a href="{t3.BUDGET27_TAX}" target="_blank" rel="noopener">{x("Budget 2027 tax measures", "Langkah cukai Belanjawan 2027")}</a> · <a href="{t3.SWK_BIB}" target="_blank" rel="noopener">KPWK Sarawak</a>.</p>
 """
     write_page(lang, "aid.html", x("STR 2026, tax relief for parents & state aid for mums", "STR 2026, pelepasan cukai ibu bapa & bantuan negeri untuk ibu"),
                x("How much STR 2026 and SARA your family can get, income tax reliefs for parents (child, breastfeeding equipment, taska fees, SSPN) and Sarawak's RM450 maternity aid and RM1,000 newborn fund.",
@@ -5581,7 +5598,7 @@ def p_newborn_care(lang):
     ])
     tabs = tabbar(x, "nc", [
         ("cord", "🪢", "Cord care", "Tali pusat", x("Falls off in 1-2 weeks", "Tanggal dalam 1-2 minggu"), "", "", False),
-        ("bath", "🛁", "Bathing", "Mandi", x("Not in the first 6 hours", "Bukan dalam 6 jam pertama"), "", "", False),
+        ("bath", "🛁", "Bathing", "Mandi", x("First bath after 24 hours", "Mandi pertama selepas 24 jam"), "", "", False),
         ("bcg", "💉", "BCG jab", "Suntikan BCG", x("Blister is normal", "Lepuh adalah normal"), "", "", False),
         ("jaundice", "🟡", "Jaundice", "Kuning (jaundis)", x("Usually gone in 2 weeks", "Biasanya hilang dalam 2 minggu"), "", "", False),
         ("g6pd", "🧬", "G6PD", "G6PD", x("Tested at birth", "Diuji semasa lahir"), "", "", False),
@@ -5618,7 +5635,7 @@ def p_newborn_care(lang):
 {photo_fold(x, "cord")}</section>''')}
 {tabpanel("nc", "bath", f'''<section class="card"><h2>{x("When", "Bila")}</h2>
 <ul class="care-list">
-<li><span class="tl-ico" aria-hidden="true">🕕</span>{x("Not in the first 6 hours after birth (KKM) - keep baby warm skin-to-skin", "Bukan dalam 6 jam pertama selepas lahir (KKM) - hangatkan bayi dengan sentuhan kulit ke kulit")}</li>
+<li><span class="tl-ico" aria-hidden="true">🕕</span>{x("WHO recommends delaying the first bath for at least 24 hours. During that time, dry your baby gently and keep them warm. Follow your maternity team's instructions for your baby.", "WHO mengesyorkan supaya mandi pertama ditangguhkan sekurang-kurangnya 24 jam. Dalam tempoh itu, keringkan bayi dengan lembut dan pastikan bayi kekal hangat. Ikut arahan pasukan bersalin untuk bayi anda.")}</li>
 <li><span class="tl-ico" aria-hidden="true">📅</span>{x("Not every day - on other days, just wipe the face, neck, hands and bottom", "Tak perlu setiap hari - hari lain, cukup lap muka, leher, tangan dan punggung")}</li>
 <li><span class="tl-ico" aria-hidden="true">🍼</span>{x("Not straight after a feed, or when baby is hungry or tired", "Bukan sejurus selepas menyusu, atau bila bayi lapar atau letih")}</li></ul>
 <h2>{x("Get ready first", "Sediakan dahulu")}</h2>
@@ -5656,6 +5673,7 @@ def p_newborn_care(lang):
 {tabpanel("nc", "sleep", nc_sleep(x))}
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t3.PCM),
+              (x("WHO: caring for a newborn", "WHO: penjagaan bayi baru lahir"), "https://www.who.int/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/caring-for-newborns"),
               ("NHS: washing your baby", "https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/"),
               ("NHS: BCG vaccine", "https://www.nhs.uk/vaccinations/bcg-vaccine-for-tuberculosis-tb/"),
               ("NHS: sticky eye", t4.STICKY_EYE), ("NHS: tongue-tie", t4.TONGUE_TIE), ("NHS: birthmarks", t4.BIRTHMARKS),
@@ -5806,7 +5824,7 @@ def il_bronch(x):
 <aside class="box"><h2>{x("See a doctor today if:", "Jumpa doktor hari ini jika:")}</h2><ul>
 <li>{x("The cold is getting worse", "Selesema semakin teruk")}</li>
 <li>{x("Feeding much less than normal, or a dry nappy for 12 hours or more", "Menyusu jauh kurang daripada biasa, atau lampin kering selama 12 jam atau lebih")}</li>
-<li>{x("Under 3 months with a temperature of 38°C or more, or older with 39°C or more", "Bawah 3 bulan dengan suhu 38°C atau lebih, atau lebih besar dengan suhu 39°C atau lebih")}</li>
+<li>{x("Under 3 months with a temperature of 38°C or more, or 3 to 6 months old with a temperature of 39°C or more", "Bawah 3 bulan dengan suhu 38°C atau lebih, atau berumur 3 hingga 6 bulan dengan suhu 39°C atau lebih")}</li>
 <li>{x("Very tired, irritable or not themselves", "Sangat letih, meragam atau tidak seperti biasa")}</li></ul></aside>
 <section class="card"><h2>{x("Care at home", "Penjagaan di rumah")}</h2>
 {ico_list([
@@ -5928,7 +5946,7 @@ def p_birth(lang):
 <li><span><strong>{x("Epidural", "Epidural")}</strong> - {x("medicine through a thin tube in your lower back. Needs an anaesthetist - not every hospital has one. About 30-40 minutes to set up and work.", "ubat melalui tiub halus di bahagian bawah belakang. Perlu doktor bius - tidak semua hospital ada. Lebih kurang 30-40 minit untuk disediakan dan berkesan.")}</span><strong>{x("Most effective", "Paling berkesan")}</strong></li>
 <li><span><strong>{x("Patient-controlled painkiller (PCA)", "Ubat tahan sakit kawalan sendiri (PCA)")}</strong> - {x("you press a button for a dose through a drip.", "anda tekan butang untuk mendapatkan dos melalui titisan.")}</span><strong>{x("Effective", "Berkesan")}</strong></li>
 <li><span><strong>{x("Gas and air (Entonox)", "Gas (Entonox)")}</strong> - {x("half oxygen, half nitrous oxide, breathed in through a mouthpiece.", "separuh oksigen, separuh nitrus oksida, disedut melalui alat di mulut.")}</span><strong>{x("Fairly effective", "Agak berkesan")}</strong></li>
-<li><span><strong>{x("Pethidine injection", "Suntikan pethidine")}</strong> - {x("not given once the cervix is more than 6 cm open.", "tidak diberi apabila pintu rahim terbuka lebih 6 cm.")}</span><strong>{x("Fairly effective", "Agak berkesan")}</strong></li>
+<li><span><strong>{x("Pethidine injection", "Suntikan pethidine")}</strong> - {x("generally avoided close to birth because it can affect the baby's breathing.", "biasanya dielakkan apabila hampir bersalin kerana boleh menjejaskan pernafasan bayi.")}</span><strong>{x("Fairly effective", "Agak berkesan")}</strong></li>
 <li><span><strong>{x("TENS, acupuncture, aromatherapy, massage", "TENS, akupunktur, aromaterapi, urutan")}</strong></span><strong>{x("Little evidence", "Kurang bukti")}</strong></li></ul>
 <section class="card"><h2>{x("Without medicine", "Tanpa ubat")}</h2><p>{x("Having someone with you, breathing exercises, a warm bath or shower, music and massage.", "Ditemani seseorang, senaman pernafasan, mandi air suam, muzik dan urutan.")}</p></section>
 <section class="card"><h2>{x("Epidural side effects", "Kesan sampingan epidural")}</h2>
@@ -6062,7 +6080,7 @@ def p_about(lang):
 <li>{x("Leave rules: Employment Act 1955 (amended 2023).", "Peraturan cuti: Akta Kerja 1955 (dipinda 2023).")}</li>
 <li>{x("Baby sizes are rough averages from common pregnancy references.", "Saiz bayi ialah anggaran purata daripada rujukan kehamilan biasa.")}</li>
 <li>{x("Vaccination dates: KKM National Immunisation Programme.", "Tarikh vaksin: Program Imunisasi Kebangsaan KKM.")}</li>
-<li>{x("Breast milk storage: KKM nutrition division (Bahagian Pemakanan) poster for working mothers.", "Simpan susu ibu: poster Bahagian Pemakanan KKM untuk ibu bekerja.")}</li>
+<li>{x("Breast milk storage: KKM nutrition guidance for childcare and CDC guidance for home use.", "Penyimpanan susu ibu: panduan pemakanan KKM untuk pusat jagaan dan panduan CDC untuk kegunaan di rumah.")}</li>
 </ul>
 {email}
 """

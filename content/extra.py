@@ -4,7 +4,7 @@ Sources (checked 26 Nov 2026):
 - Vaccines: KKM National Immunisation Programme (BCG + Hep B at birth; MMR at 9 & 12 months; pneumococcal at
   4 & 6 months + booster 15 months per KKM press statement 24 Nov 2020; 6-in-1 at 2, 3, 5 months + booster 18 months).
   Always defer to the child's health record book - ages can differ by state/clinic.
-- Breast milk storage: KKM Bahagian Pemakanan poster "Penyusuan Susu Ibu (Ibu Bekerja)" (hq.moh.gov.my/nutrition).
+- Breast milk storage: CDC home guidance and KKM nutrition guidance on separate freezer compartments and childcare.
 - After-birth documents (checked 26 Nov 2026 on the official sites):
   JPN normal birth registration: Peninsular within 60 days, free; late (>60 days) RM50 + extra forms;
   Sabah and Sarawak within 14 days (late after 42 days). Documents: JPN.LM01, hospital Birth Confirmation Form,
@@ -20,7 +20,7 @@ Sources (checked 26 Nov 2026):
   i-Simpan RM1 to RM100,000 a year.
 """
 
-# (age in months, vaccine EN, vaccine MS, note EN, note MS)
+# (age in months, vaccine EN, vaccine MS, note EN, note MS, optional region)
 VACCINES = [
     (0, "BCG (tuberculosis)", "BCG (tibi)", "", ""),
     (0, "Hepatitis B - dose 1", "Hepatitis B - dos 1", "", ""),
@@ -29,21 +29,24 @@ VACCINES = [
     (4, "Pneumococcal (PCV) - dose 1", "Pneumokokal (PCV) - dos 1", "", ""),
     (5, "6-in-1 - dose 3", "6-dalam-1 - dos 3", "", ""),
     (6, "Pneumococcal (PCV) - dose 2", "Pneumokokal (PCV) - dos 2", "", ""),
-    (6, "Measles (Sabah only)", "Campak (Sabah sahaja)", "Extra dose given in Sabah.", "Dos tambahan di Sabah."),
+    (6, "Measles (Sabah only)", "Campak (Sabah sahaja)", "Extra dose given in Sabah.", "Dos tambahan di Sabah.", "sabah"),
     (9, "MMR - dose 1", "MMR - dos 1", "", ""),
     (12, "MMR - dose 2", "MMR - dos 2", "", ""),
     (15, "Pneumococcal (PCV) - booster", "Pneumokokal (PCV) - penggalak", "", ""),
     (18, "6-in-1 - booster", "6-dalam-1 - penggalak", "", ""),
+    # Keep these after existing entries so saved checklist indices still identify the same doses.
+    (9, "Japanese encephalitis (JE) - dose 1", "Ensefalitis Jepun (JE) - dos 1", "Sarawak only.", "Sarawak sahaja.", "sarawak"),
+    (21, "Japanese encephalitis (JE) - dose 2", "Ensefalitis Jepun (JE) - dos 2", "Sarawak only.", "Sarawak sahaja.", "sarawak"),
 ]
 
 # (key, icon, place EN, place MS, temperature, hours (for the use-by calculator), how long EN, how long MS)
 MILK = [
-    ("room", "🌡️", "Room", "Suhu bilik", "25-37°C", 4, "4 hours", "4 jam"),
-    ("aircond", "❄️", "Air-conditioned room", "Bilik berhawa dingin", "15-24°C", 8, "8 hours", "8 jam"),
-    ("cooler", "🧊", "Cooler bag with ice packs", "Beg penyejuk dengan ais", "4°C", 24, "24 hours", "24 jam"),
-    ("chiller", "🧺", "Fridge (chiller)", "Peti sejuk (bahagian dingin)", "2-4°C", 72, "3-5 days", "3-5 hari"),
-    ("freezer", "🥶", "Fridge freezer compartment (1 or 2 door)", "Bahagian sejuk beku peti sejuk (1 atau 2 pintu)", "", 336, "2 weeks", "2 minggu"),
-    ("deep", "🧊", "Deep freezer", "Peti sejuk beku (deep freezer)", "-20°C", 4380, "6 months", "6 bulan"),
+    ("room", "🌡️", "Room", "Suhu bilik", "≤25°C", 4, "Up to 4 hours", "Sehingga 4 jam"),
+    ("cooler", "🧊", "Insulated cooler with frozen ice packs", "Beg berpenebat dengan pek ais beku", "", 24, "Up to 24 hours", "Sehingga 24 jam"),
+    ("chiller", "🧺", "Fridge (chiller)", "Peti sejuk (bahagian dingin)", "≤4°C", 96, "Up to 4 days", "Sehingga 4 hari"),
+    ("freezer", "🥶", "Freezer compartment inside a one-door fridge", "Ruang sejuk beku dalam peti sejuk satu pintu", "", 336, "Up to 2 weeks", "Sehingga 2 minggu"),
+    ("separate", "🥶", "Freezer with a separate door", "Ruang sejuk beku dengan pintu berasingan", "", 2160, "Up to 3 months", "Sehingga 3 bulan"),
+    ("deep", "🧊", "Deep freezer", "Peti sejuk beku (deep freezer)", "≤−18°C", 4320, "About 6 months", "Kira-kira 6 bulan"),
 ]
 
 # Newborn essentials (key, EN, MS, affiliate key in config.AFFILIATE_LINKS or None)
