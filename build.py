@@ -878,8 +878,8 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
     "illness": ("illnesses.html", "KKM: no cough or cold medicine for children under 2. For HFMD, diarrhoea or dengue, keep your child drinking. Dengue: paracetamol only, never ibuprofen or aspirin. Our page lists the signs that need a hospital.",
                 "KKM: tiada ubat batuk atau selesema untuk kanak-kanak bawah 2 tahun. Untuk HFMD, cirit-birit atau denggi, pastikan anak terus minum. Denggi: paracetamol sahaja, jangan ibuprofen atau aspirin. Halaman kami menyenaraikan tanda yang perlu ke hospital.",
                 "Childhood illnesses", "Penyakit kanak-kanak"),
-    "birthsigns": ("birth.html", "Call your hospital when contractions are regular and every 5 minutes, or straight away if your waters break, you bleed or baby moves less. First labours usually take 8-24 hours.",
-                   "Hubungi hospital apabila kontraksi tetap setiap 5 minit, atau segera jika air ketuban pecah, berdarah atau bayi kurang bergerak. Bersalin anak sulung biasanya mengambil masa 8-24 jam.",
+    "birthsigns": ("birth.html", "Call your hospital when contractions are regular and every 5 minutes, or straight away if your waters break, you bleed or baby moves less.",
+                   "Hubungi hospital apabila kontraksi tetap setiap 5 minit, atau segera jika air ketuban pecah, berdarah atau bayi kurang bergerak.",
                    "Signs of labour", "Tanda bersalin"),
     "hello": ("", "Hi! Ask me about your pregnancy week, pantang, confinement costs, maternity leave, milk prices or taska.",
               "Hai! Tanya saya tentang minggu kehamilan, pantang, kos berpantang, cuti bersalin, harga susu atau taska.", "", ""),
@@ -5910,12 +5910,12 @@ def bi_stages(x):
     return f'''<section class="card">
 {tl_list([
     ("1️⃣", x("Stage 1: the cervix opens", "Peringkat 1: pintu rahim terbuka"),
-     x("Until it's fully open (10 cm). Usually 8 to 24 hours for a first baby, 3 to 12 hours after that", "Sehingga terbuka penuh (10 cm). Biasanya 8 hingga 24 jam untuk anak sulung, 3 hingga 12 jam untuk anak seterusnya")
+     x("This stage ends when the cervix is fully open (about 10 cm). The NHS estimates 8 to 18 hours from established labour to full dilation for a first birth and about 5 to 12 hours for a second or third birth.", "Peringkat ini berakhir apabila pintu rahim terbuka penuh (kira-kira 10 cm). Anggaran NHS dari fasa aktif hingga bukaan penuh ialah 8 hingga 18 jam untuk kelahiran pertama dan kira-kira 5 hingga 12 jam untuk kelahiran kedua atau ketiga.")
      + '<br><span class="small muted">' + x("Early (latent) phase up to 4 cm; active labour from 4 cm. Moving around or changing position can help.", "Fasa awal (laten) sehingga 4 cm; fasa aktif bermula dari 4 cm. Bergerak atau menukar posisi boleh membantu.") + "</span>"),
     ("2️⃣", x("Stage 2: your baby is born", "Peringkat 2: bayi dilahirkan"),
-     x("Usually within 1 hour of being fully open. Push when you feel the urge", "Biasanya dalam masa 1 jam selepas terbuka penuh. Teran apabila anda rasa hendak meneran")),
+     x("This lasts from full dilation until birth. Pushing can take up to 3 hours for a first baby or up to 2 hours if you have given birth before. Your midwife will guide you.", "Peringkat ini bermula apabila pintu rahim terbuka penuh dan berakhir apabila bayi lahir. Meneran boleh mengambil masa sehingga 3 jam untuk kelahiran pertama atau sehingga 2 jam jika anda pernah bersalin. Bidan akan membimbing anda.")),
     ("3️⃣", x("Stage 3: the placenta comes out", "Peringkat 3: uri dikeluarkan"),
-     x("Usually 15 to 30 minutes. An injection straight after the birth helps it come out and reduces bleeding", "Biasanya 15 hingga 30 minit. Suntikan sejurus selepas bayi lahir membantu uri keluar dan mengurangkan pendarahan")),
+     x("With active management, your care team offers an injection to help the womb contract and reduce bleeding. Without active management, the placenta can take up to an hour to come out.", "Dalam pengurusan aktif, pasukan penjagaan menawarkan suntikan untuk membantu rahim mengecut dan mengurangkan pendarahan. Tanpa pengurusan aktif, uri boleh mengambil masa sehingga sejam untuk keluar.")),
 ])}</section>
 <p class="hint">📘 {x("After the birth, your baby gets their own health record book - their birth details and first jabs (BCG and hepatitis B) are written in it.", "Selepas bersalin, bayi akan menerima buku rekod kesihatannya sendiri - maklumat kelahiran dan suntikan pertama (BCG dan hepatitis B) dicatat di dalamnya.")}
 <a href="klinik.html#record-book">{x("About the record book & check-up schedule", "Tentang buku rekod & jadual pemeriksaan")} →</a></p>'''
@@ -5925,7 +5925,7 @@ def p_birth(lang):
     x = tr(lang)
     tabs = tabbar(x, "bi", [
         ("signs", "🔔", "Signs of labour", "Tanda bersalin", x("Show, waters, contractions", "Lendir, air ketuban, kontraksi"), "", "", False),
-        ("stages", "🪜", "The 3 stages", "3 peringkat", x("8-24 hours first time", "8-24 jam anak sulung"), "", "", False),
+        ("stages", "🪜", "The 3 stages", "3 peringkat", x("What happens in each stage", "Apa yang berlaku pada setiap peringkat"), "", "", False),
         ("pain", "💆", "Pain relief", "Melegakan sakit", x("Epidural, gas & more", "Epidural, gas & lain-lain"), "", "", False),
         ("cs", "✂️", "Caesarean", "Caesarean", x("Planned or emergency", "Dirancang atau kecemasan"), "", "", False),
         ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
@@ -5968,6 +5968,7 @@ def p_birth(lang):
 {ad("in_content", x)}
 {src_line(x, [(x("KKM Perinatal Care Manual", "Manual Penjagaan Perinatal KKM"), t3.PCM), (x("HoSHAS Temerloh: pain relief in labour", "HoSHAS Temerloh: melegakan sakit bersalin"), t3.PAHANG_EPIDURAL),
               ("NHS: signs of labour", "https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/"),
+              (x("NHS: stages of labour", "NHS: peringkat bersalin"), t4.NHS_LABOUR_STAGES),
               ("NHS: caesarean", "https://www.nhs.uk/tests-and-treatments/caesarean-section/"),
               (x("NHS: pain relief in labour", "NHS: melegakan sakit bersalin"), t4.NHS_PAIN_RELIEF), (x("NHS: inducing labour", "NHS: induksi bersalin"), t4.NHS_INDUCE)])}
 """
