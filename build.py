@@ -1769,6 +1769,7 @@ def p_delivery(lang):
         frm = x("from ", "dari ")
         normal = (frm if h.get("from") else "") + _rm(h["price_from_rm"])
         csec = ((frm if h.get("csec_from") else "") + _rm(h["csec_rm"])) if h.get("csec_rm") else x("ask the hospital", "tanya hospital")
+        csec_source = h.get("csec_source_url")
         stay = x(h.get("stay_en", ""), h.get("stay_ms", ""))
         valid = (f' · {x("offer ends", "tawaran tamat")} {_dmy(h["valid_until"], lang)}' if h.get("valid_until") and not ended else "")
         body_ = (f'<div class="pc-rows"><div>{x("Normal delivery", "Bersalin normal")}<strong>{normal}</strong></div>'
@@ -1777,7 +1778,8 @@ def p_delivery(lang):
                  + pc_detail(x, h)
                  + (f'<p class="hosp-ended">{x("The advertised offer period has ended. Ask for the current price.", "Tempoh tawaran yang diiklankan telah tamat. Tanya harga semasa.")}</p>' if ended else "")
                  + f'<p class="pc-actions"><a class="btn" href="{esc(h["source_url"])}" target="_blank" rel="noopener">{x("Hospital page", "Laman hospital")} ↗</a>'
-                   f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}{valid}</span></p>')
+                 + (f'<a class="btn ghost" href="{esc(csec_source)}" target="_blank" rel="noopener">{x("Caesarean package", "Pakej caesarean")} ↗</a>' if csec_source else "")
+                 + f'<span class="small muted">{x("checked", "disemak")} {_dmy(h["checked"], lang)}{valid}</span></p>')
         price = (f'{x("Normal", "Normal")} {normal}' + (f'<small>{x("Caesarean", "Caesarean")} {csec}</small>' if h.get("csec_rm") else ""))
         if ended:
             price = f'{x("Previous offer", "Tawaran terdahulu")}<small>{price}</small>'
@@ -2608,7 +2610,9 @@ def p_cost(lang):
         stay = f'{days} {x("days", "hari")}' if days else x("Stay length not stated", "Tempoh tidak dinyatakan")
         price_rng = _rm(c["price_from_rm"]) + (f' – {_rm(c["price_to_rm"])}' if c.get("price_to_rm") else "")
         price = f'{x("From", "Dari")} {_rm(c["price_from_rm"])}'
-        if per_day is not None:
+        if ended:
+            price = f'{x("Previous offer", "Tawaran terdahulu")}<small>{price}</small>'
+        elif per_day is not None:
             price += f'<small>{_rm(per_day)}{x("/day", "/hari")}</small>'
         incs = "".join(
             f'<li class="{"yes" if v is True else "no" if v is False else "ask"}">{"✓ " if v is True else "✗ " if v is False else "? "}{esc(x(*inc_names[k]))}</li>'
@@ -2621,9 +2625,10 @@ def p_cost(lang):
         body_ = (f'<div class="pc-rows">{rows}</div>'
                  f'<p class="small muted">{x("Included (✓ yes · ✗ no · ? ask the centre):", "Termasuk (✓ ya · ✗ tidak · ? tanya pusat):")}</p><ul class="inc-list">{incs}</ul>'
                  + pc_detail(x, c, note="caveat")
-                 + (f'<p class="hosp-ended">{x("This promotion may have ended - check the current price.", "Promosi ini mungkin sudah tamat - semak harga terkini.")}</p>' if ended else "")
-                 + f'<p class="pc-actions"><button type="button" class="btn" data-compare="c{i}">+ {x("Add to comparison", "Tambah ke perbandingan")}</button>'
-                   f'<a class="btn ghost" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre website", "Laman pusat")} ↗</a>'
+                 + (f'<p class="hosp-ended">{x("The advertised offer period has ended. Ask for the current price.", "Tempoh tawaran yang diiklankan telah tamat. Tanya harga semasa.")}</p>' if ended else "")
+                 + '<p class="pc-actions">'
+                 + (f'<button type="button" class="btn" data-compare="c{i}">+ {x("Add to comparison", "Tambah ke perbandingan")}</button>' if not ended else "")
+                 + f'<a class="btn ghost" href="{esc(c["source_url"])}" target="_blank" rel="noopener">{x("Centre website", "Laman pusat")} ↗</a>'
                    f'<span class="small muted">{x("checked", "disemak")} {_dmy(c["checked"], lang)}</span></p>')
         csort = {"price": c["price_from_rm"], "perday": per_day if per_day is not None else 999999, "name": c["name"].lower(), "state": c["state"].lower()}
         centre_cards.append(pcard(x, x("Confinement centre", "Pusat berpantang"), "🏨", c["name"], f'{c["area"]}, {c["state"]}',
@@ -2636,7 +2641,9 @@ def p_cost(lang):
                       f'<span class="muted">· {esc(a["area"])}, {esc(a["state"])}</span></li>' for a in c_ask)
         c_ask_html = (f'<details class="acc" id="centre-ask"><summary>{x(f"{len(c_ask)} more centres with no price online - call them", f"{len(c_ask)} lagi pusat tanpa harga dalam talian - hubungi mereka")}</summary>'
                       f'<ul>{lis}</ul></details>')
-    c_min = min(c["price_from_rm"] for c in CD["centres"])
+    active_centres = [c for c in CD["centres"] if c.get("valid_until", today_iso) >= today_iso]
+    active_prices = [c["price_from_rm"] for c in active_centres]
+    centre_range = f'{x("from", "dari")} {_rm(min(active_prices))}' if active_prices else ""
     home_cards = []
     for h in CD.get("home_care", []):
         per = h.get("per_days", 7)
@@ -2652,7 +2659,7 @@ def p_cost(lang):
     home_html = (f'<h2 class="sv-head">{x("Home pantang services with a published price", "Perkhidmatan pantang di rumah dengan harga diterbitkan")}</h2>'
                  f'<div class="pgrid">{"".join(home_cards)}</div>') if home_cards else ""
     cost_tabs = tabbar(x, "cost", [
-        ("centres", "🏨", "Centres", "Pusat berpantang", f'{x("from", "dari")} {_rm(c_min)}', f"{len(CD['centres'])} centres with published prices", f"{len(CD['centres'])} pusat dengan harga diterbitkan", False),
+        ("centres", "🏨", "Centres", "Pusat berpantang", centre_range, f"{len(active_centres)} centres with published prices", f"{len(active_centres)} pusat dengan harga diterbitkan", False),
         ("nanny", "👩‍🍼", "Nanny at home", "Pengasuh di rumah", x("Published packages", "Pakej diterbitkan"), "", "", False),
         ("compare", "⚖️", "Compare quotes", "Banding sebut harga", x("Price per day", "Harga sehari"), "rank your own quotes", "susun sebut harga anda", False),
     ], hash_ok=True, prompt=x("What are you looking for? Tap one:", "Apa yang anda cari? Pilih satu:"))

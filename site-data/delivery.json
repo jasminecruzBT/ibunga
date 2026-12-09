@@ -221,21 +221,22 @@
       "state": "Sabah",
       "price_from_rm": 2888,
       "from": true,
-      "csec_rm": null,
+      "csec_rm": 5688,
       "stay_en": "",
       "stay_ms": "",
       "valid_until": "2026-12-31",
-      "note_en": "Starting price for a normal delivery.",
-      "note_ms": "Harga permulaan untuk bersalin normal.",
+      "note_en": "Both starting prices apply during office hours (8:30 am–5:30 pm). Ask the hospital for the room, length of stay and itemised inclusions.",
+      "note_ms": "Kedua-dua harga permulaan terpakai pada waktu pejabat (8.30 pagi–5.30 petang). Tanya hospital tentang bilik, tempoh penginapan dan butiran yang termasuk.",
       "source_url": "https://gleneagles.com.my/kota-kinabalu/packages-promotions/maternity-packages",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🏷️",
-          "Starting price for a normal delivery",
-          "Harga permulaan untuk bersalin normal"
+          "🕘",
+          "Both starting prices apply during office hours (8:30 am–5:30 pm). Ask the hospital for the room, length of stay and itemised inclusions.",
+          "Kedua-dua harga permulaan terpakai pada waktu pejabat (8.30 pagi–5.30 petang). Tanya hospital tentang bilik, tempoh penginapan dan butiran yang termasuk."
         ]
-      ]
+      ],
+      "csec_from": true
     },
     {
       "name": "Pantai Hospital Manjung",
@@ -291,25 +292,25 @@
       "stay_en": "2 days 1 night · 4-bed room",
       "stay_ms": "2 hari 1 malam · bilik 4 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Includes O&G specialist's fee and labour room. Caesarean: elective, 3 days 2 nights. Cash-paying patients only.",
-      "note_ms": "Termasuk yuran pakar O&G dan bilik bersalin. Caesarean: terancang, 3 hari 2 malam. Pesakit bayar tunai sahaja.",
+      "note_en": "Four-bed room for both packages. Normal delivery is 2 days 1 night and elective caesarean is 3 days 2 nights. Includes maternity meals, nursing care, obstetrician fees, newborn hearing and cord-blood tests, BCG, hepatitis B and vitamin K. The caesarean package also lists a paediatrician fee. Cash-paying patients only. After-hours or public-holiday deliveries, extra procedures and complications can cost more.",
+      "note_ms": "Bilik 4 katil untuk kedua-dua pakej. Bersalin normal 2 hari 1 malam dan caesarean terancang 3 hari 2 malam. Termasuk makanan ibu, penjagaan jururawat, yuran pakar obstetrik, ujian pendengaran dan darah tali pusat, BCG, hepatitis B serta vitamin K. Pakej caesarean turut menyenaraikan yuran pakar pediatrik. Untuk pesakit yang membayar tunai sahaja. Bersalin di luar waktu pejabat atau pada cuti umum, prosedur tambahan dan komplikasi boleh dikenakan caj tambahan.",
       "source_url": "https://www.pantai.com.my/melaka/packages-promotions/maternity-package",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "✅",
-          "Includes the O&G specialist's fee and labour room",
-          "Termasuk yuran pakar O&G dan bilik bersalin"
+          "🛏️",
+          "Four-bed room for both packages. Normal delivery is 2 days 1 night and elective caesarean is 3 days 2 nights.",
+          "Bilik 4 katil untuk kedua-dua pakej. Bersalin normal 2 hari 1 malam dan caesarean terancang 3 hari 2 malam."
         ],
         [
-          "🛏️",
-          "Caesarean: elective, 3 days 2 nights",
-          "Caesarean: terancang, 3 hari 2 malam"
+          "✅",
+          "Includes maternity meals, nursing care, obstetrician fees, newborn hearing and cord-blood tests, BCG, hepatitis B and vitamin K. The caesarean package also lists a paediatrician fee.",
+          "Termasuk makanan ibu, penjagaan jururawat, yuran pakar obstetrik, ujian pendengaran dan darah tali pusat, BCG, hepatitis B serta vitamin K. Pakej caesarean turut menyenaraikan yuran pakar pediatrik."
         ],
         [
           "💵",
-          "Cash-paying patients only",
-          "Pesakit bayar tunai sahaja"
+          "Cash-paying patients only. After-hours or public-holiday deliveries, extra procedures and complications can cost more.",
+          "Untuk pesakit yang membayar tunai sahaja. Bersalin di luar waktu pejabat atau pada cuti umum, prosedur tambahan dan komplikasi boleh dikenakan caj tambahan."
         ]
       ]
     },
@@ -345,13 +346,13 @@
       "from": false,
       "csec_rm": 12000,
       "csec_from": true,
-      "stay_en": "2-bed room, office hours",
-      "stay_ms": "bilik 2 katil, waktu pejabat",
+      "stay_en": "2 days 1 night · 2-bed room, office hours",
+      "stay_ms": "2 hari 1 malam · bilik 2 katil, waktu pejabat",
       "valid_until": "2026-12-31",
-      "note_en": "RM3,899 after office hours or on public holidays; single room RM3,399 / RM3,999. Elective caesarean from RM12,000 (3 days 2 nights), emergency from RM16,000. Vacuum or forceps cancels the package. Malaysians only.",
-      "note_ms": "RM3,899 selepas waktu pejabat atau cuti umum; bilik seorang RM3,399 / RM3,999. Caesarean terancang dari RM12,000 (3 hari 2 malam), kecemasan dari RM16,000. Vakum atau forsep membatalkan pakej. Warganegara sahaja.",
-      "source_url": "https://annurspecialisthospital.migh.com.my/maternity-package.html",
-      "checked": "2026-11-26",
+      "note_en": "The normal package includes room and meals, obstetrician consultation, up to 12 hours in the labour suite, basic take-home medicines and routine newborn screening and care. For Malaysian citizens paying by cash or card. At least 3 antenatal checks with the hospital's O&G consultants are required, including one after week 36. Vacuum or forceps delivery voids the package. The published price list shows validity through 31 December 2026. The general terms say the promotion runs until further notice. Confirm the rate for later dates.",
+      "note_ms": "Pakej normal termasuk bilik dan makanan, konsultasi pakar obstetrik, sehingga 12 jam di bilik bersalin, ubat asas untuk dibawa pulang serta penjagaan dan saringan rutin bayi. Untuk warganegara Malaysia yang membayar tunai atau kad. Perlu sekurang-kurangnya 3 pemeriksaan antenatal dengan pakar O&G hospital, termasuk satu selepas minggu ke-36. Pakej terbatal jika vakum atau forsep digunakan. Senarai harga menyatakan tempoh sah sehingga 31 Disember 2026. Terma umum menyatakan promosi sah sehingga diberitahu kelak. Sahkan kadar untuk tarikh selepas itu.",
+      "source_url": "https://annurspecialisthospital.migh.com.my/services-maternity-packages.html",
+      "checked": "2026-12-09",
       "detail": [
         {
           "head": [
@@ -402,14 +403,19 @@
           ]
         },
         [
-          "⚠️",
-          "Vacuum or forceps cancels the package",
-          "Vakum atau forsep membatalkan pakej"
+          "✅",
+          "The normal package includes room and meals, obstetrician consultation, up to 12 hours in the labour suite, basic take-home medicines and routine newborn screening and care.",
+          "Pakej normal termasuk bilik dan makanan, konsultasi pakar obstetrik, sehingga 12 jam di bilik bersalin, ubat asas untuk dibawa pulang serta penjagaan dan saringan rutin bayi."
         ],
         [
-          "🪪",
-          "Malaysians only",
-          "Warganegara sahaja"
+          "📋",
+          "For Malaysian citizens paying by cash or card. At least 3 antenatal checks with the hospital's O&G consultants are required, including one after week 36. Vacuum or forceps delivery voids the package.",
+          "Untuk warganegara Malaysia yang membayar tunai atau kad. Perlu sekurang-kurangnya 3 pemeriksaan antenatal dengan pakar O&G hospital, termasuk satu selepas minggu ke-36. Pakej terbatal jika vakum atau forsep digunakan."
+        ],
+        [
+          "📅",
+          "The published price list shows validity through 31 December 2026. The general terms say the promotion runs until further notice. Confirm the rate for later dates.",
+          "Senarai harga menyatakan tempoh sah sehingga 31 Disember 2026. Terma umum menyatakan promosi sah sehingga diberitahu kelak. Sahkan kadar untuk tarikh selepas itu."
         ]
       ]
     },
@@ -423,25 +429,25 @@
       "stay_en": "2 days 1 night · 2-bed room",
       "stay_ms": "2 hari 1 malam · bilik 2 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Meals for you and one companion. Caesarean: elective, 3 days 2 nights. Self-paying patients only.",
-      "note_ms": "Makanan untuk anda dan seorang peneman. Caesarean: terancang, 3 hari 2 malam. Pesakit bayar sendiri sahaja.",
+      "note_en": "Two-bed room and meals for the mother and one companion. Elective caesarean is 3 days 2 nights and includes spinal anaesthesia. Both packages list breastfeeding guidance, nursery care, a paediatric check, newborn blood tests, routine vaccines and vitamin K. Self-paying patients only. Office hours are 8 am–5 pm, with surcharges after hours and on public holidays. Multiple pregnancies, complications and emergencies are excluded.",
+      "note_ms": "Bilik 2 katil dan makanan untuk ibu dan seorang peneman. Caesarean terancang 3 hari 2 malam termasuk bius spinal. Kedua-dua pakej menyenaraikan bimbingan penyusuan, penjagaan nurseri, pemeriksaan pakar pediatrik, ujian darah bayi, vaksin rutin dan vitamin K. Untuk pesakit yang membayar sendiri sahaja. Waktu pejabat 8 pagi–5 petang, dengan caj tambahan di luar waktu pejabat dan pada cuti umum. Kehamilan kembar, komplikasi dan kecemasan tidak termasuk.",
       "source_url": "https://www.columbiaasia.com/malaysia/packages/batu-kawan/maternity-packages/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🍽️",
-          "Meals for you and one companion",
-          "Makanan untuk anda dan seorang peneman"
-        ],
-        [
           "🛏️",
-          "Caesarean: elective, 3 days 2 nights",
-          "Caesarean: terancang, 3 hari 2 malam"
+          "Two-bed room and meals for the mother and one companion. Elective caesarean is 3 days 2 nights and includes spinal anaesthesia.",
+          "Bilik 2 katil dan makanan untuk ibu dan seorang peneman. Caesarean terancang 3 hari 2 malam termasuk bius spinal."
         ],
         [
-          "💳",
-          "Self-paying patients only",
-          "Pesakit bayar sendiri sahaja"
+          "✅",
+          "Both packages list breastfeeding guidance, nursery care, a paediatric check, newborn blood tests, routine vaccines and vitamin K.",
+          "Kedua-dua pakej menyenaraikan bimbingan penyusuan, penjagaan nurseri, pemeriksaan pakar pediatrik, ujian darah bayi, vaksin rutin dan vitamin K."
+        ],
+        [
+          "🕘",
+          "Self-paying patients only. Office hours are 8 am–5 pm, with surcharges after hours and on public holidays. Multiple pregnancies, complications and emergencies are excluded.",
+          "Untuk pesakit yang membayar sendiri sahaja. Waktu pejabat 8 pagi–5 petang, dengan caj tambahan di luar waktu pejabat dan pada cuti umum. Kehamilan kembar, komplikasi dan kecemasan tidak termasuk."
         ]
       ]
     },
@@ -454,25 +460,25 @@
       "stay_en": "2 days 1 night · 2-bed room",
       "stay_ms": "2 hari 1 malam · bilik 2 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Vacuum or forceps delivery RM4,888. Epidural add-on RM1,500. Self-paying patients only.",
-      "note_ms": "Bersalin vakum atau forsep RM4,888. Tambahan epidural RM1,500. Pesakit bayar sendiri sahaja.",
+      "note_en": "Includes room and meals, nursery and nursing care, obstetrician and paediatrician consultations, and newborn hearing and blood tests, BCG, hepatitis B and vitamin K. Instrumental delivery RM4,888. Optional epidural RM1,500, excluding cannula insertion by the anaesthetist. If delivery changes to caesarean, the epidural package no longer applies and extra anaesthesia charges may apply. Self-paying patients, deliveries between 8 am and 6 pm. Multiple pregnancies, complications and emergencies are excluded.",
+      "note_ms": "Termasuk bilik dan makanan, penjagaan nurseri dan jururawat, konsultasi pakar obstetrik dan pakar pediatrik, ujian pendengaran dan darah bayi, BCG, hepatitis B serta vitamin K. Bersalin dengan bantuan alat RM4,888. Epidural pilihan RM1,500, tidak termasuk pemasangan kanula oleh pakar bius. Jika bertukar kepada caesarean, pakej epidural terbatal dan caj bius tambahan mungkin dikenakan. Untuk pesakit yang membayar sendiri, bagi kelahiran antara 8 pagi dan 6 petang. Kehamilan kembar, komplikasi dan kecemasan tidak termasuk.",
       "source_url": "https://www.sunwaymedicalpenang.com.my/en/promotion/maternity-package/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🔧",
-          "Vacuum or forceps delivery: RM4,888",
-          "Bersalin vakum atau forsep: RM4,888"
+          "✅",
+          "Includes room and meals, nursery and nursing care, obstetrician and paediatrician consultations, and newborn hearing and blood tests, BCG, hepatitis B and vitamin K.",
+          "Termasuk bilik dan makanan, penjagaan nurseri dan jururawat, konsultasi pakar obstetrik dan pakar pediatrik, ujian pendengaran dan darah bayi, BCG, hepatitis B serta vitamin K."
         ],
         [
-          "💉",
-          "Epidural add-on: RM1,500",
-          "Tambahan epidural: RM1,500"
+          "➕",
+          "Instrumental delivery RM4,888. Optional epidural RM1,500, excluding cannula insertion by the anaesthetist. If delivery changes to caesarean, the epidural package no longer applies and extra anaesthesia charges may apply.",
+          "Bersalin dengan bantuan alat RM4,888. Epidural pilihan RM1,500, tidak termasuk pemasangan kanula oleh pakar bius. Jika bertukar kepada caesarean, pakej epidural terbatal dan caj bius tambahan mungkin dikenakan."
         ],
         [
-          "💳",
-          "Self-paying patients only",
-          "Pesakit bayar sendiri sahaja"
+          "🕘",
+          "Self-paying patients, deliveries between 8 am and 6 pm. Multiple pregnancies, complications and emergencies are excluded.",
+          "Untuk pesakit yang membayar sendiri, bagi kelahiran antara 8 pagi dan 6 petang. Kehamilan kembar, komplikasi dan kecemasan tidak termasuk."
         ]
       ]
     },
@@ -572,20 +578,25 @@
       "stay_en": "2 days 1 night · 2-bed room",
       "stay_ms": "2 hari 1 malam · bilik 2 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Includes paediatrician check and baby's routine blood tests and vaccines. Caesarean: elective, 3 days 2 nights.",
-      "note_ms": "Termasuk pemeriksaan pakar kanak-kanak, ujian darah dan vaksin rutin bayi. Caesarean: terancang, 3 hari 2 malam.",
+      "note_en": "Two-bed room and meals for both packages. Elective caesarean is 3 days 2 nights during office hours and includes anaesthesia and anaesthetist fees. Both packages list nursery care, a paediatric examination, routine newborn blood tests, BCG, hepatitis B and vitamin K. Complications or an emergency caesarean void the package. Additional services outside the package are chargeable.",
+      "note_ms": "Kedua-dua pakej termasuk bilik 2 katil dan makanan. Caesarean terancang 3 hari 2 malam pada waktu pejabat termasuk bius dan yuran pakar bius. Kedua-dua pakej menyenaraikan penjagaan nurseri, pemeriksaan pakar pediatrik, ujian darah rutin bayi, BCG, hepatitis B serta vitamin K. Pakej terbatal jika berlaku komplikasi atau caesarean kecemasan. Perkhidmatan di luar pakej dikenakan caj tambahan.",
       "source_url": "https://www.columbiaasia.com/malaysia/klang/packages/delivery-packages/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "👶",
-          "Includes a paediatrician check, and baby's routine blood tests and vaccines",
-          "Termasuk pemeriksaan pakar kanak-kanak, ujian darah dan vaksin rutin bayi"
+          "🛏️",
+          "Two-bed room and meals for both packages. Elective caesarean is 3 days 2 nights during office hours and includes anaesthesia and anaesthetist fees.",
+          "Kedua-dua pakej termasuk bilik 2 katil dan makanan. Caesarean terancang 3 hari 2 malam pada waktu pejabat termasuk bius dan yuran pakar bius."
         ],
         [
-          "🛏️",
-          "Caesarean: elective, 3 days 2 nights",
-          "Caesarean: terancang, 3 hari 2 malam"
+          "✅",
+          "Both packages list nursery care, a paediatric examination, routine newborn blood tests, BCG, hepatitis B and vitamin K.",
+          "Kedua-dua pakej menyenaraikan penjagaan nurseri, pemeriksaan pakar pediatrik, ujian darah rutin bayi, BCG, hepatitis B serta vitamin K."
+        ],
+        [
+          "ℹ️",
+          "Complications or an emergency caesarean void the package. Additional services outside the package are chargeable.",
+          "Pakej terbatal jika berlaku komplikasi atau caesarean kecemasan. Perkhidmatan di luar pakej dikenakan caj tambahan."
         ]
       ]
     },
@@ -598,20 +609,25 @@
       "stay_en": "2 days 1 night · 2-bed room",
       "stay_ms": "2 hari 1 malam · bilik 2 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Office hours on weekdays only - not after hours, weekends or public holidays. Caesarean: 3 days 2 nights.",
-      "note_ms": "Waktu pejabat hari bekerja sahaja - bukan selepas waktu pejabat, hujung minggu atau cuti umum. Caesarean: 3 hari 2 malam.",
+      "note_en": "Both packages include a two-bed room and meals, with a free single-room upgrade if available. Elective caesarean is 3 days 2 nights with spinal anaesthesia and anaesthetist fees. Both packages list nursery care, hearing screening, a paediatric examination, newborn blood tests, routine vaccines and vitamin K. Weekday office hours only, excluding weekends and public holidays.",
+      "note_ms": "Kedua-dua pakej termasuk bilik 2 katil dan makanan, dengan naik taraf percuma ke bilik seorang jika tersedia. Caesarean terancang 3 hari 2 malam termasuk bius spinal dan yuran pakar bius. Kedua-dua pakej menyenaraikan penjagaan nurseri, saringan pendengaran, pemeriksaan pakar pediatrik, ujian darah bayi, vaksin rutin dan vitamin K. Waktu pejabat pada hari bekerja sahaja, tidak termasuk hujung minggu dan cuti umum.",
       "source_url": "https://www.columbiaasia.com/malaysia/seremban/packages/maternity-package/",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🕐",
-          "Weekday office hours only - not after hours, weekends or public holidays",
-          "Waktu pejabat hari bekerja sahaja - bukan selepas waktu pejabat, hujung minggu atau cuti umum"
+          "🛏️",
+          "Both packages include a two-bed room and meals, with a free single-room upgrade if available. Elective caesarean is 3 days 2 nights with spinal anaesthesia and anaesthetist fees.",
+          "Kedua-dua pakej termasuk bilik 2 katil dan makanan, dengan naik taraf percuma ke bilik seorang jika tersedia. Caesarean terancang 3 hari 2 malam termasuk bius spinal dan yuran pakar bius."
         ],
         [
-          "🛏️",
-          "Caesarean: 3 days 2 nights",
-          "Caesarean: 3 hari 2 malam"
+          "✅",
+          "Both packages list nursery care, hearing screening, a paediatric examination, newborn blood tests, routine vaccines and vitamin K.",
+          "Kedua-dua pakej menyenaraikan penjagaan nurseri, saringan pendengaran, pemeriksaan pakar pediatrik, ujian darah bayi, vaksin rutin dan vitamin K."
+        ],
+        [
+          "🕘",
+          "Weekday office hours only, excluding weekends and public holidays.",
+          "Waktu pejabat pada hari bekerja sahaja, tidak termasuk hujung minggu dan cuti umum."
         ]
       ]
     },
@@ -687,23 +703,39 @@
     {
       "name": "Gleneagles Hospital Johor",
       "state": "Johor",
-      "price_from_rm": 3088,
+      "price_from_rm": 4888,
       "from": true,
-      "csec_rm": null,
-      "stay_en": "",
-      "stay_ms": "",
+      "csec_rm": 9888,
+      "stay_en": "2 days 1 night · 2-bed room",
+      "stay_ms": "2 hari 1 malam · bilik 2 katil",
       "valid_until": "2026-12-31",
-      "note_en": "Starting price for the maternity package.",
-      "note_ms": "Harga permulaan pakej bersalin.",
+      "note_en": "Two-bed room. Normal delivery is 2 days 1 night and caesarean is 3 days 2 nights. Both packages list specialist fees, nursing care, newborn screening, hearing and lab tests, BCG, hepatitis B, vitamin K and breastfeeding support. Self-paying patients with at least 5 antenatal checks with a participating consultant. Emergency deliveries are excluded. The promotion page ends on 31 December 2026. The poster says the package runs until further notice. Confirm the rate for later dates.",
+      "note_ms": "Bilik 2 katil. Bersalin normal 2 hari 1 malam dan caesarean 3 hari 2 malam. Kedua-dua pakej menyenaraikan yuran pakar, penjagaan jururawat, saringan bayi, ujian pendengaran dan makmal, BCG, hepatitis B, vitamin K serta sokongan penyusuan. Untuk pesakit yang membayar sendiri dan menjalani sekurang-kurangnya 5 pemeriksaan antenatal dengan pakar yang mengambil bahagian. Kelahiran kecemasan tidak termasuk. Halaman promosi menyatakan tarikh tamat 31 Disember 2026. Poster menyatakan pakej sah sehingga diberitahu kelak. Sahkan kadar untuk tarikh selepas itu.",
       "source_url": "https://gleneagles.com.my/johor/packages-promotions/maternity-package",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🏷️",
-          "Starting price for the maternity package",
-          "Harga permulaan pakej bersalin"
+          "🛏️",
+          "Two-bed room. Normal delivery is 2 days 1 night and caesarean is 3 days 2 nights.",
+          "Bilik 2 katil. Bersalin normal 2 hari 1 malam dan caesarean 3 hari 2 malam."
+        ],
+        [
+          "✅",
+          "Both packages list specialist fees, nursing care, newborn screening, hearing and lab tests, BCG, hepatitis B, vitamin K and breastfeeding support.",
+          "Kedua-dua pakej menyenaraikan yuran pakar, penjagaan jururawat, saringan bayi, ujian pendengaran dan makmal, BCG, hepatitis B, vitamin K serta sokongan penyusuan."
+        ],
+        [
+          "📋",
+          "Self-paying patients with at least 5 antenatal checks with a participating consultant. Emergency deliveries are excluded.",
+          "Untuk pesakit yang membayar sendiri dan menjalani sekurang-kurangnya 5 pemeriksaan antenatal dengan pakar yang mengambil bahagian. Kelahiran kecemasan tidak termasuk."
+        ],
+        [
+          "📅",
+          "The promotion page ends on 31 December 2026. The poster says the package runs until further notice. Confirm the rate for later dates.",
+          "Halaman promosi menyatakan tarikh tamat 31 Disember 2026. Poster menyatakan pakej sah sehingga diberitahu kelak. Sahkan kadar untuk tarikh selepas itu."
         ]
-      ]
+      ],
+      "csec_from": true
     },
     {
       "name": "Kensington Hospital Johor (KGSC), Iskandar Puteri",
@@ -833,24 +865,29 @@
       "state": "Selangor",
       "price_from_rm": 4500,
       "from": false,
-      "csec_rm": null,
+      "csec_rm": 12500,
       "stay_en": "3 days 2 nights · single room",
       "stay_ms": "3 hari 2 malam · bilik seorang",
       "valid_until": "2026-12-31",
-      "note_en": "Maternity package with a home nursing visit and confinement meals. Ask which types of delivery it covers.",
-      "note_ms": "Pakej bersalin dengan lawatan jururawat ke rumah dan makanan pantang. Tanya jenis bersalin yang dilindungi.",
+      "note_en": "The 3-day, 2-night poster also lists emergency caesarean at RM14,000. Includes a standard single room, confinement meals, neonatal screening including hearing, BCG, hepatitis B, vitamin K and a complimentary car seat. Home nursing within 15 km is listed for normal delivery only.",
+      "note_ms": "Poster pakej 3 hari 2 malam turut menyenaraikan caesarean kecemasan pada RM14,000. Termasuk bilik seorang standard, makanan berpantang, saringan bayi termasuk pendengaran, BCG, hepatitis B, vitamin K dan kerusi keselamatan bayi percuma. Penjagaan jururawat di rumah dalam lingkungan 15 km disenaraikan bagi kelahiran normal sahaja.",
       "source_url": "https://kpjhealth.com.my/3-days-2-nights-maternity-package-2026",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         [
-          "🏠",
-          "Maternity package with a home nursing visit and confinement meals",
-          "Pakej bersalin dengan lawatan jururawat ke rumah dan makanan pantang"
+          "🏷️",
+          "The 3-day, 2-night poster also lists emergency caesarean at RM14,000.",
+          "Poster pakej 3 hari 2 malam turut menyenaraikan caesarean kecemasan pada RM14,000."
         ],
         [
-          "❔",
-          "Ask which types of delivery it covers",
-          "Tanya jenis bersalin yang dilindungi"
+          "✅",
+          "Includes a standard single room, confinement meals, neonatal screening including hearing, BCG, hepatitis B, vitamin K and a complimentary car seat.",
+          "Termasuk bilik seorang standard, makanan berpantang, saringan bayi termasuk pendengaran, BCG, hepatitis B, vitamin K dan kerusi keselamatan bayi percuma."
+        ],
+        [
+          "🏠",
+          "Home nursing within 15 km is listed for normal delivery only.",
+          "Penjagaan jururawat di rumah dalam lingkungan 15 km disenaraikan bagi kelahiran normal sahaja."
         ]
       ]
     },
@@ -946,10 +983,10 @@
       "stay_en": "2 days 1 night · 4-bed room",
       "stay_ms": "2 hari 1 malam · bilik 4 katil",
       "valid_until": "2026-12-31",
-      "note_en": "2-bed room RM4,299, single RM4,399. Caesarean (3 days 2 nights): RM9,145 / RM9,245 / RM9,450.",
-      "note_ms": "Bilik 2 katil RM4,299, seorang RM4,399. Caesarean (3 hari 2 malam): RM9,145 / RM9,245 / RM9,450.",
+      "note_en": "The provider’s poster lists a 3-day, 2-night caesarean with spinal anaesthesia: RM9,145 (four-bed room), RM9,245 (two-bed room), or RM9,450 (single). The poster lists obstetric and paediatric consultations, newborn screening including hearing, BCG, hepatitis B and vitamin K. The normal-delivery package applies to approved low-risk spontaneous deliveries for admissions through 31 December. Assisted delivery, emergency caesarean, epidural and complications are excluded from that package.",
+      "note_ms": "Poster hospital menyenaraikan caesarean 3 hari 2 malam dengan bius spinal: RM9,145 (bilik 4 katil), RM9,245 (bilik 2 katil) atau RM9,450 (bilik seorang). Poster menyenaraikan konsultasi obstetrik dan pediatrik, saringan bayi termasuk pendengaran, BCG, hepatitis B serta vitamin K. Pakej normal terpakai bagi kelahiran spontan berisiko rendah yang diluluskan, dengan kemasukan sehingga 31 Disember. Kelahiran berbantu, caesarean kecemasan, epidural dan komplikasi tidak termasuk dalam pakej itu.",
       "source_url": "https://kpjhealth.com.my/tawakkal-maternity-normal-delivery-package",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "detail": [
         {
           "head": [
@@ -988,8 +1025,18 @@
         },
         [
           "🛏️",
-          "Caesarean (3 days 2 nights): RM9,145 / RM9,245 / RM9,450",
-          "Caesarean (3 hari 2 malam): RM9,145 / RM9,245 / RM9,450"
+          "The provider’s poster lists a 3-day, 2-night caesarean with spinal anaesthesia: RM9,145 (four-bed room), RM9,245 (two-bed room), or RM9,450 (single).",
+          "Poster hospital menyenaraikan caesarean 3 hari 2 malam dengan bius spinal: RM9,145 (bilik 4 katil), RM9,245 (bilik 2 katil) atau RM9,450 (bilik seorang)."
+        ],
+        [
+          "✅",
+          "The poster lists obstetric and paediatric consultations, newborn screening including hearing, BCG, hepatitis B and vitamin K.",
+          "Poster menyenaraikan konsultasi obstetrik dan pediatrik, saringan bayi termasuk pendengaran, BCG, hepatitis B serta vitamin K."
+        ],
+        [
+          "ℹ️",
+          "The normal-delivery package applies to approved low-risk spontaneous deliveries for admissions through 31 December. Assisted delivery, emergency caesarean, epidural and complications are excluded from that package.",
+          "Pakej normal terpakai bagi kelahiran spontan berisiko rendah yang diluluskan, dengan kemasukan sehingga 31 Disember. Kelahiran berbantu, caesarean kecemasan, epidural dan komplikasi tidak termasuk dalam pakej itu."
         ]
       ]
     },
@@ -1285,10 +1332,10 @@
       "stay_en": "2 days 1 night · 4-bed room",
       "stay_ms": "2 hari 1 malam · bilik 4 katil",
       "valid_until": "2026-12-31",
-      "note_en": "2-bed room RM3,080, single RM3,280. Caesarean (3 days 2 nights): RM7,788 / RM7,888 / RM7,988. Self-paying patients only.",
-      "note_ms": "Bilik 2 katil RM3,080, seorang RM3,280. Caesarean (3 hari 2 malam): RM7,788 / RM7,888 / RM7,988. Untuk pesakit bayar sendiri sahaja.",
+      "note_en": "Caesarean is 3 days 2 nights: RM7,788 (four-bed room), RM7,888 (two-bed room), or RM7,988 (single). The hospital lists consultant consultation and physical examination. Further investigations or referrals may cost extra. Book in advance with a participating obstetrician. Self-paying patients only. Emergency deliveries are excluded.",
+      "note_ms": "Caesarean 3 hari 2 malam: RM7,788 (bilik 4 katil), RM7,888 (bilik 2 katil) atau RM7,988 (bilik seorang). Hospital menyenaraikan konsultasi dan pemeriksaan fizikal oleh pakar. Ujian lanjut atau rujukan mungkin dikenakan caj tambahan. Tempah awal dengan pakar obstetrik yang mengambil bahagian. Untuk pesakit yang membayar sendiri sahaja. Kelahiran kecemasan tidak termasuk.",
       "source_url": "https://www.pantai.com.my/laguna-merbok/packages-promotions/normal-delivery-package",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "auto_check": false,
       "detail": [
         {
@@ -1328,15 +1375,21 @@
         },
         [
           "🛏️",
-          "Caesarean (3 days 2 nights): RM7,788 / RM7,888 / RM7,988",
-          "Caesarean (3 hari 2 malam): RM7,788 / RM7,888 / RM7,988"
+          "Caesarean is 3 days 2 nights: RM7,788 (four-bed room), RM7,888 (two-bed room), or RM7,988 (single).",
+          "Caesarean 3 hari 2 malam: RM7,788 (bilik 4 katil), RM7,888 (bilik 2 katil) atau RM7,988 (bilik seorang)."
         ],
         [
-          "💳",
-          "Self-paying patients only",
-          "Pesakit bayar sendiri sahaja"
+          "✅",
+          "The hospital lists consultant consultation and physical examination. Further investigations or referrals may cost extra.",
+          "Hospital menyenaraikan konsultasi dan pemeriksaan fizikal oleh pakar. Ujian lanjut atau rujukan mungkin dikenakan caj tambahan."
+        ],
+        [
+          "📋",
+          "Book in advance with a participating obstetrician. Self-paying patients only. Emergency deliveries are excluded.",
+          "Tempah awal dengan pakar obstetrik yang mengambil bahagian. Untuk pesakit yang membayar sendiri sahaja. Kelahiran kecemasan tidak termasuk."
         ]
-      ]
+      ],
+      "csec_source_url": "https://www.pantai.com.my/laguna-merbok/packages-promotions/caesarean-delivery-package"
     },
     {
       "name": "Loh Guan Lye Specialists Centre",
@@ -1403,10 +1456,10 @@
       "stay_en": "3 days 2 nights · 6-bed room",
       "stay_ms": "3 hari 2 malam · bilik 6 katil",
       "valid_until": "2026-12-31",
-      "note_en": "2-bed room RM3,688. Elective caesarean: 3 days 2 nights, 2-bed room. Self-paying patients.",
-      "note_ms": "Bilik 2 katil RM3,688. Caesarean terancang: 3 hari 2 malam, bilik 2 katil. Pesakit bayar sendiri.",
+      "note_en": "Normal delivery includes 3 days 2 nights, meals, nursing care, the labour room and obstetrician fees, plus newborn hearing and blood tests, BCG, hepatitis B and vitamin K. The normal-delivery poster excludes paediatrician fees, epidural, induction and phototherapy, among other items. Elective caesarean is 3 days 2 nights in a two-bed room for scheduled office-hours cases. Packages are for self-paying patients.",
+      "note_ms": "Bersalin normal termasuk 3 hari 2 malam, makanan, penjagaan jururawat, bilik bersalin dan yuran pakar obstetrik, serta ujian pendengaran dan darah bayi, BCG, hepatitis B dan vitamin K. Poster bersalin normal menyenaraikan yuran pakar pediatrik, epidural, induksi dan fototerapi antara perkara yang tidak termasuk. Caesarean terancang 3 hari 2 malam di bilik 2 katil bagi kes berjadual pada waktu pejabat. Pakej untuk pesakit yang membayar sendiri.",
       "source_url": "https://gleneagles.com.my/penang/packages-promotions/maternity-package-promo",
-      "checked": "2026-11-26",
+      "checked": "2026-12-09",
       "auto_check": false,
       "detail": [
         {
@@ -1438,14 +1491,19 @@
           ]
         },
         [
-          "🛏️",
-          "Elective caesarean: 3 days 2 nights, 2-bed room",
-          "Caesarean terancang: 3 hari 2 malam, bilik 2 katil"
+          "✅",
+          "Normal delivery includes 3 days 2 nights, meals, nursing care, the labour room and obstetrician fees, plus newborn hearing and blood tests, BCG, hepatitis B and vitamin K.",
+          "Bersalin normal termasuk 3 hari 2 malam, makanan, penjagaan jururawat, bilik bersalin dan yuran pakar obstetrik, serta ujian pendengaran dan darah bayi, BCG, hepatitis B dan vitamin K."
         ],
         [
-          "💳",
-          "Self-paying patients",
-          "Pesakit bayar sendiri"
+          "➕",
+          "The normal-delivery poster excludes paediatrician fees, epidural, induction and phototherapy, among other items.",
+          "Poster bersalin normal menyenaraikan yuran pakar pediatrik, epidural, induksi dan fototerapi antara perkara yang tidak termasuk."
+        ],
+        [
+          "🛏️",
+          "Elective caesarean is 3 days 2 nights in a two-bed room for scheduled office-hours cases. Packages are for self-paying patients.",
+          "Caesarean terancang 3 hari 2 malam di bilik 2 katil bagi kes berjadual pada waktu pejabat. Pakej untuk pesakit yang membayar sendiri."
         ]
       ]
     },

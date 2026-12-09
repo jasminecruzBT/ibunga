@@ -322,9 +322,10 @@
     function setTip(c, p) { $(".q-tip", c).innerHTML = p ? makeTip(noteFor(p)) : ""; }
     fetch(TM.root + "data/confinement.json?v=" + TM.ver).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
-      var html = "";
+      var html = "", currentDate = iso(today());
       var byState = {};
       (d.centres || []).forEach(function (c, i) {
+        if (c.valid_until && currentDate > c.valid_until) return;
         var id = "c" + i;
         presets[id] = c;
         (byState[c.state] = byState[c.state] || []).push('<option value="' + id + '">' +
