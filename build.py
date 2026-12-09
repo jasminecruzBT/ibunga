@@ -95,7 +95,7 @@ NAV = [
     ("baby-health.html", "Baby health: when to see the klinik", "Kesihatan bayi: bila ke klinik", "🩺", "t-bhealth"),
     ("growth.html", "Baby's growth", "Tumbesaran bayi", "📈", "t-growth"),
     # added 9 Dec 2026 (owner: "Do the speech-delay page") - next to growth, where the milestones are
-    ("speech.html", "Late talking", "Lambat bercakap", "🗣️", "t-speech"),
+    ("speech.html", "Speech delay", "Anak lambat bercakap (speech delay)", "🗣️", "t-speech"),
     ("solids.html", "Baby's first foods", "Pengenalan makanan pejal", "🥣", "t-solids"),
     ("illnesses.html", "Common childhood illnesses", "Penyakit biasa kanak-kanak", "🤒", "t-ill"),
     ("baby-log.html", "Baby's daily log", "Rekod harian bayi", "📝", "t-log"),
@@ -725,7 +725,7 @@ BOT_KW = {
                "perkembangan", "merangkak", "crawl", "first steps", "mula berjalan", "mula bercakap", "first words", "tidur bayi", "baby sleep", "how much sleep"],
     "speech": ["lambat bercakap", "lewat bercakap", "lambat cakap", "belum bercakap", "tak bercakap", "tidak bercakap",
                "belum pandai bercakap", "speech delay", "late talk", "not talking", "not speaking", "speech therap",
-               "terapi pertuturan", "tongue tie", "tongue-tie", "lidah terikat", "pertuturan"],
+               "terapi pertuturan", "kelewatan pertuturan", "tongue tie", "tongue-tie", "lidah terikat", "pertuturan"],
     "solids": ["makanan pejal", "solid food", "solids", "first food", "makanan pertama", "=mpasi", "bubur bayi", "baby porridge", "puree",
                "madu", "honey"],
     "feedgear": ["avent", "philips avent", "pigeon", "tommee", "medela", "spectra", "botol susu", "baby bottle", "feeding bottle",
@@ -846,7 +846,7 @@ BOT_ANS = {  # id: (page or "", English answer, Malay answer, English link text,
                "Open baby's growth", "Buka tumbesaran bayi"),
     "speech": ("speech.html", "Most children say their first words around 12 months and use about 50 words by 2 years. Not trying to communicate by 12 months, fewer than about 50 words or no words put together by 2 years, or losing words at any age: see your klinik kesihatan. They can refer your child for speech therapy - ask about a hearing test too.",
                "Kebanyakan kanak-kanak menyebut perkataan pertama sekitar 12 bulan dan menggunakan kira-kira 50 perkataan pada umur 2 tahun. Tidak cuba berkomunikasi pada 12 bulan, kurang daripada kira-kira 50 perkataan atau belum menggabungkan perkataan pada 2 tahun, atau hilang perkataan pada bila-bila umur: pergi ke klinik kesihatan. Klinik boleh merujuk anak untuk terapi pertuturan - tanya juga tentang ujian pendengaran.",
-               "Late talking guide", "Panduan lambat bercakap"),
+               "Speech delay guide", "Panduan anak lambat bercakap (speech delay)"),
     "solids": ("solids.html", "KKM: start other food at 6 months and keep breastfeeding to 2 years. No salt, sugar, juice or honey before 1 year.",
                "KKM: mula beri makanan lain pada 6 bulan dan teruskan menyusu hingga 2 tahun. Tiada garam, gula, jus atau madu sebelum 1 tahun.",
                "Baby's first foods", "Pengenalan makanan pejal"),
@@ -4414,7 +4414,7 @@ def growth_myths(x):
 <p>{x("Everyone compares babies. Here's what doctors say about the common beliefs on growing and learning, and why. Tap a source to read it yourself.", "Semua orang suka membandingkan bayi. Ini kata doktor tentang kepercayaan yang biasa didengar tentang tumbesaran dan pembelajaran, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("If something worries you, ask your klinik early.", "Jika ada yang membimbangkan, tanya klinik lebih awal.")}</strong></p>
-<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🚶 {x("Baby walkers, teething & more", "Baby walker, tumbuh gigi & lain-lain")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("Solid food beliefs", "Kepercayaan tentang makanan pejal")} →</a> <a class="btn ghost" href="speech.html#myths">🗣️ {x("Late talking beliefs", "Kepercayaan tentang lambat bercakap")} →</a></p></section>"""
+<p class="tool-links"><a class="btn ghost" href="baby-health.html#myths">🚶 {x("Baby walkers, teething & more", "Baby walker, tumbuh gigi & lain-lain")} →</a> <a class="btn ghost" href="solids.html#myths">🥣 {x("Solid food beliefs", "Kepercayaan tentang makanan pejal")} →</a> <a class="btn ghost" href="speech.html#myths">🗣️ {x("Speech delay beliefs", "Kepercayaan tentang anak lambat bercakap")} →</a></p></section>"""
 
 
 def jaundice_remedies(x):
@@ -4838,7 +4838,7 @@ def p_growth(lang):
 {tabpanel("gr", "milestones", f'''{ico_list([
     ("👶", x("Things most children (3 in 4) can do by each age", "Perkara yang kebanyakan kanak-kanak (3 daripada 4) boleh buat pada setiap umur")),
     ("🩺", "<strong>" + x("Can't yet, lost skills they had, or you're worried? Don't wait - talk to your klinik or doctor", "Belum boleh, hilang kemahiran yang pernah ada, atau anda risau? Jangan tunggu - berbincang dengan klinik atau doktor") + "</strong>"),
-    ("🗣️", f'<a href="speech.html">{x("Worried about talking? See the late talking guide", "Risau anak lambat bercakap? Lihat panduan lambat bercakap")} →</a>'),
+    ("🗣️", f'<a href="speech.html">{x("Worried about your child's talking? See the speech delay guide", "Risau anak lambat bercakap? Lihat panduan speech delay")} →</a>'),
 ])}
 <div class="acc-list">{ms}</div>
 {src_line(x, [("CDC Learn the Signs. Act Early.", "https://www.cdc.gov/act-early/milestones/index.html")])}''')}
@@ -4857,7 +4857,7 @@ def p_growth(lang):
 
 
 def speech_myths(x):
-    """Late talking > 'Myths & facts' tab (9 Dec 2026). Sources + quotes in content/topics4.py above MYGOV_CHILD.
+    """Speech delay > 'Myths & facts' tab (9 Dec 2026). Sources + quotes in content/topics4.py above MYGOV_CHILD.
     Not in HOME_MYTH_PAGES: the two-languages and cartoons beliefs are already on the growth card, so the home
     'Myth or fact?' card would show them twice."""
     S = {
@@ -4893,14 +4893,14 @@ def speech_myths(x):
          ["kkm", "hd", "talk"]),
     ]
     return f"""<section class="card"><h2>🧐 {x("Talking beliefs: what doctors say", "Kepercayaan tentang bercakap: apa kata doktor")}</h2>
-<p>{x("Everyone has advice about late talkers. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat tentang anak yang lambat bercakap. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
+<p>{x("Everyone has advice about children who talk late. Here's what doctors say about the common beliefs, and why. Tap a source to read it yourself.", "Semua orang ada nasihat tentang anak yang lambat bercakap. Ini kata doktor tentang kepercayaan yang biasa didengar, dan sebabnya. Tekan pada sumber untuk membacanya sendiri.")}</p>
 <ul class="petua">{petua_items(x, S, rows)}</ul>
 <p class="petua-go"><strong>{x("If something worries you, ask your klinik early.", "Jika ada yang membimbangkan, tanya klinik lebih awal.")}</strong></p>
 <p class="tool-links"><a class="btn ghost" href="growth.html#myths">📈 {x("Growth beliefs", "Kepercayaan tentang tumbesaran")} →</a></p></section>"""
 
 
 def p_speech(lang):
-    """Late talking / speech delay (9 Dec 2026, owner: 'Do the speech-delay page'). Plain guide, no tool, nothing saved.
+    """Speech delay / anak lambat bercakap (9 Dec 2026, owner: 'Do the speech-delay page'; renamed from 'Late talking' the same day). Plain guide, no tool, nothing saved.
     Sources and quotes in content/topics4.py above MYGOV_CHILD (KKM via MyGOV, the child health record book, healthdirect,
     NHS, WHO, CDC). No prices: no provider price was read."""
     x = tr(lang)
@@ -5007,7 +5007,7 @@ def p_speech(lang):
         ("myths", "🧐", "Myths & facts", "Mitos & fakta", x("What doctors say", "Kata doktor"), "", "", False),
     ], hash_ok=True, prompt=x("What do you want to know?", "Apa yang anda mahu tahu?"))
     body = f"""
-{page_head(x, "🗣️", "t-speech", x("Mum & kids", "Ibu & anak"), x("Late talking", "Anak lambat bercakap"),
+{page_head(x, "🗣️", "t-speech", x("Mum & kids", "Ibu & anak"), x("Speech delay", "Anak lambat bercakap (speech delay)"),
            x("What most children say at each age, when to see your klinik, and how to help at home.",
              "Apa yang kebanyakan kanak-kanak boleh sebut pada setiap umur, bila perlu ke klinik, dan cara membantu di rumah."))}
 {tabs}
@@ -5017,7 +5017,7 @@ def p_speech(lang):
 {tabpanel("sp", "myths", speech_myths(x))}
 {ad("in_content", x)}
 """
-    write_page(lang, "speech.html", x("Late talking & speech delay in children: when to worry & where to get help", "Anak lambat bercakap: bila perlu risau & di mana dapatkan bantuan"),
+    write_page(lang, "speech.html", x("Speech delay in children: when to worry & where to get help", "Anak lambat bercakap (speech delay): bila perlu risau & di mana dapatkan bantuan"),
                x("What most children say from birth to 5 years, the signs that mean a klinik check, hearing tests, speech therapy and PDK in Malaysia, and everyday ways to help your child talk.",
                  "Apa yang kebanyakan kanak-kanak boleh sebut dari lahir hingga 5 tahun, tanda yang perlu diperiksa di klinik, ujian pendengaran, terapi pertuturan dan PDK di Malaysia, serta cara harian membantu anak bercakap."),
                body)

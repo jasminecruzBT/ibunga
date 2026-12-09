@@ -542,7 +542,7 @@ CHECKUPS = [
         ("Food advice", "Nasihat pemakanan")]),
 ]
 
-# ---- Late talking page (speech.html, 9 Dec 2026, owner: "Do the speech-delay page"). All read 9 Dec 2026.
+# ---- Speech delay page (speech.html, 9 Dec 2026, owner: "Do the speech-delay page"). All read 9 Dec 2026.
 # The KKM MyHEALTH portal (myhealth.gov.my / myhealth.moh.gov.my) did not load that day, and its web-archive copies
 # had no article text, so KKM's advice is taken from the MyGOV pages below (MyGOV cites "Portal MyHealth").
 # - MyGOV 'Kesihatan Bayi dan Kanak-kanak' (KKM): "Bawa anak anda klinik berhampiran sekiranya berlaku kelewatan
